@@ -12,6 +12,8 @@ const memberButton=key=>'<button type="button" class="tm26-member-link" data-tm-
 const dateLabel=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 function districtLabel(d){return d==='ATL'?'At large':d?'District '+d:'District unverified';}
 function districtFor(period,key,date){const entries=period.roster[key]?.dates||{};if(date&&entries[date])return entries[date].district;const districts=[...new Set(Object.values(entries).map(x=>x.district))];return districts.length===1?districts[0]:null;}
+function termYearFor(key){const person=data.members[key];for(const name of [person?.name,...(person?.aliases||[])]){const year=data.termYears?.[norm(name)];if(year)return year;}return null;}
+function memberTermNotice(key){const year=termYearFor(key);const message=year?'Town roster term end year: <strong>'+esc(year)+'</strong>.':'Term end year is not listed for this member in the Town roster linked here.';return '<p class="tm26-vote-note">'+message+' <a href="https://cms5.revize.com/revize/norwoodma25/Town%20Meeting/Town%20Meeting%20Members%20by%20District.pdf" target="_blank" rel="noopener">Official Town roster ↗</a></p>';}
 function show(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');overlay.querySelector('.tm26-vote-close').focus();}
 function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');if(returnFocus?.isConnected)returnFocus.focus();}
 function table(head,rows){return '<div class="tm26-table-wrap"><table class="tm26-member-table"><thead><tr>'+head.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';}
@@ -28,7 +30,7 @@ function openMember(key){
 if(!data.members[key])return;
 el('tmMemberTitle').textContent='Member voting & attendance record';el('tmMemberSubtitle').textContent=data.members[key].name;
 el('tmMemberTabs').innerHTML=selected?'<button type="button" data-tm-back>← Back to vote results</button>':'';
-el('tmMemberBody').innerHTML=data.meetings.map(period=>{const content=recordFor(key,period);if(!content)return '';return '<details class="member-guide"><summary>'+esc(period.title)+'</summary><div class="member-guide-body">'+content+'</div></details>';}).join('')+'<p class="tm26-vote-note">'+esc(data.coverage_note)+'</p><p class="tm26-vote-note">Voting records are available only from the time Norwood adopted electronic voting for Town Meeting.</p>';
+el('tmMemberBody').innerHTML=memberTermNotice(key)+data.meetings.map(period=>{const content=recordFor(key,period);if(!content)return '';return '<details class="member-guide"><summary>'+esc(period.title)+'</summary><div class="member-guide-body">'+content+'</div></details>';}).join('')+'<p class="tm26-vote-note">'+esc(data.coverage_note)+'</p><p class="tm26-vote-note">Voting records are available only from the time Norwood adopted electronic voting for Town Meeting.</p>';
 show();
 }
 function renderVotes(){
@@ -59,5 +61,5 @@ revealArticle(location.hash.slice(1));
 overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.tm26-vote-close'))close();});
 document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();}if(e.key==='Tab'){const nodes=[...overlay.querySelectorAll('button,summary,a[href],input')].filter(n=>n.getClientRects().length),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}},true);
 window.addEventListener('hashchange',()=>revealArticle(location.hash.slice(1)));
-fetch('data/town-meeting-member-records.json?v=20261123-carolyn-barrows-marypaz-identities').then(r=>{if(!r.ok)throw Error('Member records unavailable');return r.json();}).then(result=>{data=result;setup();}).catch(e=>{console.warn(e);const note=document.createElement('p');note.className='archive-note';note.textContent='Member voting and attendance records could not load. Please refresh to try again.';document.querySelector('.rep-finder')?.appendChild(note);});
+fetch('data/town-meeting-member-records.json?v=20261123-carolyn-barrows-marypaz-identities').then(r=>{if(!r.ok)throw Error('Member records unavailable');return r.json();}).then(result=>{data=result;return fetch('data/town-meeting-member-terms.json?v=20261129').then(r=>{if(!r.ok)throw Error('Member term years unavailable');return r.json();}).then(terms=>{data.termYears=terms.term_years_by_normalized_name||{};}).catch(e=>{console.warn(e);data.termYears={};});}).then(()=>setup()).catch(e=>{console.warn(e);const note=document.createElement('p');note.className='archive-note';note.textContent='Member voting and attendance records could not load. Please refresh to try again.';document.querySelector('.rep-finder')?.appendChild(note);});
 })();
