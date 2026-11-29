@@ -1,51 +1,87 @@
 {
-  "updated_at": "2026-11-28T19:47:24.376759-05:00",
-  "date": "2026-11-28",
+  "updated_at": "2026-11-29T03:27:47.563888-05:00",
+  "date": "2026-11-29",
   "timezone": "America/New_York",
   "channels": {
     "community": {
       "status": "scheduled",
-      "title": "Norwood Digest with Jack McCarthy #4",
+      "title": "Local Artist Bill Breen - Public Access 11.18.26",
       "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
       "slots": [
         {
-          "minute": 1230,
+          "minute": 210,
+          "title": "Shadow, Sound, Spectacle: Literary Monsters at Morrill Memorial Library 10.22.26"
+        },
+        {
+          "minute": 270,
           "title": "John McDonagh Bench Dedication 11/29/17"
         },
         {
-          "minute": 1260,
+          "minute": 300,
           "title": "\"Have a Cheap Day\" Building #19 Book Presentation 10.24.26"
         },
         {
-          "minute": 1320,
+          "minute": 360,
           "title": "Norwood News 11.20.26"
         },
         {
-          "minute": 1380,
+          "minute": 420,
           "title": "Norwood Digest with Jack McCarthy #4"
+        },
+        {
+          "minute": 480,
+          "title": "Norwood News 11.20.26"
+        },
+        {
+          "minute": 540,
+          "title": "NOT QUITE LIVE: Episode 96 11/16/1995"
+        },
+        {
+          "minute": 600,
+          "title": "Local Artist Bill Breen - Public Access 11.18.26"
         }
       ],
-      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-11-28"
+      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-11-29"
     },
     "government": {
       "status": "scheduled",
-      "title": "Select Board 11.24.26",
+      "title": "School Committee 11.18.26",
       "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
       "slots": [
         {
-          "minute": 1200,
+          "minute": 210,
+          "title": "Town Meeting Night #1 11.16.26"
+        },
+        {
+          "minute": 420,
           "title": "Conservation Commission 11.18.26"
         },
         {
-          "minute": 1260,
+          "minute": 480,
           "title": "School Committee 11.18.26"
         },
         {
-          "minute": 1320,
+          "minute": 540,
           "title": "Select Board 11.24.26"
+        },
+        {
+          "minute": 630,
+          "title": "Board of Health 11.16.26"
+        },
+        {
+          "minute": 690,
+          "title": "Community Preservation Committee 11.18.26"
+        },
+        {
+          "minute": 780,
+          "title": "Conservation Commission 11.18.26"
+        },
+        {
+          "minute": 840,
+          "title": "School Committee 11.18.26"
         }
       ],
-      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-11-28"
+      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-11-29"
     },
     "schools": {
       "status": "scheduled",
@@ -53,19 +89,35 @@
       "url": "https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/",
       "slots": [
         {
-          "minute": 1200,
-          "title": "Norwood News 11.20.26"
+          "minute": 240,
+          "title": "1991 NHS Fall Rally"
         },
         {
-          "minute": 1260,
+          "minute": 300,
+          "title": "Norwood News 11.13.26"
+        },
+        {
+          "minute": 360,
           "title": "2016 Fall Rally"
         },
         {
-          "minute": 1320,
+          "minute": 420,
+          "title": "Norwood High School: The Last Hurrah"
+        },
+        {
+          "minute": 540,
+          "title": "2000 Oldham Kindergarten Thanksgiving Feast"
+        },
+        {
+          "minute": 600,
+          "title": "Willett School Celebrates Thanksgiving 2007"
+        },
+        {
+          "minute": 660,
           "title": "Norwood High School: The Last Hurrah"
         }
       ],
-      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=2&currentDay=2026-11-28"
+      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=2&currentDay=2026-11-29"
     }
   }
 }
