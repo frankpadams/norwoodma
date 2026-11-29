@@ -25,36 +25,6 @@
     ]
   },
   {
-    "id": "2026-11-29-mass-cultural-council-publishes-updates-daily-9cd1fb1",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-11-29",
-      "time": "12:06"
-    },
-    "end": {
-      "date": "2026-11-29",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on November 29, 2026 at 12:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-11-29-advent-services-e7424fc",
     "title": "Advent Services",
     "start": {
@@ -333,6 +303,36 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "friends-norwood-center",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-11-29-mass-cultural-council-publishes-updates-daily-9cd1fb1",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-11-29",
+      "time": "16:06"
+    },
+    "end": {
+      "date": "2026-11-29",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on November 29, 2026 at 04:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
       "norwood-community"
     ]
   },
@@ -4648,6 +4648,34 @@
     ]
   },
   {
+    "id": "2026-12-06-emerald-city-greenhaus-meditation",
+    "title": "GreenHaus Meditation",
+    "start": {
+      "date": "2026-12-06",
+      "time": "17:00"
+    },
+    "end": {
+      "date": "2026-12-06",
+      "time": "17:30"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington St, Norwood, MA 02062",
+    "category": "wellness",
+    "source_id": "emerald-city-plant-shop",
+    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "cost": "Free; $10 suggested donation",
+    "public_access": "public",
+    "series": "GreenHaus Meditation — first Sunday",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_in_store_calendar_photo_2026-11-29",
+    "notes": "Meditation in Emerald City's plant-filled space with singing bowls and music translated from plant frequencies. Bring a mat, journal, friend, or use provided seating. Date and time transcribed from Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma.",
+    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "town": "Norwood",
     "public_access": "public",
     "publish_candidate": true,
@@ -6700,11 +6728,12 @@
     "source_url": "https://www.emeraldcityplantshop.com/",
     "cost": "$15",
     "public_access": "ticketed_public",
-    "series": "Plant Parenthood 101 — Second Wednesday",
+    "series": "Plant Parenthood 101 — date disputed",
     "publish_candidate": true,
-    "verification_status": "user_verified_2026-09-24",
-    "notes": "Monthly plant-care class covering lighting, watering and repotting, with Q&A and a hands-on repotting demo. Participants receive 10% off in-store purchases, including the Tea Bar.",
+    "verification_status": "user_verified_2026-09-24;date_conflict",
+    "notes": "Date shown on Emerald City Plant Shop's website: Wednesday, Dec. 9, 2026, 6–7 p.m. The shop's in-store calendar photo supplied to Norwood.ma shows Dec. 16 instead. The sources conflict; please call the shop to confirm the date before making plans. Monthly plant-care class covering lighting, watering and repotting, with Q&A and a hands-on repotting demo. Participants receive 10% off in-store purchases, including the Tea Bar.",
     "registration_url": "https://www.emeraldcityplantshop.com/",
+    "curated_default": true,
     "calendar_ids": [
       "norwood-community"
     ]
@@ -9287,6 +9316,34 @@
     ]
   },
   {
+    "id": "2026-12-13-emerald-city-bedazzel-planter",
+    "title": "Bedazzel a Planter",
+    "start": {
+      "date": "2026-12-13",
+      "time": "12:00"
+    },
+    "end": {
+      "date": "2026-12-13",
+      "time": "14:00"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington St, Norwood, MA 02062",
+    "category": "workshop",
+    "source_id": "emerald-city-plant-shop",
+    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "cost": "$25",
+    "public_access": "ticketed_public",
+    "series": null,
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_in_store_calendar_photo_2026-11-29",
+    "notes": "Date, time, title, and $25 price transcribed from Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma. Contact the shop for registration details.",
+    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2026-12-13-pawliday-christmas-party-get-pet-photos-with--a47ffa0",
     "title": "Pawliday christmas party! Get Pet Photos with Santa and the Grinch",
     "start": {
@@ -11387,6 +11444,34 @@
       "rec-all",
       "rec-special-events",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2026-12-16-emerald-city-plant-parenthood-101-instore",
+    "title": "Plant Parenthood 101",
+    "start": {
+      "date": "2026-12-16",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2026-12-16",
+      "time": "19:00"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington St, Norwood, MA 02062",
+    "category": "workshop",
+    "source_id": "emerald-city-plant-shop",
+    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "cost": "$15",
+    "public_access": "ticketed_public",
+    "series": "Plant Parenthood 101 — date disputed",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_in_store_calendar_photo_2026-11-29;date_conflict",
+    "notes": "Date shown on Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma: Wednesday, Dec. 16, 2026, 6–7 p.m. The shop website lists Wednesday, Dec. 9 instead. The sources conflict; please call the shop to confirm the date before making plans. Monthly plant-care class covering lighting, watering and repotting, with Q&A and a hands-on repotting demo. Participants receive 10% off in-store purchases, including the Tea Bar.",
+    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -17191,6 +17276,34 @@
     ]
   },
   {
+    "id": "2026-12-26-emerald-city-full-moon-healing-circle",
+    "title": "Full Moon Healing Circle",
+    "start": {
+      "date": "2026-12-26",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2026-12-26",
+      "time": "20:00"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington St, Norwood, MA 02062",
+    "category": "wellness",
+    "source_id": "emerald-city-plant-shop",
+    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "cost": null,
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_in_store_calendar_photo_2026-11-29",
+    "notes": "Date, time, and event name transcribed from Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma. Contact the shop for event details and registration information.",
+    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2026-12-28-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -20201,6 +20314,34 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-01-03-emerald-city-greenhaus-meditation",
+    "title": "GreenHaus Meditation",
+    "start": {
+      "date": "2027-01-03",
+      "time": "17:00"
+    },
+    "end": {
+      "date": "2027-01-03",
+      "time": "17:30"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington St, Norwood, MA 02062",
+    "category": "wellness",
+    "source_id": "emerald-city-plant-shop",
+    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "cost": "Free; $10 suggested donation",
+    "public_access": "public",
+    "series": "GreenHaus Meditation — first Sunday",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_in_store_calendar_photo_2026-11-29",
+    "notes": "Meditation in Emerald City's plant-filled space with singing bowls and music translated from plant frequencies. Bring a mat, journal, friend, or use provided seating. Date and time transcribed from Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma.",
+    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -25813,11 +25954,12 @@
     "source_url": "https://www.emeraldcityplantshop.com/",
     "cost": "$15",
     "public_access": "ticketed_public",
-    "series": "Plant Parenthood 101 — Second Wednesday",
+    "series": "Plant Parenthood 101 — date disputed",
     "publish_candidate": true,
-    "verification_status": "user_verified_2026-09-24",
-    "notes": "Monthly plant-care class covering lighting, watering and repotting, with Q&A and a hands-on repotting demo. Participants receive 10% off in-store purchases, including the Tea Bar.",
+    "verification_status": "user_verified_2026-09-24;date_conflict",
+    "notes": "Date shown on Emerald City Plant Shop's website: Wednesday, Jan. 13, 2027, 6–7 p.m. The shop's in-store calendar photo supplied to Norwood.ma shows Jan. 20 instead. The sources conflict; please call the shop to confirm the date before making plans. Monthly plant-care class covering lighting, watering and repotting, with Q&A and a hands-on repotting demo. Participants receive 10% off in-store purchases, including the Tea Bar.",
     "registration_url": "https://www.emeraldcityplantshop.com/",
+    "curated_default": true,
     "calendar_ids": [
       "norwood-community"
     ]
@@ -26721,6 +26863,34 @@
       "rec-adult-fitness",
       "rec-all",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2027-01-14-emerald-city-silent-book-club",
+    "title": "Silent Book Club",
+    "start": {
+      "date": "2027-01-14",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2027-01-14",
+      "time": "19:30"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington St, Norwood, MA 02062",
+    "category": "community",
+    "source_id": "emerald-city-plant-shop",
+    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "cost": null,
+    "public_access": "public",
+    "series": "Emerald City Silent Book Club — Second Thursday",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_in_store_calendar_photo_2026-11-29",
+    "notes": "Date and time shown on Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma, consistent with the shop's second-Thursday monthly schedule. 6:00–6:30 PM arrival, mingling and book swap; 6:30–7:30 PM quiet reading.",
+    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -29744,6 +29914,34 @@
       "rec-all",
       "rec-special-events",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2027-01-20-emerald-city-plant-parenthood-101-instore",
+    "title": "Plant Parenthood 101",
+    "start": {
+      "date": "2027-01-20",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2027-01-20",
+      "time": "19:00"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington St, Norwood, MA 02062",
+    "category": "workshop",
+    "source_id": "emerald-city-plant-shop",
+    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "cost": "$15",
+    "public_access": "ticketed_public",
+    "series": "Plant Parenthood 101 — date disputed",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_in_store_calendar_photo_2026-11-29;date_conflict",
+    "notes": "Date shown on Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma: Wednesday, Jan. 20, 2027, 6–7 p.m. The shop website lists Wednesday, Jan. 13 instead. The sources conflict; please call the shop to confirm the date before making plans. Monthly plant-care class covering lighting, watering and repotting, with Q&A and a hands-on repotting demo. Participants receive 10% off in-store purchases, including the Tea Bar.",
+    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
