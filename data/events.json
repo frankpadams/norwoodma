@@ -2891,6 +2891,8 @@
   {
     "id": "2026-12-03-holiday-kickoff-after-hours-77ba0b7",
     "title": "Holiday Kickoff After Hours",
+    "description": "Holiday networking reception at the Skating Club of Boston, with appetizers, holiday cocktails and an invitation to bring an unwrapped toy for children in need. See the Chamber’s event page for registration and admission details.",
+    "notes": "Holiday networking reception at the Skating Club of Boston, with appetizers, holiday cocktails and an invitation to bring an unwrapped toy for children in need. See the Chamber’s event page for registration and admission details.",
     "start": {
       "date": "2026-12-03",
       "time": "17:30"
@@ -2899,27 +2901,25 @@
       "date": "2026-12-03",
       "time": "19:00"
     },
-    "venue": "Norwood Space Center",
-    "address": null,
-    "category": "arts",
+    "venue": "The Skating Club of Boston",
+    "address": "750 University Avenue, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "community",
+    "organizer": "Neponset River Regional Chamber",
     "source_id": "norwood-space-center-events",
     "source_url": "https://norwoodspacecenter.com/event/holiday-kickoff-after-hours/",
+    "registration_url": "https://members.nrrchamber.com/webforms/EvtListing.aspx?class=E&dbid2=manrr&evtid=9272",
     "cost": null,
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Enjoy festive apps and holiday cocktails as we kickoff the Holiday Season in style! The Skating Club of Boston is New England’s premier figure skating club, and home to a co mmunity of families, athletes and professionals united by their lo",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
+    "curated_default": true,
+    "verification_status": "official_website_verified_2026-11-29",
     "calendar_ids": [
-      "norwood-arts",
       "norwood-community",
       "norwood-family",
       "norwood-sports"
-    ]
+    ],
+    "discovered_by": "official_organization_review"
   },
   {
     "id": "rec-occurrence-rec-f7090596c366-2026-12-03",
