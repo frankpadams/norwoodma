@@ -1,55 +1,55 @@
 {
-  "generated_at": "2026-11-28T22:12:56.119953-05:00",
+  "generated_at": "2026-11-29T08:36:55.543273-05:00",
   "offline": false,
-  "events_published": 1961,
+  "events_published": 1943,
   "news_published": 120,
-  "civic_notices": 50,
+  "civic_notices": 51,
   "calendar_feeds": [
     {
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1961,
-      "generated_at": "2026-11-28T22:12:55.627606-05:00"
+      "events": 1943,
+      "generated_at": "2026-11-29T08:36:54.796243-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 82,
-      "generated_at": "2026-11-28T22:12:55.637819-05:00"
+      "generated_at": "2026-11-29T08:36:54.804298-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 803,
-      "generated_at": "2026-11-28T22:12:55.659906-05:00"
+      "events": 797,
+      "generated_at": "2026-11-29T08:36:54.820534-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 653,
-      "generated_at": "2026-11-28T22:12:55.677027-05:00"
+      "generated_at": "2026-11-29T08:36:54.833445-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 11,
-      "generated_at": "2026-11-28T22:12:55.686938-05:00"
+      "generated_at": "2026-11-29T08:36:54.840782-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 66,
-      "generated_at": "2026-11-28T22:12:55.698312-05:00"
+      "events": 63,
+      "generated_at": "2026-11-29T08:36:54.849063-05:00"
     }
   ],
   "recreation_programs": 144,
-  "recreation_occurrences": 1185,
+  "recreation_occurrences": 1174,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 6,
+      "found": 5,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -209,7 +209,7 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 10,
+      "found": 9,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -329,13 +329,12 @@
     },
     {
       "source_id": "masshire-norwood-events",
-      "ok": false,
+      "ok": true,
       "method": "tribe_events",
-      "found": 0,
-      "note": "403 Client Error: Forbidden for url: https://masshiremsw.com/events-calendar/category/norwood-event/",
-      "outcome": "blocked",
-      "access_limited": true,
-      "retained_events": 24
+      "found": 24,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "mill-forge-events",
@@ -391,7 +390,7 @@
       "source_id": "norwood-food-pantry-hours",
       "ok": true,
       "method": "recurring_service_schedule",
-      "found": 9,
+      "found": 8,
       "note": ""
     },
     {
@@ -1335,7 +1334,7 @@
       "note": "all configured pages failed: https://stcatherinenorwood.org/: 403 Client Error: Forbidden for url: https://stcatherinenorwood.org/",
       "outcome": "blocked",
       "access_limited": true,
-      "retained_events": 7
+      "retained_events": 6
     },
     {
       "source_id": "st-timothy-calendar",
@@ -1621,7 +1620,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 89,
+      "found": 88,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1629,7 +1628,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 27,
+      "found": 25,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1637,18 +1636,17 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 34,
+      "found": 7,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
-      "ok": false,
-      "found": 0,
+      "ok": true,
+      "found": 64,
       "method": "google_news_rss",
-      "query": "\"norwood, massachusetts\"",
-      "note": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
+      "query": "\"norwood, massachusetts\""
     },
     {
       "source": "The Norwood Record",
@@ -1714,7 +1712,7 @@
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
-        "CBS News": 54,
+        "CBS News": 55,
         "NBC Boston": 3,
         "Patch": 4,
         "cedarnews.net": 2,
@@ -1730,7 +1728,7 @@
         "Rhode Island Current": 1,
         "Go Local Prov": 1,
         "Westwood Minute": 1,
-        "Fiorentino Legal, P.C.": 2,
+        "Fiorentino Legal, P.C.": 1,
         "The Cool Down": 1,
         "Sports Illustrated": 1,
         "NEREJ": 1

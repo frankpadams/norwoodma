@@ -25,629 +25,11 @@
     ]
   },
   {
-    "id": "2026-11-28-small-business-saturday-6595bda",
-    "title": "Small Business Saturday",
-    "start": {
-      "date": "2026-11-28",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "23:59"
-    },
-    "venue": "Friends of Norwood Center",
-    "address": null,
-    "category": "community",
-    "source_id": "friends-center-events",
-    "source_url": "https://www.norwoodcenter.org/event/small-business-saturday-3/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Buy from small and local businesses!",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "friends-norwood-center",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-11-28-men-s-prayer-group-saturday-5177a21",
-    "title": "Men's Prayer Group",
-    "start": {
-      "date": "2026-11-28",
-      "time": "07:30"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "st-catherine-calendar",
-    "source_url": "https://stcatherinenorwood.org/events/mens-prayer-group/20261128",
-    "cost": null,
-    "public_access": "public",
-    "series": "Saint Catherine of Siena — Calendar",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Men's Prayer Group Saturday , November 28 , 7:30 AM - 8:30 AM All men are invited to join us in the chapel on Saturday morning following the 7 a.m. Mass for prayer, Bible study and fellowship. Read More",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-ad2c3da06aee-2026-11-28",
-    "title": "Dance and Play - Saturdays",
-    "start": {
-      "date": "2026-11-28",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "09:45"
-    },
-    "venue": "09/12/2026 - 05/08/2027 09:00 AM - 09:45 AM Norwood Civic Center - Dance Room",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$375.00 Res, $425.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-12",
-    "session_end": "2027-05-08",
-    "days": "Sa",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-ad2c3da06aee",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-11-28-norwood-food-pantry-food-assistance-73b9443",
-    "title": "Norwood Food Pantry — Food Assistance",
-    "start": {
-      "date": "2026-11-28",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "11:40"
-    },
-    "venue": "Norwood Food Pantry",
-    "address": "150 Chapel Street, Norwood, MA 02062",
-    "category": "assistance",
-    "source_id": "norwood-food-pantry-hours",
-    "source_url": "https://www.norwoodpantry.org/food",
-    "cost": "Free",
-    "public_access": "eligibility_applies",
-    "series": "Norwood Food Pantry Saturday Hours",
-    "publish_candidate": true,
-    "verification_status": "official_schedule",
-    "notes": "Food assistance for eligible Norwood and Westwood residents; new clients may register during pantry hours.",
-    "discovered_by": "scheduled_recurring_service",
-    "public_access_status": "inferred_public",
-    "access_type": "paid",
-    "public_access_evidence": "public attendance/registration signal",
-    "calendar_ids": [
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-11-28-our-mission-410497f",
-    "title": "Our MISSION",
-    "start": {
-      "date": "2026-11-28",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "food-pantry",
-    "source_url": "https://www.norwoodpantry.org/client-registration",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Food Pantry",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "​ Need Food? Click Here We warmly serve only Norwood and Westwood, MA, residents. We are open limited hours on Saturday, Nov. 28 from 9am-11am Interested in a group or business donation drive? Email us at donations@norwoodpantry.org ​ ​ ​ ​ ​ Our MISSION The Ecumenical Community Food Pantry of Norwood, Inc. serves over 350 families in the towns of Norwood and Westwood. We run 100% on volunteers! Donate Food Drop food in donation boxes at your local grocery store or directly at the Food Pantry. M",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-11-28-sale-will-be-held-on-70e0128",
-    "title": "WCC Holiday Sale",
-    "description": "Shop the Women’s Community Committee Thrift Shop’s annual holiday sale for ornaments, trees, cards, mugs, lights and other seasonal items. Proceeds support local community programs and charities.",
-    "start": {
-      "date": "2026-11-28",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "15:00"
-    },
-    "venue": "WCC Thrift Shop",
-    "address": "1194 Washington Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "town-senior-newsletter",
-    "source_url": "https://www.norwoodma.gov/document_center/Senior/Newsletters/20261101N%20(2).pdf?t=202610281211020",
-    "organizer": "Norwood Women’s Community Committee (WCC)",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-fundraisers",
-      "senior-calendar"
-    ],
-    "verification_status": "verified",
-    "notes": "Annual holiday sale supporting local community programs and charities. The November 2026 Senior Center newsletter lists 9:30 AM–3 PM. The sale is at the WCC Thrift Shop, 1194 Washington Street.",
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "rec-occurrence-rec-612e68cd5d10-2026-11-28",
-    "title": "Ballet 1 - Saturdays",
-    "start": {
-      "date": "2026-11-28",
-      "time": "09:50"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "10:35"
-    },
-    "venue": "09/12/2026 - 05/08/2027 09:50 AM - 10:35 AM Norwood Civic Center - Dance Room",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$375.00 Res, $425.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-12",
-    "session_end": "2027-05-08",
-    "days": "Sa",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-612e68cd5d10",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-5cfef8d3a42e-2026-11-28",
-    "title": "Band Gig School of Music and Performance - Fall/Winter Saturdays",
-    "start": {
-      "date": "2026-11-28",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "15:00"
-    },
-    "venue": "Band Gig School of Music and Performance - Fall/Winter Saturdays",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$135.00 Res, $135.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-05",
-    "session_end": "2027-03-27",
-    "days": "Sa",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-5cfef8d3a42e",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-11-28-dedham-square-winter-farmers-market",
-    "title": "Dedham Square Winter Farmers Market",
-    "description": "Indoor winter farmers market with local vendors and live music each week.",
-    "start": {
-      "date": "2026-11-28",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "13:00"
-    },
-    "venue": "Dedham Square Winter Farmers Market",
-    "address": "670 High Street, Dedham, MA",
-    "town": "Dedham",
-    "category": "farmers_market",
-    "source_id": "dedham-farmers-market-flyer",
-    "source_url": "https://www.dedhamfarmersmarket.org",
-    "organizer": "Dedham Square Farmers Market",
-    "recurrence": "weekly",
-    "recurrence_details": "Saturdays, 10 AM–1 PM; 2026–2027 winter schedule per organizer flyer. Verify individual dates with organizer.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "owner_supplied_2026_2027_schedule_flyer_2026-11-13",
-    "notes": "Out of Town — Dedham, MA. Indoor market at 670 High Street. Live music each week. Weekly Saturday schedule shown on organizer flyer; confirm holiday exceptions.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-ad028384be8a-2026-11-28",
-    "title": "Tap 1 - Saturdays",
-    "start": {
-      "date": "2026-11-28",
-      "time": "10:40"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "11:25"
-    },
-    "venue": "09/12/2026 - 05/08/2027 10:40 AM - 11:25 AM Norwood Civic Center - Dance Room",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$375.00 Res, $425.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-12",
-    "session_end": "2027-05-08",
-    "days": "Sa",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-ad028384be8a",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-90e1c486dffe-2026-11-28",
-    "title": "Acro 1 - Saturdays",
-    "start": {
-      "date": "2026-11-28",
-      "time": "11:30"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "12:15"
-    },
-    "venue": "09/12/2026 - 05/08/2027 11:30 AM - 12:15 PM Norwood Civic Center - Dance Room",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$375.00 Res, $425.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-12",
-    "session_end": "2027-05-08",
-    "days": "Sa",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-90e1c486dffe",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-4eefd7ddaaf6-2026-11-28",
-    "title": "Jazz 1 - Saturdays",
-    "start": {
-      "date": "2026-11-28",
-      "time": "12:20"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "13:05"
-    },
-    "venue": "09/12/2026 - 05/08/2027 12:20 PM - 01:05 PM Norwood Civic Center - Dance Room",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30511",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$375.00 Res, $425.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-12",
-    "session_end": "2027-05-08",
-    "days": "Sa",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-4eefd7ddaaf6",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "manual-approved-blackhole-tyranny-of-dragons-2026-11-28",
-    "title": "Dungeons & Dragons: Tyranny of Dragons",
-    "start": {
-      "date": "2026-11-28",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "15:00"
-    },
-    "venue": "Blackhole Comics",
-    "address": "732 Washington St, Norwood, MA",
-    "town": "Norwood",
-    "category": "family",
-    "source_id": "community-event-submissions",
-    "source_url": "https://www.facebook.com/groups/1617375796568825",
-    "cost": "Free",
-    "organizer": "Blackhole Comics",
-    "recurrence": "biweekly",
-    "recurrence_details": "Every other Saturday; confirm schedule with organizer",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "moderator_approved_submission",
-    "notes": "Tyranny of Dragons tabletop roleplaying game.",
-    "discovered_by": "approved_submission_fallback",
-    "calendar_ids": [
-      "blackhole-comics",
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-11-28-vfw-post-2452-meat-raffle-cfbbea0",
-    "title": "VFW Post 2452 Meat Raffle",
-    "start": {
-      "date": "2026-11-28",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": "17:00"
-    },
-    "venue": "Norwood VFW Post 2452",
-    "address": "193 Dean St, Norwood, MA 02062",
-    "category": "community",
-    "source_id": "vfw-post-2452-meat-raffle",
-    "source_url": "https://www.norwoodtownnews.com/2026/04/28/570769/calendar-may-2026",
-    "cost": "$2 per drawing; $20 pre-buy",
-    "public_access": "public",
-    "series": "VFW Post 2452 Meat Raffle",
-    "publish_candidate": true,
-    "verification_status": "established_recurring_schedule",
-    "notes": "Open to the public. Established weekly Saturday raffle, 2-5 p.m., during the September-May season.",
-    "discovered_by": "scheduled_recurring_series",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-11-28-celebrate-shabbat-e626849",
-    "title": "Celebrate Shabbat",
-    "start": {
-      "date": "2026-11-28",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Celebrate Shabbat Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayishlach Shabbat, Nov 28 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-11-28-friday-night-ddbd428",
-    "title": "Friday Night",
-    "start": {
-      "date": "2026-11-28",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayishlach Shabbat, Nov 28",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-11-28-upcoming-shabbat-services-fb4248e",
-    "title": "Upcoming Shabbat Services",
-    "start": {
-      "date": "2026-11-28",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayishlach Shabbat, Nov 28 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-11-28-mcdonough-band",
-    "title": "The McDonough Band",
-    "start": {
-      "date": "2026-11-28",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "venue": "The Fallout Shelter",
-    "address": "61 Endicott St, Norwood, MA 02062",
-    "category": "live_music",
-    "source_id": "fallout-shelter",
-    "source_url": "https://grcpac.yapsody.com/event/index/876715/THE-McDONOUGH-BAND",
-    "cost": null,
-    "organizer": "GRCPAC / Extended Play Sessions",
-    "public_access": "ticketed_public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_organizer_verified_2026-11-27",
-    "notes": "The venue reports this November 28 show is sold out. A free livestream is offered on The Fallout Shelter's YouTube and Facebook channels; see the organizer's website for access. Show starts at 7 PM; venue doors open at 6 PM.",
-    "curated_default": true,
-    "supersedes_event_ids": [
-      "2026-11-28-the-mcdonough-band-annual-saturday-after-than-97d7db1"
-    ],
-    "description": "The McDonough Band's annual Saturday after Thanksgiving show. In-person tickets are sold out; the venue offers a free livestream.",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-11-28-shabbat-083cb4e",
-    "title": "Shabbat",
-    "start": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "end": {
-      "date": "2026-11-28",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Shabbat, Nov 28",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-11-29-mass-cultural-council-publishes-updates-daily-9cd1fb1",
     "title": "Mass Cultural Council publishes updates daily. Last update was made on",
     "start": {
       "date": "2026-11-29",
-      "time": "00:06"
+      "time": "12:06"
     },
     "end": {
       "date": "2026-11-29",
@@ -663,7 +45,7 @@
     "series": "Norwood Cultural Council",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on November 29, 2026 at 12:06 AM UTC",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on November 29, 2026 at 12:06 PM UTC",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -4932,6 +4314,96 @@
     ]
   },
   {
+    "id": "2026-12-05-celebrate-shabbat-b338135",
+    "title": "Celebrate Shabbat",
+    "start": {
+      "date": "2026-12-05",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2026-12-05",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Celebrate Shabbat Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayeishev Shabbat, Dec 5 Join Shabbat Livestream Here",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-05-friday-night-6e273ed",
+    "title": "Friday Night",
+    "start": {
+      "date": "2026-12-05",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2026-12-05",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayeishev Shabbat, Dec 5",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-05-upcoming-shabbat-services-b681029",
+    "title": "Upcoming Shabbat Services",
+    "start": {
+      "date": "2026-12-05",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2026-12-05",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayeishev Shabbat, Dec 5 Join Shabbat Livestream Here",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2026-12-05-the-tom-hambridge-band-highly-anticipated-ret-c8a36dc",
     "title": "The Tom Hambridge Band Highly Anticipated Return to The Fallout Shelter!",
     "start": {
@@ -5019,6 +4491,36 @@
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
     "notes": "Saturday , Dec December 5 , 2026 Shabbat Services - Bat Mitzvah Margo Pickering Shabbat, Dec 5th 10:30a to 12:00p MORE INFO",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-05-shabbat-443d27d",
+    "title": "Shabbat",
+    "start": {
+      "date": "2026-12-05",
+      "time": null
+    },
+    "end": {
+      "date": "2026-12-05",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Shabbat, Dec 5",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -13082,8 +12584,8 @@
   },
   {
     "id": "2026-12-17-morrill-hold-for-project-bread",
-    "title": "Explore SNAP: Discover Food Benefits Available to You",
-    "description": "Project Bread explains SNAP eligibility, applications, benefits, recent changes and local food resources. Free and open to the public; presentation in English. Registration required; the program will be recorded by Norwood Community Media.",
+    "title": "Explore SNAP — Food Assistance Information Session",
+    "description": "Project Bread presents “Explore SNAP: Discover Food Benefits Available to You,” covering SNAP eligibility, applications, recent changes and local food resources. Free and open to the public; presentation in English. Registration required; the program will be recorded by Norwood Community Media.",
     "start": {
       "date": "2026-12-17",
       "time": "19:00"
@@ -13104,8 +12606,8 @@
     "public_access": "public",
     "publish_candidate": true,
     "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Project Bread explains SNAP eligibility, applications, benefits, recent changes and local food resources. Free and open to the public; presentation in English. Registration required; the program will be recorded by Norwood Community Media.",
+    "verification_status": "official_website_verified_2026-11-29",
+    "notes": "Project Bread presents “Explore SNAP: Discover Food Benefits Available to You,” covering SNAP eligibility, applications, recent changes and local food resources. Free and open to the public; presentation in English. Registration required; the program will be recorded by Norwood Community Media.",
     "calendar_ids": [
       "library-calendar",
       "norwood-community",
@@ -14143,82 +13645,6 @@
     ]
   },
   {
-    "id": "rec-occurrence-rec-0dc024a711e9-2026-12-19",
-    "title": "Five Tickets",
-    "start": {
-      "date": "2026-12-19",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-19",
-      "time": "15:00"
-    },
-    "venue": "12/19/2026 01:00 PM - 03:00 PM Norwood Highschool Auditorium",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$25.00 Res, $25.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-19",
-    "session_end": "2026-12-19",
-    "days": "Sa",
-    "notes": "Join the Norwood Recreation School of Dance for our annual Holiday Show , “Holiday Hues\". Celebrate the magic of the season as our dancers light up the stage with festive performances in ballet, tap, jazz, acro, and more! It’s a joyful afternoon of music, movement, and holiday cheer you won’t want to miss. Saturday, December 19th Showtime: 1:00 PM (Dancer arrival at 12:00 PM) Location: Norwood High School Auditorium Tickets: $5 per person if purchased in advance $10 per person at the door Reserve your seats today and join us for a heartwarming celebration of dance, community, and holiday spirit! Tickets will be $10 the day of the show! Pre-registration will conclude on Friday, December 18th at 6:45 PM.",
-    "rec_program_id": "rec-0dc024a711e9",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-b10c53e9108f-2026-12-19",
-    "title": "Four Tickets",
-    "start": {
-      "date": "2026-12-19",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-19",
-      "time": "15:00"
-    },
-    "venue": "12/19/2026 01:00 PM - 03:00 PM Norwood Highschool Auditorium",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$20.00 Res, $20.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-19",
-    "session_end": "2026-12-19",
-    "days": "Sa",
-    "notes": "Join the Norwood Recreation School of Dance for our annual Holiday Show , “Holiday Hues\". Celebrate the magic of the season as our dancers light up the stage with festive performances in ballet, tap, jazz, acro, and more! It’s a joyful afternoon of music, movement, and holiday cheer you won’t want to miss. Saturday, December 19th Showtime: 1:00 PM (Dancer arrival at 12:00 PM) Location: Norwood High School Auditorium Tickets: $5 per person if purchased in advance $10 per person at the door Reserve your seats today and join us for a heartwarming celebration of dance, community, and holiday spirit! Tickets will be $10 the day of the show! Pre-registration will conclude on Friday, December 18th at 6:45 PM.",
-    "rec_program_id": "rec-b10c53e9108f",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
     "id": "2026-12-19-miniature-model-painting-workshop-december-20-8be2954",
     "title": "Miniature Model & Painting Workshop (December 2026)",
     "start": {
@@ -14250,8 +13676,9 @@
     ]
   },
   {
-    "id": "rec-occurrence-rec-19eefd87780a-2026-12-19",
-    "title": "One Ticket",
+    "id": "2026-12-19-norwood-recreation-holiday-hues",
+    "title": "Norwood Recreation School of Dance — Holiday Hues",
+    "description": "A public holiday dance show featuring ballet, tap, jazz, acro and more. Tickets are $5 per person in advance or $10 at the door. Advance registration closes December 18 at 6:45 PM. Showtime is 1 PM; dancers arrive at noon.",
     "start": {
       "date": "2026-12-19",
       "time": "13:00"
@@ -14260,108 +13687,32 @@
       "date": "2026-12-19",
       "time": "15:00"
     },
-    "venue": "12/19/2026 01:00 PM - 03:00 PM Norwood Highschool Auditorium",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
+    "venue": "Norwood High School Auditorium",
+    "address": "245 Nichols Street, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "performance",
+    "source_id": "norwood-recreation-myrec",
     "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
     "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$5.00 Res, $5.00 Non-Res",
-    "public_access": "registration_required",
+    "organizer": "Norwood Recreation School of Dance",
+    "cost": "$5 advance; $10 at the door",
+    "public_access": "ticketed_public",
     "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-19",
-    "session_end": "2026-12-19",
-    "days": "Sa",
-    "notes": "Join the Norwood Recreation School of Dance for our annual Holiday Show , “Holiday Hues\". Celebrate the magic of the season as our dancers light up the stage with festive performances in ballet, tap, jazz, acro, and more! It’s a joyful afternoon of music, movement, and holiday cheer you won’t want to miss. Saturday, December 19th Showtime: 1:00 PM (Dancer arrival at 12:00 PM) Location: Norwood High School Auditorium Tickets: $5 per person if purchased in advance $10 per person at the door Reserve your seats today and join us for a heartwarming celebration of dance, community, and holiday spirit! Tickets will be $10 the day of the show! Pre-registration will conclude on Friday, December 18th at 6:45 PM.",
-    "rec_program_id": "rec-19eefd87780a",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
+    "curated_default": true,
+    "verification_status": "official_website_verified_2026-11-29",
     "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-6a98339f7c23-2026-12-19",
-    "title": "Three Tickets",
-    "start": {
-      "date": "2026-12-19",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-19",
-      "time": "15:00"
-    },
-    "venue": "12/19/2026 01:00 PM - 03:00 PM Norwood Highschool Auditorium",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$15.00 Res, $15.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-19",
-    "session_end": "2026-12-19",
-    "days": "Sa",
-    "notes": "Join the Norwood Recreation School of Dance for our annual Holiday Show , “Holiday Hues\". Celebrate the magic of the season as our dancers light up the stage with festive performances in ballet, tap, jazz, acro, and more! It’s a joyful afternoon of music, movement, and holiday cheer you won’t want to miss. Saturday, December 19th Showtime: 1:00 PM (Dancer arrival at 12:00 PM) Location: Norwood High School Auditorium Tickets: $5 per person if purchased in advance $10 per person at the door Reserve your seats today and join us for a heartwarming celebration of dance, community, and holiday spirit! Tickets will be $10 the day of the show! Pre-registration will conclude on Friday, December 18th at 6:45 PM.",
-    "rec_program_id": "rec-6a98339f7c23",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-3674ed827517-2026-12-19",
-    "title": "Two Tickets",
-    "start": {
-      "date": "2026-12-19",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-19",
-      "time": "15:00"
-    },
-    "venue": "12/19/2026 01:00 PM - 03:00 PM Norwood Highschool Auditorium",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30960",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$10.00 Res, $10.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-19",
-    "session_end": "2026-12-19",
-    "days": "Sa",
-    "notes": "Join the Norwood Recreation School of Dance for our annual Holiday Show , “Holiday Hues\". Celebrate the magic of the season as our dancers light up the stage with festive performances in ballet, tap, jazz, acro, and more! It’s a joyful afternoon of music, movement, and holiday cheer you won’t want to miss. Saturday, December 19th Showtime: 1:00 PM (Dancer arrival at 12:00 PM) Location: Norwood High School Auditorium Tickets: $5 per person if purchased in advance $10 per person at the door Reserve your seats today and join us for a heartwarming celebration of dance, community, and holiday spirit! Tickets will be $10 the day of the show! Pre-registration will conclude on Friday, December 18th at 6:45 PM.",
-    "rec_program_id": "rec-3674ed827517",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
+      "norwood-arts",
+      "norwood-community",
+      "norwood-family"
+    ],
+    "supersedes_event_ids": [
+      "rec-occurrence-rec-0dc024a711e9-2026-12-19",
+      "rec-occurrence-rec-b10c53e9108f-2026-12-19",
+      "rec-occurrence-rec-19eefd87780a-2026-12-19",
+      "rec-occurrence-rec-6a98339f7c23-2026-12-19",
+      "rec-occurrence-rec-3674ed827517-2026-12-19"
+    ],
+    "discovered_by": "official_organization_review"
   },
   {
     "id": "2026-12-19-mayflower-trade-o-ree",
@@ -69059,6 +68410,36 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
+    ]
+  },
+  {
+    "id": "2027-06-02-school-committee-meeting-0aff5fe",
+    "title": "School Committee Meeting",
+    "start": {
+      "date": "2027-06-02",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2027-06-02",
+      "time": "20:30"
+    },
+    "venue": "Town of Norwood",
+    "address": null,
+    "category": "government",
+    "source_id": "norwood-civic-meetings",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Boards & Committees",
+    "publish_candidate": true,
+    "verification_status": "verified_civic_source",
+    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
+    "discovered_by": "civic_meeting_monitor",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "town-meetings"
     ]
   },
   {
