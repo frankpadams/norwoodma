@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T16:53:32.305489-05:00",
+  "generated_at": "2026-11-28T22:12:56.119953-05:00",
   "offline": false,
   "events_published": 1961,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1961,
-      "generated_at": "2026-11-28T16:53:32.078761-05:00"
+      "generated_at": "2026-11-28T22:12:55.627606-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 82,
-      "generated_at": "2026-11-28T16:53:32.085528-05:00"
+      "generated_at": "2026-11-28T22:12:55.637819-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 803,
-      "generated_at": "2026-11-28T16:53:32.100430-05:00"
+      "generated_at": "2026-11-28T22:12:55.659906-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 653,
-      "generated_at": "2026-11-28T16:53:32.112092-05:00"
+      "generated_at": "2026-11-28T22:12:55.677027-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 11,
-      "generated_at": "2026-11-28T16:53:32.118733-05:00"
+      "generated_at": "2026-11-28T22:12:55.686938-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 66,
-      "generated_at": "2026-11-28T16:53:32.126312-05:00"
+      "generated_at": "2026-11-28T22:12:55.698312-05:00"
     }
   ],
   "recreation_programs": 144,
@@ -617,7 +617,7 @@
       "source_id": "nps-athletics-arbiter-boys-jv-soccer",
       "ok": true,
       "method": "ical",
-      "found": 13,
+      "found": 12,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -698,7 +698,7 @@
       "source_id": "nps-athletics-arbiter-boys-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 13,
+      "found": 12,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -932,7 +932,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 14,
+      "found": 13,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1465,7 +1465,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1620,29 +1620,26 @@
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
-      "ok": false,
-      "found": 0,
+      "ok": true,
+      "found": 89,
       "method": "google_news_rss",
-      "query": "\"norwood, ma\"",
-      "note": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
+      "query": "\"norwood, ma\""
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
-      "ok": false,
-      "found": 0,
+      "ok": true,
+      "found": 27,
       "method": "google_news_rss",
-      "query": "\"norwood ma\"",
-      "note": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
+      "query": "\"norwood ma\""
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
-      "ok": false,
-      "found": 0,
+      "ok": true,
+      "found": 34,
       "method": "google_news_rss",
-      "query": "norwoodma",
-      "note": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
+      "query": "norwoodma"
     },
     {
       "source": "Google News",
@@ -1651,7 +1648,7 @@
       "found": 0,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\"",
-      "note": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
+      "note": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "source": "The Norwood Record",
@@ -1713,7 +1710,7 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 21,
+      "found": 20,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
@@ -1724,7 +1721,7 @@
         "The Norwood Record": 26,
         "The Norwood Record — Latest": 13,
         "WCVB": 2,
-        "Facebook": 1,
+        "Facebook": 2,
         "cwibc.co.id": 1,
         "Norwood Police Department": 1,
         "YouTube": 1,
@@ -1736,8 +1733,7 @@
         "Fiorentino Legal, P.C.": 2,
         "The Cool Down": 1,
         "Sports Illustrated": 1,
-        "NEREJ": 1,
-        "Norwood Town News": 1
+        "NEREJ": 1
       },
       "note": null
     }
