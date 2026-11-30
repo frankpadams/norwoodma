@@ -12,6 +12,7 @@
     const priority={Extreme:40,Severe:35,Moderate:30,Minor:25,Unknown:20};
     const allowed=/tornado|severe thunderstorm|flash flood|flood warning|flood watch|hurricane|tropical storm|winter storm|blizzard|ice storm|snow squall|extreme cold|extreme heat|high wind|red flag|fire warning|civil emergency|evacuation|shelter in place|law enforcement warning|child abduction|amber alert|silver alert|missing person|911 telephone outage|local area emergency|nuclear power plant warning|hazardous materials warning/i;
     const govLive='https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/';
+    const schoolLive='https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/';
     const NORWOOD_TIME_ZONE='America/New_York';
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const easternParts=()=>{
@@ -21,8 +22,11 @@
       return {date:`${v.year}-${v.month}-${v.day}`,minutes:Number(v.hour)*60+Number(v.minute)};
     };
     function confirmedNcmLive(notice,schedule,now){
+      schedule=schedule?.days?.[now.date]||schedule;
       if(schedule?.date!==now.date)return false;
-      const channel=schedule.channels?.[/school committee/i.test(notice.title||'')?'schools':'government'];
+      return ['government','schools','community'].find(key=>channelIsLive(schedule.channels?.[key],notice,now))||false;
+    }
+    function channelIsLive(channel,notice,now){
       if(channel?.status!=='scheduled')return false;
       const slots=(channel.slots||[]).filter(s=>Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440).sort((a,b)=>a.minute-b.minute);
       const index=slots.findLastIndex(s=>s.minute<=now.minutes);
@@ -41,7 +45,7 @@
       const key=s=>{const normalized=String(s).toLowerCase().replace(/\b\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}\b/g,'').replace(/\b(live|meeting|broadcast|norwood)\b/g,'').replace(/[^a-z0-9]/g,'');return normalized==='boardofselectmen'?'selectboard':normalized;};
       return key(title)===key(notice.title)&&key(notice.title)!=='';
     }
-    const normalize=a=>({title:String(a.title||a.event||'Emergency alert'),summary:String(a.summary||a.headline||a.description||''),url:String(a.url||a.web||a['@id']||''),severity:String(a.severity||'Unknown'),expires:a.expires||null,source:a.source||'Public alert',rank:priority[String(a.severity||'Unknown')]||20,kind:'urgent'});
+    const normalize=a=>({title:String(a.title||a.event||'Emergency alert'),summary:String(a.summary||a.headline||a.description||''),url:String(a.url||a.web||a['@id']||''),severity:String(a.severity||'Unknown'),expires:a.expires||null,source:a.source||'Public alert',actions:Array.isArray(a.actions)?a.actions:[],updated:a.updated_at||null,rank:priority[String(a.severity||'Unknown')]||20,kind:'urgent'});
     const items=[];
     try{
       const r=await fetch('https://api.weather.gov/alerts/active?point=42.1945,-71.1995',{headers:{Accept:'application/geo+json'}});
@@ -49,7 +53,7 @@
     }catch(e){}
     try{
       const r=await fetch('data/alerts.json?fresh='+Date.now(),{cache:'no-store'});
-      if(r.ok){const j=await r.json();for(const a of (Array.isArray(j)?j:[])){const exp=a.expires?Date.parse(a.expires):Infinity;if(a.active!==false&&exp>Date.now()&&allowed.test((a.type||'')+' '+(a.title||'')))items.push(normalize(a));}}
+      if(r.ok){const j=await r.json();for(const a of (Array.isArray(j)?j:[])){const exp=a.expires?Date.parse(a.expires):Infinity;if(a.active!==false&&exp>Date.now()&&(allowed.test((a.type||'')+' '+(a.title||''))||(/major|severe|extreme/i.test(a.severity||'')&&/water|outage|road closure|emergency|parking ban/i.test((a.type||'')+' '+(a.title||'')))))items.push(normalize(a));}}
     }catch(e){}
     try{
       const r=await fetch('data/civic-notices.json?fresh='+Date.now(),{cache:'no-store'});
@@ -62,72 +66,32 @@
         }catch(e){}
         for(const n of list){
           if(n.kind==='election'){
-            const first=n.show_from||n.start_date, last=n.election_date||n.end_date;
-            if(first&&last&&now.date>=first&&now.date<=last)items.push({kind:'election',rank:15,title:n.title||'Election Day notice',url:n.url||'https://www.norwoodma.gov/',date:last});
-          }else if(n.kind==='community_meeting'&&n.date){
-            const first=n.show_from||n.date;
-            if(now.date<first||now.date>n.date)continue;
-            const hm=x=>{if(!x)return null;const m=String(x).match(/^(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):null;};
-            const st=hm(n.start_time), en=hm(n.end_time);
-            const isToday=now.date===n.date;
-            if(isToday){
-              const cutoff=st!==null?Math.max(en!==null?en:st,st+120):en;
-              if(cutoff!==null&&now.minutes>cutoff)continue;
-            }
-            items.push({kind:'community_meeting',rank:isToday?13:11,title:n.title||'Community meeting',url:n.url||'events.html',today:isToday,date:n.date,eventTime:n.start_time});
-          }else if(n.kind==='meeting'&&n.date===now.date){
-            const hm=x=>{if(!x)return null;const m=String(x).match(/^(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):null;};
-            const st=hm(n.start_time), en=hm(n.end_time);
-            // A meeting notice is useful before/during the meeting, but should disappear
-            // completely once the scheduled meeting window has ended. When no end time is
-            // available, use a 2-hour-from-start safety window rather than showing it all day.
-            const broadcastEnd=hm(n.broadcast_end_time);
-            const scheduledCutoff=st!==null?(en!==null?en+60:st+180):en;
-            // A verified NCM broadcast transition may end LIVE NOW earlier than the
-            // schedule-based grace period. Never infer an early end merely because
-            // broadcast data is missing.
-            const cutoff=broadcastEnd!==null&&st!==null&&broadcastEnd>=st
-              ? Math.min(scheduledCutoff!==null?scheduledCutoff:broadcastEnd,broadcastEnd)
-              : scheduledCutoff;
-            if(cutoff!==null&&now.minutes>cutoff)continue;
-            const liveCutoff=broadcastEnd!==null&&st!==null&&broadcastEnd>=st?broadcastEnd:(en!==null?en:st!==null?st+120:null);
-            const live=st!==null&&now.minutes>=st&&(liveCutoff===null||now.minutes<liveCutoff)&&confirmedNcmLive(n,ncmSchedule,now);
+            const day=n.election_date||n.end_date;
+            if(now.date===day&&now.minutes>=420&&now.minutes<1200)items.push({kind:'election',rank:15,title:'Polls are open — Voting information',url:n.url||'/elections.html',date:day});
+          }else if((n.kind==='meeting'||n.kind==='community_meeting')&&n.date===now.date){
+            const channel=confirmedNcmLive(n,ncmSchedule,now);
+            if(!channel)continue;
             let title=n.title||'Public meeting';
-            if(!/\bmeeting\b/i.test(title))title+=' Meeting';
-            let url=n.url||'https://www.norwoodma.gov/calendar.php';
-            // Never send visitors to Revize's raw JSON/data handler. Use the human-readable
-            // Town calendar page for non-live meeting notices instead.
-            if(/calendar_data_handler\.php/i.test(url)){
-              const d=new Date(n.date+'T12:00:00');
-              url='https://www.norwoodma.gov/calendar.php?view=month&month='+String(d.getMonth()+1).padStart(2,'0')+'&day=01&year='+d.getFullYear();
-            }
-            const fmtTime=x=>{const m=String(x||'').match(/^(\d{1,2}):(\d{2})/);if(!m)return '';const h=Number(m[1]),min=m[2],ap=h>=12?'PM':'AM',h12=((h+11)%12)+1;return h12+':'+min+' '+ap;};
-            items.push({kind:'meeting',rank:live?18:12,title,url,live,date:n.date,eventTime:n.start_time,startTime:fmtTime(n.start_time),scheduledEnd:n.end_time||null,overrun:en!==null&&now.minutes>en});
+            if(!/\b(meeting|hearing|session)\b/i.test(title))title+=' Meeting';
+            const url=(ncmSchedule?.days?.[now.date]||ncmSchedule)?.channels?.[channel]?.url||(channel==='schools'?schoolLive:govLive);
+            items.push({kind:'meeting',rank:18,title,url,live:true,date:n.date,eventTime:n.start_time});
           }
         }
       }
     }catch(e){}
-    if(!items.length){if(existing)existing.remove();return;}
-    const electionOnly=easternParts().date>='2026-10-29'&&easternParts().date<='2026-11-03';
-    const visibleItems=electionOnly?items.filter(a=>a.kind==='election'):items;
-    const meetings=visibleItems.filter(a=>a.kind==='meeting'||a.kind==='community_meeting');
+    try{
+      const response=await fetch('/data/norwood-utility-outages.geojson?fresh='+Date.now(),{cache:'no-store'});
+      if(response.ok){
+        const data=await response.json(),meta=data.metadata||{},age=Date.now()-Date.parse(meta.updated_at);
+        const active=(data.features||[]).filter(f=>f?.geometry&&f.properties&&(!f.properties.expires_at||Date.parse(f.properties.expires_at)>Date.now()));
+        if(meta.status==='connected'&&age>=0&&age<30*60000&&active.length){
+          items.push({kind:'outage',rank:34,title:'Power outage in Norwood',summary:'Norwood Light is reporting '+active.length+' mapped outage area(s). Check the map and provider for details and restoration updates.',source:meta.source||'Norwood Light',updated:meta.updated_at,actions:[{label:'View outage areas on the Norwood Super Map',url:'/map.html?outages=1#utilityOutages'},{label:'Norwood Light — outage information and reporting',url:'https://norwoodlight.com/report-an-outage/'}]});
+        }
+      }
+    }catch(e){}
+    const visibleItems=items;
     const titleKey=title=>String(title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/ meeting$/,'');
     const timeKey=time=>String(time||'').slice(0,5).padStart(5,'0');
-    if(meetings.length){
-      try{
-        const response=await fetch('/data/events.json',{cache:'no-cache'});
-        const events=response.ok?await response.json():[];
-        for(const meeting of meetings){
-          const explicitId=new URL(meeting.url,location.href).searchParams.get('event');
-          const explicit=explicitId&&events.find(event=>event.id===explicitId);
-          const matching=events.filter(event=>event.id&&event.start?.date===meeting.date
-            &&titleKey(event.title)===titleKey(meeting.title)
-            &&(!meeting.eventTime||timeKey(event.start.time)===timeKey(meeting.eventTime)));
-          const event=explicit||(matching.length===1?matching[0]:null);
-          if(event)meeting.calendarUrl='/events.html?event='+encodeURIComponent(event.id);
-        }
-      }catch(e){/* Keep the notice’s source link if the calendar is unavailable. */}
-    }
     const seen=new Set();
     const alerts=visibleItems.sort((a,b)=>b.rank-a.rank).filter(a=>{
       const key=a.kind==='meeting'||a.kind==='community_meeting'
@@ -147,29 +111,33 @@
       let label='NOTICE';
       if(a.kind==='urgent')label=/child abduction|amber/i.test(a.title)?'AMBER ALERT':/silver alert|missing person/i.test(a.title)?'SILVER / MISSING PERSON ALERT':/tornado|storm|flood|hurricane|blizzard|squall|heat|cold|wind|fire/i.test(a.title)?'WEATHER ALERT':'EMERGENCY ALERT';
       if(a.kind==='election')label='ELECTION DAY';
+      if(a.kind==='outage')label='POWER OUTAGE';
       if(a.kind==='community_meeting')label=a.today?'TODAY':'UPCOMING';
       if(a.kind==='meeting')label=a.live?'LIVE NOW':'TODAY';
       const meetingTime=a.kind==='meeting'&&a.startTime?' — '+esc(a.startTime):'';
-      const main='<strong>'+label+':</strong> '+esc(a.title)+meetingTime;
+      const main='<strong>'+label+':</strong> '+esc(a.kind==='outage'?'Norwood Light service interruption':a.title)+meetingTime;
       const href=esc(a.calendarUrl||a.url||'#');
       const external=a.calendarUrl?'':' target="_blank" rel="noopener"';
-      if(a.kind==='meeting'&&a.live){
-        let endNote='';
-        if(a.scheduledEnd){
-          const m=String(a.scheduledEnd).match(/^(\\d{1,2}):(\\d{2})/);
-          if(m){
-            const h=Number(m[1]),min=m[2],ap=h>=12?'PM':'AM',h12=((h+11)%12)+1;
-            if(a.overrun)endNote=' <span class="meeting-scheduled-end">(Scheduled end: '+h12+':'+min+' '+ap+')</span>';
-          }
-        }
-        return '<span class="site-timely-item"><a href="'+href+'"'+external+'>'+main+' <span aria-hidden="true">→</span></a> <a class="watch-live" href="'+govLive+'" target="_blank" rel="noopener">Watch Live →</a>'+endNote+'</span>';
-      }
-      if(a.kind==='community_meeting'){
-        const liveLink=a.today?' <a class="watch-live" href="'+govLive+'" target="_blank" rel="noopener">If televised: Watch on NCM →</a>':'';
-        return '<span class="site-timely-item"><a href="'+href+'"'+external+'>'+main+' <span aria-hidden="true">→</span></a>'+liveLink+'</span>';
-      }
+      if(a.kind==='meeting'&&a.live)return '<a class="site-timely-item" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+main+' — Watch on NCM →</a>';
+      if(a.actions?.length>1)return '<a class="site-timely-item" href="'+esc(a.actions[0].url)+'" data-alert-detail="'+alerts.indexOf(a)+'" aria-haspopup="dialog">'+main+' — View details →</a>';
+      if(a.actions?.length===1)return '<a class="site-timely-item" href="'+esc(a.actions[0].url)+'">'+main+' →</a>';
       return '<a class="site-timely-item" href="'+href+'"'+external+'>'+main+' <span aria-hidden="true">→</span></a>';
     }).join('')+'</div><button class="site-timely-next" type="button" aria-label="Next alert">›</button><span class="site-timely-status sr-only" aria-live="polite"></span>';
+    strip.addEventListener('click',e=>{
+      const link=e.target.closest('[data-alert-detail]');if(!link)return;
+      const a=alerts[Number(link.dataset.alertDetail)];if(!a)return;e.preventDefault();
+      document.getElementById('siteAlertDialog')?.remove();
+      const dlg=document.createElement('dialog');dlg.id='siteAlertDialog';dlg.className='place-dialog';dlg.setAttribute('aria-label',a.title);
+      dlg.style.cssText='box-sizing:border-box;width:min(620px,calc(100vw - 48px));max-height:85vh;margin:auto;padding:20px 24px 24px;border:0;border-radius:16px;box-shadow:0 16px 60px #0005;overflow:auto';
+      const style=document.createElement('style');style.textContent='#siteAlertDialog::backdrop{background:#001b2e99}#siteAlertDialog .dialog-close{float:right;border:0;background:#eef3f6;border-radius:50%;width:34px;height:34px;font-size:1.35rem;cursor:pointer}';dlg.append(style);
+      const close=document.createElement('button');close.className='dialog-close';close.type='button';close.setAttribute('aria-label','Close alert details');close.textContent='×';close.onclick=()=>dlg.close();dlg.append(close);
+      const body=document.createElement('div');body.className='event-agenda-detail';body.style.clear='both';
+      const h=document.createElement('h2');h.textContent=a.title;body.append(h);
+      for(const value of [a.summary,a.source?'Source: '+a.source:'',a.updated?'Updated: '+new Date(a.updated).toLocaleString('en-US',{timeZone:'America/New_York'}):'']){if(value){const p=document.createElement('p');p.textContent=value;body.append(p);}}
+      const links=document.createElement('div');links.className='event-agenda-links';
+      for(const action of a.actions){try{const u=new URL(action.url,location.href);if(!/^https?:$/.test(u.protocol))continue;const p=document.createElement('p'),anchor=document.createElement('a');anchor.href=u.href;anchor.textContent=action.label+' →';if(u.origin!==location.origin){anchor.target='_blank';anchor.rel='noopener';}p.append(anchor);links.append(p);}catch(_){}}
+      body.append(links);dlg.append(body);document.body.append(dlg);dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close();});dlg.addEventListener('close',()=>dlg.remove());dlg.showModal();
+    });
     const track=strip.querySelector('.site-timely-track'), slides=[...strip.querySelectorAll('.site-timely-item')];
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(slides.length>1&&!reduced){
