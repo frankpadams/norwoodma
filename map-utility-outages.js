@@ -42,4 +42,5 @@ function change(){
  else{requestId++;map.removeLayer(layer);layer.clearLayers();status.textContent='Outage markers off.';}
 }
 toggle.addEventListener('change',change);
+if(new URLSearchParams(location.search).get('outages')==='1'){const panel=document.getElementById('utilityOutages');if(panel)panel.open=true;toggle.checked=true;change();}
 })();
