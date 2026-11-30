@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'nav.js'
+      - 'app.js'
+      - 'calendar-selector.js'
+      - 'map-utility-outages.js'
+      - '.github/workflows/bust-nav-cache.yml'
 
 permissions:
   contents: write
@@ -36,6 +40,8 @@ jobs:
               text=p.read_text()
               new=re.sub(r'nav\.js\?v=[^"\'<>]+', f'nav.js?v={version}', text)
               new=re.sub(r'styles\.css\?v=[^"\'<>]+', f'styles.css?v={version}', new)
+              for asset in ('app.js', 'calendar-selector.js', 'map-utility-outages.js'):
+                  new=re.sub(re.escape(asset)+r'\?v=[^"\'<>]+', f'{asset}?v={version}', new)
               if new != text:
                   p.write_text(new)
                   changed.append(str(p))
