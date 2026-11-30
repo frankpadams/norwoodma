@@ -67,34 +67,49 @@ def extract(page):
 def main():
     now = datetime.datetime.now(TZ)
     date = now.date().isoformat()
-    output = {"updated_at": now.isoformat(), "date": date, "timezone": "America/New_York", "channels": {}}
+    tomorrow = (now.date() + datetime.timedelta(days=1)).isoformat()
+    path = Path("data/ncm-now-playing.json")
+    try:
+        previous = json.loads(path.read_text())
+    except (OSError, ValueError):
+        previous = {}
+    days = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        for key, info in CHANNELS.items():
-            entry = {"status": "unavailable", "title": None, "url": info["url"], "slots": []}
-            for url in [CABLECAST.format(site=info["site"], date=date), info["url"]]:
-                page = browser.new_page(timezone_id="America/New_York", user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36")
-                try:
-                    response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                    if response and response.status >= 400:
-                        raise RuntimeError(f"HTTP {response.status}")
-                    page.wait_for_timeout(3500)
-                    slots = parse_lines(extract(page))
-                    if slots:
-                        entry["status"] = "scheduled"
-                        entry["slots"] = slots
-                        current = [s for s in slots if s["minute"] <= now.hour * 60 + now.minute]
-                        entry["title"] = (current[-1] if current else slots[-1])["title"]
-                        entry["source"] = url
-                        break
-                except Exception as exc:
-                    print(f"{key}: {url}: {str(exc)[:160]}")
-                finally:
-                    page.close()
-            output["channels"][key] = entry
+        for day in (date, tomorrow):
+            output = {"updated_at": now.isoformat(), "date": day, "timezone": "America/New_York", "channels": {}}
+            prior = previous.get("days", {}).get(day) or (previous if previous.get("date") == day else {})
+            for key, info in CHANNELS.items():
+                entry = {"status": "unavailable", "title": None, "url": info["url"], "slots": []}
+                # The undated channel page is valid only for today.
+                urls = [CABLECAST.format(site=info["site"], date=day)]
+                if day == date:
+                    urls.append(info["url"])
+                for url in urls:
+                    page = browser.new_page(timezone_id="America/New_York", user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36")
+                    try:
+                        response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
+                        if response and response.status >= 400:
+                            raise RuntimeError(f"HTTP {response.status}")
+                        page.wait_for_timeout(3500)
+                        slots = parse_lines(extract(page))
+                        if slots:
+                            entry.update(status="scheduled", slots=slots, source=url)
+                            current = [slot for slot in slots if slot["minute"] <= now.hour * 60 + now.minute]
+                            entry["title"] = current[-1]["title"] if day == date and current else None
+                            break
+                    except Exception as exc:
+                        print(f"{key}: {url}: {str(exc)[:160]}")
+                    finally:
+                        page.close()
+                if entry["status"] != "scheduled" and prior.get("channels", {}).get(key, {}).get("slots"):
+                    entry = prior["channels"][key]
+                output["channels"][key] = entry
+            days[day] = output
         browser.close()
-    Path("data/ncm-now-playing.json").write_text(json.dumps(output, indent=2) + "\n")
-    print({k: (v["status"], len(v["slots"])) for k, v in output["channels"].items()})
+    output = {**days[date], "days": days}
+    path.write_text(json.dumps(output, indent=2) + "\n")
+    print({day: {k: (v["status"], len(v["slots"])) for k, v in data["channels"].items()} for day, data in days.items()})
 
 if __name__ == "__main__":
     main()
