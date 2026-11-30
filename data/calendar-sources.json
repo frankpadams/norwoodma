@@ -246,8 +246,8 @@
   {
     "id": "town-meetings",
     "group": "more",
-    "name": "Town meetings",
-    "description": "Public board and committee meetings on the Town of Norwood calendar.",
+    "name": "Municipal Meetings",
+    "description": "All verified public municipal board, committee and commission meetings.",
     "view_url": "https://www.norwoodma.gov/#section4-anchor",
     "provider": "Town of Norwood",
     "kind": "internal",
@@ -256,7 +256,11 @@
       "source_ids": [
         "norwood-civic-meetings",
         "town-meetings-calendar",
-        "town-civic"
+        "town-civic",
+        "town-civic-meetings"
+      ],
+      "categories": [
+        "civic_meeting"
       ]
     }
   },
