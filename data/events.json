@@ -56,7 +56,7 @@
     ]
   },
   {
-    "id": "2026-11-29-neighboorhood-rack-pop-up-thrift-market-db48d86",
+    "id": "2026-11-29-neighboorhood-rack-pop-up-thrift-market-b041d3c",
     "title": "Neighboorhood Rack Pop-Up Thrift Market",
     "start": {
       "date": "2026-11-29",
@@ -64,21 +64,20 @@
     },
     "end": {
       "date": "2026-11-29",
-      "time": "16:00"
+      "time": null
     },
-    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "category": "market",
+    "venue": null,
+    "address": null,
+    "category": "community",
     "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar",
+    "source_url": "https://www.castleislandbeer.com/calendar/neighboorhood-rack-pop-up-thrift-market",
     "cost": null,
-    "organizer": "Castle Island Brewing",
     "public_access": "public",
-    "series": null,
+    "series": "Castle Island Brewing — Calendar",
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
+    "verification_status": "official_visible_event_page",
+    "notes": "Neighboorhood Rack Pop-Up Thrift Market Sunday, November 29, 2026 1:00 PM 4:00 PM Norwood Taproom (map) Google Calendar ICS Reserve your rack: https://docs.google.com/forms/d/e/1FAIpQLSfiOUclOP1frFwDJL1vA6F-EK_KOlsQSNH1HSdyTys-gmU8GQ/viewform View Event →",
+    "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
@@ -337,72 +336,6 @@
     ]
   },
   {
-    "id": "2026-11-29-mass-cultural-council-publishes-updates-daily-9cd1fb1",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-11-29",
-      "time": "20:06"
-    },
-    "end": {
-      "date": "2026-11-29",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on November 29, 2026 at 08:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-11-29-holiday-extravaganza-74aee1b",
-    "title": "Holiday Extravaganza",
-    "start": {
-      "date": "2026-11-29",
-      "time": null
-    },
-    "end": {
-      "date": "2026-11-29",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "public",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": true,
-    "verification_status": "pma_public_website_api",
-    "notes": "Confirmed · Marching Band & Color Guard march in parade and madrigals & honor choir will perform",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-08 11:21:46",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "published on PMA public Events page",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "pma-fine-arts"
-    ]
-  },
-  {
     "id": "2026-11-30-cozy-puzzle-night-b309c38",
     "title": "Cozy Puzzle Night",
     "start": {
@@ -525,6 +458,36 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "library-calendar",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-11-30-mass-cultural-council-publishes-updates-daily-5da76a8",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-11-30",
+      "time": "00:06"
+    },
+    "end": {
+      "date": "2026-11-30",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on November 30, 2026 at 12:06 AM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
       "norwood-community"
     ]
   },
