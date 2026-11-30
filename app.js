@@ -538,22 +538,24 @@ async function loadEvents(){
    if(r.ok){
      const data=await r.json(), notices=Array.isArray(data)?data:(data.notices||[]);
      for(const n of notices){
-       if(n.kind!=='meeting'||!n.date)continue;
+       if(!['meeting','community_meeting'].includes(n.kind)||!n.date||n.cancelled===true||n.status==='cancelled')continue;
        const id='civic-meeting-'+String(n.date)+'-'+String(n.title||'meeting').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
        const civicTitleKey=s=>String(s||'').toLowerCase().replace(/\b(meeting|hearing|session)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
        // Treat source-title variants such as "Airport Commission" and
        // "Airport Commission Meeting" as the same civic event.
-       if(items.some(e=>e.id===id||(e.start?.date===n.date&&civicTitleKey(e.title)===civicTitleKey(n.title))))continue;
+       const same=items.find(e=>e.id===id||(e.start?.date===n.date&&civicTitleKey(e.title)===civicTitleKey(n.title)&&(!n.start_time||!e.start.time||String(e.start.time).slice(0,5)===String(n.start_time).slice(0,5))));
+       if(same){same.category='civic_meeting';same.calendar_ids=[...new Set([...(same.calendar_ids||[]),'town-meetings'])];continue;}
        items.push({
          id,
-         title:n.title||'Public meeting',
+         title:/\b(meeting|hearing|session)\b/i.test(n.title||'')?n.title:(n.title||'Public')+' Meeting',
          start:{date:n.date,time:n.start_time||null},
          end:{date:n.date,time:n.end_time||null},
          venue:n.venue||'Town of Norwood',
          address:n.address||null,
          category:'civic_meeting',
          source_id:'town-civic-meetings',
-         source_url:n.url||'https://www.norwoodma.gov/#section4-anchor',
+         source_url:n.url&&!/calendar_data_handler/i.test(n.url)?n.url:'https://www.norwoodma.gov/calendar.php',
+         calendar_ids:['town-meetings'],
          public_access:'public',
          publish_candidate:true,
          verification_status:'civic_notice',
