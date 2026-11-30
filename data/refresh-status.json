@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29T22:38:26.447171-05:00",
+  "generated_at": "2026-11-30T00:39:40.945911-05:00",
   "offline": false,
-  "events_published": 1950,
+  "events_published": 1942,
   "news_published": 120,
   "civic_notices": 51,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1950,
-      "generated_at": "2026-11-29T22:38:25.624148-05:00"
+      "events": 1942,
+      "generated_at": "2026-11-30T00:39:40.404498-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 80,
-      "generated_at": "2026-11-29T22:38:25.630529-05:00"
+      "events": 78,
+      "generated_at": "2026-11-30T00:39:40.409704-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 797,
-      "generated_at": "2026-11-29T22:38:25.645169-05:00"
+      "generated_at": "2026-11-30T00:39:40.421375-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 653,
-      "generated_at": "2026-11-29T22:38:25.656565-05:00"
+      "generated_at": "2026-11-30T00:39:40.430542-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 11,
-      "generated_at": "2026-11-29T22:38:25.663010-05:00"
+      "generated_at": "2026-11-30T00:39:40.435724-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 63,
-      "generated_at": "2026-11-29T22:38:25.670427-05:00"
+      "events": 62,
+      "generated_at": "2026-11-30T00:39:40.441723-05:00"
     }
   ],
   "recreation_programs": 144,
@@ -150,7 +150,7 @@
       "source_id": "faith-temple-beth-david-westwood",
       "ok": true,
       "method": "html_calendar",
-      "found": 11,
+      "found": 10,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -209,7 +209,7 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 9,
+      "found": 3,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1464,7 +1464,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1644,7 +1644,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 44,
+      "found": 43,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1708,18 +1708,20 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 20,
+      "found": 22,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
-        "CBS News": 55,
+        "Town of Norwood": 5,
+        "Norwood Town News": 1,
+        "CBS News": 50,
         "NBC Boston": 3,
         "Patch": 4,
         "cedarnews.net": 2,
         "The Norwood Record": 26,
         "The Norwood Record — Latest": 13,
         "WCVB": 2,
-        "Facebook": 2,
+        "Facebook": 1,
         "cwibc.co.id": 1,
         "Norwood Police Department": 1,
         "YouTube": 1,
