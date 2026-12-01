@@ -247,36 +247,6 @@
     ]
   },
   {
-    "id": "2026-12-01-mass-cultural-council-publishes-updates-daily-f5fac3e",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-01",
-      "time": "12:06"
-    },
-    "end": {
-      "date": "2026-12-01",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 1, 2026 at 12:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-01-charcuterie",
     "title": "Make a Charcuterie Board",
     "start": {
@@ -750,6 +720,39 @@
     "calendar_ids": [
       "rec-all",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2026-12-02-south-norwood-cultural-district-information-session",
+    "title": "South Norwood Cultural District Community Information Session",
+    "description": "Residents from all of Norwood are invited to a presentation and Q&A about the proposed South Norwood Cultural District. Norwood Cultural Council and Economic Development Director Joseph Collins will explain the designation, invite community input and share volunteer opportunities.",
+    "start": {
+      "date": "2026-12-02",
+      "time": "18:00"
+    },
+    "end": {
+      "date": "2026-12-02",
+      "time": null
+    },
+    "venue": "Coakley Middle School Library",
+    "address": "1315 Washington Street, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://www.norwoodrecord.com/article/south-norwood-cultural-district-designation-proposal",
+    "organizer": "Norwood Cultural Council · Town of Norwood Economic Development",
+    "cost": null,
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "organizer_press_announcement_and_school_address_verified_2026-12-01",
+    "notes": "Presentation and Q&A about the proposed South Norwood Cultural District, with opportunities for residents to shape its development and volunteer. All Norwood residents are invited. End time and admission cost are not stated.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ],
+    "supersedes_event_ids": [
+      "2026-12-01-mass-cultural-council-publishes-updates-daily-f5fac3e"
     ]
   },
   {
