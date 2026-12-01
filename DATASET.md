@@ -126,3 +126,10 @@ The Explore Norwood map has an optional ALPR camera overlay, off by default. It 
 ## Gas prices and coverage diagnostics
 
 `data/gas-prices.json` retains flat grade prices for browser compatibility and adds `fuel_reports` with per-grade source, actual report timestamp or explicitly labeled source-observation time, source URL/place ID and payment requirement when known. `data/gas-price-status.json` records the latest Google candidate matches/rejections, fallback outcomes, accepted grades and unresolved stations. Both updaters share the 14-station identity inventory and conservative merge rules in `scripts/gas_price_common.py`. A failed lookup preserves previous prices and dates. See `GAS-PRICES.md` for the source order, reliability limits and maintenance checks.
+
+
+## Norwood property owner lookup
+
+The Super Map's property layer keeps its local FY2025 marker file lightweight: address, official property-card PID, and map coordinates. In Owner mode, `map-assessment-layer.js` queries the public MassGIS Massachusetts Property Tax Parcels FeatureServer only after a visitor enters a name. The query is limited to `CITY = 'NORWOOD'` and requests owner name, site address, and fiscal year, up to 100 matching parcel records. Results are grouped by owner name with matching addresses indented beneath each name. Selecting an address matches it to the existing local property marker list and uses the same map selection behavior as address search. Owner names are not copied into a local dataset. If an address cannot be matched to an existing marker, the interface says so and leaves the visitor able to search the address directly.
+
+The current public service returns FY2025 Norwood assessment records. The interface displays the returned fiscal year with results because owner data can lag the current Vision Government Solutions property cards. Service endpoint: `https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query`.
