@@ -17,11 +17,12 @@
  const group=L.layerGroup(),minimumZoom=15;
  let selected=null;
  function officialUrl(pid){return 'https://gis.vgsi.com/norwoodma/Parcel.aspx?pid='+encodeURIComponent(pid)}
+ function deedSearchUrl(address){return 'https://www.norfolkresearch.org/ALIS/WW400R.HTM?W9PADR='+encodeURIComponent(address).replace(/%20/g,'+')+'&W9ABR=*ALL&W9TOWN=NRWD&W9FDTA=&W9TDTA=&WSHTNM=WW414R00&WSIQTP=SY14AP&WSKYCD=T&WSWVER=2'}
  function markerFor(r){
   const marker=L.circleMarker([r[2],r[3]],{radius:6,color:'#003b71',weight:2,fillColor:'#e6b74a',fillOpacity:1,interactive:true});
   const node=document.createElement('div'),name=document.createElement('strong'),p=document.createElement('p'),a=document.createElement('a'),deedP=document.createElement('p'),deed=document.createElement('a');
   name.textContent=r[0];a.textContent='Open official assessment card ↗';a.href=officialUrl(r[1]);a.target='_blank';a.rel='noopener noreferrer';
-  deed.textContent='Search deed records by address ↗';deed.href='https://www.norfolkresearch.org/ALIS/WW400R.HTM?WSIQTP=SY14D&WSKYCD=T';deed.target='_blank';deed.rel='noopener noreferrer';
+  deed.textContent='View deed records for this address ↗';deed.href=deedSearchUrl(r[0]);deed.target='_blank';deed.rel='noopener noreferrer';
   p.append(a);deedP.append(deed);node.append(name,p,deedP);marker.bindPopup(node);
   return marker;
  }
