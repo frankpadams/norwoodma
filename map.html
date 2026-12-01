@@ -499,33 +499,120 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 })();
 </script>
 <script>
-(()=>{const dialog=document.getElementById('zoningInfoDialog');if(!dialog)return;document.querySelectorAll('[data-zoning-info]').forEach(button=>button.addEventListener('click',()=>{const kind=button.dataset.zoningInfo;document.getElementById('zoningInfoTitle').textContent=kind==='districts'?'District names & regulations':'Zoning map disclaimer';const template=document.getElementById(kind==='districts'?'zoningDistrictContent':'zoningDisclaimerContent');document.getElementById('zoningInfoBody').replaceChildren(template.content.cloneNode(true));if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}));})();
+(()=>{const dialog=document.getElementById('zoningInfoDialog');if(!dialog)return;document.addEventListener('click',event=>{const button=event.target.closest('[data-zoning-info]');if(!button)return;const kind=button.dataset.zoningInfo;document.getElementById('zoningInfoTitle').textContent=kind==='districts'?'District names & regulations':'Zoning map disclaimer';const template=document.getElementById(kind==='districts'?'zoningDistrictContent':'zoningDisclaimerContent');document.getElementById('zoningInfoBody').replaceChildren(template.content.cloneNode(true));if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');});})();
 </script>
 <script>
-(()=>{
- const trigger=document.getElementById('mapLayerInfoOpen'),dialog=document.getElementById('mapLayerInfoDialog'),body=document.getElementById('mapLayerInfoBody');
- if(!trigger||!dialog||!body)return;
- const groups=[
-  {ids:['femaFloodToggle'],status:'femaFloodStatus',title:'FEMA flood hazard zones'},
-  {ids:['elementaryZones'],status:'schoolZoneStatus',title:'Elementary school districts'},
-  {ids:['townBoundary','votingPrecincts'],status:'boundaryStatus',title:'Town boundaries and voting precincts'},
-  {ids:['massgisWetlands','massgisOpenSpace','massgisWater','massgisTreeCanopy','massgisParcels','massgisHistoric','assessmentCardsToggle'],status:'massgisStatus',title:'MassGIS and property reference layers'},
-  {ids:['accessibilityPlacesToggle','accessibilityPathsToggle'],status:'accessibilityStatus',title:'Accessibility map details'},
-  {ids:['alprToggle'],status:'alprStatus',title:'ALPR cameras'},
-  {ids:['workZoneToggle'],status:'workZoneStatus',title:'Work zones'},
-  {ids:['roadSafetyCrashes','roadSafetyCounts'],status:'roadSafetyStatus',title:'Road safety and transportation'},
-  {ids:['mbtaToggle'],status:'mbtaStatus',title:'Live MBTA transit'}
- ];
- trigger.addEventListener('click',()=>{
-  body.replaceChildren();let count=0;
-  for(const group of groups){if(!group.ids.some(id=>document.getElementById(id)?.checked))continue;
-   const status=document.getElementById(group.status);if(!status||!status.textContent.trim())continue;
-   const heading=document.createElement('h4');heading.textContent=group.title;heading.style.margin='12px 0 4px';body.append(heading);
-   const copy=status.cloneNode(true);copy.removeAttribute('id');copy.removeAttribute('aria-live');copy.hidden=false;body.append(copy);count++;
+(() => {
+ const trigger = document.getElementById('mapLayerInfoOpen');
+ const dialog = document.getElementById('mapLayerInfoDialog');
+ const body = document.getElementById('mapLayerInfoBody');
+ const sidebar = document.querySelector('.map-layer-sidebar');
+ const osm = ['OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'];
+ const resources = ['Norwood.ma Local Resource Directory', 'resources.html'];
+ const town = ['Town of Norwood', 'https://www.norwoodma.gov/'];
+ const schools = ['Norwood Public Schools', 'https://www.norwood.k12.ma.us/'];
+ const localPlaces = ['Norwood.ma curated map locations', 'map-test.js'];
+ const overlays = {
+  townBoundary: [['MassGIS Massachusetts Municipalities', 'https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Municipalities_Hosted/FeatureServer/0']],
+  votingPrecincts: [['MassGIS 2022 voting precincts (Norwood GeoJSON)', 'data/norwood-voting-precincts.geojson']],
+  elementaryZones: [['Norwood Public Schools assignment lookup', 'https://sites.google.com/norwood.k12.ma.us/scenario1/home'], ['Map boundaries (GeoJSON)', 'data/elementary-zones-2026.geojson']],
+  femaFloodToggle: [['FEMA National Flood Hazard Layer', 'https://msc.fema.gov/portal/search']],
+  massgisHistoric: [['Massachusetts Historical Commission MACRIS inventory', 'https://mhc-macris.net/']],
+  mbtaToggle: [['MBTA V3 API', 'https://api-v3.mbta.com/']],
+  liveRoadTrafficToggle: [['TomTom traffic data', 'https://www.tomtom.com/']],
+  evChargerToggle: [['U.S. Department of Energy Alternative Fuels Data Center', 'https://afdc.energy.gov/stations/']],
+  liquorLicensesToggle: [['Massachusetts ABCC active retail licenses (Nov. 6, 2026)', 'https://www.mass.gov/orgs/alcoholic-beverages-control-commission'], ['Mapped license records', 'map-liquor-licenses.js']],
+  alprToggle: [osm, ['DeFlock camera map', 'https://deflock.org/']],
+  workZoneToggle: [['MassDOT work-zone feed (map data)', 'data/work-zones.json']],
+  policeActivityToggle: [['Norwood Police Department activity reports (compiled map data)', 'data/police-activity.json']],
+  norwoodNativeOutagesToggle: [['Norwood Light outage information', 'https://norwoodlight.com/report-an-outage/'], ['Map outage data (GeoJSON)', 'data/norwood-utility-outages.geojson']],
+  townAccessInventoryToggle: [['Town of Norwood recreation accessibility evaluation (2020 PDF)', 'https://www.norwoodma.gov/Planning/AppendixB_ADAEval_v2.pdf']],
+  accessibilityPlacesToggle: [osm],
+  accessibilityPathsToggle: [osm],
+  environmentCleanupToggle: [['MassGIS / MassDEP tier-classified cleanup sites (feature service)', 'https://services7.arcgis.com/vZE8iWev3YlXRRXa/arcgis/rest/services/NRWA_RDG_Feature_Datasets/FeatureServer/1']],
+  massgisWetlands: [['MassDEP wetlands data', 'https://www.mass.gov/info-details/massgis-data-massdep-wetlands-2005']],
+  massgisOpenSpace: [['MassGIS protected and recreational open space', 'https://www.mass.gov/info-details/massgis-data-protected-and-recreational-openspace']],
+  massgisTreeCanopy: [['MassGIS 2016 land cover and land use', 'https://www.mass.gov/info-details/massgis-data-2016-land-coverland-use']],
+  massgisWater: [['MassGIS drinking-water protection layers', 'https://www.mass.gov/info-details/massgis-data-layers']],
+  roadSafetyCrashes: [2024, 2025].map(year => ['MassDOT reported crashes (' + year + ')', 'https://gis.crashdata.dot.mass.gov/arcgis/rest/services/MassDOT/MASSDOT_ODP_OPEN_' + year + '/FeatureServer/0']),
+  roadSafetyCounts: [['MassDOT traffic count stations', 'https://gisstg.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficCountLocations/MapServer/0']],
+  massgisParcels: [['MassGIS property tax parcels', 'https://www.mass.gov/info-details/massgis-data-property-tax-parcels']],
+  assessmentCardsToggle: [['Norwood property assessment records (Vision Government Solutions)', 'https://gis.vgsi.com/norwoodma/']]
+ };
+ const categories = {
+  'parks-athletic': [localPlaces, schools],
+  school: [localPlaces, schools],
+  gas: [['Norwood.ma Gas Prices and reporting sources', 'gas-prices.html'], ['Gas price reports (JSON)', 'data/gas-prices.json']],
+  'little-library': [localPlaces, resources],
+  'mini-food-pantry': [localPlaces, resources],
+  civic: [localPlaces, town],
+  culture: [localPlaces, resources],
+  historic: [localPlaces, ['Norwood Historical Society', 'https://norwoodhistoricalsociety.org/']],
+  parking: [localPlaces, town],
+  event: [['Norwood.ma events calendar (map data)', 'data/events-data.js']],
+  landmark: [localPlaces],
+  business: [['Norwood.ma Business Directory data', 'data/businesses-data.js']],
+  food: [['Norwood.ma restaurant directory data', 'data/restaurants-data.js']],
+  health: [localPlaces, resources],
+  resource: [resources, ['Norwood.ma resource directory data', 'data/resources-data.js']]
+ };
+ const imagery = {
+  esri: [['Esri World Imagery', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer']],
+  '1990s': [['MassGIS 1990s aerial imagery', 'https://www.mass.gov/info-details/massgis-data-1990s-aerial-imagery']],
+  '2023': [['MassGIS 2023 aerial imagery', 'https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery']],
+  '2025': [['MassGIS 2025 aerial imagery', 'https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery']]
+ };
+
+ function addSources(title, sources) {
+  const heading = document.createElement('h4');
+  heading.textContent = title;
+  heading.style.margin = '12px 0 4px';
+  const list = document.createElement('ul');
+  for (const [name, url] of sources) {
+   const item = document.createElement('li');
+   const link = document.createElement('a');
+   link.href = url;
+   link.textContent = name;
+   link.target = '_blank';
+   link.rel = 'noopener';
+   item.append(link);
+   list.append(item);
   }
-  if(document.querySelector('[data-zone-code]:checked')){const template=document.getElementById('zoningLayerInfoContent');if(template){body.append(template.content.cloneNode(true));count++;}}
-  if(!count){const p=document.createElement('p');p.textContent='No additional notes for the currently selected layers.';body.append(p);}
-  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+  body.append(heading, list);
+ }
+
+ trigger.addEventListener('click', () => {
+  body.replaceChildren();
+  for (const input of sidebar.querySelectorAll('input[type="checkbox"]:is(:checked, :indeterminate):not([hidden])')) {
+   if (input.closest('#zoningControls')) continue;
+   const label = input.closest('label');
+   const title = label?.querySelector('span')?.firstChild?.textContent.trim() || label?.textContent.trim();
+   if (!title) continue;
+   const category = label.dataset.category;
+   const trail = label.matches('.trail-layer-entry') && label.querySelector('a');
+   const categorySources = category?.startsWith('resource:') ? [resources]
+    : category?.startsWith('care:') ? categories.health : categories[category];
+   const sources = overlays[input.id] || categorySources;
+   if (trail) addSources(title, [['Town of Norwood trail brochure (PDF)', trail.href]]);
+   else if (sources) addSources(title, sources);
+  }
+  const zoning = sidebar.querySelectorAll('[data-zone-code]:checked');
+  if (zoning.length) {
+   const section = document.getElementById('zoningLayerInfoContent').content.cloneNode(true);
+   const selected = document.createElement('p');
+   selected.textContent = 'Selected: ' + Array.from(zoning, input => input.closest('label').textContent.trim()).join(', ');
+   section.querySelector('strong').after(selected);
+   body.append(section);
+  }
+  const basemap = document.getElementById('mapBasemapChoice');
+  if (imagery[basemap.value]) addSources(basemap.selectedOptions[0].textContent, imagery[basemap.value]);
+  if (!body.children.length) {
+   const message = document.createElement('p');
+   message.textContent = 'Select a map layer to see its sources.';
+   body.append(message);
+  }
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
  });
 })();
 </script>
