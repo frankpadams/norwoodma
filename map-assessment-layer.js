@@ -109,6 +109,8 @@
    const rows=(data.features||[]).map(feature=>feature.attributes||{}).filter(row=>row.OWNER1&&row.SITE_ADDR);
    matches.replaceChildren();
    if(!rows.length){message('No matching Norwood owner names found.');return;}
+   const years=[...new Set(rows.map(row=>String(row.FY||'').trim()).filter(Boolean))];
+   if(years.length)message('Owner/address records: FY '+years.join(', ')+' (MassGIS).');
    const byOwner=new Map();
    for(const row of rows){
     const owner=String(row.OWNER1).trim(),address=String(row.SITE_ADDR).trim();
