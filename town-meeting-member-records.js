@@ -33,10 +33,41 @@ el('tmMemberTabs').innerHTML=selected?'<button type="button" data-tm-back>← Ba
 el('tmMemberBody').innerHTML=memberTermNotice(key)+data.meetings.map(period=>{const content=recordFor(key,period);if(!content)return '';return '<details class="member-guide"><summary>'+esc(period.title)+'</summary><div class="member-guide-body">'+content+'</div></details>';}).join('')+'<p class="tm26-vote-note">'+esc(data.coverage_note)+'</p><p class="tm26-vote-note">Voting records are available only from the time Norwood adopted electronic voting for Town Meeting.</p>';
 show();
 }
+function renderDistrictVotes(period,motion){
+ const districts=new Map(Array.from({length:9},(_,i)=>['District '+(i+1),[]]));
+ function add(label,person){
+  if(!districts.has(label))districts.set(label,[]);
+  districts.get(label).push(person);
+ }
+ for(const [key,choice] of Object.entries(motion.members)){
+  add(districtLabel(districtFor(period,key,motion.date)),{key,name:data.members[key].name,choice});
+ }
+ for(const vote of motion.unresolved)add('District unverified',{name:vote.name,choice:vote.choice});
+ const order=['At large','District unverified'];
+ function counts(people){
+  return ['Yes','No','Abs'].map(choice=>people.filter(person=>person.choice===choice).length);
+ }
+ function cells([yes,no,abstain]){
+  const support=yes+no?Math.round(100*yes/(yes+no))+'%':'—';
+  return [yes,no,abstain,support].map(value=>'<td>'+value+'</td>').join('');
+ }
+ const labels=[...Array.from({length:9},(_,i)=>'District '+(i+1)),...order.filter(label=>districts.has(label))];
+ const rows=labels.map(label=>{
+  const people=districts.get(label);
+  const names=people.sort((a,b)=>a.name.localeCompare(b.name)).map(person=>'<li>'+(person.key?memberButton(person.key):esc(person.name))+' · '+(person.choice==='Abs'?'Abstain':esc(person.choice))+'</li>').join('');
+  const title=people.length?'<details><summary>'+esc(label)+'</summary><ul>'+names+'</ul></details>':esc(label);
+  return '<tr><th scope="row">'+title+'</th>'+cells(counts(people))+'</tr>';
+ }).join('');
+ el('tmMemberBody').innerHTML=table(['District','Yes','No','Abstain','Support'],rows+'<tr><th scope="row">Town Meeting (official)</th>'+cells(motion.totals)+'</tr>')+'<p class="tm26-vote-note">Support is Yes as a share of Yes and No votes. Expand a district to see the recorded votes. Districts follow the available historical roster.</p>';
+ if(motion.totals.some((n,i)=>n!==motion.named_totals[i])){
+  el('tmMemberBody').innerHTML+='<p class="tm26-vote-note">The official tally is '+motion.totals.join('–')+'. The named voting records total '+motion.named_totals.join('–')+' (Yes–No–Abstain), so district counts may differ from the official tally.</p>';
+ }
+}
 function renderVotes(){
 const {period,motion}=selected;
 el('tmMemberTitle').textContent='Individual voting record';el('tmMemberSubtitle').textContent=period.title+' — '+motion.label;
-el('tmMemberTabs').innerHTML=['Yes','No','Abs'].map((c,i)=>'<button type="button" data-tm-choice="'+c+'" aria-pressed="'+(c===active)+'">'+(c==='Abs'?'Abstain':c)+' ('+motion.totals[i]+')</button>').join('');
+el('tmMemberTabs').innerHTML=['Yes','No','Abs'].map((c,i)=>'<button type="button" data-tm-choice="'+c+'" aria-pressed="'+(c===active)+'">'+(c==='Abs'?'Abstain':c)+' ('+motion.totals[i]+')</button>').join('')+'<button type="button" data-tm-choice="district" aria-pressed="'+(active==='district')+'">By district</button>';
+if(active==='district'){renderDistrictVotes(period,motion);return;}
 const groups=new Map();
 for(const [key,choice] of Object.entries(motion.members)){if(choice!==active)continue;const district=districtFor(period,key,motion.date),group=districtLabel(district);if(!groups.has(group))groups.set(group,[]);groups.get(group).push({key,name:data.members[key].name});}
 for(const v of motion.unresolved){if(v.choice!==active)continue;const group='Identity unverified';if(!groups.has(group))groups.set(group,[]);groups.get(group).push({name:v.name});}
