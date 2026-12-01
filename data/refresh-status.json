@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T13:13:17.590204-05:00",
+  "generated_at": "2026-12-01T02:06:08.521085-05:00",
   "offline": false,
-  "events_published": 1258,
+  "events_published": 1289,
   "news_published": 120,
   "civic_notices": 51,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1258,
-      "generated_at": "2026-11-30T13:13:16.779750-05:00"
+      "events": 1289,
+      "generated_at": "2026-12-01T02:06:08.125201-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 78,
-      "generated_at": "2026-11-30T13:13:16.784471-05:00"
+      "events": 87,
+      "generated_at": "2026-12-01T02:06:08.131685-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 755,
-      "generated_at": "2026-11-30T13:13:16.796218-05:00"
+      "events": 767,
+      "generated_at": "2026-12-01T02:06:08.146614-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 564,
-      "generated_at": "2026-11-30T13:13:16.804877-05:00"
+      "events": 565,
+      "generated_at": "2026-12-01T02:06:08.157607-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 12,
-      "generated_at": "2026-11-30T13:13:16.809590-05:00"
+      "events": 17,
+      "generated_at": "2026-12-01T02:06:08.163447-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 22,
-      "generated_at": "2026-11-30T13:13:16.814758-05:00"
+      "events": 25,
+      "generated_at": "2026-12-01T02:06:08.169565-05:00"
     }
   ],
-  "recreation_programs": 105,
-  "recreation_occurrences": 480,
+  "recreation_programs": 102,
+  "recreation_occurrences": 476,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 14,
+      "found": 17,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -209,9 +209,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 0,
+      "found": 3,
       "note": null,
-      "outcome": "empty",
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -280,7 +280,7 @@
       "source_id": "library-assabet-calendar",
       "ok": true,
       "method": "assabet_calendar",
-      "found": 91,
+      "found": 60,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -289,7 +289,7 @@
       "source_id": "library-cfce",
       "ok": true,
       "method": "assabet_filtered_calendar",
-      "found": 91,
+      "found": 60,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -331,7 +331,7 @@
       "source_id": "masshire-norwood-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 24,
+      "found": 23,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -555,7 +555,7 @@
       "ok": false,
       "method": "verified_recurring_schedule",
       "found": 0,
-      "note": "authoritative page no longer confirms configured weekday",
+      "note": "authoritative page no longer confirms configured start time",
       "outcome": "failed",
       "access_limited": false
     },
@@ -616,7 +616,7 @@
       "source_id": "nps-athletics-arbiter-boys-jv-soccer",
       "ok": true,
       "method": "ical",
-      "found": 12,
+      "found": 11,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -652,7 +652,7 @@
       "source_id": "nps-athletics-arbiter-boys-varsity-cross-country",
       "ok": true,
       "method": "ical",
-      "found": 4,
+      "found": 3,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -679,7 +679,7 @@
       "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
       "ok": true,
       "method": "ical",
-      "found": 15,
+      "found": 16,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -697,7 +697,7 @@
       "source_id": "nps-athletics-arbiter-boys-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 12,
+      "found": 11,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -751,7 +751,7 @@
       "source_id": "nps-athletics-arbiter-girls-freshman-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 9,
+      "found": 8,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -787,7 +787,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-soccer",
       "ok": true,
       "method": "ical",
-      "found": 10,
+      "found": 9,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -805,7 +805,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 12,
+      "found": 11,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -841,7 +841,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-cross-country",
       "ok": true,
       "method": "ical",
-      "found": 4,
+      "found": 3,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -895,7 +895,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 11,
+      "found": 10,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -931,7 +931,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 13,
+      "found": 12,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -949,7 +949,7 @@
       "source_id": "nps-athletics-arbiter-jv-golf",
       "ok": true,
       "method": "ical",
-      "found": 5,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1066,7 +1066,7 @@
       "source_id": "nps-district",
       "ok": true,
       "method": "ical",
-      "found": 50,
+      "found": 49,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1180,13 +1180,12 @@
     },
     {
       "source_id": "nrrc-events",
-      "ok": false,
+      "ok": true,
       "method": "html_hub",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "parser_gap",
-      "access_limited": false,
-      "retained_events": 0
+      "found": 2,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "pcrinc-events",
@@ -1401,8 +1400,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 105,
-      "note": "606 calendar occurrences generated"
+      "found": 102,
+      "note": "601 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1465,7 +1464,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1605,10 +1604,9 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": false,
-      "found": 0,
-      "method": "rss",
-      "note": "not well-formed (invalid token): line 1, column 119"
+      "ok": true,
+      "found": 3,
+      "method": "rss"
     },
     {
       "source": "Norwood Town News",
@@ -1622,7 +1620,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 22,
+      "found": 24,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1630,7 +1628,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 90,
+      "found": 24,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1638,7 +1636,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 33,
+      "found": 34,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1646,7 +1644,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 33,
+      "found": 35,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1715,6 +1713,7 @@
       "target_sources": 4,
       "source_counts": {
         "Town of Norwood": 5,
+        "Hoodline": 1,
         "Norwood Town News": 1,
         "CBS News": 50,
         "NBC Boston": 3,
@@ -1734,7 +1733,6 @@
         "Westwood Minute": 1,
         "Fiorentino Legal, P.C.": 1,
         "The Cool Down": 1,
-        "Sports Illustrated": 1,
         "NEREJ": 1
       },
       "note": null
