@@ -52,9 +52,22 @@ def main():
             jobs.extend(found)
             print(feed["company"],len(found))
         except Exception as exc:
-            failed.append(feed["company"]);jobs.extend(old_by_company.get(feed["company"],[]))
+            failed.append(feed["company"])
+            for old in old_by_company.get(feed["company"],[]):
+                retained=dict(old);retained["status_check_required"]=True
+                retained["status_check_reason"]="Employer feed could not be refreshed; confirm the opening with the employer."
+                jobs.append(retained)
             print("FEED ERROR",feed["company"],str(exc),file=sys.stderr)
     unique={j["id"]:j for j in jobs}
+    # A successful feed refresh can omit a previously listed role because it
+    # closed, was moved, or was temporarily missing. Keep it visible for a human
+    # status check instead of silently deleting it from the published listings.
+    for old in previous.get("jobs",[]):
+        if old.get("id") in unique or old.get("company") in failed:
+            continue
+        retained=dict(old);retained["review_required"]=True
+        retained["review_reason"]="No longer listed on the employer feed; verify before removing."
+        unique[retained["id"]]=retained
     if not feeds or not any(f.get("enabled",True) for f in feeds):
         print("No active feeds; retaining existing data");return
     if len(failed)==len([f for f in feeds if f.get("enabled",True)]):

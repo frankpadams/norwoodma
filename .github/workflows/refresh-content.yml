@@ -11,6 +11,7 @@ on:
       - 'data/calendar-sources.json'
       - 'data/calendar-sources-data.js'
       - 'data/events-seed.json'
+      - 'data/fundraisers-curated.json'
       - 'event-agenda.js'
       - 'scripts/generate-event-html.cjs'
   schedule:

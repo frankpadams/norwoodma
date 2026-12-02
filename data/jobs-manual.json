@@ -11,7 +11,7 @@
       "details": "Closing date: until filled",
       "posted": "2026-03-25",
       "verified": "2026-12-01",
-      "expires": "2026-12-15"
+      "review_by": "2026-12-15"
     },
     {
       "id": "manual:town-moe-20261201",
@@ -23,7 +23,8 @@
       "details": "Full-time · applications close December 7, 2026",
       "posted": "2026-11-23",
       "verified": "2026-12-01",
-      "expires": "2026-12-07"
+      "closing_date": "2026-12-07",
+      "review_by": "2026-12-07"
     },
     {
       "id": "manual:nps-cafeteria-hs-20261201",
@@ -34,7 +35,7 @@
       "source": "Official employer",
       "details": "4 hours/day · school nutrition",
       "verified": "2026-12-01",
-      "expires": "2026-12-31"
+      "review_by": "2026-12-31"
     },
     {
       "id": "manual:nps-cafe-general-20261201",
@@ -45,7 +46,7 @@
       "source": "Official employer",
       "details": "4 hours/day · school nutrition",
       "verified": "2026-12-01",
-      "expires": "2026-12-31"
+      "review_by": "2026-12-31"
     },
     {
       "id": "manual:nps-cafeteria-sub-20261201",
@@ -56,7 +57,7 @@
       "source": "Official employer",
       "details": "3–4 hours as needed · school nutrition",
       "verified": "2026-12-01",
-      "expires": "2026-12-31"
+      "review_by": "2026-12-31"
     },
     {
       "id": "manual:nps-bus-drivers-20261201",
@@ -67,7 +68,7 @@
       "source": "Official employer",
       "details": "CDL required before start · contact Transportation at 781-762-6804 x5832",
       "verified": "2026-12-01",
-      "expires": "2026-12-31"
+      "review_by": "2026-12-31"
     },
     {
       "id": "manual:nps-van-drivers-20261201",
@@ -78,7 +79,7 @@
       "source": "Official employer",
       "details": "7D license required for drivers before start · contact Transportation at 781-762-6804 x5832",
       "verified": "2026-12-01",
-      "expires": "2026-12-31"
+      "review_by": "2026-12-31"
     },
     {
       "id": "manual:walgreens-csa-20261201",
@@ -89,7 +90,7 @@
       "source": "Official employer",
       "details": "Retail · 951 Boston Providence Turnpike",
       "verified": "2026-12-01",
-      "expires": "2026-12-16"
+      "review_by": "2026-12-16"
     },
     {
       "id": "manual:walgreens-pharm-tech-20261201",
@@ -100,7 +101,7 @@
       "source": "Official employer",
       "details": "Pharmacy · Norwood location",
       "verified": "2026-12-01",
-      "expires": "2026-12-16"
+      "review_by": "2026-12-16"
     }
   ]
 }

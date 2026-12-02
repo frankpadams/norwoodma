@@ -3492,6 +3492,7 @@ def main():
             and (canonical_title(e.get('title','')), (e.get('start') or {}).get('date')) not in curated_keys
         ]
         events=current_events(dedupe_events(events+curated_seeds))
+    events=curated_fundraiser_calendar_events(events)
     events=assign_calendar_ids(events)
     write_json('events.json',events); write_js('events-data.js','NORWOOD_EVENTS',events); calendar_feeds=write_calendar_feeds(events)
     if guide_source and guide_source.get('ingestion',{}).get('discover_seasonal_guides'):
@@ -4251,6 +4252,49 @@ def acknowledge_published_submissions():
         raise RuntimeError('publication acknowledgment rejected: '+clean_text(result.get('error') or result))
     print(json.dumps({'acknowledged':result.get('updated',0),'events':[x['id'] for x in records]},indent=2))
     return result
+
+
+def curated_fundraiser_calendar_events(existing):
+    """Add explicitly dated fundraiser events to the public calendar once."""
+    rows=read_json('fundraisers-curated.json',[])
+    known={(canonical_title(e.get('title','')), (e.get('start') or {}).get('date')) for e in existing}
+    added=[]
+    for row in rows:
+        spec=row.get('calendar_event')
+        if not isinstance(spec,dict):
+            continue
+        start_date=str(spec.get('date') or '')
+        end_date=str(spec.get('end_date') or start_date)
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',start_date) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',end_date):
+            continue
+        title=spec.get('title') or row.get('title') or ''
+        key=(canonical_title(title),start_date)
+        if not title or key in known:
+            continue
+        event_id='curated-fundraiser-'+str(row.get('id') or start_date)
+        event={
+            'id':event_id,
+            'title':title,
+            'description':row.get('description') or '',
+            'start':{'date':start_date,'time':spec.get('start_time')},
+            'end':{'date':end_date,'time':spec.get('end_time')},
+            'venue':spec.get('venue'),
+            'address':spec.get('address'),
+            'town':spec.get('town') or 'Norwood',
+            'category':spec.get('category') or 'fundraiser',
+            'source_id':'curated-fundraiser',
+            'source_url':row.get('url'),
+            'organizer':row.get('organizer'),
+            'public_access':spec.get('public_access') or 'public',
+            'publish_candidate':True,
+            'verification_status':'curated_fundraiser_verified_'+str(row.get('verified_at') or ''),
+            'notes':row.get('description') or '',
+            'calendar_ids':spec.get('calendar_ids') or ['norwood-community','norwood-fundraisers'],
+            'curated_default':True
+        }
+        added.append(event)
+        known.add(key)
+    return existing+added
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--offline',action='store_true'); ap.add_argument('--ack-published',action='store_true'); args=ap.parse_args()
