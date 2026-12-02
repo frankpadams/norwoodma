@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T07:02:47.854151Z",
+  "generated_at": "2026-12-02T07:05:07.966649Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
@@ -37,7 +37,7 @@
     },
     "CITGO": {
       "address": "960 Boston Providence Hwy",
-      "checked": "2026-12-02T07:02:40.366468Z",
+      "checked": "2026-12-02T07:05:03.665566Z",
       "city": "Norwood",
       "diesel": 5.7,
       "display_name": "CITGO",
@@ -48,19 +48,19 @@
           "updated": "2026-12-01T12:38:24Z"
         },
         "midgrade": {
-          "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
-          "source": "Google Places API (New)",
-          "updated": "2026-11-30T04:29:36Z"
+          "reported_text": "last seen 2 days ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
         },
         "premium": {
-          "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
-          "source": "Google Places API (New)",
-          "updated": "2026-11-29T21:41:56Z"
+          "reported_text": "last seen 2 days ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
         },
         "regular": {
-          "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
-          "source": "Google Places API (New)",
-          "updated": "2026-12-01T16:41:39Z"
+          "reported_text": "last seen 7 hours ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
         }
       },
       "map_address": "960 Boston Providence Highway, Norwood, MA 02062",
@@ -71,23 +71,23 @@
       "phone": "781-769-8449",
       "premium": 4.9,
       "regular": 3.5,
-      "source": "Google Places API (New)",
-      "updated": "2026-12-01T16:41:39Z"
+      "reported_text": "last seen 7 hours ago",
+      "source": "GasDip public listing"
     },
     "Costco Gas — Dedham": {
       "address": "200 Legacy Blvd, Dedham",
-      "checked": "2026-12-02T07:02:46.019291Z",
+      "checked": "2026-12-02T07:05:05.498571Z",
       "city": "Dedham",
       "display_name": "Costco Gas — Dedham",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-02T07:02:46.003488Z",
+          "observed_at": "2026-12-02T07:05:05.478990Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
         },
         "regular": {
-          "observed_at": "2026-12-02T07:02:46.003488Z",
+          "observed_at": "2026-12-02T07:05:05.478990Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
@@ -98,7 +98,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Dedham+200+Legacy+Blvd%2C+Dedham+Dedham+MA",
       "name": "Costco Gas — Dedham",
       "nearby": true,
-      "observed_at": "2026-12-02T07:02:46.003488Z",
+      "observed_at": "2026-12-02T07:05:05.478990Z",
       "phone": "781-251-9975",
       "premium": 3.899,
       "regular": 2.899,
@@ -106,18 +106,18 @@
     },
     "Costco Gas — Sharon": {
       "address": "160 Old Post Rd, Sharon",
-      "checked": "2026-12-02T07:02:46.497216Z",
+      "checked": "2026-12-02T07:05:06.545720Z",
       "city": "Sharon",
       "display_name": "Costco Gas — Sharon",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-02T07:02:46.482320Z",
+          "observed_at": "2026-12-02T07:05:06.527452Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
         },
         "regular": {
-          "observed_at": "2026-12-02T07:02:46.482320Z",
+          "observed_at": "2026-12-02T07:05:06.527452Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
@@ -128,7 +128,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Sharon+160+Old+Post+Rd%2C+Sharon+Sharon+MA",
       "name": "Costco Gas — Sharon",
       "nearby": true,
-      "observed_at": "2026-12-02T07:02:46.482320Z",
+      "observed_at": "2026-12-02T07:05:06.527452Z",
       "phone": "781-253-7640",
       "premium": 4.039,
       "regular": 2.999,
@@ -201,7 +201,7 @@
     },
     "Mobil / On the Run — Norwood Center": {
       "address": "499 Washington St",
-      "checked": "2026-12-02T07:02:41.304796Z",
+      "checked": "2026-12-02T07:05:04.298163Z",
       "city": "Norwood",
       "display_name": "Mobil / On the Run — Norwood Center",
       "fuel_reports": {
@@ -216,9 +216,9 @@
           "updated": "2026-11-04T15:07:31Z"
         },
         "regular": {
-          "place_id": "ChIJWSd8Fdp_5IkRo64mO9N2rhU",
-          "source": "Google Places API (New)",
-          "updated": "2026-12-01T10:17:39Z"
+          "reported_text": "last seen 7 hours ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/mobil-norwood-ma-kanc4sc0"
         }
       },
       "map_address": "499 Washington Street, Norwood, MA 02062",
@@ -229,20 +229,20 @@
       "phone": "781-769-6092",
       "premium": 6.3,
       "regular": 4.6,
-      "source": "Google Places API (New)",
-      "updated": "2026-12-01T10:17:39Z"
+      "reported_text": "last seen 7 hours ago",
+      "source": "GasDip public listing"
     },
     "Mobil — Route 1": {
       "address": "971 Providence Hwy",
-      "checked": "2026-12-02T07:02:38.735073Z",
+      "checked": "2026-12-02T07:05:03.009252Z",
       "city": "Norwood",
       "diesel": 5.7,
       "display_name": "Mobil — Route 1",
       "fuel_reports": {
         "diesel": {
-          "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
-          "source": "Google Places API (New)",
-          "updated": "2026-11-29T21:41:32Z"
+          "reported_text": "last seen 2 days ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/mobil-norwood-ma-jfef9x0t"
         },
         "midgrade": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
@@ -255,9 +255,9 @@
           "updated": "2026-11-30T18:32:15Z"
         },
         "regular": {
-          "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
-          "source": "Google Places API (New)",
-          "updated": "2026-12-01T18:31:56Z"
+          "reported_text": "last seen 7 hours ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/mobil-norwood-ma-jfef9x0t"
         }
       },
       "map_address": "971 Providence Highway, Norwood, MA 02062",
@@ -268,8 +268,8 @@
       "phone": "781-769-8945",
       "premium": 4.6,
       "regular": 3.5,
-      "source": "Google Places API (New)",
-      "updated": "2026-12-01T18:31:56Z"
+      "reported_text": "last seen 7 hours ago",
+      "source": "GasDip public listing"
     },
     "Mr. Frank's Food Mart": {
       "address": "917 Washington St",
@@ -292,15 +292,15 @@
     },
     "Norwood Gulf": {
       "address": "707 Neponset St",
-      "checked": "2026-12-02T07:02:36.225364Z",
+      "checked": "2026-12-02T07:05:01.097069Z",
       "city": "Norwood",
       "diesel": 5.6,
       "display_name": "Norwood Gulf",
       "fuel_reports": {
         "diesel": {
-          "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
-          "source": "Google Places API (New)",
-          "updated": "2026-11-29T21:42:56Z"
+          "reported_text": "last seen 2 days ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/norwood-gulf-norwood-ma-4a5ee8jk"
         },
         "midgrade": {
           "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
@@ -313,9 +313,9 @@
           "updated": "2026-12-01T16:35:12Z"
         },
         "regular": {
-          "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
-          "source": "Google Places API (New)",
-          "updated": "2026-12-01T18:20:26Z"
+          "reported_text": "last seen 7 hours ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/norwood-gulf-norwood-ma-4a5ee8jk"
         }
       },
       "map_address": "707 Neponset Street, Norwood, MA 02062",
@@ -326,8 +326,8 @@
       "phone": "781-255-7368",
       "premium": 4.5,
       "regular": 3.5,
-      "source": "Google Places API (New)",
-      "updated": "2026-12-01T18:20:26Z"
+      "reported_text": "last seen 7 hours ago",
+      "source": "GasDip public listing"
     },
     "Route 1 Auto Services": {
       "address": "305 Boston-Providence Turnpike",
@@ -340,7 +340,7 @@
     },
     "Shell — Pleasant Street": {
       "address": "238 Pleasant St",
-      "checked": "2026-12-02T07:02:41.640739Z",
+      "checked": "2026-12-02T07:05:04.456536Z",
       "city": "Norwood",
       "diesel": 5.36,
       "display_name": "Shell — Pleasant Street",
@@ -361,9 +361,9 @@
           "updated": "2026-12-01T12:06:35Z"
         },
         "regular": {
-          "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
-          "source": "Google Places API (New)",
-          "updated": "2026-12-01T08:10:38Z"
+          "reported_text": "last seen 7 hours ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/shell-norwood-ma-7pemzp0e"
         }
       },
       "map_address": "238 Pleasant Street, Norwood, MA 02062",
@@ -374,8 +374,8 @@
       "phone": "781-762-1952",
       "premium": 4.36,
       "regular": 3.6,
-      "source": "Google Places API (New)",
-      "updated": "2026-12-01T08:10:38Z"
+      "reported_text": "last seen 7 hours ago",
+      "source": "GasDip public listing"
     },
     "Shell — Walpole Street": {
       "address": "491 Walpole St",
@@ -418,7 +418,7 @@
     },
     "Sunoco — Route 1": {
       "address": "515 Providence Hwy",
-      "checked": "2026-12-02T07:02:37.828053Z",
+      "checked": "2026-12-02T07:05:02.861779Z",
       "city": "Norwood",
       "display_name": "Sunoco — Route 1",
       "fuel_reports": {
@@ -433,9 +433,9 @@
           "updated": "2026-11-30T12:58:55Z"
         },
         "regular": {
-          "place_id": "ChIJJ985jXCA5IkRDjHiZEhtYqE",
-          "source": "Google Places API (New)",
-          "updated": "2026-12-01T18:16:59Z"
+          "reported_text": "last seen 7 hours ago",
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/sunoco-norwood-ma-s295jxg4"
         }
       },
       "map_address": "515 Providence Highway, Norwood, MA 02062",
@@ -446,8 +446,8 @@
       "phone": "781-762-7380",
       "premium": 4.69,
       "regular": 3.5,
-      "source": "Google Places API (New)",
-      "updated": "2026-12-01T18:16:59Z"
+      "reported_text": "last seen 7 hours ago",
+      "source": "GasDip public listing"
     }
   }
 }
