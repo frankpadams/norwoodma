@@ -2,7 +2,7 @@
 
 **Authority:** This file is the canonical rule for Norwood.ma release numbering and release documentation.
 
-**Current stable release:** **v2.3.10** · **Stable-release date:** December 1, 2026
+**Current stable release:** **v2.3.11** · **Stable-release date:** December 2, 2026
 
 Norwood.ma uses a three-part release number:
 

@@ -28,7 +28,7 @@ iExit public reference pages: `https://www.iexitapp.com/gasprices/Massachusetts/
 - `fuel_reports` stores each grade's own source, source URL/place ID, report time or observation time, and known payment requirement. Updating regular must not make old premium/diesel appear newly reported.
 - Keep the existing flat price fields for browser compatibility. The legacy row date follows regular rather than the newest unrelated grade. The browser shows source details on individual prices and a link to the regular-price source when available.
 - Reject missing/naive/future timestamps, non-USD Google prices, invalid values and reports over 30 days old. Never overwrite a newer per-grade report with an older one. An unsuccessful lookup must not alter cached prices or their dates.
-- Preserve old reports visibly under the existing frontend policy; this work does not hide stale prices or change station ordering.
+- Retain old reports and their provenance in the cached dataset for diagnostics, but display a fuel grade's price only when its own timestamp is no more than 48 hours old. Show the last report date for a hidden stale price. Sort stations by current regular prices, with stations lacking a current regular report after them in their established order.
 - The diagnostics distinguish failed matching, verified station with no usable prices, request/source failures, accepted grades, and unresolved stations. Workflow summaries expose gaps even when other stations update successfully.
 
 Run `python -m unittest discover -s tests -p test_gas_prices.py -v` for address, wrong-top-result, retry, timestamp, per-grade preservation and free-source parser checks. Run `node --check gas-prices.js` after browser changes.
