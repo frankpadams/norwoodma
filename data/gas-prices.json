@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-02T06:08:56.897Z",
+  "generated_at": "2026-12-02T06:50:57.234285Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
-      "checked": "2026-11-30T22:28:00.715887Z",
+      "checked": "2026-12-02T06:50:51.566958Z",
       "diesel": 5.53,
       "fuel_reports": {
         "diesel": {
@@ -14,7 +14,7 @@
         "premium": {
           "place_id": "ChIJfwQD5eh_5IkRcqiccBaQhBE",
           "source": "Google Places API (New)",
-          "updated": "2026-11-29T21:40:02Z"
+          "updated": "2026-12-01T05:45:23Z"
         },
         "regular": {
           "place_id": "ChIJfwQD5eh_5IkRcqiccBaQhBE",
@@ -22,19 +22,19 @@
           "updated": "2026-11-24T21:26:28Z"
         }
       },
-      "premium": 4.16,
+      "premium": 4.18,
       "regular": 3.3,
       "source": "Google Places API (New)",
       "updated": "2026-11-24T21:26:28Z"
     },
     "CITGO": {
-      "checked": "2026-11-30T22:28:01.166133Z",
+      "checked": "2026-12-02T06:50:52.058293Z",
       "diesel": 5.7,
       "fuel_reports": {
         "diesel": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T09:09:26Z"
+          "updated": "2026-12-01T12:38:24Z"
         },
         "midgrade": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
@@ -49,107 +49,107 @@
         "regular": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T11:46:51Z"
+          "updated": "2026-12-01T16:41:39Z"
         }
       },
       "midgrade": 4.6,
       "premium": 4.9,
       "regular": 3.5,
       "source": "Google Places API (New)",
-      "updated": "2026-11-30T11:46:51Z"
+      "updated": "2026-12-01T16:41:39Z"
     },
     "Costco Gas — Dedham": {
-      "checked": "2026-11-29T17:45:11.080223Z",
+      "checked": "2026-12-02T06:50:56.484311Z",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-11-29T17:45:11.060212Z",
+          "observed_at": "2026-12-02T06:50:56.467929Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
         },
         "regular": {
-          "observed_at": "2026-11-29T17:45:11.060212Z",
+          "observed_at": "2026-12-02T06:50:56.467929Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
         }
       },
-      "observed_at": "2026-11-29T17:45:11.060212Z",
-      "premium": 4.059,
-      "regular": 2.969,
+      "observed_at": "2026-12-02T06:50:56.467929Z",
+      "premium": 3.899,
+      "regular": 2.899,
       "source": "Costco official warehouse page"
     },
     "Costco Gas — Sharon": {
-      "checked": "2026-11-30T22:28:04.040220Z",
+      "checked": "2026-12-02T06:50:54.953304Z",
       "fuel_reports": {
         "premium": {
           "place_id": "ChIJWesZt8Z95IkRdz1DrG5OKfA",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T13:20:46Z"
+          "updated": "2026-12-01T22:33:47Z"
         },
         "regular": {
           "place_id": "ChIJWesZt8Z95IkRdz1DrG5OKfA",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T13:20:46Z"
+          "updated": "2026-12-01T22:33:47Z"
         }
       },
-      "premium": 4.06,
-      "regular": 3.07,
+      "premium": 4.04,
+      "regular": 3.0,
       "source": "Google Places API (New)",
-      "updated": "2026-11-30T13:20:46Z"
+      "updated": "2026-12-01T22:33:47Z"
     },
     "Gulf — Broadway": {
       "checked": "2026-10-07T03:42:00Z",
-      "regular": 3.39,
+      "diesel": 5.55,
       "fuel_reports": {
-        "regular": {
-          "source": "GasWiser public listing",
-          "source_url": "https://www.gaswiser.com/station/norwood-ma/145-broadway",
-          "updated": "2026-12-01T13:07:00Z"
-        },
         "diesel": {
           "source": "GasWiser public listing",
           "source_url": "https://www.gaswiser.com/station/norwood-ma/145-broadway",
           "updated": "2026-12-01T13:07:00Z"
+        },
+        "regular": {
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/station/norwood-ma/145-broadway",
+          "updated": "2026-12-01T13:07:00Z"
         }
       },
-      "diesel": 5.55,
+      "regular": 3.39,
       "source": "GasWiser public listing",
       "updated": "2026-12-01T13:07:00Z"
     },
     "Irving Oil / Rojo": {
-      "checked": "2026-11-30T22:28:00.023264Z",
+      "checked": "2026-12-02T06:50:50.861235Z",
       "diesel": 5.54,
       "fuel_reports": {
         "diesel": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T13:03:10Z"
+          "updated": "2026-11-30T19:11:05Z"
         },
         "midgrade": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T09:23:31Z"
+          "updated": "2026-12-01T11:08:58Z"
         },
         "premium": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T09:18:04Z"
+          "updated": "2026-12-01T17:39:16Z"
         },
         "regular": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T12:28:16Z"
+          "updated": "2026-12-01T17:18:10Z"
         }
       },
       "midgrade": 3.96,
-      "premium": 4.46,
-      "regular": 3.46,
+      "premium": 4.4,
+      "regular": 3.4,
       "source": "Google Places API (New)",
-      "updated": "2026-11-30T12:28:16Z"
+      "updated": "2026-12-01T17:18:10Z"
     },
     "Mobil / On the Run — Norwood Center": {
-      "checked": "2026-11-30T22:28:02.343895Z",
+      "checked": "2026-12-02T06:50:53.191262Z",
       "fuel_reports": {
         "midgrade": {
           "place_id": "ChIJWSd8Fdp_5IkRo64mO9N2rhU",
@@ -164,17 +164,17 @@
         "regular": {
           "place_id": "ChIJWSd8Fdp_5IkRo64mO9N2rhU",
           "source": "Google Places API (New)",
-          "updated": "2026-11-29T08:29:15Z"
+          "updated": "2026-12-01T10:17:39Z"
         }
       },
       "midgrade": 5.8,
       "premium": 6.3,
-      "regular": 4.7,
+      "regular": 4.6,
       "source": "Google Places API (New)",
-      "updated": "2026-11-29T08:29:15Z"
+      "updated": "2026-12-01T10:17:39Z"
     },
     "Mobil — Route 1": {
-      "checked": "2026-11-30T22:27:59.014225Z",
+      "checked": "2026-12-02T06:50:49.753384Z",
       "diesel": 5.7,
       "fuel_reports": {
         "diesel": {
@@ -185,39 +185,39 @@
         "midgrade": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T06:22:41Z"
+          "updated": "2026-12-01T12:46:08Z"
         },
         "premium": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
           "source": "Google Places API (New)",
-          "updated": "2026-11-29T21:41:32Z"
+          "updated": "2026-11-30T18:32:15Z"
         },
         "regular": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T13:22:33Z"
+          "updated": "2026-12-01T18:31:56Z"
         }
       },
-      "midgrade": 4.5,
+      "midgrade": 4.4,
       "premium": 4.6,
       "regular": 3.5,
       "source": "Google Places API (New)",
-      "updated": "2026-11-30T13:22:33Z"
+      "updated": "2026-12-01T18:31:56Z"
     },
     "Mr. Frank's Food Mart": {
       "checked": "2026-10-07T03:42:00Z",
-      "regular": 4.32,
       "fuel_reports": {
         "regular": {
+          "reported_text": "last seen 5 days ago",
           "source": "GasDip public listing",
-          "source_url": "https://gasdip.com/station/mr-franks-food-mart-norwood-ma-xht44jp3",
-          "reported_text": "last seen 5 days ago"
+          "source_url": "https://gasdip.com/station/mr-franks-food-mart-norwood-ma-xht44jp3"
         }
       },
+      "regular": 4.32,
       "source": "GasDip public listing"
     },
     "Norwood Gulf": {
-      "checked": "2026-11-30T22:27:55.663776Z",
+      "checked": "2026-12-02T06:50:46.268523Z",
       "diesel": 5.6,
       "fuel_reports": {
         "diesel": {
@@ -228,33 +228,33 @@
         "midgrade": {
           "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
           "source": "Google Places API (New)",
-          "updated": "2026-11-29T21:48:19Z"
+          "updated": "2026-12-01T05:43:19Z"
         },
         "premium": {
           "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T09:25:03Z"
+          "updated": "2026-12-01T16:35:12Z"
         },
         "regular": {
           "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T12:25:53Z"
+          "updated": "2026-12-01T18:20:26Z"
         }
       },
-      "midgrade": 4.1,
+      "midgrade": 4.0,
       "premium": 4.5,
       "regular": 3.5,
       "source": "Google Places API (New)",
-      "updated": "2026-11-30T12:25:53Z"
+      "updated": "2026-12-01T18:20:26Z"
     },
     "Shell — Pleasant Street": {
-      "checked": "2026-11-30T22:28:02.782777Z",
+      "checked": "2026-12-02T06:50:53.716701Z",
       "diesel": 5.36,
       "fuel_reports": {
         "diesel": {
           "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
           "source": "Google Places API (New)",
-          "updated": "2026-11-27T13:48:11Z"
+          "updated": "2026-12-01T12:55:15Z"
         },
         "midgrade": {
           "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
@@ -264,25 +264,25 @@
         "premium": {
           "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T11:19:09Z"
+          "updated": "2026-12-01T12:06:35Z"
         },
         "regular": {
           "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T12:29:25Z"
+          "updated": "2026-12-01T08:10:38Z"
         }
       },
       "midgrade": 4.1,
       "premium": 4.36,
-      "regular": 3.5,
+      "regular": 3.6,
       "source": "Google Places API (New)",
-      "updated": "2026-11-30T12:29:25Z"
+      "updated": "2026-12-01T08:10:38Z"
     },
     "Shell — Walpole Street": {
       "checked": "2026-10-07T03:42:00Z",
-      "regular": 3.47,
+      "diesel": 5.59,
       "fuel_reports": {
-        "regular": {
+        "diesel": {
           "source": "GasWiser public listing",
           "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
           "updated": "2026-11-29T16:10:00Z"
@@ -297,7 +297,7 @@
           "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
           "updated": "2026-11-29T16:10:00Z"
         },
-        "diesel": {
+        "regular": {
           "source": "GasWiser public listing",
           "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
           "updated": "2026-11-29T16:10:00Z"
@@ -305,12 +305,12 @@
       },
       "midgrade": 4.32,
       "premium": 4.72,
-      "diesel": 5.59,
+      "regular": 3.47,
       "source": "GasWiser public listing",
       "updated": "2026-11-29T16:10:00Z"
     },
     "Sunoco — Route 1": {
-      "checked": "2026-11-30T22:27:57.722691Z",
+      "checked": "2026-12-02T06:50:48.439370Z",
       "fuel_reports": {
         "midgrade": {
           "place_id": "ChIJJ985jXCA5IkRDjHiZEhtYqE",
@@ -325,14 +325,14 @@
         "regular": {
           "place_id": "ChIJJ985jXCA5IkRDjHiZEhtYqE",
           "source": "Google Places API (New)",
-          "updated": "2026-11-30T13:19:08Z"
+          "updated": "2026-12-01T18:16:59Z"
         }
       },
       "midgrade": 4.11,
       "premium": 4.69,
       "regular": 3.5,
       "source": "Google Places API (New)",
-      "updated": "2026-11-30T13:19:08Z"
+      "updated": "2026-12-01T18:16:59Z"
     }
   }
 }

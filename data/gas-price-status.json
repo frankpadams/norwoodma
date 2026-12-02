@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T22:28:04.138070Z",
+  "generated_at": "2026-12-02T06:50:55.040087Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -9,7 +9,6 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel",
           "premium"
         ],
         "candidates": [
@@ -47,8 +46,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -68,9 +67,9 @@
               "gas_station",
               "convenience_store",
               "food_store",
+              "service",
               "food",
               "point_of_interest",
-              "service",
               "store",
               "establishment"
             ]
@@ -83,8 +82,6 @@
       "google": {
         "accepted_grades": [
           "diesel",
-          "premium",
-          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -112,6 +109,14 @@
       }
     },
     "Costco Gas — Dedham": {
+      "costco": {
+        "accepted_grades": [
+          "regular",
+          "premium"
+        ],
+        "outcome": "prices_observed",
+        "source_url": "https://www.costco.com/warehouse-locations-319.html"
+      },
       "google": {
         "accepted_grades": [],
         "candidates": [
@@ -169,11 +174,6 @@
       }
     },
     "Gulf — Broadway": {
-      "gasbuddy": {
-        "accepted_grades": [],
-        "matched_stations": 0,
-        "outcome": "no_address_match"
-      },
       "google": {
         "accepted_grades": [],
         "candidates": [
@@ -246,9 +246,9 @@
               "food_store",
               "restaurant",
               "food",
+              "store",
               "point_of_interest",
               "service",
-              "store",
               "establishment"
             ]
           },
@@ -307,7 +307,6 @@
     "Mobil — Route 1": {
       "google": {
         "accepted_grades": [
-          "diesel",
           "premium",
           "midgrade",
           "regular"
@@ -427,23 +426,25 @@
             ]
           },
           {
-            "address": "683 Washington St, Norwood, MA 02062, USA",
+            "address": "501 Washington St, Norwood, MA 02062, USA",
             "address_verified": false,
-            "name": "Norwood Convenience and News",
+            "name": "Lucky Mart Inc.",
             "outcome": "address_or_station_type_mismatch",
             "parsed_address": [
-              "683 Washington St",
+              "501 Washington St",
               "Norwood",
               "MA"
             ],
-            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
+            "place_id": "ChIJtyYcE9p_5IkR7RvAuOnUWk4",
             "station_verified": false,
             "types": [
               "convenience_store",
+              "grocery_store",
               "food_store",
               "food",
               "store",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -454,7 +455,6 @@
     "Norwood Gulf": {
       "google": {
         "accepted_grades": [
-          "diesel",
           "premium",
           "midgrade",
           "regular"
@@ -530,9 +530,9 @@
               "convenience_store",
               "food_store",
               "food",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           },
@@ -556,6 +556,27 @@
             ]
           },
           {
+            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
+            "address_verified": true,
+            "name": "Norwood Bottled Gas",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "305 Boston-Providence Turnpike",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
+            "station_verified": false,
+            "types": [
+              "supplier",
+              "manufacturer",
+              "point_of_interest",
+              "service",
+              "store",
+              "establishment"
+            ]
+          },
+          {
             "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
             "address_verified": false,
             "name": "Citgo",
@@ -573,6 +594,25 @@
               "service",
               "establishment"
             ]
+          },
+          {
+            "address": "238 Pleasant St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Shell",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "238 Pleasant St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "point_of_interest",
+              "service",
+              "establishment"
+            ]
           }
         ],
         "outcome": "no_usable_fuel_prices"
@@ -581,6 +621,7 @@
     "Shell — Pleasant Street": {
       "google": {
         "accepted_grades": [
+          "diesel",
           "premium",
           "regular"
         ],
@@ -631,8 +672,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -643,8 +684,6 @@
     "Sunoco — Route 1": {
       "google": {
         "accepted_grades": [
-          "premium",
-          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -677,7 +716,6 @@
     }
   },
   "unresolved_stations": [
-    "Gulf — Broadway",
     "Mr. Frank's Food Mart",
     "Route 1 Auto Services",
     "BJ's Gas Station",
