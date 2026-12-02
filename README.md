@@ -1,10 +1,10 @@
-# Norwood.ma v2.3.13
+# Norwood.ma v2.3.14
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.3.13 — keeps the gas-price page and map on one shared station dataset, refreshes Google and free community sources twice daily, and removes duplicate Hey Norwood notices.
+**Current release:** v2.3.14 — standardizes page-heading styling across the site while preserving each page’s existing eyebrow wording.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.

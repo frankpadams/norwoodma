@@ -1,0 +1,37 @@
+/* Shared page-heading treatment. Deliberately targets content h1s only; site navigation and footer are untouched. */
+body h1 {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 14px !important;
+  padding: 0 0 12px !important;
+  border-bottom: 3px solid #d6ad36 !important;
+  color: var(--blue, #003b71) !important;
+  font-family: inherit !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.35rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.12 !important;
+}
+body h1 + p:not(.eyebrow) {
+  max-width: 780px;
+  margin: 0 0 1rem !important;
+  color: #526574;
+  font-size: .96rem;
+  line-height: 1.5;
+}
+body .eyebrow,
+body .townie-eyebrow,
+body .kicker,
+body .op-mini {
+  margin: 0 0 4px !important;
+  color: var(--blue, #003b71) !important;
+  font-size: .76rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+  line-height: 1.35 !important;
+  text-transform: uppercase !important;
+}
+body #home h1 { color: #fff !important; }
+@media (max-width: 600px) {
+  body h1 { font-size: clamp(1.65rem, 7vw, 2rem) !important; }
+}
