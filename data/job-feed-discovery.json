@@ -1,6 +1,6 @@
 {
   "purpose": "Employer discovery queue, NOT live feeds. Only data/job-feeds.json contains enabled integrations.",
-  "updated": "2026-11-17",
+  "updated": "2026-12-02",
   "priority_employers": [
     "FM (formerly FM Global)",
     "Tempus Unlimited",
@@ -50,7 +50,13 @@
     "Monster Mini Golf Norwood",
     "Daddy's Dairy Norwood",
     "The Skating Club of Boston",
-    "Norwood Country Club"
+    "Norwood Country Club",
+    "Residence Inn Boston Norwood/Canton",
+    "Hampton Inn Boston-Norwood",
+    "Courtyard Boston Norwood/Canton",
+    "Holiday Inn Express & Suites Norwood–Boston Area",
+    "Atrius Health",
+    "Norwood HealthCare"
   ],
   "small_employer_categories": [
     "Restaurants and cafes",
@@ -66,7 +72,12 @@
     "Gyms, fitness studios and personal training",
     "Independent mechanic and body shops",
     "Family entertainment, ice cream shops and seasonal youth employment",
-    "Personal care attendant, home care and staffing agency placements physically in Norwood"
+    "Personal care attendant, home care and staffing agency placements physically in Norwood",
+    "Hotels and hospitality",
+    "Urgent care and outpatient medical practices",
+    "Restaurant and food service",
+    "Retail stores and local shopping centers",
+    "Laboratory and biotech employers"
   ],
   "discovery_sources": [
     "Norwood Center business directory (employer discovery only)",
@@ -80,7 +91,8 @@
     "No paid services",
     "Only verified location and active listings",
     "Norwood-only default; nearby radius optional",
-    "Include employers headquartered elsewhere only when the individual position's actual worksite is verified within Norwood."
+    "Include employers headquartered elsewhere only when the individual position's actual worksite is verified within Norwood.",
+    "The Jobs page includes employer career links and Norwood-specific sector searches for employers without approved live job feeds; do not present those links as integrated listings."
   ],
   "official_public_employment_sources": [
     {
@@ -117,6 +129,36 @@
       "employer": "Tempus Unlimited",
       "url": "https://jobs.dayforcehcm.com/en-US/tempus/CANDIDATEPORTAL",
       "status": "Direct staff jobs; distinct from consumer-employed PCA appointments. Norwood positions only; feed unverified.",
+      "priority": 1
+    },
+    {
+      "employer": "Moderna",
+      "url": "https://modernatx.wd1.myworkdayjobs.com/en-US/M_tx",
+      "status": "Official career portal; visitor must search for Norwood location; automated feed not verified",
+      "priority": 1
+    },
+    {
+      "employer": "FM",
+      "url": "https://careers.fm.com/careers-home/jobs",
+      "status": "Official job search; Norwood roles are available; automated feed not verified",
+      "priority": 1
+    },
+    {
+      "employer": "Atrius Health",
+      "url": "https://careers.unitedhealthgroup.com/location/norwood-jobs/34088/6252001-6254926-4945952/4",
+      "status": "Official Norwood jobs page; automated feed not verified",
+      "priority": 1
+    },
+    {
+      "employer": "Norwood HealthCare",
+      "url": "https://norwood.employ.onshift.com/job_positions/submit_interest",
+      "status": "Official employment interest page; automated feed not verified",
+      "priority": 1
+    },
+    {
+      "employer": "Marriott hotels in Norwood",
+      "url": "https://careers.marriott.com/jobs?filter%5Bstate%5D%5B0%5D=Massachusetts",
+      "status": "Official Massachusetts job search covering Four Points, Residence Inn and Courtyard properties; filter by Norwood; automated feed not verified",
       "priority": 1
     }
   ]
