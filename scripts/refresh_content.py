@@ -3445,78 +3445,7 @@ def acknowledge_published_submissions():
     print(json.dumps({'acknowledged':result.get('updated',0),'events':[x['id'] for x in records]},indent=2))
     return result
 
-def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--offline',action='store_true'); ap.add_argument('--ack-published',action='store_true'); args=ap.parse_args()
-    if args.ack_published:
-        acknowledge_published_submissions(); return
-    events,ev_status=refresh_events(args.offline)
-    news,nw_status=refresh_news(args.offline)
-    news_events=events_from_local_news(news,args.offline)
-    civic_notices=refresh_civic_notices(news,args.offline)
-    registry=read_json('source-registry.json',[])
-    guide_source=next((x for x in registry if x.get('id')=='town-recreation-programs'),None)
-    rec_programs=[]
-    if guide_source and not args.offline:
-        try: rec_programs=recreation_programs_from_myrec(guide_source)
-        except Exception as ex: print('Recreation program ingestion warning:',str(ex)[:180])
-    elif args.offline:
-        rec_programs=read_json('recreation-programs.json',[])
-    # Preserve the last successful MyRec snapshot before expanding occurrences;
-    # otherwise a transient empty response would erase Recreation events for a run.
-    if not rec_programs:
-        rec_programs=read_json('recreation-programs.json',[])
-    rec_occurrences=recreation_program_events(rec_programs)
-    # The generic source adapter does not generate MyRec program rows itself.
-    # Reconcile source health with the dedicated program generator so the health
-    # report reflects the actual ingestion result instead of misleadingly saying 0.
-    for status in ev_status:
-        if status.get('source_id')=='town-recreation-programs':
-            status['ok']=bool(rec_programs)
-            status['method']='myrec_programs'
-            status['found']=len(rec_programs)
-            status['note']=f"{len(rec_occurrences)} calendar occurrences generated" if rec_programs else 'No Recreation programs available; last successful snapshot unavailable'
-    events=current_events(dedupe_events(events+civic_meetings_to_events(civic_notices)+rec_occurrences+news_events))
-    # Hand-curated seed records are editorial overrides. A later live-source merge or
-    # fuzzy dedupe must never silently erase one from the published calendar.
-    curated_seeds=[
-        e for e in read_json('events-seed.json',[])
-        if e.get('publish_candidate',True) and (e.get('curated_default') or e.get('whats_happening_default'))
-    ]
-    if curated_seeds:
-        curated_ids={e.get('id') for e in curated_seeds if e.get('id')}
-        curated_ids.update(event_id for e in curated_seeds for event_id in e.get('supersedes_event_ids',[]))
-        curated_keys={(canonical_title(e.get('title','')), (e.get('start') or {}).get('date')) for e in curated_seeds}
-        events=[
-            e for e in events
-            if e.get('id') not in curated_ids
-            and (canonical_title(e.get('title','')), (e.get('start') or {}).get('date')) not in curated_keys
-        ]
-        events=current_events(dedupe_events(events+curated_seeds))
-    events=curated_fundraiser_calendar_events(events)
-    events=assign_calendar_ids(events)
-    write_json('events.json',events); write_js('events-data.js','NORWOOD_EVENTS',events); calendar_feeds=write_calendar_feeds(events)
-    if guide_source and guide_source.get('ingestion',{}).get('discover_seasonal_guides'):
-        try:
-            found=discover_recreation_guides(guide_source); previous=read_json('recreation-guides.json',[])
-            by_url={x.get('url'):dict(x) for x in previous if isinstance(x,dict) and x.get('url')}
-            nowstamp=now_local().isoformat()
-            for g in found:
-                old=by_url.get(g.get('url'),{})
-                g['first_seen']=old.get('first_seen') or nowstamp; g['last_seen']=nowstamp; by_url[g.get('url')]=g
-            guides=list(by_url.values())
-            write_json('recreation-guides.json',guides); write_js('recreation-guides-data.js','NORWOOD_RECREATION_GUIDES',guides)
-        except Exception as ex: print('Recreation guide discovery warning:',str(ex)[:180])
-    # Always publish the Recreation artifacts so pages never reference a missing file.
-    # If a live MyRec fetch temporarily returns no programs, preserve the last known
-    # successful snapshot instead of deleting the calendar/search data.
-    if not rec_programs:
-        rec_programs=read_json('recreation-programs.json',[])
-    write_json('recreation-programs.json',rec_programs); write_js('recreation-programs-data.js','NORWOOD_RECREATION_PROGRAMS',rec_programs)
-    cov=coverage(registry); write_json('automation-coverage.json',cov)
-    report={'generated_at':now_local().isoformat(),'offline':args.offline,'events_published':len(events),'news_published':len(news),'civic_notices':len(civic_notices),'calendar_feeds':calendar_feeds,'recreation_programs':len(rec_programs),'recreation_occurrences':len([e for e in events if e.get('source_id')=='town-recreation-programs']),'event_sources':ev_status,'news_sources':nw_status}
-    write_json('refresh-status.json',report)
-    print(json.dumps({'events':len(events),'news':len(news),'civic_notices':len(civic_notices),'recreation_programs':len(rec_programs),'coverage':cov},indent=2))
-if __name__=='__main__': main()
+
 
 def meaningful_news_title(title):
     """Reject navigation/accessibility labels accidentally scraped as story headlines."""
