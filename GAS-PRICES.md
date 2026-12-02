@@ -8,7 +8,7 @@ The daily `refresh-gas-prices.yml` workflow also runs when its importer, shared 
 2. **Costco official warehouse pages:** the curated Dedham and Sharon warehouse URLs publishes Regular and Premium prices directly. Verify warehouse name/address before accepting. This is an official price observed on the source; Costco does not provide a report timestamp here. Store `observed_at` and show “Checked on source”, not a fabricated “Reported” date.
 3. **GasBuddy community reports:** a best-effort free source through `py-gasbuddy==0.7.2` on Python 3.13. Query the unresolved stations' ZIP codes, following at most three result pages per ZIP. Require exact address, town, state, USD/gallons, and the fuel's `last_updated`. Use credit pump prices, never `deal_price` or un-timestamped cash prices. No login, paid scraper, proxy or anti-bot bypass is configured. When unavailable, record the failure and preserve cached data.
 
-There is no verified universally reliable free station-price API covering every station. A free website that shows a price is not automatically a dependable automated feed.
+There is no verified universally reliable free station-price API covering every station. A free website that shows a price is not automatically a dependable automated feed. GasWiser and GasDip may be used for one-time public cross-checks when the requester asks for updated prices; record each price's source link and the time or age shown by that source. These cross-checks are not automatic import sources.
 
 ## Research checked October 30, 2026
 

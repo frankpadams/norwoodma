@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T22:28:04.040238Z",
+  "generated_at": "2026-12-02T06:08:56.897Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
@@ -100,8 +100,22 @@
     },
     "Gulf — Broadway": {
       "checked": "2026-10-07T03:42:00Z",
-      "regular": 4.299,
-      "stale": true
+      "regular": 3.39,
+      "fuel_reports": {
+        "regular": {
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/station/norwood-ma/145-broadway",
+          "updated": "2026-12-01T13:07:00Z"
+        },
+        "diesel": {
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/station/norwood-ma/145-broadway",
+          "updated": "2026-12-01T13:07:00Z"
+        }
+      },
+      "diesel": 5.55,
+      "source": "GasWiser public listing",
+      "updated": "2026-12-01T13:07:00Z"
     },
     "Irving Oil / Rojo": {
       "checked": "2026-11-30T22:28:00.023264Z",
@@ -192,7 +206,15 @@
     },
     "Mr. Frank's Food Mart": {
       "checked": "2026-10-07T03:42:00Z",
-      "regular": 4.319
+      "regular": 4.32,
+      "fuel_reports": {
+        "regular": {
+          "source": "GasDip public listing",
+          "source_url": "https://gasdip.com/station/mr-franks-food-mart-norwood-ma-xht44jp3",
+          "reported_text": "last seen 5 days ago"
+        }
+      },
+      "source": "GasDip public listing"
     },
     "Norwood Gulf": {
       "checked": "2026-11-30T22:27:55.663776Z",
@@ -258,7 +280,34 @@
     },
     "Shell — Walpole Street": {
       "checked": "2026-10-07T03:42:00Z",
-      "regular": 4.199
+      "regular": 3.47,
+      "fuel_reports": {
+        "regular": {
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
+          "updated": "2026-11-29T16:10:00Z"
+        },
+        "midgrade": {
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
+          "updated": "2026-11-29T16:10:00Z"
+        },
+        "premium": {
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
+          "updated": "2026-11-29T16:10:00Z"
+        },
+        "diesel": {
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
+          "updated": "2026-11-29T16:10:00Z"
+        }
+      },
+      "midgrade": 4.32,
+      "premium": 4.72,
+      "diesel": 5.59,
+      "source": "GasWiser public listing",
+      "updated": "2026-11-29T16:10:00Z"
     },
     "Sunoco — Route 1": {
       "checked": "2026-11-30T22:27:57.722691Z",

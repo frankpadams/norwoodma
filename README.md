@@ -1,10 +1,10 @@
-# Norwood.ma v2.3.11
+# Norwood.ma v2.3.12
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.3.11 — hides fuel prices when the grade-specific report is more than 48 hours old.
+**Current release:** v2.3.12 — keeps older reported fuel prices visible with clear report dates.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.
@@ -73,7 +73,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 - Transit includes MBTA commuter rail and Route 34E context, with live information where available.
 - Weather uses National Weather Service forecast data plus local radar and the Norwood Airport webcam. On forecast failures, widgets show a labeled cached forecast only while its period is current and the cache is under three hours old; otherwise they offer the forecast link. Network requests time out after eight seconds.
 - Transit predictions beyond two hours use estimated clock times with Tomorrow/date labels in Norwood local time. Invalid or expired predictions are excluded.
-- Gas prices use address-verified Google station lookups, direct official Costco Dedham/Sharon prices, and a best-effort free GasBuddy fallback for stations without recent regular prices. Per-grade provenance and per-station diagnostics preserve original report dates when a source fails; the page hides any fuel price more than 48 hours old. See `GAS-PRICES.md` for matching, coverage and free-source limitations.
+- Gas prices use address-verified Google station lookups, direct official Costco Dedham/Sharon prices, and a best-effort free GasBuddy fallback for stations without recent regular prices. Per-grade provenance and per-station diagnostics preserve original report dates when a source fails; the page keeps older prices visible with report dates and ranks current reports first. See `GAS-PRICES.md` for matching, coverage and free-source limitations.
 - Interactive tools include Norwood Trivia, How Townie Are You?, the Norwood Pizza Passport, Norwood Bar Crawl Bingo, Dinner Spinner, calendar selection/subscription, maps, gas-price information, and other resident-oriented utilities.
 
 ### PWA, navigation, and presentation
