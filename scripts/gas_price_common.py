@@ -158,7 +158,7 @@ def sync_station_inventory(rows):
     return rows
 
 def reported_age_days(text):
-    match=re.search(r'\\b(?:last\\s+)?seen\\s+(\\d+)\\s+(minutes?|hours?|days?)\\s+ago\\b',str(text or ''),re.I)
+    match=re.search(r'\b(?:last\s+)?seen\s+(\d+)\s+(minutes?|hours?|days?)\s+ago\b',str(text or ''),re.I)
     if not match:return None
     amount=int(match[1]);unit=match[2].lower()
     return amount/1440 if unit.startswith('minute') else amount/24 if unit.startswith('hour') else float(amount)
