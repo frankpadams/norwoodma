@@ -7382,11 +7382,11 @@
     "town": "Norwood",
     "category": "arts",
     "source_id": "norwood-historical-society",
-    "source_url": "https://www.norwoodhistoricalsociety.org/tickets",
+    "source_url": "https://norwoodhistoricalsociety.org/event/victorian-christmas-concert/",
     "organizer": "Norwood Historical Society",
     "public_access": "public",
     "publish_candidate": true,
-    "verification_status": "user_provided_2026-11-15",
+    "verification_status": "official_event_and_reservation_form_verified_2026-12-02",
     "id": "2026-12-12-nhs-victorian-christmas",
     "title": "A Victorian Christmas Concert Fund-Raiser",
     "description": "Diane Taraz performs and explores Victorian-era Christmas carols in a hand-sewn 1850s gown, accompanying herself on guitar and dulcimer. Arrivals welcome at 4:45 p.m. Tickets $20 per person; advance reservations and payment at the ticket link.",
@@ -7396,10 +7396,14 @@
     },
     "end": {
       "date": "2026-12-12",
-      "time": null
+      "time": "19:00"
     },
     "cost": "$20",
-    "registration_url": "https://www.norwoodhistoricalsociety.org/tickets"
+    "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLScIzwecQqwKFW7cN_6PtHfD-9KIfhy0ZcEzCLPT3sSNVTksJw/viewform",
+    "curated_default": true,
+    "supersedes_event_ids": [
+      "2026-12-12-a-victorian-christmas-with-diane-taraz-0bad2b3"
+    ]
   },
   {
     "id": "2026-12-12-dedham-square-winter-farmers-market",
@@ -11448,7 +11452,41 @@
       "norwood-community"
     ],
     "supersedes_event_ids": [
-      "2026-12-01-mass-cultural-council-publishes-updates-daily-f5fac3e"
+      "2026-12-01-mass-cultural-council-publishes-updates-daily-f5fac3e",
+      "2026-12-02-mass-cultural-council-publishes-updates-daily-8349ae7"
+    ]
+  },
+  {
+    "id": "2026-12-13-castle-island-pawliday",
+    "title": "Pawliday Pet Photos with Santa and the Grinch",
+    "description": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
+    "organizer": "Castle Island Brewing · benefiting Charley’s Angels Pet Initiative",
+    "start": {
+      "date": "2026-12-13",
+      "time": "12:00"
+    },
+    "end": {
+      "date": "2026-12-13",
+      "time": "16:00"
+    },
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "fundraiser",
+    "source_id": "castle-island-calendar",
+    "source_url": "https://www.castleislandbeer.com/calendar/pet-photos-with-santa-and-the-grinch",
+    "cost": "$10 donation per 4 × 6 photo",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-fundraisers"
+    ],
+    "verification_status": "official_host_event_verified_2026-12-02",
+    "supersedes_event_ids": [
+      "2026-12-13-pawliday-christmas-party-get-pet-photos-with--a47ffa0",
+      "curated-fundraiser-castle-island-pawliday-2026"
     ]
   }
 ]
