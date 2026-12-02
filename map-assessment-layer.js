@@ -13,7 +13,7 @@
  }
  const toggle=document.getElementById('assessmentCardsToggle'),tools=document.getElementById('assessmentMapTools');
  const search=document.getElementById('assessmentMapSearch'),matches=document.getElementById('assessmentMapMatches'),status=document.getElementById('assessmentMapStatus');
- const searchLabel=document.getElementById('assessmentMapSearchLabel'),ownerNote=document.getElementById('assessmentOwnerSearchNote');
+ const searchLabel=document.getElementById('assessmentMapSearchLabel'),ownerNote=document.getElementById('assessmentOwnerSearchNote'),ownerScrollHint=document.getElementById('assessmentOwnerScrollHint');
  const modeInputs=[...document.querySelectorAll('input[name="assessmentSearchMode"]')];
  if(!map||!window.L||!toggle||!search||!matches)return;
  const group=L.layerGroup(),minimumZoom=15;
@@ -70,10 +70,19 @@
  function selectRecord(r){
   selected=r;searchMode='address';searchLabel.textContent='Find a Norwood address';search.placeholder='Search street address…';ownerNote.hidden=true;
   for(const input of modeInputs)input.checked=input.value==='address';
-  search.value=r[0];matches.replaceChildren();map.setView([r[2],r[3]],18);render();
+  search.value=r[0];matches.replaceChildren();if(ownerScrollHint)ownerScrollHint.hidden=true;map.setView([r[2],r[3]],18);render();
  }
  function message(text){
   const note=document.createElement('p');note.textContent=text;note.style.cssText='margin:5px 0;padding:3px 0;font-size:.92em;color:#425466';matches.append(note);
+ }
+ function showOwnerLoading(){
+  if(!document.getElementById('ownerSearchMotionStyles')){
+   const style=document.createElement('style');style.id='ownerSearchMotionStyles';style.textContent='@keyframes owner-hourglass-turn{to{transform:rotate(180deg)}}@media(prefers-reduced-motion:reduce){.owner-search-hourglass{animation:none!important}}';document.head.append(style);
+  }
+  const note=document.createElement('p'),icon=document.createElement('span'),label=document.createElement('span');
+  note.setAttribute('role','status');note.setAttribute('aria-live','polite');note.style.cssText='display:flex;align-items:center;gap:8px;margin:7px 0;padding:5px 2px;color:#425466';
+  icon.className='owner-search-hourglass';icon.textContent='⏳';icon.setAttribute('aria-hidden','true');icon.style.cssText='display:inline-block;font-size:1.25em;animation:owner-hourglass-turn 1s ease-in-out infinite alternate';
+  label.textContent='Please be patient while we query the MassGIS assessor records.';note.append(icon,label);matches.append(note);
  }
  function styleResultButton(button){
   button.type='button';button.style.cssText='display:block;width:100%;text-align:left;padding:5px 2px;background:transparent;border:0;cursor:pointer;color:#064f86;font:inherit';
@@ -90,7 +99,7 @@
  async function searchOwners(q,token){
   if(ownerController)ownerController.abort();
   const controller=new AbortController();ownerController=controller;
-  matches.replaceChildren();message('Searching public assessor owner records…');
+  matches.replaceChildren();if(ownerScrollHint)ownerScrollHint.hidden=true;showOwnerLoading();
   const safe=q.toUpperCase().replace(/[%_]/g,' ').replace(/\s+/g,' ').trim().replace(/'/g,"''");
   const params=new URLSearchParams({
    where:"CITY = 'NORWOOD' AND OWNER1 LIKE '%"+safe+"%'",
@@ -133,6 +142,8 @@
     }
     section.append(heading,list);matches.append(section);
    }
+   const addressCount=[...byOwner.values()].reduce((total,addresses)=>total+addresses.size,0);
+   if(ownerScrollHint)ownerScrollHint.hidden=addressCount<=3;
    if(data.exceededTransferLimit)message('Showing the first '+maxOwnerRows+' matching property records. Add more of the owner name to narrow the results.');
   }catch(err){
    if(err.name==='AbortError'||token!==searchGeneration)return;
@@ -143,7 +154,7 @@
   const token=++searchGeneration;
   if(ownerTimer){clearTimeout(ownerTimer);ownerTimer=null;}
   if(ownerController){ownerController.abort();ownerController=null;}
-  matches.replaceChildren();
+  matches.replaceChildren();if(ownerScrollHint)ownerScrollHint.hidden=true;
   const q=search.value.trim().toUpperCase().replace(/\s+/g,' ');
   if(searchMode==='address'){renderAddressMatches(q);return;}
   if(q.length<2||!toggle.checked)return;
@@ -154,12 +165,12 @@
   searchMode=mode;search.value='';matches.replaceChildren();selected=null;
   searchLabel.textContent=mode==='owner'?'Find a property owner':'Find a Norwood address';
   search.placeholder=mode==='owner'?'Search owner name…':'Search street address…';
-  ownerNote.hidden=mode!=='owner';
+  ownerNote.hidden=mode!=='owner';if(ownerScrollHint)ownerScrollHint.hidden=true;
  }
  let generation=0;
  async function toggleLayer(){
   const token=++generation;tools.hidden=!toggle.checked;
-  if(!toggle.checked){group.remove();group.clearLayers();matches.replaceChildren();selected=null;search.disabled=false;return;}
+  if(!toggle.checked){group.remove();group.clearLayers();matches.replaceChildren();if(ownerScrollHint)ownerScrollHint.hidden=true;selected=null;search.disabled=false;return;}
   status.textContent='Loading property assessment records…';search.disabled=true;
   try{await loadRecords();if(token!==generation||!toggle.checked)return;search.disabled=false;group.addTo(map);render();if(search.value.trim())handleSearch();}
   catch(err){if(token!==generation||!toggle.checked)return;search.disabled=true;status.textContent='Assessment records could not be loaded. Turn the layer off and on to retry.';}
