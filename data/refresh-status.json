@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T21:12:39.063717-05:00",
+  "generated_at": "2026-12-02T00:56:36.744872-05:00",
   "offline": false,
-  "events_published": 1335,
+  "events_published": 1324,
   "news_published": 120,
   "civic_notices": 56,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1335,
-      "generated_at": "2026-12-01T21:12:35.788837-05:00"
+      "events": 1324,
+      "generated_at": "2026-12-02T00:56:36.330511-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 96,
-      "generated_at": "2026-12-01T21:12:35.794811-05:00"
+      "events": 93,
+      "generated_at": "2026-12-02T00:56:36.338951-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 777,
-      "generated_at": "2026-12-01T21:12:35.808601-05:00"
+      "events": 773,
+      "generated_at": "2026-12-02T00:56:36.358215-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 566,
-      "generated_at": "2026-12-01T21:12:35.818730-05:00"
+      "events": 564,
+      "generated_at": "2026-12-02T00:56:36.372805-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 16,
-      "generated_at": "2026-12-01T21:12:35.824602-05:00"
+      "generated_at": "2026-12-02T00:56:36.380608-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 25,
-      "generated_at": "2026-12-01T21:12:35.831035-05:00"
+      "generated_at": "2026-12-02T00:56:36.389003-05:00"
     }
   ],
   "recreation_programs": 102,
-  "recreation_occurrences": 476,
+  "recreation_occurrences": 475,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 17,
+      "found": 16,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -340,7 +340,7 @@
       "source_id": "mill-forge-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 8,
+      "found": 7,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1066,7 +1066,7 @@
       "source_id": "nps-district",
       "ok": true,
       "method": "ical",
-      "found": 49,
+      "found": 48,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1287,11 +1287,10 @@
     },
     {
       "source_id": "resource-scouting-america-troop-42-norwood",
-      "ok": false,
+      "ok": true,
       "method": "html_page",
       "found": 0,
-      "note": "all configured pages failed: https://www.troop42norwood.com/: 403 Client Error: Forbidden for url: https://www.troop42norwood.com/",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "resource-scouting-america-troop-49-norwood",
@@ -1621,7 +1620,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 91,
+      "found": 25,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1629,7 +1628,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 25,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1645,7 +1644,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 37,
+      "found": 34,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1721,14 +1720,14 @@
         "CBS News": 50,
         "NBC Boston": 3,
         "cedarnews.net": 2,
-        "The Norwood Record": 23,
+        "The Norwood Record": 24,
         "The Norwood Record — Latest": 12,
         "WCVB": 2,
         "Facebook": 2,
         "cwibc.co.id": 1,
         "Norwood Police Department": 1,
         "YouTube": 1,
-        "Norwood Public Schools": 3,
+        "Norwood Public Schools": 2,
         "Insurance Journal": 1,
         "Rhode Island Current": 1,
         "Go Local Prov": 1,
