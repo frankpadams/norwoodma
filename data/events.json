@@ -119,36 +119,6 @@
     ]
   },
   {
-    "id": "2026-12-02-mass-cultural-council-publishes-updates-daily-8349ae7",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-02",
-      "time": "04:06"
-    },
-    "end": {
-      "date": "2026-12-02",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 2, 2026 at 04:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-02-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -441,7 +411,8 @@
       "norwood-family"
     ],
     "supersedes_event_ids": [
-      "2026-12-01-mass-cultural-council-publishes-updates-daily-f5fac3e"
+      "2026-12-01-mass-cultural-council-publishes-updates-daily-f5fac3e",
+      "2026-12-02-mass-cultural-council-publishes-updates-daily-8349ae7"
     ]
   },
   {
@@ -3185,6 +3156,68 @@
       "norwood-community"
     ],
     "discovered_by": "official_organization_review"
+  },
+  {
+    "id": "2026-12-07-superintendent-s-technology-advisory-for-pare-ee44797",
+    "title": "Superintendent's Technology Advisory for Parents/Guardians - Monday, December 7th",
+    "start": {
+      "date": "2026-12-07",
+      "time": "21:30"
+    },
+    "end": {
+      "date": "2026-12-07",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "nps-news",
+    "source_url": "https://www.norwood.k12.ma.us/about/news/1834086/superintendents-technology-sdvisory-for-parents-guardians-monday-decemeber-7th",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Public Schools — News",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Superintendent's Technology Advisory for Parents/Guardians - Monday, December 7th December 2, 2026 The Norwood Public Schools is holding an in-person Superintendent's Technology Advisory Forum for Parents/Guardians in the Coakley Middle School Cafeteria this Monday, December 7th, from 6:30-9:30 PM. Please click on the headline for more information and to RSVP for the event. Read Article",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ]
+  },
+  {
+    "id": "2026-12-07-the-norwood-public-schools-is-holding-an-in-p-1312858",
+    "title": "The Norwood Public Schools is holding an in-person Superintendent's Technology Advisory Forum for Parents/Guardians in the Coakley Middle School Cafeteria this",
+    "start": {
+      "date": "2026-12-07",
+      "time": "21:30"
+    },
+    "end": {
+      "date": "2026-12-07",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "nps-news",
+    "source_url": "https://www.norwood.k12.ma.us/about/news",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Public Schools — News",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "The Norwood Public Schools is holding an in-person Superintendent's Technology Advisory Forum for Parents/Guardians in the Coakley Middle School Cafeteria this Monday, December 7th, from 6:30-9:30 PM. Please click on the headline for more information and to RSVP for the event. Read Article",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ]
   },
   {
     "id": "2026-12-07-squat-reset-teen-series",
@@ -6422,11 +6455,11 @@
     "town": "Norwood",
     "category": "arts",
     "source_id": "norwood-historical-society",
-    "source_url": "https://www.norwoodhistoricalsociety.org/tickets",
+    "source_url": "https://norwoodhistoricalsociety.org/event/victorian-christmas-concert/",
     "organizer": "Norwood Historical Society",
     "public_access": "public",
     "publish_candidate": true,
-    "verification_status": "user_provided_2026-11-15",
+    "verification_status": "official_event_and_reservation_form_verified_2026-12-02",
     "id": "2026-12-12-nhs-victorian-christmas",
     "title": "A Victorian Christmas Concert Fund-Raiser",
     "description": "Diane Taraz performs and explores Victorian-era Christmas carols in a hand-sewn 1850s gown, accompanying herself on guitar and dulcimer. Arrivals welcome at 4:45 p.m. Tickets $20 per person; advance reservations and payment at the ticket link.",
@@ -6436,45 +6469,17 @@
     },
     "end": {
       "date": "2026-12-12",
-      "time": null
+      "time": "19:00"
     },
     "cost": "$20",
-    "registration_url": "https://www.norwoodhistoricalsociety.org/tickets",
+    "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLScIzwecQqwKFW7cN_6PtHfD-9KIfhy0ZcEzCLPT3sSNVTksJw/viewform",
+    "curated_default": true,
+    "supersedes_event_ids": [
+      "2026-12-12-a-victorian-christmas-with-diane-taraz-0bad2b3"
+    ],
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-12-a-victorian-christmas-with-diane-taraz-0bad2b3",
-    "title": "A Victorian Christmas with Diane Taraz",
-    "start": {
-      "date": "2026-12-12",
-      "time": "17:00"
-    },
-    "end": {
-      "date": "2026-12-12",
-      "time": "19:00"
-    },
-    "venue": "F Holland Day House",
-    "address": "93 Day Street, Norwood, MA, 02062",
-    "category": "arts",
-    "source_id": "historical-society-events",
-    "source_url": "https://norwoodhistoricalsociety.org/event/victorian-christmas-concert/",
-    "cost": "$20.00",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Celebrating the Stories Behind the Carols We Still Sing @ per person Please join us for this fund-raiser holiday event at the Day House Saturday, December 12th at 5:00 pm . Tickets are $20 per person. Reserve your seats in advance using thi",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "paid",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-historical-society"
     ]
   },
   {
@@ -6672,36 +6677,36 @@
     ]
   },
   {
-    "id": "2026-12-13-pawliday-christmas-party-get-pet-photos-with--a47ffa0",
-    "title": "Pawliday christmas party! Get Pet Photos with Santa and the Grinch",
+    "id": "2026-12-13-castle-island-pawliday",
+    "title": "Pawliday Pet Photos with Santa and the Grinch",
+    "description": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
+    "organizer": "Castle Island Brewing · benefiting Charley’s Angels Pet Initiative",
     "start": {
       "date": "2026-12-13",
       "time": "12:00"
     },
     "end": {
       "date": "2026-12-13",
-      "time": null
+      "time": "16:00"
     },
-    "venue": null,
-    "address": null,
-    "category": "community",
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "fundraiser",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/pet-photos-with-santa-and-the-grinch",
-    "cost": null,
+    "cost": "$10 donation per 4 × 6 photo",
     "public_access": "public",
-    "series": "Castle Island Brewing — Calendar",
     "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Pawliday christmas party! Get Pet Photos with Santa and the Grinch Sunday, December 13, 2026 12:00 PM 4:00 PM Norwood Taproom (map) Google Calendar ICS All proceeds to benefit Charley’s Angels Pet Initiative! Stop by our Pawliday fair and get your pet and family photos with Santa and the Grinch! $10 donation for each 4 × 6 picture! View Event →",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
+    "curated_default": true,
     "calendar_ids": [
       "norwood-community",
-      "norwood-family",
-      "norwood-food-markets",
       "norwood-fundraisers"
+    ],
+    "verification_status": "official_host_event_verified_2026-12-02",
+    "supersedes_event_ids": [
+      "2026-12-13-pawliday-christmas-party-get-pet-photos-with--a47ffa0",
+      "curated-fundraiser-castle-island-pawliday-2026"
     ]
   },
   {
@@ -45483,36 +45488,6 @@
     "notes": "Annual benefit supporting Dana-Farber Cancer Institute at the Tiffany Ballroom at the Four Points by Sheraton Norwood. The 2026 honoree is Norwood Elks Lodge No. 1124. Buy a $60 ticket or a $600 table, or make a donation through the organizer’s purchase page.",
     "calendar_ids": [
       "norwood-community",
-      "norwood-fundraisers"
-    ],
-    "curated_default": true
-  },
-  {
-    "id": "curated-fundraiser-castle-island-pawliday-2026",
-    "title": "Pawliday Pet Photos with Santa and the Grinch",
-    "description": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
-    "start": {
-      "date": "2026-12-13",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": "16:00"
-    },
-    "venue": "Castle Island Brewing — Norwood Taproom",
-    "address": "31 Astor Avenue, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "curated-fundraiser",
-    "source_url": "https://www.castleislandbeer.com/calendar/pet-photos-with-santa-and-the-grinch",
-    "organizer": "Castle Island Brewing · benefiting Charley’s Angels Pet Initiative",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "curated_fundraiser_verified_2026-11-21",
-    "notes": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
       "norwood-fundraisers"
     ],
     "curated_default": true
