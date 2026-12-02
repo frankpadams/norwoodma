@@ -75,6 +75,11 @@
  function message(text){
   const note=document.createElement('p');note.textContent=text;note.style.cssText='margin:5px 0;padding:3px 0;font-size:.92em;color:#425466';matches.append(note);
  }
+ function updateOwnerScrollHint(){
+  if(!ownerScrollHint)return;
+  ownerScrollHint.hidden=matches.scrollHeight<=matches.clientHeight+1;
+ }
+ window.addEventListener('resize',()=>requestAnimationFrame(updateOwnerScrollHint));
  function showOwnerLoading(){
   if(!document.getElementById('ownerSearchMotionStyles')){
    const style=document.createElement('style');style.id='ownerSearchMotionStyles';style.textContent='@keyframes owner-hourglass-turn{to{transform:rotate(180deg)}}@media(prefers-reduced-motion:reduce){.owner-search-hourglass{animation:none!important}}';document.head.append(style);
@@ -142,9 +147,8 @@
     }
     section.append(heading,list);matches.append(section);
    }
-   const addressCount=[...byOwner.values()].reduce((total,addresses)=>total+addresses.size,0);
-   if(ownerScrollHint)ownerScrollHint.hidden=addressCount<=3;
    if(data.exceededTransferLimit)message('Showing the first '+maxOwnerRows+' matching property records. Add more of the owner name to narrow the results.');
+   requestAnimationFrame(()=>{if(token===searchGeneration)updateOwnerScrollHint();});
   }catch(err){
    if(err.name==='AbortError'||token!==searchGeneration)return;
    matches.replaceChildren();message('Owner search is temporarily unavailable. Please try again or search by address.');
