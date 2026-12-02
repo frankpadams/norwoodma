@@ -1,13 +1,25 @@
 {
-  "updated_at": "2026-12-01T02:11:43.717481-05:00",
+  "updated_at": "2026-12-01T23:53:02.143372-05:00",
   "date": "2026-12-01",
   "timezone": "America/New_York",
   "channels": {
     "community": {
       "status": "scheduled",
-      "title": null,
+      "title": "Local Artist Bill Breen - Public Access 11.18.26",
       "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
       "slots": [
+        {
+          "minute": 0,
+          "title": "The Vehicle for Change 11.10.26"
+        },
+        {
+          "minute": 60,
+          "title": "Norwood Digest Thanksgiving 2010"
+        },
+        {
+          "minute": 120,
+          "title": "Norwood Postcard: November 1996"
+        },
         {
           "minute": 150,
           "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
@@ -35,15 +47,67 @@
         {
           "minute": 600,
           "title": "Gentle Exercise with Steve"
+        },
+        {
+          "minute": 660,
+          "title": "Norwood Digest Thanksgiving 2010"
+        },
+        {
+          "minute": 720,
+          "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
+        },
+        {
+          "minute": 780,
+          "title": "NOT QUITE LIVE: Episode 138 1/15/1998"
+        },
+        {
+          "minute": 840,
+          "title": "Flex and Firm with Steve"
+        },
+        {
+          "minute": 900,
+          "title": "Tales From Tiot! Victorian Christmas"
+        },
+        {
+          "minute": 960,
+          "title": "Friends of St. Nick: Tom Concannon"
+        },
+        {
+          "minute": 1050,
+          "title": "The Vehicle for Change 11.10.26"
+        },
+        {
+          "minute": 1140,
+          "title": "Norwood Library: Nutcracker"
+        },
+        {
+          "minute": 1200,
+          "title": "Menorah Lighting at Town Common 12.14.25"
+        },
+        {
+          "minute": 1260,
+          "title": "2005 Search for Santa"
+        },
+        {
+          "minute": 1320,
+          "title": "Norwood Celebrates the Holidays 2025"
+        },
+        {
+          "minute": 1380,
+          "title": "Local Artist Bill Breen - Public Access 11.18.26"
         }
       ],
-      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-01"
+      "source": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/"
     },
     "government": {
       "status": "scheduled",
-      "title": null,
+      "title": "Town Meeting Night #2 11.19.26",
       "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
       "slots": [
+        {
+          "minute": 0,
+          "title": "Town Meeting Night #2 11.19.26"
+        },
         {
           "minute": 150,
           "title": "Select Board 11.24.26"
@@ -71,15 +135,43 @@
         {
           "minute": 690,
           "title": "Town Meeting Night #1 11.16.26"
+        },
+        {
+          "minute": 900,
+          "title": "Town Meeting Night #2 11.19.26"
+        },
+        {
+          "minute": 1050,
+          "title": "Library Board of Trustees 11.10.26"
+        },
+        {
+          "minute": 1110,
+          "title": "Trails Advisory Committee 11.10.26"
+        },
+        {
+          "minute": 1200,
+          "title": "Select Board 11.24.26"
+        },
+        {
+          "minute": 1290,
+          "title": "Town Meeting Night #2 11.19.26"
         }
       ],
-      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-01"
+      "source": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/"
     },
     "schools": {
       "status": "scheduled",
-      "title": null,
+      "title": "NHS Update October 2026",
       "url": "https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/",
       "slots": [
+        {
+          "minute": 30,
+          "title": "2008 NHS Cross Country"
+        },
+        {
+          "minute": 90,
+          "title": "2011 NHS Football vs. Needham 9.10.11"
+        },
         {
           "minute": 270,
           "title": "2008 NHS Cross Country"
@@ -107,22 +199,66 @@
         {
           "minute": 720,
           "title": "1999 NHS Wrestling vs. Walpole"
+        },
+        {
+          "minute": 811,
+          "title": "Mustang Boys Basketball vs. Natick 1/19/10"
+        },
+        {
+          "minute": 900,
+          "title": "Discovery Kitchen at Willett 10.28.26"
+        },
+        {
+          "minute": 930,
+          "title": "2026 NHS-TV Nemmy Awards 5.28.26"
+        },
+        {
+          "minute": 1020,
+          "title": "Celebrating Innovation Career Pathways at NHS"
+        },
+        {
+          "minute": 1080,
+          "title": "Discovery Kitchen at Willett 10.28.26"
+        },
+        {
+          "minute": 1110,
+          "title": "2026 NHS Convocation"
+        },
+        {
+          "minute": 1200,
+          "title": "Norwood News 11.20.26"
+        },
+        {
+          "minute": 1230,
+          "title": "NHS Update October 2026"
         }
       ],
-      "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=2&currentDay=2026-12-01"
+      "source": "https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/"
     }
   },
   "days": {
     "2026-12-01": {
-      "updated_at": "2026-12-01T02:11:43.717481-05:00",
+      "updated_at": "2026-12-01T23:53:02.143372-05:00",
       "date": "2026-12-01",
       "timezone": "America/New_York",
       "channels": {
         "community": {
           "status": "scheduled",
-          "title": null,
+          "title": "Local Artist Bill Breen - Public Access 11.18.26",
           "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
           "slots": [
+            {
+              "minute": 0,
+              "title": "The Vehicle for Change 11.10.26"
+            },
+            {
+              "minute": 60,
+              "title": "Norwood Digest Thanksgiving 2010"
+            },
+            {
+              "minute": 120,
+              "title": "Norwood Postcard: November 1996"
+            },
             {
               "minute": 150,
               "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
@@ -150,15 +286,67 @@
             {
               "minute": 600,
               "title": "Gentle Exercise with Steve"
+            },
+            {
+              "minute": 660,
+              "title": "Norwood Digest Thanksgiving 2010"
+            },
+            {
+              "minute": 720,
+              "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
+            },
+            {
+              "minute": 780,
+              "title": "NOT QUITE LIVE: Episode 138 1/15/1998"
+            },
+            {
+              "minute": 840,
+              "title": "Flex and Firm with Steve"
+            },
+            {
+              "minute": 900,
+              "title": "Tales From Tiot! Victorian Christmas"
+            },
+            {
+              "minute": 960,
+              "title": "Friends of St. Nick: Tom Concannon"
+            },
+            {
+              "minute": 1050,
+              "title": "The Vehicle for Change 11.10.26"
+            },
+            {
+              "minute": 1140,
+              "title": "Norwood Library: Nutcracker"
+            },
+            {
+              "minute": 1200,
+              "title": "Menorah Lighting at Town Common 12.14.25"
+            },
+            {
+              "minute": 1260,
+              "title": "2005 Search for Santa"
+            },
+            {
+              "minute": 1320,
+              "title": "Norwood Celebrates the Holidays 2025"
+            },
+            {
+              "minute": 1380,
+              "title": "Local Artist Bill Breen - Public Access 11.18.26"
             }
           ],
-          "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-01"
+          "source": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/"
         },
         "government": {
           "status": "scheduled",
-          "title": null,
+          "title": "Town Meeting Night #2 11.19.26",
           "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
           "slots": [
+            {
+              "minute": 0,
+              "title": "Town Meeting Night #2 11.19.26"
+            },
             {
               "minute": 150,
               "title": "Select Board 11.24.26"
@@ -186,15 +374,43 @@
             {
               "minute": 690,
               "title": "Town Meeting Night #1 11.16.26"
+            },
+            {
+              "minute": 900,
+              "title": "Town Meeting Night #2 11.19.26"
+            },
+            {
+              "minute": 1050,
+              "title": "Library Board of Trustees 11.10.26"
+            },
+            {
+              "minute": 1110,
+              "title": "Trails Advisory Committee 11.10.26"
+            },
+            {
+              "minute": 1200,
+              "title": "Select Board 11.24.26"
+            },
+            {
+              "minute": 1290,
+              "title": "Town Meeting Night #2 11.19.26"
             }
           ],
-          "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-01"
+          "source": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/"
         },
         "schools": {
           "status": "scheduled",
-          "title": null,
+          "title": "NHS Update October 2026",
           "url": "https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/",
           "slots": [
+            {
+              "minute": 30,
+              "title": "2008 NHS Cross Country"
+            },
+            {
+              "minute": 90,
+              "title": "2011 NHS Football vs. Needham 9.10.11"
+            },
             {
               "minute": 270,
               "title": "2008 NHS Cross Country"
@@ -222,14 +438,46 @@
             {
               "minute": 720,
               "title": "1999 NHS Wrestling vs. Walpole"
+            },
+            {
+              "minute": 811,
+              "title": "Mustang Boys Basketball vs. Natick 1/19/10"
+            },
+            {
+              "minute": 900,
+              "title": "Discovery Kitchen at Willett 10.28.26"
+            },
+            {
+              "minute": 930,
+              "title": "2026 NHS-TV Nemmy Awards 5.28.26"
+            },
+            {
+              "minute": 1020,
+              "title": "Celebrating Innovation Career Pathways at NHS"
+            },
+            {
+              "minute": 1080,
+              "title": "Discovery Kitchen at Willett 10.28.26"
+            },
+            {
+              "minute": 1110,
+              "title": "2026 NHS Convocation"
+            },
+            {
+              "minute": 1200,
+              "title": "Norwood News 11.20.26"
+            },
+            {
+              "minute": 1230,
+              "title": "NHS Update October 2026"
             }
           ],
-          "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=2&currentDay=2026-12-01"
+          "source": "https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/"
         }
       }
     },
     "2026-12-02": {
-      "updated_at": "2026-12-01T02:11:43.717481-05:00",
+      "updated_at": "2026-12-01T23:53:02.143372-05:00",
       "date": "2026-12-02",
       "timezone": "America/New_York",
       "channels": {
