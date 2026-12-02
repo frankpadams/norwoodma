@@ -1,5 +1,5 @@
 {
-  "purpose": "Employer discovery queue, NOT live feeds. Only data/job-feeds.json contains enabled integrations.",
+  "purpose": "Employer discovery queue, NOT live feeds. The Norwood.ma Business Directory is the complete employer-discovery universe; only verified public openings belong in the live jobs dataset, and only data/job-feeds.json contains enabled integrations.",
   "updated": "2026-12-02",
   "priority_employers": [
     "FM (formerly FM Global)",
@@ -83,6 +83,7 @@
     "Laboratory and biotech employers"
   ],
   "discovery_sources": [
+    "Every Norwood.ma Business Directory listing, reviewed on a rotating basis for an official hiring page or a verified Norwood opening",
     "Norwood Center business directory (employer discovery only)",
     "Norwood.ma business directory (employer discovery only)",
     "Official employer career pages",
@@ -90,6 +91,7 @@
   ],
   "requirements": [
     "Do not add guessed API slugs",
+    "Treat every Business Directory listing as a potential employer source, but publish only an official employer opening or another verified listing with a confirmed Norwood worksite.",
     "No manual scraping",
     "No paid services",
     "Only verified location and active listings",
