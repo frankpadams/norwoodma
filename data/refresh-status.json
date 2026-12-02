@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T00:56:36.744872-05:00",
+  "generated_at": "2026-12-02T01:13:58.921244-05:00",
   "offline": false,
-  "events_published": 1324,
+  "events_published": 1327,
   "news_published": 120,
   "civic_notices": 56,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1324,
-      "generated_at": "2026-12-02T00:56:36.330511-05:00"
+      "events": 1327,
+      "generated_at": "2026-12-02T01:13:58.437260-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 93,
-      "generated_at": "2026-12-02T00:56:36.338951-05:00"
+      "generated_at": "2026-12-02T01:13:58.441984-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 773,
-      "generated_at": "2026-12-02T00:56:36.358215-05:00"
+      "events": 774,
+      "generated_at": "2026-12-02T01:13:58.453010-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 564,
-      "generated_at": "2026-12-02T00:56:36.372805-05:00"
+      "generated_at": "2026-12-02T01:13:58.460622-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 16,
-      "generated_at": "2026-12-02T00:56:36.380608-05:00"
+      "events": 19,
+      "generated_at": "2026-12-02T01:13:58.464865-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 25,
-      "generated_at": "2026-12-02T00:56:36.389003-05:00"
+      "generated_at": "2026-12-02T01:13:58.469462-05:00"
     }
   ],
   "recreation_programs": 102,
@@ -1280,9 +1280,9 @@
       "source_id": "resource-norwood-youth-soccer",
       "ok": true,
       "method": "nys_multi_schedule",
-      "found": 151,
+      "found": 0,
       "note": null,
-      "outcome": "events",
+      "outcome": "offseason_empty",
       "access_limited": false
     },
     {
@@ -1644,7 +1644,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 34,
+      "found": 38,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1720,14 +1720,14 @@
         "CBS News": 50,
         "NBC Boston": 3,
         "cedarnews.net": 2,
-        "The Norwood Record": 24,
+        "The Norwood Record": 23,
         "The Norwood Record — Latest": 12,
         "WCVB": 2,
         "Facebook": 2,
         "cwibc.co.id": 1,
         "Norwood Police Department": 1,
         "YouTube": 1,
-        "Norwood Public Schools": 2,
+        "Norwood Public Schools": 3,
         "Insurance Journal": 1,
         "Rhode Island Current": 1,
         "Go Local Prov": 1,
