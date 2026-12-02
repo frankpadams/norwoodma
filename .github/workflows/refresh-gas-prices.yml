@@ -10,7 +10,7 @@ on:
       - 'tests/test_gas_prices.py'
       - '.github/workflows/refresh-gas-prices.yml'
   schedule:
-    - cron: '17 9 * * *'
+    - cron: '17 9,21 * * *'
 permissions:
   contents: write
 concurrency:
@@ -37,7 +37,7 @@ jobs:
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
         run: python scripts/update-gas-prices.py
-      - name: Try free sources for stations without recent prices
+      - name: Check free sources for newer station reports
         run: python scripts/update-free-gas-prices.py
       - name: Publish prices and station diagnostics
         run: |
@@ -63,8 +63,8 @@ jobs:
           d=json.load(open('data/gas-price-status.json'))
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
               f.write('## Gas-price coverage\n\n')
-              f.write('| Station | Google | Costco | GasBuddy |\n|---|---|---|---|\n')
+              f.write('| Station | Google | GasWiser | GasDip | Costco | GasBuddy |\n|---|---|---|---|---|---|\n')
               for name, row in d['stations'].items():
-                  f.write('| '+name+' | '+' | '.join(row.get(s,{}).get('outcome','Not needed') for s in ('google','costco','gasbuddy'))+' |\n')
+                  f.write('| '+name+' | '+' | '.join(row.get(s,{}).get('outcome','Not needed') for s in ('google','gaswiser','gasdip','costco','gasbuddy'))+' |\n')
               f.write('\nWithout a recent regular price: '+', '.join(d.get('unresolved_stations',[]))+'\n')
           PY

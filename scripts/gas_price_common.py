@@ -29,6 +29,146 @@ STATIONS = [
     station('Costco Gas — Sharon',162,'Old Post Rd','Sharon','02067',numbers=['162','160']),
 ]
 
+INVENTORY = {
+  "Norwood Gulf": {
+    "display_name": "Norwood Gulf",
+    "address": "707 Neponset St",
+    "phone": "781-255-7368",
+    "map_address": "707 Neponset Street, Norwood, MA 02062",
+    "map_details": "Gas station · fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Norwood+Gulf+707+Neponset+St+Norwood+MA"
+  },
+  "Gulf — Broadway": {
+    "display_name": "Gulf — Broadway",
+    "address": "145 Broadway",
+    "phone": "781-762-6038",
+    "map_address": "145 Broadway, Norwood, MA 02062",
+    "map_details": "Gas station · fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Gulf+%E2%80%94+Broadway+145+Broadway+Norwood+MA"
+  },
+  "Mr. Frank's Food Mart": {
+    "display_name": "Mr. Frank's Food Mart",
+    "address": "917 Washington St",
+    "map_address": "917 Washington Street, Norwood, MA 02062",
+    "map_details": "Gas station · convenience",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Mr.+Frank's+Food+Mart+917+Washington+St+Norwood+MA"
+  },
+  "Sunoco — Route 1": {
+    "display_name": "Sunoco — Route 1",
+    "address": "515 Providence Hwy",
+    "phone": "781-762-7380",
+    "map_address": "515 Providence Highway, Norwood, MA 02062",
+    "map_details": "Gas station · fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Sunoco+%E2%80%94+Route+1+515+Providence+Hwy+Norwood+MA"
+  },
+  "Route 1 Auto Services": {
+    "display_name": "Route 1 Auto Services",
+    "address": "305 Boston-Providence Turnpike",
+    "map_address": "305 Boston-Providence Turnpike, Norwood, MA 02062",
+    "map_details": "Gas station · auto services",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Route+1+Auto+Services+305+Boston-Providence+Turnpike+Norwood+MA"
+  },
+  "Mobil — Route 1": {
+    "display_name": "Mobil — Route 1",
+    "address": "971 Providence Hwy",
+    "phone": "781-769-8945",
+    "map_address": "971 Providence Highway, Norwood, MA 02062",
+    "map_details": "Gas station · convenience",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Mobil+%E2%80%94+Route+1+971+Providence+Hwy+Norwood+MA"
+  },
+  "Irving Oil / Rojo": {
+    "display_name": "Marathon / Rojo",
+    "address": "69 Providence Hwy",
+    "phone": "781-762-8280",
+    "map_address": "69 Providence Highway, Norwood, MA 02062",
+    "map_details": "Gas station · fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Marathon+%2F+Rojo+69+Providence+Hwy+Norwood+MA"
+  },
+  "BJ's Gas Station": {
+    "display_name": "BJ's Gas Station",
+    "address": "1412–1420 Boston-Providence Turnpike",
+    "phone": "781-619-1250",
+    "map_address": "1412–1420 Boston-Providence Turnpike, Norwood, MA 02062",
+    "map_details": "Gas station · membership fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=BJ's+Gas+Station+1412%E2%80%931420+Boston-Providence+Turnpike+Norwood+MA"
+  },
+  "CITGO": {
+    "display_name": "CITGO",
+    "address": "960 Boston Providence Hwy",
+    "phone": "781-769-8449",
+    "map_address": "960 Boston Providence Highway, Norwood, MA 02062",
+    "map_details": "Gas station · fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=CITGO+960+Boston+Providence+Hwy+Norwood+MA"
+  },
+  "Shell — Walpole Street": {
+    "display_name": "Shell — Walpole Street",
+    "address": "491 Walpole St",
+    "phone": "781-551-9184",
+    "map_address": "491 Walpole Street, Norwood, MA 02062",
+    "map_details": "Gas station · convenience",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Shell+%E2%80%94+Walpole+Street+491+Walpole+St+Norwood+MA"
+  },
+  "Mobil / On the Run — Norwood Center": {
+    "display_name": "Mobil / On the Run — Norwood Center",
+    "address": "499 Washington St",
+    "phone": "781-769-6092",
+    "map_address": "499 Washington Street, Norwood, MA 02062",
+    "map_details": "Gas station · convenience",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Mobil+%2F+On+the+Run+%E2%80%94+Norwood+Center+499+Washington+St+Norwood+MA"
+  },
+  "Shell — Pleasant Street": {
+    "display_name": "Shell — Pleasant Street",
+    "address": "238 Pleasant St",
+    "phone": "781-762-1952",
+    "map_address": "238 Pleasant Street, Norwood, MA 02062",
+    "map_details": "Gas station · convenience",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Shell+%E2%80%94+Pleasant+Street+238+Pleasant+St+Norwood+MA"
+  },
+  "Costco Gas — Dedham": {
+    "display_name": "Costco Gas — Dedham",
+    "address": "200 Legacy Blvd, Dedham",
+    "phone": "781-251-9975",
+    "nearby": True,
+    "map_address": "200 Legacy Blvd, Dedham, Dedham, MA 02026",
+    "map_details": "Gas station · membership fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Dedham+200+Legacy+Blvd%2C+Dedham+Dedham+MA"
+  },
+  "Costco Gas — Sharon": {
+    "display_name": "Costco Gas — Sharon",
+    "address": "160 Old Post Rd, Sharon",
+    "phone": "781-253-7640",
+    "nearby": True,
+    "map_address": "160 Old Post Road, Sharon, Sharon, MA 02067",
+    "map_details": "Gas station · membership fuel",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Sharon+160+Old+Post+Rd%2C+Sharon+Sharon+MA"
+  }
+}
+
+for _station in STATIONS:
+    _station.update(INVENTORY[_station['name']])
+
+def sync_station_inventory(rows):
+    """Keep page and map on one canonical station inventory."""
+    for spec in STATIONS:
+        row=rows.setdefault(spec['name'],{})
+        for key,value in spec.items():
+            if key not in ('numbers','street','zip'):
+                row[key]=value
+        row['city']=spec['city']
+    return rows
+
+def reported_age_days(text):
+    match=re.search(r'\\b(?:last\\s+)?seen\\s+(\\d+)\\s+(minutes?|hours?|days?)\\s+ago\\b',str(text or ''),re.I)
+    if not match:return None
+    amount=int(match[1]);unit=match[2].lower()
+    return amount/1440 if unit.startswith('minute') else amount/24 if unit.startswith('hour') else float(amount)
+
+def report_age_hours(meta):
+    dt=stamp(meta.get('observed_at') or meta.get('updated'))
+    if dt:return (now()-dt).total_seconds()/3600
+    days=reported_age_days(meta.get('reported_text'))
+    return days*24 if days is not None else None
+
 def now():
     return datetime.now(timezone.utc)
 
@@ -91,21 +231,27 @@ def fuel_meta(row,fuel):
             'source':row.get('source','Legacy cached report')}
 
 def merge(row,incoming):
-    """Accept newer reports per grade; never refresh an unrelated grade's date."""
+    """Accept newer dated or clearly age-labeled reports per grade."""
     result=dict(row)
     reports={f:fuel_meta(row,f) for f in FUELS if f in row}
     changed=[]
     for fuel,report in incoming.items():
-        if fuel not in FUELS:
-            continue
+        if fuel not in FUELS:continue
         date=report.get('observed_at') or report.get('updated')
-        if not usable_price(report.get('price'),date):
-            continue
+        price=report.get('price')
+        if date:
+            if not usable_price(price,date):continue
+            candidate_time=stamp(date)
+        else:
+            age=reported_age_days(report.get('reported_text'))
+            if not isinstance(price,(int,float)) or isinstance(price,bool) or not math.isfinite(price) or not 1<=price<=15 or age is None or age>30:continue
+            candidate_time=now()-timedelta(days=age)
         old=reports.get(fuel,{})
         old_time=stamp(old.get('observed_at') or old.get('updated'))
-        if old_time and stamp(date)<=old_time:
-            continue
-        result[fuel]=report['price']
+        if not old_time and reported_age_days(old.get('reported_text')) is not None:
+            old_time=now()-timedelta(days=reported_age_days(old.get('reported_text')))
+        if old_time and candidate_time<=old_time:continue
+        result[fuel]=price
         reports[fuel]={k:v for k,v in report.items() if k!='price'}
         changed.append(fuel)
     if changed:
@@ -115,10 +261,11 @@ def merge(row,incoming):
         for key in ('updated','observed_at'):
             if regular.get(key):result[key]=regular[key]
             else:result.pop(key,None)
+        result.pop('reported_text',None)
+        if regular.get('reported_text'):result['reported_text']=regular['reported_text']
         result['checked']=iso(now())
     return result,changed
 
 def needs_fallback(row):
-    meta=fuel_meta(row,'regular')
-    dt=stamp(meta.get('observed_at') or meta.get('updated'))
-    return not dt or now()-dt>timedelta(hours=48)
+    age=report_age_hours(fuel_meta(row,'regular'))
+    return age is None or age>48

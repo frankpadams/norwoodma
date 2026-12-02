@@ -1,36 +1,40 @@
-# Gas-price refresh and free-source coverage
+# Gas-price refresh, shared inventory, and source coverage
 
-The daily `refresh-gas-prices.yml` workflow also runs when its importer, shared matching rules or tests change. It verifies station identity, fetches Google prices, tries free fallbacks for stations without a regular report checked/reported within 48 hours, and publishes prices plus `data/gas-price-status.json` diagnostics.
+The `refresh-gas-prices.yml` GitHub Actions workflow runs twice daily at 09:17 and 21:17 UTC, and after relevant importer changes. It refreshes station reports without ChatGPT, writes one `data/gas-prices.json` dataset, and publishes source diagnostics in `data/gas-price-status.json`. The gas-price page and Super Map read that same station inventory and price dataset.
 
-## Source order
+## Sources checked on every scheduled run
 
-1. **Google Places:** search by station name/address, then address-only when necessary. Examine up to five candidates per search. Require a gas-station listing (or an explicitly allowlisted known station name when Google omits its gas-station type) with the expected street number, normalized street, town and Massachusetts state component. Record the chosen/rejected place IDs, names, addresses and outcomes. A changed brand must still match the exact physical location. Do not take the first result blindly.
-2. **Costco official warehouse pages:** the curated Dedham and Sharon warehouse URLs publishes Regular and Premium prices directly. Verify warehouse name/address before accepting. This is an official price observed on the source; Costco does not provide a report timestamp here. Store `observed_at` and show “Checked on source”, not a fabricated “Reported” date.
-3. **GasBuddy community reports:** a best-effort free source through `py-gasbuddy==0.7.2` on Python 3.13. Query the unresolved stations' ZIP codes, following at most three result pages per ZIP. Require exact address, town, state, USD/gallons, and the fuel's `last_updated`. Use credit pump prices, never `deal_price` or un-timestamped cash prices. No login, paid scraper, proxy or anti-bot bypass is configured. When unavailable, record the failure and preserve cached data.
+1. **Google Places API (New):** search by station name/address and address-only when necessary. Examine up to five candidates per search. Require a gas-station listing (or an explicitly allowlisted known station name when Google omits its gas-station type) with the expected street number, normalized street, town and Massachusetts state component. Record chosen/rejected place IDs, names, addresses and outcomes. A changed brand must still match the exact physical location.
+2. **GasWiser:** check curated public station pages for Broadway Gulf and Shell at Walpole Street. Verify exact street address and town. Accept per-grade prices only with the page's explicit UTC “Last updated” time.
+3. **GasDip:** check curated public station pages with exact matching addresses. Preserve relative ages such as “seen 6 h ago” exactly as reported; do not invent an exact timestamp. Only accept recognized grade prices with a clear report age no older than 30 days.
+4. **GasBuddy:** use the free `py-gasbuddy==0.7.2` community feed as a best-effort lookup for all station ZIP codes, following at most three result pages per ZIP. Require exact address, town, state, USD/gallons, and the fuel's `last_updated`. Use credit pump prices, never `deal_price` or un-timestamped cash prices.
+5. **Costco official warehouse pages:** check curated Dedham and Sharon warehouse URLs. Verify warehouse name/address before accepting. Costco does not provide a report timestamp on the inspected page; store the observation time and label it “Checked on source,” not a fabricated “Reported” date.
 
-There is no verified universally reliable free station-price API covering every station. A free website that shows a price is not automatically a dependable automated feed. GasWiser and GasDip may be used for one-time public cross-checks when the requester asks for updated prices; record each price's source link and the time or age shown by that source. These cross-checks are not automatic import sources.
+Each provider is checked during every scheduled refresh. The merge keeps the newest acceptable report for each fuel grade. No login or paid GasBuddy API key is used. Community-source pages and feeds can fail or omit a station; record the failure and preserve the last known report and its original age.
 
-## Research checked October 30, 2026
+## Free-source coverage
 
-| Source | Verified coverage/use | Automation decision |
+| Source | Verified use | Limitation |
 |---|---|---|
-| Costco official warehouse pages | `https://www.costco.com/warehouse-locations-319.html`; correct 200 Legacy Blvd address; Sharon uses `https://www.costco.com/warehouse-locations-1704.html` at 160 Old Post Road. Both publish regular/premium in public HTML | Enabled direct official fallback; observation date only |
-| GasBuddy | Station-level community reports; library exposes per-fuel `last_updated`, credit price and exact address | Enabled best effort; availability tested in every run, not promised; first live run returned CloudflareBlocked |
-| iExit | Norwood listings cover Broadway Gulf, Mr. Frank's, Shell on Walpole Street, 69 Providence Hwy (listed as Marathon), and Costco Dedham | Human cross-check; direct HTTP returned 403 in the development environment, and its documented API requires paid access. Do not treat search snippets as live reports |
-| BJ's official Norwood club | `https://www.bjs.com/cl/norwood/0904/`; verifies club/address/hours, but no fuel prices in the inspected public page | Not a price importer |
-| Way | Norwood directory has several missing prices and conflicting duplicate records; no dependable report dates in inspected listings | Not accepted as an automatic replacement |
+| Google Places API (New) | Per-grade reports with station identity verification | Not every station or grade returns a current report |
+| GasWiser | Broadway Gulf and Shell, 491 Walpole St | Public pages; explicit timestamps available for these mapped locations |
+| GasDip | Curated Norwood station pages with exact street addresses | Community prices use source-provided relative ages; some stations or grades have no recent report |
+| GasBuddy | Community station/fuel records with report timestamps | Best effort; may be rate-limited or unavailable; no paid API access |
+| Costco official pages | Dedham and Sharon direct warehouse pages | Prices are checked when fetched; page does not provide its own report timestamp |
+| iExit | Norwood listings include Gulf Broadway, Mr. Frank's, Shell Walpole, Marathon/Rojo, and Costco Dedham | Human cross-check only; direct access returned 403 in the research environment and API access requires paid access |
+| BJ's official Norwood club | Confirms club address and hours | Inspected page did not publish pump prices |
+| Way | Norwood directory listings | Duplicate/conflicting records and no dependable report dates |
 
-iExit public reference pages: `https://www.iexitapp.com/gasprices/Massachusetts/17/Norwood/14977/Unleaded/3`, `https://www.iexitapp.com/Massachusetts/I-95/Exit%2023B/5733`, `https://www.iexitapp.com/business/Marathon/467027?origin=gas_prices`, `https://www.iexitapp.com/business/Costco%20Gasoline/85025?origin=gas_prices`. Its API access policy is at `https://developer.iexitapp.com/reference/getting-started`.
+## Shared inventory and display behavior
 
-## Preservation and provenance
+- `scripts/gas_price_common.py` is the canonical inventory for all 14 listed stations, including the two nearby Costco locations. It supplies the page and map metadata in `data/gas-prices.json`.
+- `gas-prices.js` and `map-test.js` derive station rows and map markers from that JSON; there is no second station list in either interface.
+- `fuel_reports` stores each grade's own source, source URL/place ID, exact timestamp or source-reported age, and known payment requirement. Updating regular must not make old premium/diesel appear newly reported.
+- Keep flat price fields for browser compatibility. The legacy row date follows regular rather than the newest unrelated grade.
+- Reject missing/naive/future exact timestamps, non-USD Google prices, invalid values, and reports over 30 days old. Never overwrite a newer per-grade report with an older one. A failed lookup must not alter cached prices or their provenance.
+- Keep older prices visible with the actual report date or source-reported age. Sort reports from the past 48 hours first; keep older rows visible after them with their age labeled. Never present a relative age as an exact timestamp.
+- Diagnostics distinguish failed matching, verified stations with no usable prices, provider failures, accepted grades, and stations still lacking a report from the past 48 hours.
 
-- `scripts/gas_price_common.py` is the shared inventory and conservative address/merge policy for all 14 stations, including nearby Costco locations.
-- `fuel_reports` stores each grade's own source, source URL/place ID, report time or observation time, and known payment requirement. Updating regular must not make old premium/diesel appear newly reported.
-- Keep the existing flat price fields for browser compatibility. The legacy row date follows regular rather than the newest unrelated grade. The browser shows source details on individual prices and a link to the regular-price source when available.
-- Reject missing/naive/future timestamps, non-USD Google prices, invalid values and reports over 30 days old. Never overwrite a newer per-grade report with an older one. An unsuccessful lookup must not alter cached prices or their dates.
-- Retain old reports and their provenance in the cached dataset for diagnostics, but display a fuel grade's price only when its own timestamp is no more than 48 hours old. Show the last report date for a hidden stale price. Sort stations by current regular prices, with stations lacking a current regular report after them in their established order.
-- The diagnostics distinguish failed matching, verified station with no usable prices, request/source failures, accepted grades, and unresolved stations. Workflow summaries expose gaps even when other stations update successfully.
+GasBuddy's library accesses a free community feed and has no per-request fee or paid API key. Its availability is not guaranteed, so Google, GasWiser, GasDip and Costco remain alternate providers in the same automated refresh.
 
-Run `python -m unittest discover -s tests -p test_gas_prices.py -v` for address, wrong-top-result, retry, timestamp, per-grade preservation and free-source parser checks. Run `node --check gas-prices.js` after browser changes.
-
-Google lists the Sharon fuel forecourt at 162 Old Post Road while Costco lists the warehouse at 160. Both are explicitly allowlisted for this station; unrelated street numbers remain rejected. The first live run recovered Rojo through a separate Marathon listing at the same verified 69 Providence Hwy address.
+Google lists the Sharon fuel forecourt at 162 Old Post Road while Costco lists the warehouse at 160. Both are explicitly allowlisted for this station; unrelated street numbers remain rejected.

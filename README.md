@@ -1,10 +1,10 @@
-# Norwood.ma v2.3.12
+# Norwood.ma v2.3.13
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.3.12 — keeps older reported fuel prices visible with clear report dates.
+**Current release:** v2.3.13 — keeps the gas-price page and map on one shared station dataset, refreshes Google and free community sources twice daily, and removes duplicate Hey Norwood notices.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.
@@ -73,7 +73,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 - Transit includes MBTA commuter rail and Route 34E context, with live information where available.
 - Weather uses National Weather Service forecast data plus local radar and the Norwood Airport webcam. On forecast failures, widgets show a labeled cached forecast only while its period is current and the cache is under three hours old; otherwise they offer the forecast link. Network requests time out after eight seconds.
 - Transit predictions beyond two hours use estimated clock times with Tomorrow/date labels in Norwood local time. Invalid or expired predictions are excluded.
-- Gas prices use address-verified Google station lookups, direct official Costco Dedham/Sharon prices, and a best-effort free GasBuddy fallback for stations without recent regular prices. Per-grade provenance and per-station diagnostics preserve original report dates when a source fails; the page keeps older prices visible with report dates and ranks current reports first. See `GAS-PRICES.md` for matching, coverage and free-source limitations.
+- The gas-price page and Super Map use the same station inventory and `data/gas-prices.json`. GitHub Actions refreshes Google, GasWiser, GasDip, GasBuddy and Costco sources twice daily, preserves per-grade provenance, and shows older reports with their report age. See `GAS-PRICES.md` for source and matching rules.
 - Interactive tools include Norwood Trivia, How Townie Are You?, the Norwood Pizza Passport, Norwood Bar Crawl Bingo, Dinner Spinner, calendar selection/subscription, maps, gas-price information, and other resident-oriented utilities.
 
 ### PWA, navigation, and presentation

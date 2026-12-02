@@ -139,18 +139,6 @@ const staticPlaces=[
  {name:'Central Street / Day Street Municipal Lot',category:'parking',address:'Central St at Day St, Norwood, MA 02062',lat:42.191959988415,lng:-71.200669962541,details:'Downtown municipal public parking lot',url:'https://www.norwoodma.gov/'},
  {name:'Nahatan Street / Broadway Municipal Lot',category:'parking',address:'Nahatan St at Broadway, Norwood, MA 02062',lat:42.193746004344,lng:-71.198565015196,details:'Downtown municipal public parking lot',url:'https://www.norwoodma.gov/'},
  {name:'Post Office Municipal Lot',category:'parking',address:'Post Office Parking Lot, Guild St, Norwood, MA 02062',lat:42.1908078,lng:-71.2016524,details:'Municipal public parking in the Norwood Center area',url:'https://www.norwoodma.gov/'},
- {name:'Norwood Gulf',category:'gas',also:['business'],address:'707 Neponset Street, Norwood, MA 02062',details:'Gas station · fuel',url:'gas-prices.html'},
- {name:'Gulf — Broadway',category:'gas',also:['business'],address:'145 Broadway, Norwood, MA 02062',details:'Gas station · fuel',url:'gas-prices.html'},
- {name:"Mr. Frank's Food Mart",category:'gas',also:['business'],address:'917 Washington Street, Norwood, MA 02062',details:'Gas station · convenience',url:'gas-prices.html'},
- {name:'Sunoco — Route 1',category:'gas',also:['business'],address:'515 Providence Highway, Norwood, MA 02062',details:'Gas station · fuel',url:'gas-prices.html'},
- {name:'Route 1 Auto Services',category:'gas',also:['business'],address:'305 Boston-Providence Turnpike, Norwood, MA 02062',details:'Gas station · auto services',url:'gas-prices.html'},
- {name:'Mobil — Route 1',category:'gas',also:['business'],address:'971 Providence Highway, Norwood, MA 02062',details:'Gas station · convenience',url:'gas-prices.html'},
- {name:'Irving Oil / Rojo',category:'gas',also:['business'],address:'69 Providence Highway, Norwood, MA 02062',details:'Gas station · fuel',url:'gas-prices.html'},
- {name:"BJ's Gas Station",category:'gas',also:['business'],address:'1415 Boston-Providence Turnpike, Norwood, MA 02062',details:'Gas station · membership fuel',url:'gas-prices.html'},
- {name:'CITGO',category:'gas',also:['business'],address:'960 Boston Providence Highway, Norwood, MA 02062',details:'Gas station · fuel',url:'gas-prices.html'},
- {name:'Shell — Walpole Street',category:'gas',also:['business'],address:'491 Walpole Street, Norwood, MA 02062',details:'Gas station · convenience',url:'gas-prices.html'},
- {name:'Mobil / On the Run — Norwood Center',category:'gas',also:['business'],address:'499 Washington Street, Norwood, MA 02062',details:'Gas station · convenience',url:'gas-prices.html'},
- {name:'Shell — Pleasant Street',category:'gas',also:['business'],address:'238 Pleasant Street, Norwood, MA 02062',details:'Gas station · convenience',url:'gas-prices.html'}
 ];
 function resourceCategory(r){
  const dedicated=staticPlaces.find(p=>(p.category==='little-library'||p.category==='mini-food-pantry')&&norm(p.name)===norm(r.name));
@@ -179,13 +167,16 @@ function cleanAddress(a){
 const landmarkNames=new Set(['norwood town common','norwood memorial municipal building norwood town hall','morrill memorial library','the norwood theatre','f holland day house norwood historical society','oakview mansion','old parish cemetery','little red brick schoolhouse','st gabriel the archangel chapel','highland cemetery cemetery department','norwood memorial airport','norwood civic center','ellis pond alevizos park']);
 for(const p of staticPlaces){if(landmarkNames.has(norm(p.name)))p.also=[...new Set([...(p.also||[]),'landmark'])];}
 const places=[];
+let gasPlaces=[];
+function syncGasPlaces(rows){gasPlaces=Object.entries(rows||{}).map(([key,row])=>({name:row.display_name||key,priceKey:key,category:'gas',also:['business'],address:row.map_address||'',details:row.map_details||'Gas station · fuel',url:'gas-prices.html'})).filter(place=>place.address);}
 function rebuildPlaces(){
 const dynamic=[];
+gasPlaces.forEach(p=>dynamic.push(p));
 (window.NORWOOD_RESTAURANTS||[]).forEach(r=>{const a=cleanAddress(r.address);if(a)dynamic.push({name:r.name,category:'food',address:a,details:r.cuisine||r.category||'Restaurant',url:r.url||'restaurants.html'});});
 (window.NORWOOD_BUSINESSES||[]).forEach(b=>{const a=cleanAddress(b.address);if(!a)return;
  // The legacy Launch Trampoline Park entry duplicates the current Launch Family Entertainment listing.
  if(norm(b.name)==='launch trampoline park')return;
- const gasAddress=staticPlaces.some(p=>p.category==='gas'&&norm(p.address)===norm(a));if(gasAddress)return;dynamic.push({name:b.name,category:'business',businessText:norm([b.category,b.labels,b.tags].flat().filter(Boolean).join(' ')),businessTaxonomy:(window.NORWOOD_BUSINESS_TAXONOMY||{})[String(b.name||'').toLowerCase()]||[],address:a,details:(b.labels||b.tags||[b.category]).filter(Boolean).join(' · ')||'Local business',url:b.website||'businesses.html'});});
+ const gasAddress=gasPlaces.some(p=>norm(p.address)===norm(a));if(gasAddress)return;dynamic.push({name:b.name,category:'business',businessText:norm([b.category,b.labels,b.tags].flat().filter(Boolean).join(' ')),businessTaxonomy:(window.NORWOOD_BUSINESS_TAXONOMY||{})[String(b.name||'').toLowerCase()]||[],address:a,details:(b.labels||b.tags||[b.category]).filter(Boolean).join(' · ')||'Local business',url:b.website||'businesses.html'});});
 (window.NORWOOD_RESOURCES||[]).forEach(r=>{const a=cleanAddress(r.address);if(!a)return;const specific=resourceCategory(r);if(specific==='business'&&dynamic.some(p=>p.category==='business'&&norm(p.name)===norm(r.name)))return;dynamic.push({name:r.name,category:specific,also:['resource',...(specific==='resource'?[]:[specific]),...(Array.isArray(r.topics)?r.topics.map(t=>'resource:'+t):[])],address:a,details:r.description||r.category||'Community resource',url:r.url||'resources.html',resourceCoverage:r.coverage||''});});
 (window.NORWOOD_EVENTS||[]).forEach(e=>{
  if(e.publish_candidate===false)return;
@@ -381,6 +372,8 @@ async function render(){
   try{await Promise.all(needed.map(loadDirectory));}catch(err){if(token===renderToken)status.textContent='Directory locations could not load. Change the selection or search to retry.';return;}
   if(token!==renderToken)return;
  }
+ let gasReports=null;
+ if(selectedCategories.has('gas')||selectedCategories.has('business')||q){gasReports=await loadGasReports();if(token!==renderToken)return;syncGasPlaces(gasReports||{});}
  rebuildPlaces();
  const shown=currentPlaces();
  if(searchHelp){
@@ -390,11 +383,7 @@ async function render(){
    searchHelp.innerHTML=lgbtq?'<strong>Looking for LGBTQ+ support?</strong><br>Most LGBTQ+ services in the directory are regional, statewide, or online and do not have a Norwood street address, so they cannot be shown accurately as map pins. <a href="resources.html#lgbtq">See LGBTQ+ Support resources →</a>':'';
    if(employment)searchHelp.innerHTML += '<div><strong>Employment services</strong><ul><li><a href="https://www.mass.gov/info-details/massability-career-services">MassAbility vocational rehabilitation</a></li><li><a href="https://www.mass.gov/locations/masshire-norwood-career-center">MassHire Norwood career coaching and training</a></li><li><a href="https://www.jvs-boston.org/">JVS Boston job training</a></li><li><a href="https://www.mass.gov/how-to/apply-for-unemployment-insurance-benefits">Apply for Massachusetts unemployment benefits</a></li></ul><a href="resources.html#employment">All employment resources →</a></div>';
  }
- if(shown.some(p=>p.category==='gas')){
-  const reports=await loadGasReports();
-  if(token!==renderToken)return;
-  for(const p of shown.filter(p=>p.category==='gas'))p.details=reports?gasPriceSummary(reports[p.name]):'Gas prices temporarily unavailable';
- }
+ if(shown.some(p=>p.category==='gas'))for(const p of shown.filter(p=>p.category==='gas'))p.details=gasReports?gasPriceSummary(gasReports[p.priceKey]):'Gas prices temporarily unavailable';
  count.textContent=shown.length+' place'+(shown.length===1?'':'s')+' in this view';
  status.innerHTML='Plotting locations… <span class="map-progress" id="mapProgress">0 of '+shown.length+' mapped</span>';
  const cards=new Map(),markers=[],progress=document.querySelector('#mapProgress');

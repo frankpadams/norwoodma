@@ -5,7 +5,7 @@ import os
 import urllib.request
 import urllib.error
 from gas_price_common import (STATIONS, OUT, STATUS, address_matches, google_address, norm,
-                              read, write, merge, now, iso, usable_price)
+                              read, write, merge, now, iso, usable_price, sync_station_inventory)
 
 KEY=os.environ.get('GOOGLE_PLACES_API_KEY','').strip()
 
@@ -75,7 +75,7 @@ def lookup(spec,fetch=request):
 
 def main():
     payload=read(OUT,{'stations':{}})
-    rows=payload.setdefault('stations',{})
+    rows=sync_station_inventory(payload.setdefault('stations',{}))
     status={'generated_at':iso(now()),'stations':{}}
     updates=0
     for spec in STATIONS:
