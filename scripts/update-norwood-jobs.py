@@ -7,6 +7,7 @@ disabled by default pending employer permission for third-party republication.
 import json, os, urllib.request, datetime, pathlib, sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CONFIG=ROOT/"data/job-feeds.json"
+MANUAL=ROOT/"data/jobs-manual.json"
 OUT=ROOT/"data/jobs.json"
 HEADERS={"User-Agent":"NorwoodMA-Jobs/1.0 (community jobs directory; https://norwood.ma/jobs.html)","Accept":"application/json"}
 def get(url):
@@ -39,12 +40,30 @@ def in_norwood(location):
     # Strict match; unknown or multi-location postings are excluded until verified.
     import re
     return bool(re.search(r"\bNorwood\s*,\s*(?:MA|Massachusetts)\b",location,re.I)) and not any(x in location.lower() for x in ("remote", "hybrid"))
+def active_manual_jobs():
+    """Return reviewed local listings until their actual closing date.
+
+    `review_by` is an editorial reminder, not an expiration date.  The daily
+    employer-feed refresh must merge these listings rather than replacing them.
+    """
+    if not MANUAL.exists():
+        return []
+    try:
+        from zoneinfo import ZoneInfo
+        today=datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        today=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    records=json.loads(MANUAL.read_text()).get("jobs",[])
+    return [job for job in records if not job.get("closing_date") or job["closing_date"]>=today]
 def main():
     feeds=json.loads(CONFIG.read_text())["feeds"]
     previous=json.loads(OUT.read_text()) if OUT.exists() else {"jobs":[]}
     old_by_company={}
     for job in previous.get("jobs",[]):old_by_company.setdefault(job["company"],[]).append(job)
-    jobs=[]; failed=[]
+    # Keep independently verified Town, school, hospitality, and other local
+    # listings alongside machine-readable employer feeds.  These records are
+    # managed in jobs-manual.json and expire only on a known closing date.
+    jobs=active_manual_jobs(); failed=[]
     for feed in feeds:
         if not feed.get("enabled",True):continue
         try:
