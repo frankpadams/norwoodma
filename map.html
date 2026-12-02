@@ -268,7 +268,7 @@
 <p id="accessibilityStatus" class="map-layer-status" aria-live="polite">Accessibility layers use community-contributed OpenStreetMap data around Norwood. Missing information does not mean a place or route is inaccessible. Verify access details before travel.</p>
 <p id="workZoneStatus" class="map-layer-status" aria-live="polite">Active MassDOT work zones near Norwood. Refreshes every 60 seconds while enabled.</p>
 <p id="mbtaStatus" class="map-layer-status" aria-live="polite">Show 34E buses, Franklin/Foxboro Line trains, routes and Norwood stops. Live positions refresh every 30 seconds while enabled.</p></div>
-<div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button">View Layer information and Source Data</button></div>
+<div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
 <div class="map-filter-field map-filter-search map-inline-search"><label for="mapSearch">Search places</label><input id="mapSearch" type="search" placeholder="Restaurant, park, library, service…" autocomplete="off"></div>
@@ -277,7 +277,7 @@
 <section class="map-disclaimer" aria-label="Map disclaimer"><p><strong>Map disclaimer:</strong> Maps are approximate and based on publicly available data, which may contain errors or become outdated. Norwood.ma is not responsible for decisions made based on map information. Please verify locations, boundaries, districts, parking, amenities, and other map data with an authoritative or independent source before making any consequential decision.</p></section>
 </main>
 <footer class="old-footer"><a class="footer-logo" href="index.html"><img src="assets/logo-dark-approved.png" alt="Norwood.ma — Our Town. Online."></a><div class="footer-legal"><p><strong>Independent community information site. Not affiliated with the Town of Norwood government.</strong></p><p>Map information is provided as a community reference and should be independently verified when accuracy matters.</p></div><a href="https://www.norwoodma.gov/" target="_blank" rel="noopener">Official Town website ↗</a></footer>
-<script src="nav.js?v=7939141a2813"></script>
+<script src="nav.js?v=20261202-source-info"></script>
 
 
 
@@ -537,7 +537,17 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   roadSafetyCrashes: [2024, 2025].map(year => ['MassDOT reported crashes (' + year + ')', 'https://gis.crashdata.dot.mass.gov/arcgis/rest/services/MassDOT/MASSDOT_ODP_OPEN_' + year + '/FeatureServer/0']),
   roadSafetyCounts: [['MassDOT traffic count stations', 'https://gisstg.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficCountLocations/MapServer/0']],
   massgisParcels: [['MassGIS property tax parcels', 'https://www.mass.gov/info-details/massgis-data-property-tax-parcels']],
-  assessmentCardsToggle: [['Norwood property assessment records (Vision Government Solutions)', 'https://gis.vgsi.com/norwoodma/']]
+  assessmentCardsToggle: [
+  ['Norwood property card and assessment records (Vision Government Solutions)', 'https://gis.vgsi.com/norwoodma/'],
+  ['MassGIS Property Tax Parcels (owner-name search service)', 'https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0'],
+  ['MassGIS Property Tax Parcels dataset description', 'https://www.mass.gov/info-details/massgis-data-property-tax-parcels'],
+  ['Norfolk County Registry of Deeds search', 'https://www.norfolkresearch.org/ALIS/'],
+  ['Norwood EnerGov permit records', 'https://energovweb.norwoodma.gov/EnerGov_prod/SelfService#/search'],
+  ['Norwood older building records (1927–1991)', 'https://www.norwoodma.gov/departments/building/building_records_1927_-_1991.php']
+ ]
+ };
+ const overlayNotes = {
+  assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.'
  };
  const categories = {
   'parks-athletic': [localPlaces, schools],
@@ -594,7 +604,15 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
     : category?.startsWith('care:') ? categories.health : categories[category];
    const sources = overlays[input.id] || categorySources;
    if (trail) addSources(title, [['Town of Norwood trail brochure (PDF)', trail.href]]);
-   else if (sources) addSources(title, sources);
+   else if (sources) {
+    addSources(title, sources);
+    if (overlayNotes[input.id]) {
+     const note = document.createElement('p');
+     note.textContent = overlayNotes[input.id];
+     note.style.cssText = 'font-size:.9em;color:#526d7b;margin:8px 0';
+     body.append(note);
+    }
+   }
   }
   const zoning = sidebar.querySelectorAll('[data-zone-code]:checked');
   if (zoning.length) {

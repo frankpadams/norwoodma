@@ -1,10 +1,10 @@
-# Norwood.ma v2.3.7
+# Norwood.ma v2.3.8
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.3.7 — clarifies when additional MassGIS owner-search results are available below the visible list.
+**Current release:** v2.3.8 — expands property-layer source details and clarifies the on-demand owner lookup.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.
@@ -50,7 +50,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 - Directory/category landing pages should rank before individual businesses/resources when the query names the category.
 
 ### Directories, resources, and maps
-- Assessment owner search groups matching owner names with indented addresses, queries MassGIS only when asked, and shows a loading cue and an explicit scroll cue only when additional matches extend below the visible results list. Search currently uses MassGIS’s `OWNER1` field.
+- Assessment owner search groups matching owner names with indented addresses, queries MassGIS only when asked, and shows a loading cue and an explicit scroll cue only when additional matches extend below the visible results list. The Layer Information panel identifies Vision assessment records, the MassGIS parcel service, and the Registry of Deeds and permit sources used by popup links; it explains that owner searches query MassGIS’s `OWNER1` field on demand.
 - Sports & Recreation is the single maintained sports hub. Youth, Adult and Places to Play tabs support direct hash links; sport hashes open the relevant expandable group. Resources and Things to Do lead to this same hub. Compact announcements expire by their local America/New_York date; league registration badges derive from unexpired notices. See `SPORTS-RECREATION.md` for maintenance rules.
 - Resource topic listings are generated into `resources.html` from the maintained resource/business data using `node scripts/generate-resource-html.cjs`. `scripts/resource-renderer.js` owns the card, category and ordering rules. A GitHub workflow regenerates the page when those inputs change. The resource directory keeps categories beside results on desktop and behind a Categories button on mobile. Browser JavaScript searches the rendered resource cards and applies category filters, with 20, 50, or 100 listings at a time. Category pages link to the contact form with an editable resource suggestion. Without JavaScript, all topic sections are available.
 - Local Resources is for nonprofit, civic, public-service, assistance, and community resources; commercial businesses belong in the Business Directory. The resource renderer uses each resource’s provider type or category to identify commercial listings. Descriptions and search tags do not determine whether a provider is commercial.
