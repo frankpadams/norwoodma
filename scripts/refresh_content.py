@@ -2683,9 +2683,13 @@ def meaningful_news_title(title):
       'older posts','newer posts','previous posts','next posts',
       'previous page','next page','previous','next','home','menu','search',
       'read more','continue reading','categories','tags','archives',
-      'see news archive','newsletter','latest e edition','latest edition'
+      'see news archive','newsletter','latest e edition','latest edition',
+      'services','calendar','social media','website accessibility','your ad could be here',
+      'advertise','advertise on norwood ma','read article'
     }
     if normalized in exact:
+        return False
+    if normalized.startswith('your ad could be here') or normalized.startswith('advertise '):
         return False
     if re.fullmatch(r'(?:page|posts?)\s+\d+', normalized):
         return False
@@ -4272,6 +4276,7 @@ def main():
             and (canonical_title(e.get('title','')), (e.get('start') or {}).get('date')) not in curated_keys
         ]
         events=current_events(dedupe_events(events+curated_seeds))
+    events=curated_fundraiser_calendar_events(events)
     events=assign_calendar_ids(events)
     write_json('events.json',events); write_js('events-data.js','NORWOOD_EVENTS',events); calendar_feeds=write_calendar_feeds(events)
     if guide_source and guide_source.get('ingestion',{}).get('discover_seasonal_guides'):
