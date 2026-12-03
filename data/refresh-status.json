@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T08:48:02.143577-05:00",
+  "generated_at": "2026-12-03T08:53:10.613930-05:00",
   "offline": false,
-  "events_published": 1335,
+  "events_published": 1334,
   "news_published": 120,
   "civic_notices": 75,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1335,
-      "generated_at": "2026-12-03T08:48:01.435924-05:00"
+      "events": 1334,
+      "generated_at": "2026-12-03T08:53:09.983379-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 92,
-      "generated_at": "2026-12-03T08:48:01.441632-05:00"
+      "events": 91,
+      "generated_at": "2026-12-03T08:53:09.991454-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 771,
-      "generated_at": "2026-12-03T08:48:01.454830-05:00"
+      "events": 770,
+      "generated_at": "2026-12-03T08:53:10.009474-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 563,
-      "generated_at": "2026-12-03T08:48:01.464526-05:00"
+      "generated_at": "2026-12-03T08:53:10.022750-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 18,
-      "generated_at": "2026-12-03T08:48:01.469869-05:00"
+      "events": 17,
+      "generated_at": "2026-12-03T08:53:10.030271-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 24,
-      "generated_at": "2026-12-03T08:48:01.475704-05:00"
+      "generated_at": "2026-12-03T08:53:10.038399-05:00"
     }
   ],
   "recreation_programs": 100,
@@ -1709,20 +1709,20 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 21,
+      "found": 22,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
         "Norwood Public Schools": 4,
         "Norwood Town News": 8,
-        "Patch": 4,
-        "Town of Norwood": 5,
+        "Patch": 5,
+        "Town of Norwood": 2,
         "Hoodline": 1,
         "Connect CRE": 1,
         "CBS News": 49,
         "NBC Boston": 3,
         "cedarnews.net": 2,
-        "The Norwood Record": 19,
+        "The Norwood Record": 20,
         "The Norwood Record — Latest": 12,
         "WCVB": 2,
         "Facebook": 2,
@@ -1733,7 +1733,8 @@
         "Rhode Island Current": 1,
         "Go Local Prov": 1,
         "Westwood Minute": 1,
-        "Fiorentino Legal, P.C.": 1
+        "Fiorentino Legal, P.C.": 1,
+        "The Cool Down": 1
       },
       "note": null
     }
