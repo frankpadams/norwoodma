@@ -436,5 +436,32 @@
     "order_deadline": null,
     "verified_at": "2026-12-04",
     "norwood_relevance": "Balch Elementary School PTO serves Norwood school families. Its official site identifies the PTO and its student-enrichment work: https://sites.google.com/norwood.k12.ma.us/balch-pto/home . Public PTO announcements dated November 28 and December 2, 2026 advertise this fundraiser and local Day Street Sports pickup, discovered at https://www.schoolandcollegelistings.com/US/Norwood/175129825832200/Balch-PTO . The linked official Chipply storefront's public branding response was checked December 4: eventId 702563, storeName Balch School, dealerName Day St Sports, isStoreOpen true, startDate November 21, 2026, no store password or shopper-entry requirement, and final-sale terms. No closing deadline is supplied. Store API https://daystsports.chipply.com/api/Event/Branding?eventId=702563 . No calendar event inferred from an undated ordering campaign."
+  },
+  {
+    "id": "norwood-wreaths-across-america-2026",
+    "title": "Wreaths Across America — Honor Norwood Veterans",
+    "organizer": "Wreaths Across America · Highland & Old Parish Cemeteries",
+    "date_label": "Dec 19, 2026 · Noon ceremony",
+    "description": "Honor veterans through remembrance-wreath sponsorship and volunteer wreath placement in Norwood. The ceremony begins at noon at Highland Cemetery, 320 Winter Street; wreath placement follows. All ages and backgrounds are welcome. Use the official local page’s Sponsor Wreaths or Volunteer options, and confirm current placement availability before sponsoring.",
+    "url": "https://www.wreathsacrossamerica.org/pages/158150/Overview/",
+    "end_date": "2026-12-19",
+    "order_deadline": null,
+    "verified_at": "2026-12-04",
+    "norwood_relevance": "Official location MAHOPC covers Highland & Old Parish Cemeteries in Norwood and gives 320 Winter Street, Norwood MA 02062, December 19, 2026 at noon, wreath placement immediately following, and coordinators Mark Ryan and Andrea Reed. The local page currently invites sponsorship and volunteer registration but does not state a sponsorship cutoff. Payment-option destination was followed but inaccessible; the verified official local landing page is used. Local reporting independently confirms town approval for a noon Highland Cemetery ceremony: https://www.norwoodrecord.com/article/norwood-selectmen-to-study-or-not-ac-gym-wreaths-lewis . No guarantees about post-cutoff sponsorship placement or grave-specific requests are made.",
+    "calendar_event": {
+      "date": "2026-12-19",
+      "start_time": "12:00",
+      "end_time": null,
+      "title": "Wreaths Across America — Norwood Ceremony",
+      "venue": "Highland Cemetery",
+      "address": "320 Winter Street, Norwood, MA 02062",
+      "town": "Norwood",
+      "category": "community",
+      "cost": "Free ceremony; optional wreath sponsorship",
+      "calendar_ids": [
+        "norwood-community",
+        "norwood-fundraisers"
+      ]
+    }
   }
 ]
