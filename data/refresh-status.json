@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T08:53:10.613930-05:00",
+  "generated_at": "2026-12-04T01:54:34.040301-05:00",
   "offline": false,
-  "events_published": 1334,
+  "events_published": 1352,
   "news_published": 120,
   "civic_notices": 75,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1334,
-      "generated_at": "2026-12-03T08:53:09.983379-05:00"
+      "events": 1352,
+      "generated_at": "2026-12-04T01:54:33.839081-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 91,
-      "generated_at": "2026-12-03T08:53:09.991454-05:00"
+      "events": 109,
+      "generated_at": "2026-12-04T01:54:33.844210-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 770,
-      "generated_at": "2026-12-03T08:53:10.009474-05:00"
+      "events": 776,
+      "generated_at": "2026-12-04T01:54:33.856311-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 563,
-      "generated_at": "2026-12-03T08:53:10.022750-05:00"
+      "events": 558,
+      "generated_at": "2026-12-04T01:54:33.865189-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 17,
-      "generated_at": "2026-12-03T08:53:10.030271-05:00"
+      "events": 16,
+      "generated_at": "2026-12-04T01:54:33.870147-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 24,
-      "generated_at": "2026-12-03T08:53:10.038399-05:00"
+      "events": 23,
+      "generated_at": "2026-12-04T01:54:33.875562-05:00"
     }
   ],
-  "recreation_programs": 100,
-  "recreation_occurrences": 471,
+  "recreation_programs": 99,
+  "recreation_occurrences": 478,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 16,
+      "found": 17,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -331,7 +331,7 @@
       "source_id": "masshire-norwood-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 25,
+      "found": 24,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -340,7 +340,7 @@
       "source_id": "mill-forge-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 7,
+      "found": 12,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -479,7 +479,7 @@
       "source_id": "norwood-space-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 6,
+      "found": 5,
       "note": ""
     },
     {
@@ -511,7 +511,7 @@
       "source_id": "norwood-theatre-season",
       "ok": true,
       "method": "dated_event_pages",
-      "found": 12,
+      "found": 26,
       "note": ""
     },
     {
@@ -895,7 +895,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 10,
+      "found": 9,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -940,7 +940,7 @@
       "source_id": "nps-athletics-arbiter-jv-football",
       "ok": true,
       "method": "ical",
-      "found": 5,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1401,8 +1401,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 100,
-      "note": "599 calendar occurrences generated"
+      "found": 99,
+      "note": "606 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1465,7 +1465,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": "1 configured page(s) unavailable; remaining sources checked",
+      "note": null,
       "outcome": "events",
       "access_limited": false
     },
@@ -1621,7 +1621,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 90,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1629,7 +1629,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 24,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1637,7 +1637,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 8,
+      "found": 20,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1645,7 +1645,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 31,
+      "found": 27,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1709,32 +1709,31 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 22,
+      "found": 21,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
+        "Business Wire": 1,
+        "The Norwood Record": 25,
+        "The Norwood Record — Latest": 16,
         "Norwood Public Schools": 4,
         "Norwood Town News": 8,
-        "Patch": 5,
+        "Patch": 4,
         "Town of Norwood": 2,
         "Hoodline": 1,
         "Connect CRE": 1,
-        "CBS News": 49,
-        "NBC Boston": 3,
+        "CBS News": 42,
+        "NBC Boston": 2,
         "cedarnews.net": 2,
-        "The Norwood Record": 20,
-        "The Norwood Record — Latest": 12,
         "WCVB": 2,
-        "Facebook": 2,
+        "Facebook": 3,
         "cwibc.co.id": 1,
         "Norwood Police Department": 1,
         "YouTube": 1,
         "Insurance Journal": 1,
         "Rhode Island Current": 1,
         "Go Local Prov": 1,
-        "Westwood Minute": 1,
-        "Fiorentino Legal, P.C.": 1,
-        "The Cool Down": 1
+        "Westwood Minute": 1
       },
       "note": null
     }
