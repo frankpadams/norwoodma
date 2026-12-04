@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T08:17:48.451219-05:00",
+  "generated_at": "2026-12-04T12:12:09.870875-05:00",
   "offline": false,
-  "events_published": 1350,
+  "events_published": 1356,
   "news_published": 120,
   "civic_notices": 75,
   "calendar_feeds": [
@@ -9,54 +9,55 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1350,
-      "generated_at": "2026-12-04T08:17:47.740353-05:00"
+      "events": 1356,
+      "generated_at": "2026-12-04T12:12:09.229364-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 109,
-      "generated_at": "2026-12-04T08:17:47.745400-05:00"
+      "generated_at": "2026-12-04T12:12:09.237716-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 775,
-      "generated_at": "2026-12-04T08:17:47.759429-05:00"
+      "events": 777,
+      "generated_at": "2026-12-04T12:12:09.256627-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 558,
-      "generated_at": "2026-12-04T08:17:47.767728-05:00"
+      "events": 559,
+      "generated_at": "2026-12-04T12:12:09.270569-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 17,
-      "generated_at": "2026-12-04T08:17:47.772241-05:00"
+      "generated_at": "2026-12-04T12:12:09.278487-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 23,
-      "generated_at": "2026-12-04T08:17:47.777026-05:00"
+      "generated_at": "2026-12-04T12:12:09.286784-05:00"
     }
   ],
-  "recreation_programs": 99,
-  "recreation_occurrences": 478,
+  "recreation_programs": 109,
+  "recreation_occurrences": 480,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
-      "ok": true,
+      "ok": false,
       "method": "html_calendar",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://massache.org/events/list/: HTTPSConnectionPool(host='massache.org', port=443): Max retries exceeded with url: /events/list/ (Ca",
+      "retained_events": 0
     },
     {
       "source_id": "arts-luke-adams",
@@ -168,7 +169,7 @@
       "source_id": "fallout-shelter",
       "ok": true,
       "method": "html_list",
-      "found": 5,
+      "found": 6,
       "note": ""
     },
     {
@@ -209,9 +210,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 0,
+      "found": 3,
       "note": null,
-      "outcome": "empty",
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -986,7 +987,7 @@
       "source_id": "nps-athletics-arbiter-varsity-gymnastics",
       "ok": true,
       "method": "ical",
-      "found": 5,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1094,7 +1095,7 @@
       "source_id": "nps-news",
       "ok": true,
       "method": "html_list",
-      "found": 2,
+      "found": 3,
       "note": ""
     },
     {
@@ -1182,13 +1183,12 @@
     },
     {
       "source_id": "nrrc-events",
-      "ok": false,
+      "ok": true,
       "method": "html_hub",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "parser_gap",
-      "access_limited": false,
-      "retained_events": 0
+      "found": 1,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "pcrinc-events",
@@ -1403,8 +1403,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 99,
-      "note": "606 calendar occurrences generated"
+      "found": 109,
+      "note": "616 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1607,10 +1607,9 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": false,
-      "found": 0,
-      "method": "rss",
-      "note": "not well-formed (invalid token): line 1, column 119"
+      "ok": true,
+      "found": 3,
+      "method": "rss"
     },
     {
       "source": "Norwood Town News",
@@ -1632,7 +1631,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 22,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1640,7 +1639,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 33,
+      "found": 7,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1648,7 +1647,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 29,
+      "found": 34,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1712,22 +1711,23 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 21,
+      "found": 22,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
+        "Norwood Public Schools": 5,
         "Business Wire": 1,
         "The Norwood Record": 25,
         "The Norwood Record — Latest": 16,
-        "Norwood Public Schools": 4,
         "Norwood Town News": 8,
         "Patch": 4,
         "Town of Norwood": 2,
         "Hoodline": 1,
         "Connect CRE": 1,
-        "CBS News": 42,
+        "CBS News": 40,
         "NBC Boston": 2,
         "cedarnews.net": 2,
+        "Wisevoter": 1,
         "WCVB": 2,
         "Facebook": 3,
         "cwibc.co.id": 1,
