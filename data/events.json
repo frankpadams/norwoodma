@@ -1214,37 +1214,6 @@
     ]
   },
   {
-    "id": "2026-12-05-circle-of-hope-luminary-night-740932b",
-    "title": "Circle of Hope Luminary Night",
-    "start": {
-      "date": "2026-12-05",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "18:00"
-    },
-    "venue": "Norwood Circle of Hope Foundation",
-    "address": "PO Box 421, Norwood, MA, 02062",
-    "category": "community",
-    "source_id": "friends-center-events",
-    "source_url": "https://www.norwoodcenter.org/event/circle-of-hope-luminary-night/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Purchase Lumina $5 PO Box 421 Norwood MA 02062 info@norwoodcoh.org www.norwoodcoh.org",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "friends-norwood-center",
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-05-holiday-season-open-house-461527a",
     "title": "Holiday Season Open House",
     "start": {
@@ -2207,6 +2176,42 @@
     ]
   },
   {
+    "id": "2026-12-07-nps-parent-technology-forum",
+    "title": "Norwood Public Schools Technology Forum for Parents and Guardians",
+    "description": "An in-person forum for Norwood Public Schools parents and guardians on balanced screen use, artificial intelligence, and cellphone/social-media use. The district announcement lists 6:30–9:30 PM; local reporting gives a 9 PM ending, so confirm the final schedule and RSVP instructions with the district.",
+    "start": {
+      "date": "2026-12-07",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2026-12-07",
+      "time": "21:30"
+    },
+    "venue": "Coakley Middle School · Cafeteria",
+    "address": "1315 Washington Street, Norwood, MA 02062",
+    "town": "Norwood",
+    "organizer": "Norwood Public Schools",
+    "category": "community",
+    "audience": "Norwood Public Schools parents and guardians",
+    "cost": null,
+    "source_id": "nps-news",
+    "source_url": "https://www.norwood.k12.ma.us/about/news/1834086/superintendents-technology-sdvisory-for-parents-guardians-monday-decemeber-7th",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ],
+    "verification_status": "official_district_announcement_and_local_reporting_verified_2026-12-04",
+    "discovered_by": "official_organization_review",
+    "notes": "The district’s current public announcement names Coakley Middle School Cafeteria and December 7, 6:30–9:30 PM, with RSVP instructions through the headline. Local reporting independently confirms the December 7 parent forum and a 6:30 PM start but gives a 9 PM ending: https://www.norwoodrecord.com/article/norwood-schools-tech-meeting-proposal-about-ai . Confirm the ending time with the district. Separate Tuesday advisory meetings are invitation-based and are not included in this public listing.",
+    "supersedes_event_ids": [
+      "2026-12-07-superintendent-s-technology-advisory-for-pare-ee44797",
+      "2026-12-07-the-norwood-public-schools-is-holding-an-in-p-1312858"
+    ]
+  },
+  {
     "id": "2026-12-07-morrill-reverse-coloring-for-adults-relax-and-create-9",
     "title": "Reverse Coloring for Adults: Relax and Create",
     "description": "Draw lines and designs over colorful backgrounds in a relaxed adult art session. Materials provided; no experience needed. Free, ages 18+; registration required. Supported by the Friends of Morrill Memorial Library.",
@@ -2237,68 +2242,6 @@
       "norwood-community"
     ],
     "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-07-superintendent-s-technology-advisory-for-pare-ee44797",
-    "title": "Superintendent's Technology Advisory for Parents/Guardians - Monday, December 7th",
-    "start": {
-      "date": "2026-12-07",
-      "time": "21:30"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "nps-news",
-    "source_url": "https://www.norwood.k12.ma.us/about/news/1834086/superintendents-technology-sdvisory-for-parents-guardians-monday-decemeber-7th",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Public Schools — News",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Superintendent's Technology Advisory for Parents/Guardians - Monday, December 7th December 2, 2026 The Norwood Public Schools is holding an in-person Superintendent's Technology Advisory Forum for Parents/Guardians in the Coakley Middle School Cafeteria this Monday, December 7th, from 6:30-9:30 PM. Please click on the headline for more information and to RSVP for the event. Read Article",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-07-the-norwood-public-schools-is-holding-an-in-p-1312858",
-    "title": "The Norwood Public Schools is holding an in-person Superintendent's Technology Advisory Forum for Parents/Guardians in the Coakley Middle School Cafeteria this",
-    "start": {
-      "date": "2026-12-07",
-      "time": "21:30"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "nps-news",
-    "source_url": "https://www.norwood.k12.ma.us/about/news",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Public Schools — News",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "The Norwood Public Schools is holding an in-person Superintendent's Technology Advisory Forum for Parents/Guardians in the Coakley Middle School Cafeteria this Monday, December 7th, from 6:30-9:30 PM. Please click on the headline for more information and to RSVP for the event. Read Article",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
   },
   {
     "id": "2026-12-07-housing-advisory-committee-3c4a7f6",
@@ -46260,6 +46203,35 @@
     "publish_candidate": true,
     "verification_status": "curated_fundraiser_verified_2026-11-08",
     "notes": "Annual benefit supporting Dana-Farber Cancer Institute at the Tiffany Ballroom at the Four Points by Sheraton Norwood. The 2026 honoree is Norwood Elks Lodge No. 1124. Buy a $60 ticket or a $600 table, or make a donation through the organizer’s purchase page.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-fundraisers"
+    ],
+    "curated_default": true
+  },
+  {
+    "id": "curated-fundraiser-norwood-wreaths-across-america-2026",
+    "title": "Wreaths Across America — Norwood Ceremony",
+    "description": "Honor veterans through remembrance-wreath sponsorship and volunteer wreath placement in Norwood. The ceremony begins at noon at Highland Cemetery, 320 Winter Street; wreath placement follows. All ages and backgrounds are welcome. Use the official local page’s Sponsor Wreaths or Volunteer options, and confirm current placement availability before sponsoring.",
+    "start": {
+      "date": "2026-12-19",
+      "time": "12:00"
+    },
+    "end": {
+      "date": "2026-12-19",
+      "time": null
+    },
+    "venue": "Highland Cemetery",
+    "address": "320 Winter Street, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "community",
+    "source_id": "curated-fundraiser",
+    "source_url": "https://www.wreathsacrossamerica.org/pages/158150/Overview/",
+    "organizer": "Wreaths Across America · Highland & Old Parish Cemeteries",
+    "public_access": "public",
+    "publish_candidate": true,
+    "verification_status": "curated_fundraiser_verified_2026-12-04",
+    "notes": "Honor veterans through remembrance-wreath sponsorship and volunteer wreath placement in Norwood. The ceremony begins at noon at Highland Cemetery, 320 Winter Street; wreath placement follows. All ages and backgrounds are welcome. Use the official local page’s Sponsor Wreaths or Volunteer options, and confirm current placement availability before sponsoring.",
     "calendar_ids": [
       "norwood-community",
       "norwood-fundraisers"
