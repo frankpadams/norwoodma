@@ -11807,5 +11807,78 @@
     "organizer": "Morrill Memorial Library",
     "curated_default": true,
     "registration_url": null
+  },
+  {
+    "id": "2026-12-04-madrigals-banquet-3735b65",
+    "title": "Madrigals Banquet",
+    "start": {
+      "date": "2026-12-04",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2026-12-04",
+      "time": null
+    },
+    "venue": "Knights of Columbus, Nichols Street",
+    "address": null,
+    "category": "performance",
+    "source_id": "nps-pma",
+    "source_url": "https://norwoodpma.org/events",
+    "cost": null,
+    "public_access": "unknown",
+    "series": "PMA / Fine Arts",
+    "publish_candidate": false,
+    "verification_status": "web_verified_editorial_public_access_review_2026-12-04",
+    "notes": "Public attendance has not been confirmed. PMA lists the date and venue but no audience, invitation, ticket or registration details. Retained for scheduling/conflict reference; not promoted as a public community event.",
+    "discovered_by": "pma_website_calendar_api",
+    "status": "confirmed",
+    "schedule_group": null,
+    "report_time": null,
+    "source_updated_at": "2026-10-02 13:30:41",
+    "public_access_status": "unknown",
+    "access_type": "unknown",
+    "public_access_evidence": "Audience not confirmed; public calendar placement alone is not evidence of open attendance.",
+    "calendar_ids": [
+      "pma-fine-arts"
+    ],
+    "calendar_only": true,
+    "curated_default": false
+  },
+  {
+    "id": "2026-12-10-trivia-with-tim-d68f6d4",
+    "title": "Trivia with Tim — Venue Closure Conflict",
+    "start": {
+      "date": "2026-12-10",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2026-12-10",
+      "time": "22:00"
+    },
+    "venue": "Castle Island Brewing · Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
+    "category": "community",
+    "source_id": "castle-island-calendar",
+    "source_url": "https://www.castleislandbeer.com/calendar/trivia-with-tim-shh72-js58b-gener-wnldt-gxt79-m2afy-ayl6z-344w9-hx9gz-dt8k3-yc5ss-rhh7f-dhd5g-hfa69-5g8ch-d5y99-d5zma-gs5k5-fg7el-4spja-52akb-yd9z6-acncs",
+    "cost": null,
+    "public_access": "public",
+    "series": "Castle Island Brewing — Calendar",
+    "publish_candidate": true,
+    "verification_status": "web_verified_source_conflict_2026-12-04",
+    "notes": "Confirm with the taproom before attending. The organizer still lists trivia for 7–10 PM on December 10, but its official closure notice says NORWOOD CLOSED from 4–10 PM that day: https://www.castleislandbeer.com/calendar/norwood-closed-1 . The schedule conflict has not been resolved by the organizer.",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ],
+    "town": "Norwood",
+    "organizer": "Castle Island Brewing",
+    "curated_default": true,
+    "description": "Confirm with the taproom before attending. The organizer still lists trivia for 7–10 PM on December 10, but a separate official notice says NORWOOD CLOSED from 4–10 PM that day. The schedule conflict has not been resolved by the organizer.",
+    "supersedes_event_ids": [
+      "2026-12-10-norwood-closed-ea5c199"
+    ]
   }
 ]
