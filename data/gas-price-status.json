@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:42:31.144726Z",
+  "generated_at": "2026-12-04T10:41:20.766665Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -14,7 +14,8 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel"
+          "diesel",
+          "premium"
         ],
         "candidates": [
           {
@@ -31,9 +32,9 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           },
@@ -51,27 +52,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
-            "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Citgo",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "960 Boston Providence Hwy",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
-            "station_verified": true,
-            "types": [
-              "gas_station",
               "service",
-              "point_of_interest",
               "establishment"
             ]
           },
@@ -91,10 +73,10 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "service",
               "food",
-              "point_of_interest",
               "store",
+              "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -115,8 +97,7 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel",
-          "premium"
+          "diesel"
         ],
         "candidates": [
           {
@@ -278,6 +259,7 @@
       },
       "google": {
         "accepted_grades": [
+          "diesel",
           "premium",
           "midgrade",
           "regular"
@@ -319,12 +301,12 @@
               "convenience_store",
               "gas_station",
               "car_wash",
-              "food_store",
               "restaurant",
               "point_of_interest",
+              "food_store",
               "food",
-              "store",
               "service",
+              "store",
               "establishment"
             ]
           },
@@ -363,7 +345,9 @@
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-kanc4sc0"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "midgrade"
+        ],
         "candidates": [
           {
             "address": "499 Washington St, Norwood, MA 02062, USA",
@@ -401,6 +385,7 @@
       },
       "google": {
         "accepted_grades": [
+          "premium",
           "midgrade"
         ],
         "candidates": [
@@ -463,23 +448,22 @@
             ]
           },
           {
-            "address": "683 Washington St, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Norwood Convenience and News",
+            "address": "917 Washington St, Norwood, MA 02062, USA",
+            "address_verified": true,
+            "name": "Smokehouse BBQ",
             "outcome": "address_or_station_type_mismatch",
             "parsed_address": [
-              "683 Washington St",
+              "917 Washington St",
               "Norwood",
               "MA"
             ],
-            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
+            "place_id": "ChIJRc3nUnF_5IkReh5h0CoNT4E",
             "station_verified": false,
             "types": [
-              "convenience_store",
-              "food_store",
+              "barbecue_restaurant",
+              "restaurant",
               "food",
               "point_of_interest",
-              "store",
               "establishment"
             ]
           },
@@ -497,8 +481,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -524,22 +508,25 @@
             ]
           },
           {
-            "address": "917 Washington St, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Smokehouse BBQ",
+            "address": "501 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Lucky Mart Inc.",
             "outcome": "address_or_station_type_mismatch",
             "parsed_address": [
-              "917 Washington St",
+              "501 Washington St",
               "Norwood",
               "MA"
             ],
-            "place_id": "ChIJRc3nUnF_5IkReh5h0CoNT4E",
+            "place_id": "ChIJtyYcE9p_5IkR7RvAuOnUWk4",
             "station_verified": false,
             "types": [
-              "barbecue_restaurant",
-              "restaurant",
+              "convenience_store",
+              "grocery_store",
+              "food_store",
               "food",
               "point_of_interest",
+              "service",
+              "store",
               "establishment"
             ]
           }
@@ -560,7 +547,8 @@
       },
       "google": {
         "accepted_grades": [
-          "midgrade"
+          "diesel",
+          "premium"
         ],
         "candidates": [
           {
@@ -610,9 +598,9 @@
             "station_verified": true,
             "types": [
               "car_repair",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           },
@@ -632,9 +620,9 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "point_of_interest",
               "food",
               "store",
+              "point_of_interest",
               "service",
               "establishment"
             ]
@@ -690,10 +678,10 @@
             "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
             "station_verified": false,
             "types": [
-              "point_of_interest",
-              "store",
               "supplier",
               "manufacturer",
+              "store",
+              "point_of_interest",
               "service",
               "establishment"
             ]
@@ -805,14 +793,14 @@
         "outcome": "no_address_match"
       },
       "gasdip": {
-        "accepted_grades": [
-          "midgrade"
-        ],
+        "accepted_grades": [],
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/sunoco-norwood-ma-s295jxg4"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium"
+        ],
         "candidates": [
           {
             "address": "515 Providence Hwy, Norwood, MA 02062, USA",
@@ -831,9 +819,9 @@
               "convenience_store",
               "food_store",
               "food",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           }
