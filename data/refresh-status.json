@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T01:54:34.040301-05:00",
+  "generated_at": "2026-12-04T08:12:32.612171-05:00",
   "offline": false,
-  "events_published": 1352,
+  "events_published": 1351,
   "news_published": 120,
   "civic_notices": 75,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1352,
-      "generated_at": "2026-12-04T01:54:33.839081-05:00"
+      "events": 1351,
+      "generated_at": "2026-12-04T08:12:32.328228-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 109,
-      "generated_at": "2026-12-04T01:54:33.844210-05:00"
+      "generated_at": "2026-12-04T08:12:32.336103-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 776,
-      "generated_at": "2026-12-04T01:54:33.856311-05:00"
+      "generated_at": "2026-12-04T08:12:32.354359-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 558,
-      "generated_at": "2026-12-04T01:54:33.865189-05:00"
+      "generated_at": "2026-12-04T08:12:32.367562-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 16,
-      "generated_at": "2026-12-04T01:54:33.870147-05:00"
+      "generated_at": "2026-12-04T08:12:32.374718-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 23,
-      "generated_at": "2026-12-04T01:54:33.875562-05:00"
+      "generated_at": "2026-12-04T08:12:32.382323-05:00"
     }
   ],
   "recreation_programs": 99,
@@ -477,10 +477,11 @@
     },
     {
       "source_id": "norwood-space-center-events",
-      "ok": true,
+      "ok": false,
       "method": "tribe_events",
-      "found": 5,
-      "note": ""
+      "found": 0,
+      "note": "403 Client Error: Forbidden for url: https://norwoodspacecenter.com/events/",
+      "retained_events": 6
     },
     {
       "source_id": "norwood-summer-concerts",
@@ -1465,7 +1466,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1637,7 +1638,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 20,
+      "found": 8,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1645,7 +1646,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 27,
+      "found": 32,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
