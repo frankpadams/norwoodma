@@ -6,14 +6,16 @@ const toggle=document.getElementById('aircraftToggle');
 const status=document.getElementById('aircraftStatus');
 if(!map||!L||!toggle||!status)return;
 
-const RADIUS_NM=15,DEFAULT_POLL_MS=180000;
+const NEARBY_RADIUS_NM=15,DEFAULT_POLL_MS=180000;
+const NORWOOD_CENTER=L.latLng(42.1945,-71.1990);
 const API='aircraft-feed.php';
 const aircraftPane=map.createPane('norwoodAircraftMarkers');
 aircraftPane.style.zIndex='640';
 aircraftPane.style.pointerEvents='auto';
-const aircraftLayer=L.layerGroup();
+const aircraftLayer=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,spiderfyOnMaxZoom:true,clusterPane:'norwoodAircraftMarkers'});
 const sourceCredit='Aircraft data © <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol</a> (ODbL 1.0)';
 let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null,pollDelayMs=DEFAULT_POLL_MS;
+let savedMapView=null,regionalModeActive=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const timeLabel=d=>new Date(d).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
 const isNum=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n));
@@ -139,16 +141,24 @@ async function refresh(token){
   const visible=received.filter(a=>isNum(a.lat)&&isNum(a.lon)&&
     Number(a.lat)>=-90&&Number(a.lat)<=90&&Number(a.lon)>=-180&&Number(a.lon)<=180&&
     (!isNum(a.seen_pos)||Number(a.seen_pos)<=180));
+  const nearby=visible.some(a=>NORWOOD_CENTER.distanceTo([Number(a.lat),Number(a.lon)])<=NEARBY_RADIUS_NM*1852);
+  if(nearby&&!regionalModeActive){
+   regionalModeActive=true;
+   const bounds=L.latLngBounds(visible.map(a=>[Number(a.lat),Number(a.lon)]));
+   if(bounds.isValid())map.fitBounds(bounds.pad(0.08),{padding:[28,28],maxZoom:7});
+  }
   aircraftLayer.clearLayers();
-  visible.forEach(a=>{
-   const marker=L.marker([Number(a.lat),Number(a.lon)],{pane:'norwoodAircraftMarkers',icon:aircraftIcon(a.track),title:String(a.flight||a.hex||'Aircraft position').trim()})
-    .bindPopup(aircraftPopup(a));
-   aircraftLayer.addLayer(marker);
-  });
+  if(regionalModeActive){
+   visible.forEach(a=>{
+    const marker=L.marker([Number(a.lat),Number(a.lon)],{pane:'norwoodAircraftMarkers',icon:aircraftIcon(a.track),title:String(a.flight||a.hex||'Aircraft position').trim()})
+     .bindPopup(aircraftPopup(a));
+    aircraftLayer.addLayer(marker);
+   });
+  }
   lastUpdated=Date.now();
-  status.textContent=visible.length
-   ?visible.length+' aircraft position(s) within 15 nautical miles · updated '+timeLabel(lastUpdated)+'.'
-   :'No current/recently reported aircraft positions within 15 nautical miles · updated '+timeLabel(lastUpdated)+'.';
+  status.textContent=regionalModeActive
+   ?visible.length+' current/recent aircraft position(s) in the regional view · updated '+timeLabel(lastUpdated)+'.'
+   :'No aircraft reported within 15 nautical miles of Norwood · updated '+timeLabel(lastUpdated)+'.';
  }catch(error){
   if(token===generation&&toggle.checked){
    pollDelayMs=Math.max(pollDelayMs,300000);
@@ -189,9 +199,13 @@ toggle.addEventListener('change',async()=>{
   aircraftLayer.clearLayers();
   map.removeLayer(aircraftLayer);
   map.attributionControl?.removeAttribution(sourceCredit);
+  regionalModeActive=false;
+  if(savedMapView){map.setView(savedMapView.center,savedMapView.zoom);savedMapView=null;}
   status.textContent='Live aircraft layer is off. Positions load only while this layer is on.';
   return;
  }
+ savedMapView={center:map.getCenter(),zoom:map.getZoom()};
+ regionalModeActive=false;
  aircraftLayer.addTo(map);
  map.attributionControl?.addAttribution(sourceCredit);
  await refresh(token);
@@ -200,5 +214,5 @@ toggle.addEventListener('change',async()=>{
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'&&toggle.checked)poll();
 });
-status.textContent='Turn on “Live aircraft near Norwood” in the map layers to show current aircraft reports. Markers appear only when the feed has reported positions; this is not a flight schedule.';
+status.textContent='When a current aircraft is reported near Norwood, the map shows recent aircraft positions across the wider region. Receiver coverage may be incomplete; this is not a flight schedule.';
 })();
