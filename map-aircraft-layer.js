@@ -134,6 +134,7 @@ function loadAircraftEnrichment(marker,a){
    }else{
     rows.push('<div>Origin or destination is not available.</div>');
    }
+   rows.push('<small>Aircraft identification and route data via <a href="https://www.adsbdb.com/" target="_blank" rel="noopener">ADSBDB</a>.</small>');
    if(box.isConnected)box.innerHTML=rows.join('');
   }catch{
    if(box.isConnected)box.textContent='Airline, aircraft model, and route details are unavailable right now.';
