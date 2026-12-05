@@ -134,7 +134,7 @@
 <p>Choose layers to load locations. Select more than one category to compare.</p>
 <label class="map-layer-choice"><input type="checkbox" id="mbtaToggle"><span>Live MBTA transit</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="aircraftToggle"><span>Live aircraft near Norwood</span></label>
-<p id="aircraftStatus" class="map-layer-status" role="status" aria-live="polite">Turn on this layer to see current aircraft reports.</p>
+
 <label class="map-layer-choice"><input type="checkbox" id="liveRoadTrafficToggle"><span>Live road traffic</span></label>
 <div id="liveRoadTrafficLegend" class="map-layer-status" hidden>
  <span style="color:#2ae57b">●</span> Near normal
@@ -269,6 +269,7 @@
 <p id="alprStatus" class="map-layer-status" aria-live="polite">Community-mapped camera locations from DeFlock / OpenStreetMap. Coverage may be incomplete.</p>
 <p id="accessibilityStatus" class="map-layer-status" aria-live="polite">Accessibility layers use community-contributed OpenStreetMap data around Norwood. Missing information does not mean a place or route is inaccessible. Verify access details before travel.</p>
 <p id="workZoneStatus" class="map-layer-status" aria-live="polite">Active MassDOT work zones near Norwood. Refreshes every 60 seconds while enabled.</p>
+<p id="aircraftStatus" class="map-layer-status" aria-live="polite">Current/recent aircraft within 15 nautical miles. Refresh pace adapts to local time and reported traffic, only while enabled. This is not a flight schedule; receiver coverage is incomplete. Source: <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol (ODbL 1.0)</a>.</p>
 <p id="mbtaStatus" class="map-layer-status" aria-live="polite">Show 34E buses, Franklin/Foxboro Line trains, routes and Norwood stops. Live positions refresh every 30 seconds while enabled.</p>
 </div>
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
