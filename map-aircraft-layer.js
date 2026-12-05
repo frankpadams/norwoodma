@@ -116,6 +116,7 @@ toggle.addEventListener('change',async()=>{
   return;
  }
  aircraftLayer.addTo(map);
+ map.attributionControl?.addAttribution(sourceCredit);
  await refresh(token);
  if(toggle.checked&&token===generation)timer=setInterval(poll,POLL_MS);
 });
