@@ -126,24 +126,25 @@ def records_from_export(raw: bytes) -> list[dict[str, str]]:
                 headers = [normalize(x) for x in next(values)]
             except StopIteration:
                 continue
-            for row in values:
-                rows.append(dict(zip(headers, row)))
+            rows.extend(
+                dict(zip(headers, row))
+                for row in values
+                if row and any(value is not None for value in row)
+            )
         workbook.close()
     else:
         decoded = raw.decode("utf-8-sig", "replace")
         if "<html" in decoded[:500].lower() or "<!doctype" in decoded[:500].lower():
             raise RuntimeError("The ABCC portal returned a web page instead of its license export.")
-        rows = []
-        for row in csv.reader(StringIO(decoded)):
-            if row:
-                rows.append({normalize(key): value for key, value in zip(rows[0].keys() if rows else [], row)})
-        if rows and not any("licensenumber" in key or key == "license" for key in rows[0]):
-            header = [normalize(x) for x in next(csv.reader(StringIO(decoded)))]
-            rows = [
-                dict(zip(header, values))
-                for values in list(csv.reader(StringIO(decoded)))[1:]
-                if values
-            ]
+        table = list(csv.reader(StringIO(decoded)))
+        if len(table) < 2:
+            raise RuntimeError("The ABCC portal export did not contain a license table.")
+        headers = [normalize(value) for value in table[0]]
+        rows = [
+            dict(zip(headers, row))
+            for row in table[1:]
+            if row and any(value.strip() for value in row)
+        ]
 
     def value(row: dict[str, object], field: str) -> str:
         for key in ALIASES[field]:
@@ -151,16 +152,16 @@ def records_from_export(raw: bytes) -> list[dict[str, str]]:
                 return clean(row[key])
         return ""
 
-    output = []
-    for row in rows:
-        output.append({
+    output = [
+        {
             field: value(row, field)
             for field in ("license", "status", "type", "name", "dba", "city")
-        })
+        }
+        for row in rows
+    ]
     if not output or not any(row["license"] for row in output):
         raise RuntimeError("The ABCC export did not contain license-number records.")
     return output
-
 
 def fetch_license_export(license_type: str) -> bytes:
     cookie_jar = urllib.request.HTTPCookieProcessor()
