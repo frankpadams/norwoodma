@@ -116,54 +116,92 @@ def post_form(opener, fields: dict[str, str], target: str) -> tuple[bytes, str]:
         return response.read(), response.headers.get("Content-Type", "")
 
 
-def records_from_export(raw: bytes) -> list[dict[str, str]]:
-    if raw.startswith(b"PK"):
-        workbook = load_workbook(BytesIO(raw), read_only=True, data_only=True)
-        rows = []
-        for sheet in workbook.worksheets:
-            values = sheet.iter_rows(values_only=True)
-            try:
-                headers = [normalize(x) for x in next(values)]
-            except StopIteration:
-                continue
-            rows.extend(
-                dict(zip(headers, row))
-                for row in values
-                if row and any(value is not None for value in row)
-            )
-        workbook.close()
-    else:
-        decoded = raw.decode("utf-8-sig", "replace")
-        if "<html" in decoded[:500].lower() or "<!doctype" in decoded[:500].lower():
-            raise RuntimeError("The ABCC portal returned a web page instead of its license export.")
-        table = list(csv.reader(StringIO(decoded)))
-        if len(table) < 2:
-            raise RuntimeError("The ABCC portal export did not contain a license table.")
-        headers = [normalize(value) for value in table[0]]
-        rows = [
-            dict(zip(headers, row))
-            for row in table[1:]
-            if row and any(value.strip() for value in row)
-        ]
+class ResultParser(HTMLParser):
+    """Read visible rows and the public Next link from one portal results page."""
 
-    def value(row: dict[str, object], field: str) -> str:
-        for key in ALIASES[field]:
-            if key in row:
-                return clean(row[key])
-        return ""
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.rows: list[list[str]] = []
+        self.next_target: str | None = None
+        self._table_depth = 0
+        self._in_results = False
+        self._in_row = False
+        self._in_cell = False
+        self._cell: list[str] = []
+        self._row: list[str] = []
+        self._anchor_href = ""
+        self._anchor_text: list[str] = []
 
-    output = [
-        {
-            field: value(row, field)
-            for field in ("license", "status", "type", "name", "dba", "city")
-        }
-        for row in rows
-    ]
-    if not output or not any(row["license"] for row in output):
-        raise RuntimeError("The ABCC export did not contain license-number records.")
-    return output
+    def handle_starttag(self, tag: str, attrs) -> None:
+        attr = dict(attrs)
+        if tag == "table":
+            if "gdvRefLicenseeList" in attr.get("id", ""):
+                self._in_results = True
+                self._table_depth = 1
+            elif self._in_results:
+                self._table_depth += 1
+        elif self._in_results and tag == "tr":
+            self._in_row = True
+            self._row = []
+        elif self._in_results and tag in {"td", "th"} and self._in_row:
+            self._in_cell = True
+            self._cell = []
+        if tag == "a":
+            self._anchor_href = attr.get("href", "")
+            self._anchor_text = []
 
-def fetch_license_export(license_type: str) -> bytes:
+    def handle_data(self, data: str) -> None:
+        if self._in_cell:
+            self._cell.append(data)
+        if self._anchor_href:
+            self._anchor_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._in_results and tag in {"td", "th"} and self._in_cell:
+            self._row.append(clean("".join(self._cell)))
+            self._cell = []
+            self._in_cell = False
+        elif self._in_results and tag == "tr" and self._in_row:
+            if self._row:
+                self.rows.append(self._row)
+            self._row = []
+            self._in_row = False
+        elif tag == "table" and self._in_results:
+            self._table_depth -= 1
+            if self._table_depth <= 0:
+                self._in_results = False
+        elif tag == "a" and self._anchor_href:
+            text = clean("".join(self._anchor_text)).casefold()
+            if text in {"next >", "next"}:
+                match = re.search(
+                    r"__doPostBack\('([^']+)','([^']*)'\)",
+                    self._anchor_href,
+                )
+                if match:
+                    self.next_target = match.group(1)
+            self._anchor_href = ""
+            self._anchor_text = []
+
+
+def records_from_results_page(page: str) -> tuple[list[dict[str, str]], str | None]:
+    parser = ResultParser()
+    parser.feed(page)
+    records = []
+    for row in parser.rows:
+        if len(row) < 14 or not re.fullmatch(r"[A-Z0-9]+-[A-Z0-9]+-\\d{4}", row[0], re.I):
+            continue
+        records.append({
+            "license": row[0],
+            "type": row[1],
+            "status": row[3],
+            "name": row[4],
+            "dba": row[5],
+            "city": row[12],
+        })
+    return records, parser.next_target
+
+
+def fetch_license_records(license_type: str) -> tuple[list[dict[str, str]], bytes]:
     cookie_jar = urllib.request.HTTPCookieProcessor()
     opener = urllib.request.build_opener(cookie_jar)
     request = urllib.request.Request(
@@ -182,22 +220,28 @@ def fetch_license_export(license_type: str) -> bytes:
         "ctl00$PlaceHolderMain$refLicenseeSearchForm$ddlLicenseType": license_type,
         "ctl00$PlaceHolderMain$refLicenseeSearchForm$txtCity": "Norwood",
     })
-    result, content_type = post_form(
+    page_bytes, _content_type = post_form(
         opener, fields, "ctl00$PlaceHolderMain$btnNewSearch"
     )
-    result_page = result.decode("utf-8", "replace")
-    if "gdvRefLicenseeList" not in result_page:
-        raise RuntimeError(
-            f"The ABCC portal search returned no license results ({content_type})."
-        )
-    export_fields = form_fields(result_page)
-    export, export_type = post_form(opener, export_fields, EXPORT_TARGET)
-    if len(export) < 100 or "html" in export_type.lower():
-        preview = export[:120].decode("utf-8", "replace").replace("\n", " ")
-        raise RuntimeError(
-            f"The ABCC portal did not return its license export ({export_type}): {preview}"
-        )
-    return export
+    all_records = []
+    digests = []
+    result_page = page_bytes.decode("utf-8", "replace")
+    for _ in range(30):
+        if "gdvRefLicenseeList" not in result_page:
+            raise RuntimeError("The ABCC portal search returned no license-results table.")
+        digests.append(page_bytes)
+        records, next_target = records_from_results_page(result_page)
+        all_records.extend(records)
+        if not next_target:
+            break
+        page_fields = form_fields(result_page)
+        page_bytes, _content_type = post_form(opener, page_fields, next_target)
+        result_page = page_bytes.decode("utf-8", "replace")
+    else:
+        raise RuntimeError("The ABCC portal returned too many result pages.")
+    if not all_records:
+        raise RuntimeError(f"The ABCC portal returned no {license_type} records for Norwood.")
+    return all_records, b"\n".join(digests)
 
 
 def classify(license_number: str, license_type: str) -> str:
@@ -215,9 +259,8 @@ def refresh_records(previous: list[list[str]]) -> tuple[list[list[str]], bytes]:
     all_exports = []
     digests = []
     for license_type in LICENSE_TYPES:
-        raw = fetch_license_export(license_type)
+        parsed, raw = fetch_license_records(license_type)
         digests.append(raw)
-        parsed = records_from_export(raw)
         all_exports.extend(
             row for row in parsed
             if normalize(row["city"]) == "norwood"
