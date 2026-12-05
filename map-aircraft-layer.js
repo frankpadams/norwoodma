@@ -8,6 +8,9 @@ if(!map||!L||!toggle||!status)return;
 
 const RADIUS_NM=15,DEFAULT_POLL_MS=180000;
 const API='aircraft-feed.php';
+const aircraftPane=map.createPane('norwoodAircraftMarkers');
+aircraftPane.style.zIndex='640';
+aircraftPane.style.pointerEvents='auto';
 const aircraftLayer=L.layerGroup();
 const sourceCredit='Aircraft data © <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol</a> (ODbL 1.0)';
 let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null,pollDelayMs=DEFAULT_POLL_MS;
@@ -96,9 +99,9 @@ function aircraftPopup(a){
 }
 function aircraftIcon(track){
  const bearing=isNum(track)?Number(track):0;
- const html='<div role="img" aria-label="Aircraft, heading '+Math.round(bearing)+' degrees" style="width:30px;height:30px;display:grid;place-items:center;background:#fff;border:1px solid #315a73;border-radius:50%;box-shadow:0 1px 4px #0005">'+
-  '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;transform:rotate('+bearing+'deg);fill:#075985"><path d="M12 1.5 15 9.4 22.5 12 15 14.6 12 22.5 9 14.6 1.5 12 9 9.4z"/></svg></div>';
- return L.divIcon({className:'aircraft-div-icon',html,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-13]});
+ const html='<div role="img" aria-label="Aircraft, heading '+Math.round(bearing)+' degrees" style="width:36px;height:36px;display:grid;place-items:center;background:#ffd43b;border:2px solid #003b71;border-radius:50%;box-shadow:0 2px 7px #0009">'+
+  '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:25px;height:25px;transform:rotate('+bearing+'deg);fill:#003b71"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>';
+ return L.divIcon({className:'aircraft-div-icon',html,iconSize:[36,36],iconAnchor:[18,18],popupAnchor:[0,-16]});
 }
 function retryDelay(response){
  const value=response.headers.get('Retry-After');
@@ -138,7 +141,7 @@ async function refresh(token){
     (!isNum(a.seen_pos)||Number(a.seen_pos)<=180));
   aircraftLayer.clearLayers();
   visible.forEach(a=>{
-   const marker=L.marker([Number(a.lat),Number(a.lon)],{icon:aircraftIcon(a.track),title:String(a.flight||a.hex||'Aircraft position').trim()})
+   const marker=L.marker([Number(a.lat),Number(a.lon)],{pane:'norwoodAircraftMarkers',icon:aircraftIcon(a.track),title:String(a.flight||a.hex||'Aircraft position').trim()})
     .bindPopup(aircraftPopup(a));
    aircraftLayer.addLayer(marker);
   });
@@ -197,5 +200,5 @@ toggle.addEventListener('change',async()=>{
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'&&toggle.checked)poll();
 });
-status.textContent='Aircraft positions refresh faster during busy daytime periods and more slowly overnight or when few are reported. This is not a flight schedule.';
+status.textContent='Turn on “Live aircraft near Norwood” in the map layers to show current aircraft reports. Markers appear only when the feed has reported positions; this is not a flight schedule.';
 })();
