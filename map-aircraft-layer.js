@@ -6,8 +6,8 @@ const toggle=document.getElementById('aircraftToggle');
 const status=document.getElementById('aircraftStatus');
 if(!map||!L||!toggle||!status)return;
 
-const LAT=42.1945,LON=-71.1990,RADIUS_NM=15,POLL_MS=60000;
-const API='https://api.adsb.lol/v2/lat/'+LAT+'/lon/'+LON+'/dist/'+RADIUS_NM;
+const RADIUS_NM=15,POLL_MS=180000;
+const API='aircraft-feed.php';
 const aircraftLayer=L.layerGroup();
 let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -63,7 +63,7 @@ async function refresh(token){
   const response=await fetch(API,{signal:controller.signal,cache:'no-store'});
   if(response.status===429){
    nextAllowed=Date.now()+retryDelay(response);
-   status.textContent='The free ADSB.lol request limit was reached for this IP. The layer will retry at '+timeLabel(nextAllowed)+'.';
+   status.textContent='The shared free ADSB.lol request limit was reached. The layer will retry at '+timeLabel(nextAllowed)+'.';
    return;
   }
   if(!response.ok)throw new Error('HTTP '+response.status);
@@ -87,7 +87,7 @@ async function refresh(token){
   if(token===generation&&toggle.checked){
    status.textContent=lastUpdated
     ?'Aircraft refresh is temporarily unavailable; showing the last reported positions from '+timeLabel(lastUpdated)+'.'
-    :'Aircraft positions are temporarily unavailable. The layer will retry in one minute.';
+    :'Aircraft positions are temporarily unavailable. The layer will retry in three minutes.';
    console.warn('Live aircraft map layer failed',error);
   }
  }finally{
@@ -120,5 +120,5 @@ toggle.addEventListener('change',async()=>{
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'&&toggle.checked)poll();
 });
-status.textContent='Current and recently reported aircraft within 15 nautical miles. Positions refresh every 60 seconds while enabled; the feed is not a flight schedule.';
+status.textContent='Current and recently reported aircraft within 15 nautical miles. Positions refresh every 3 minutes while enabled; the feed is not a flight schedule.';
 })();
