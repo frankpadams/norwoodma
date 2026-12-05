@@ -8,7 +8,7 @@ if(!map||!L||!toggle||!status)return;
 
 const NEARBY_RADIUS_NM=15,DEFAULT_POLL_MS=300000,MIN_POLL_MS=300000;
 const NORWOOD_CENTER=L.latLng(42.1945,-71.1990);
-const API='https://api.adsb.lol/v2/point/42.1945/-71.1990/250';
+const API='https://norwood-aircraft-feed.frankpadams.workers.dev/aircraft';
 const aircraftPane=map.createPane('norwoodAircraftMarkers');
 aircraftPane.style.zIndex='640';
 aircraftPane.style.pointerEvents='auto';
