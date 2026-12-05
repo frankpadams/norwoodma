@@ -757,14 +757,14 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
    return now-Number(relative[1])*units[relative[2].toLowerCase()];
   };
   const candidates=names.map(name=>data.stations&&data.stations[name]).map(p=>({p,time:reportTime(p||{})})).filter(({p,time})=>
-   p&&!p.stale&&typeof p.regular==='number'&&Number.isFinite(p.regular)&&p.regular>0&&Number.isFinite(time)&&time>=now-48*60*60*1000&&time<=now+300000
+   p&&!p.stale&&typeof p.regular==='number'&&Number.isFinite(p.regular)&&p.regular>0&&Number.isFinite(time)&&time<=now+300000
   );
   const freshest=Math.max(...candidates.map(({time})=>time));
-  // Keep the typical price current: a report more than one day older than the freshest usable report is not comparable.
+  // Always show the best available local picture, but do not mix reports more than one day older than the freshest one.
   const recent=candidates.filter(({time})=>time>=freshest-24*60*60*1000);
   if(!recent.length){
-   avg.textContent='No recent prices';
-   if(count)count.textContent='No comparable reports in the last 48h';
+   avg.textContent='Prices unavailable';
+   if(count)count.textContent='';
    if(dateLabel)dateLabel.textContent='';
    return;
   }
