@@ -524,7 +524,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   femaFloodToggle: [['FEMA National Flood Hazard Layer', 'https://msc.fema.gov/portal/search']],
   massgisHistoric: [['Massachusetts Historical Commission MACRIS inventory', 'https://mhc-macris.net/']],
   mbtaToggle: [['MBTA V3 API', 'https://api-v3.mbta.com/']],
-  aircraftToggle: [['ADSB.lol live aircraft data (ODbL 1.0)', 'https://adsb.lol/docs/open-data/api'], ['Free API access and daily limits', 'https://adsb.lol/docs/open-data/free-adsb-api']],
+  aircraftToggle: [['ADSB.lol live aircraft data (ODbL 1.0)', 'https://adsb.lol/docs/open-data/api']],
   liveRoadTrafficToggle: [['TomTom traffic data', 'https://www.tomtom.com/']],
   evChargerToggle: [['U.S. Department of Energy Alternative Fuels Data Center', 'https://afdc.energy.gov/stations/']],
   liquorLicensesToggle: [['Massachusetts ABCC active retail licenses (Nov. 6, 2026)', 'https://www.mass.gov/orgs/alcoholic-beverages-control-commission'], ['Mapped license records', 'map-liquor-licenses.js']],
@@ -553,7 +553,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
-  aircraftToggle: 'Positions come from volunteer-receiver reports and may be incomplete or delayed. The same-origin relay shares one sitewide response. It refreshes every 2.5 minutes during busy local daytime hours, every 5 minutes during quieter daytime hours, every 5 minutes during busy overnight hours, and every 8 minutes during quiet overnight hours. Busy means at least 8 recently positioned aircraft within 15 nautical miles; daytime is 6 a.m.–10 p.m. Eastern. This schedule is designed for at most 480 upstream requests per 24 hours during continuous use on one server, below the keyless 500-request daily limit. The feed shows current/recent positions, not future schedules, and is not for operational use.',
+  aircraftToggle: 'Shows aircraft positions reported within 15 nautical miles of Norwood. Receiver coverage may be incomplete or delayed. This layer shows current/recent reports, not future flight schedules. Source: ADSB.lol (ODbL 1.0).',
   assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.'
  };
  const categories = {
