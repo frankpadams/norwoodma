@@ -134,6 +134,7 @@
 <p>Choose layers to load locations. Select more than one category to compare.</p>
 <label class="map-layer-choice"><input type="checkbox" id="mbtaToggle"><span>Live MBTA transit</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="aircraftToggle"><span>Live aircraft near Norwood</span></label>
+<p id="aircraftStatus" class="map-layer-status" role="status" aria-live="polite">Turn on this layer to see current aircraft reports.</p>
 <label class="map-layer-choice"><input type="checkbox" id="liveRoadTrafficToggle"><span>Live road traffic</span></label>
 <div id="liveRoadTrafficLegend" class="map-layer-status" hidden>
  <span style="color:#2ae57b">●</span> Near normal
@@ -269,7 +270,7 @@
 <p id="accessibilityStatus" class="map-layer-status" aria-live="polite">Accessibility layers use community-contributed OpenStreetMap data around Norwood. Missing information does not mean a place or route is inaccessible. Verify access details before travel.</p>
 <p id="workZoneStatus" class="map-layer-status" aria-live="polite">Active MassDOT work zones near Norwood. Refreshes every 60 seconds while enabled.</p>
 <p id="mbtaStatus" class="map-layer-status" aria-live="polite">Show 34E buses, Franklin/Foxboro Line trains, routes and Norwood stops. Live positions refresh every 30 seconds while enabled.</p>
-<p id="aircraftStatus" class="map-layer-status" aria-live="polite">Current/recent aircraft within 15 nautical miles. Refresh pace adapts to local time and reported traffic, only while enabled. This is not a flight schedule; receiver coverage is incomplete. Source: <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol (ODbL 1.0)</a>.</p></div>
+</div>
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
