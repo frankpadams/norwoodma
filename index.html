@@ -745,23 +745,34 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
   if(!response.ok)throw new Error('Prices unavailable');
   const data=await response.json();
   const names=['Norwood Gulf','Gulf — Broadway',"Mr. Frank's Food Mart",'Sunoco — Route 1','Mobil — Route 1','Irving Oil / Rojo',"BJ's Gas Station",'CITGO','Shell — Walpole Street','Mobil / On the Run — Norwood Center','Shell — Pleasant Street'];
-  const cutoff=Date.now()-48*60*60*1000;
-  const recent=names.map(name=>data.stations&&data.stations[name]).filter(p=>{
-   if(!p||p.stale||typeof p.regular!=='number'||!Number.isFinite(p.regular)||p.regular<=0)return false;
-   const timestamp=p.updated||p.reported_at||p.price_updated_at||p.checked;
-   const time=timestamp?Date.parse(timestamp):NaN;
-   return Number.isFinite(time)&&time>=cutoff&&time<=Date.now()+300000;
-  });
+  const now=Date.now();
+  const reportTime=p=>{
+   const report=p.fuel_reports?.regular||{};
+   const exact=report.updated||report.reported_at||report.price_updated_at||report.observed_at||p.updated||p.reported_at||p.price_updated_at;
+   const parsed=exact?Date.parse(exact):NaN;
+   if(Number.isFinite(parsed))return parsed;
+   const relative=String(report.reported_text||'').match(/last seen\\s+(\\d+)\\s+(minute|hour|day)s?\\s+ago/i);
+   if(!relative)return NaN;
+   const units={minute:60000,hour:3600000,day:86400000};
+   return now-Number(relative[1])*units[relative[2].toLowerCase()];
+  };
+  const candidates=names.map(name=>data.stations&&data.stations[name]).map(p=>({p,time:reportTime(p||{})})).filter(({p,time})=>
+   p&&!p.stale&&typeof p.regular==='number'&&Number.isFinite(p.regular)&&p.regular>0&&Number.isFinite(time)&&time>=now-48*60*60*1000&&time<=now+300000
+  );
+  const freshest=Math.max(...candidates.map(({time})=>time));
+  // Keep the typical price current: a report more than one day older than the freshest usable report is not comparable.
+  const recent=candidates.filter(({time})=>time>=freshest-24*60*60*1000);
   if(!recent.length){
    avg.textContent='No recent prices';
-   if(count)count.textContent='Last reports over 48h old';
+   if(count)count.textContent='No comparable reports in the last 48h';
    if(dateLabel)dateLabel.textContent='';
    return;
   }
-  const prices=recent.map(p=>p.regular);
-  const average=prices.reduce((sum,price)=>sum+price,0)/prices.length;
-  avg.textContent=String.fromCharCode(36)+average.toFixed(2)+' / gal';
-  const newest=Math.max(...recent.map(p=>Date.parse(p.updated||p.reported_at||p.price_updated_at||p.checked)));
+  const prices=recent.map(({p})=>p.regular).sort((a,b)=>a-b);
+  const middle=Math.floor(prices.length/2);
+  const median=prices.length%2?prices[middle]:(prices[middle-1]+prices[middle])/2;
+  avg.textContent=String.fromCharCode(36)+median.toFixed(2)+' / gal';
+  const newest=Math.max(...recent.map(({time})=>time));
   const date=new Date(newest);
   if(count)count.textContent=recent.length+' stations';
   if(dateLabel)dateLabel.textContent=(date.getMonth()+1)+'/'+date.getDate()+'/'+String(date.getFullYear()).slice(-2);
