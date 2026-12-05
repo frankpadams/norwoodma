@@ -94,6 +94,7 @@ async function refresh(token){
  }finally{
   clearTimeout(timeout);
   refreshing=false;
+  if(toggle.checked&&token!==generation)refresh(generation);
  }
 }
 function stopTimer(){
