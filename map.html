@@ -293,7 +293,7 @@
 <script src="map-test.js?v=20261202-shared-gas-data"></script>
 <script src="map-integrated-trails.js?v=town-pdf-links"></script>
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
-<script src="map-aircraft-layer.js?v=20261205-aircraft-visible"></script>
+<script src="map-aircraft-layer.js?v=20261205-aircraft-regional"></script>
 <script src="map-work-zones.js?v=scheduled-shifts"></script>
 <script src="map-road-safety.js?v=20261112-stations-v2"></script>
 <script src="map-police-activity.js?v=20261120-police-source-credit"></script>
@@ -553,7 +553,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
-  aircraftToggle: 'Shows aircraft positions reported within 15 nautical miles of Norwood. Receiver coverage may be incomplete or delayed. This layer shows current/recent reports, not future flight schedules. Source: ADSB.lol (ODbL 1.0).',
+  aircraftToggle: 'When aircraft are reported within 15 nautical miles of Norwood, the map shows current/recent aircraft positions across the wider New England area. Receiver coverage may be incomplete or delayed; this is not a future flight schedule. Source: ADSB.lol (ODbL 1.0).',
   assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.'
  };
  const categories = {
