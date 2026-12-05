@@ -9,6 +9,7 @@ if(!map||!L||!toggle||!status)return;
 const NEARBY_RADIUS_NM=15,DEFAULT_POLL_MS=300000,MIN_POLL_MS=300000;
 const NORWOOD_CENTER=L.latLng(42.1945,-71.1990);
 const API='https://norwood-aircraft-feed.frankpadams.workers.dev/aircraft';
+const DETAILS_API='https://norwood-aircraft-feed.frankpadams.workers.dev/details';
 const aircraftPane=map.createPane('norwoodAircraftMarkers');
 aircraftPane.style.zIndex='640';
 aircraftPane.style.pointerEvents='auto';
@@ -94,10 +95,50 @@ function aircraftPopup(a){
   .filter(([,value])=>value!==null&&value!==undefined&&value!=='')
   .map(([key,value])=>'<div style="display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:8px;padding:3px 0;border-bottom:1px solid #e5edf1"><dt style="font-weight:750">'+esc(aircraftFieldLabel(key))+'</dt><dd style="margin:0;overflow-wrap:anywhere">'+esc(aircraftFieldValue(key,value))+'</dd></div>')
   .join('');
- return '<div style="max-height:300px;overflow:auto;min-width:240px">'+
+ return '<div style="max-height:340px;overflow:auto;min-width:240px">'+
   '<strong>'+esc(String(a.flight||'').trim()||'Aircraft details')+'</strong>'+
   '<p style="margin:5px 0 9px"><a href="'+mapLink+'" target="_blank" rel="noopener">View this aircraft on the ADSB.lol live map ↗</a></p>'+
+  '<div data-aircraft-enrichment style="margin:0 0 9px;padding:8px;border-radius:6px;background:#f2f6f8;font-size:.8rem">Looking up airline, aircraft model, and likely route…</div>'+
   '<dl style="margin:0">'+(details||'<dd>Aircraft details are unavailable.</dd>')+'</dl></div>';
+}
+function airportLabel(airport){
+ if(!airport)return '';
+ const city=airport.municipality||airport.location||'';
+ const code=airport.iata_code||airport.icao_code||'';
+ const name=airport.name||'Airport';
+ return [city,code,name].filter(Boolean).join(' · ');
+}
+function loadAircraftEnrichment(marker,a){
+ marker.on('popupopen',async event=>{
+  const box=event.popup.getElement()?.querySelector('[data-aircraft-enrichment]');
+  if(!box||box.dataset.loaded)return;
+  box.dataset.loaded='true';
+  const params=new URLSearchParams({hex:String(a.hex||'').trim(),callsign:String(a.flight||'').trim()});
+  try{
+   const response=await fetch(DETAILS_API+'?'+params,{cache:'force-cache',signal:AbortSignal.timeout(10000)});
+   if(!response.ok)throw new Error('Lookup unavailable');
+   const data=await response.json();
+   const aircraft=data.aircraft,route=data.route;
+   const model=aircraft?[aircraft.manufacturer,aircraft.type].filter(Boolean).join(' '):'';
+   const airline=route?.airline?.name||route?.airline?.icao||route?.airline?.iata||'';
+   const origin=airportLabel(route?.origin),destination=airportLabel(route?.destination);
+   const rows=[];
+   if(airline)rows.push('<div><strong>Airline:</strong> '+esc(airline)+'</div>');
+   if(model)rows.push('<div><strong>Aircraft model:</strong> '+esc(model)+'</div>');
+   if(aircraft?.registered_owner)rows.push('<div><strong>Registered operator:</strong> '+esc(aircraft.registered_owner)+'</div>');
+   if(origin&&destination){
+    rows.push('<div style="margin-top:4px"><strong>Likely route:</strong><br>'+esc(origin)+' → '+esc(destination)+'</div>');
+    rows.push('<small>Route is matched by callsign and may not reflect this aircraft’s actual trip.</small>');
+   }else if(!airline){
+    rows.push('<div>Airline and route details are not available for this callsign.</div>');
+   }else{
+    rows.push('<div>Origin or destination is not available.</div>');
+   }
+   if(box.isConnected)box.innerHTML=rows.join('');
+  }catch{
+   if(box.isConnected)box.textContent='Airline, aircraft model, and route details are unavailable right now.';
+  }
+ });
 }
 function aircraftIcon(track){
  const bearing=isNum(track)?Number(track):0;
@@ -161,6 +202,7 @@ async function refresh(token){
    visible.forEach(a=>{
     const marker=L.marker([Number(a.lat),Number(a.lon)],{pane:'norwoodAircraftMarkers',icon:aircraftIcon(a.track),title:String(a.flight||a.hex||'Aircraft position').trim()})
      .bindPopup(aircraftPopup(a));
+    loadAircraftEnrichment(marker,a);
     aircraftLayer.addLayer(marker);
    });
   }
