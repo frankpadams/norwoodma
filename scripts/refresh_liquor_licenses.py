@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Refresh the Norwood Super Map liquor-license snapshot from the ABCC workbook."""
+"""Refresh the Norwood Super Map liquor-license snapshot from the public ABCC search portal."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
+import urllib.parse
 import urllib.request
 from datetime import datetime
-from io import BytesIO
+from html.parser import HTMLParser
+from io import BytesIO, StringIO
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -15,28 +18,27 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "liquor-licenses.json"
-SOURCE_URL = "https://www.mass.gov/doc/abcc-active-retail-licenses/download"
+PORTAL_URL = "https://elicensing21.mass.gov/CitizenAccess/GeneralProperty/PropertyLookUp.aspx?isLicensee=Y&TabName=APO"
 SOURCE_PAGE = "https://www.mass.gov/info-details/abcc-active-licenses"
-NORWOOD_CODE = "0914"
+SOURCE_PORTAL = "https://elicensing21.mass.gov/CitizenAccess/Welcome.aspx"
+EXPORT_TARGET = (
+    "ctl00$PlaceHolderMain$refLicenseeList$gdvRefLicenseeList$"
+    "gdvRefLicenseeListtop4btnExport"
+)
 MIN_RECORDS = 30
 MAX_RECORDS = 150
-
-ALIASES = {
-    "license": {
-        "licensenumber", "abcclicensenumber", "licenseno", "abcclicenseno",
-        "licenseid", "licence", "licencenumber"
-    },
-    "name": {"licenseename", "businessname", "entityname", "licensee", "name"},
-    "dba": {"dba", "dbaname", "doingbusinessas", "tradename"},
-    "address": {"premisesaddress", "licensedpremisesaddress", "address", "streetaddress"},
-    "city": {"citytown", "municipality", "city", "town"},
-    "status": {"licensestatus", "status"},
-    "type": {"licensetype", "type", "licensecategory", "category"},
-}
-
+LICENSE_TYPES = ("Off Premise Retail", "On Premise Retail")
 INACTIVE_STATUS = {
     "cancelled", "canceled", "denied", "expired", "inactive", "revoked",
-    "suspended", "surrendered", "withdrawn"
+    "suspended", "surrendered", "withdrawn",
+}
+ALIASES = {
+    "license": {"licensenumber", "abcclicensenumber", "licenseno", "licensereferencenumber"},
+    "status": {"status", "licensestatus"},
+    "type": {"licensetype", "type", "licensecategory", "category"},
+    "name": {"businessname", "entityname", "licenseename", "name"},
+    "dba": {"dbaname", "doingbusinessas", "tradename"},
+    "city": {"city", "citytown", "municipality", "town"},
 }
 
 
@@ -44,139 +46,242 @@ def normalize(value: object) -> str:
     return re.sub(r"[^a-z0-9]+", "", str(value or "").strip().lower())
 
 
-def text(value: object) -> str:
-    if value is None:
-        return ""
-    return re.sub(r"\s+", " ", str(value)).strip()
+def clean(value: object) -> str:
+    value = str(value or "").replace("\u200b", "").replace("\ufeff", "")
+    return re.sub(r"\s+", " ", value).strip()
 
 
-def columns_for(row: tuple[object, ...]) -> dict[str, int]:
-    found: dict[str, int] = {}
-    for index, cell in enumerate(row):
-        header = normalize(cell)
-        if not header:
-            continue
-        for field, aliases in ALIASES.items():
-            if header in aliases and field not in found:
-                found[field] = index
-    return found
+class FormParser(HTMLParser):
+    """Collect the public ASP.NET form controls needed for the portal's own search/export."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.fields: dict[str, str] = {}
+        self._select_name: str | None = None
+        self._option_value: str | None = None
+        self._option_selected = False
+        self._option_text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        attr = dict(attrs)
+        if tag == "input" and attr.get("name"):
+            self.fields[attr["name"]] = attr.get("value", "")
+        elif tag == "select" and attr.get("name"):
+            self._select_name = attr["name"]
+        elif tag == "option" and self._select_name:
+            self._option_value = attr.get("value", "")
+            self._option_selected = "selected" in attr
+            self._option_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._select_name and self._option_value is not None:
+            self._option_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "option" and self._select_name and self._option_value is not None:
+            if self._option_selected and self._select_name not in self.fields:
+                self.fields[self._select_name] = self._option_value or clean("".join(self._option_text))
+            self._option_value = None
+            self._option_text = []
+            self._option_selected = False
+        elif tag == "select":
+            self._select_name = None
+            self._option_value = None
 
 
-def find_tables(workbook):
-    tables = []
-    for sheet in workbook.worksheets:
-        limit = min(sheet.max_row or 0, 25)
-        for header_row, values in enumerate(
-            sheet.iter_rows(min_row=1, max_row=limit, values_only=True), start=1
-        ):
-            columns = columns_for(values)
-            if "license" in columns and "address" in columns and (
-                "city" in columns or "name" in columns or "dba" in columns
-            ):
-                tables.append((sheet, header_row, columns))
-                break
-    if not tables:
-        sheet_details = []
+def form_fields(page: str) -> dict[str, str]:
+    parser = FormParser()
+    parser.feed(page)
+    if "__VIEWSTATE" not in parser.fields:
+        raise RuntimeError("The ABCC portal did not return its public search form.")
+    return parser.fields
+
+
+def post_form(opener, fields: dict[str, str], target: str) -> tuple[bytes, str]:
+    payload = dict(fields)
+    payload["__EVENTTARGET"] = target
+    payload["__EVENTARGUMENT"] = ""
+    request = urllib.request.Request(
+        PORTAL_URL,
+        data=urllib.parse.urlencode(payload).encode("utf-8"),
+        headers={
+            "Accept": "text/html,application/xhtml+xml,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,*/*",
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Origin": "https://elicensing21.mass.gov",
+            "Referer": PORTAL_URL,
+            "User-Agent": "Norwood.ma public-data refresh (https://www.norwood.ma)",
+        },
+    )
+    with opener.open(request, timeout=60) as response:
+        return response.read(), response.headers.get("Content-Type", "")
+
+
+def records_from_export(raw: bytes) -> list[dict[str, str]]:
+    if raw.startswith(b"PK"):
+        workbook = load_workbook(BytesIO(raw), read_only=True, data_only=True)
+        rows = []
         for sheet in workbook.worksheets:
-            preview = next(sheet.iter_rows(min_row=1, max_row=1, values_only=True), ())
-            sheet_details.append(f"{sheet.title}: {[text(v) for v in preview if v is not None]}")
-        raise RuntimeError("Could not identify the ABCC license-table headers. " + " | ".join(sheet_details))
-    return tables
+            values = sheet.iter_rows(values_only=True)
+            try:
+                headers = [normalize(x) for x in next(values)]
+            except StopIteration:
+                continue
+            for row in values:
+                rows.append(dict(zip(headers, row)))
+        workbook.close()
+    else:
+        decoded = raw.decode("utf-8-sig", "replace")
+        if "<html" in decoded[:500].lower() or "<!doctype" in decoded[:500].lower():
+            raise RuntimeError("The ABCC portal returned a web page instead of its license export.")
+        rows = []
+        for row in csv.reader(StringIO(decoded)):
+            if row:
+                rows.append({normalize(key): value for key, value in zip(rows[0].keys() if rows else [], row)})
+        if rows and not any("licensenumber" in key or key == "license" for key in rows[0]):
+            header = [normalize(x) for x in next(csv.reader(StringIO(decoded)))]
+            rows = [
+                dict(zip(header, values))
+                for values in list(csv.reader(StringIO(decoded)))[1:]
+                if values
+            ]
+
+    def value(row: dict[str, object], field: str) -> str:
+        for key in ALIASES[field]:
+            if key in row:
+                return clean(row[key])
+        return ""
+
+    output = []
+    for row in rows:
+        output.append({
+            field: value(row, field)
+            for field in ("license", "status", "type", "name", "dba", "city")
+        })
+    if not output or not any(row["license"] for row in output):
+        raise RuntimeError("The ABCC export did not contain license-number records.")
+    return output
 
 
-def cell(row: tuple[object, ...], columns: dict[str, int], field: str) -> str:
-    index = columns.get(field)
-    return text(row[index]) if index is not None and index < len(row) else ""
-
-
-def clean_address(address: str) -> str:
-    address = re.sub(r",\s*Norwood(?:\s*,|\s+).*?$", "", address, flags=re.IGNORECASE)
-    address = re.sub(r",?\s*MA\s+\d{5}(?:-\d{4})?$", "", address, flags=re.IGNORECASE)
-    return address.strip(" ,")
+def fetch_license_export(license_type: str) -> bytes:
+    cookie_jar = urllib.request.HTTPCookieProcessor()
+    opener = urllib.request.build_opener(cookie_jar)
+    request = urllib.request.Request(
+        PORTAL_URL,
+        headers={
+            "Accept": "text/html,application/xhtml+xml,*/*",
+            "User-Agent": "Norwood.ma public-data refresh (https://www.norwood.ma)",
+        },
+    )
+    with opener.open(request, timeout=60) as response:
+        page = response.read().decode("utf-8", "replace")
+    fields = form_fields(page)
+    fields.update({
+        "ctl00$PlaceHolderMain$refLicenseeSearchForm$ddlLicensingBoard":
+            "Alcoholic Beverages Control Commission",
+        "ctl00$PlaceHolderMain$refLicenseeSearchForm$ddlLicenseType": license_type,
+        "ctl00$PlaceHolderMain$refLicenseeSearchForm$txtCity": "Norwood",
+    })
+    result, content_type = post_form(
+        opener, fields, "ctl00$PlaceHolderMain$btnNewSearch"
+    )
+    result_page = result.decode("utf-8", "replace")
+    if "gdvRefLicenseeList" not in result_page:
+        raise RuntimeError(
+            f"The ABCC portal search returned no license results ({content_type})."
+        )
+    export_fields = form_fields(result_page)
+    export, export_type = post_form(opener, export_fields, EXPORT_TARGET)
+    if len(export) < 100 or "html" in export_type.lower():
+        preview = export[:120].decode("utf-8", "replace").replace("\n", " ")
+        raise RuntimeError(
+            f"The ABCC portal did not return its license export ({export_type}): {preview}"
+        )
+    return export
 
 
 def classify(license_number: str, license_type: str) -> str:
-    match = re.search(r"-([A-Z0-9]+)-\d{4}$", license_number.upper())
-    code = match.group(1) if match else ""
-    kind = license_type.lower()
-    if code == "PK" or any(term in kind for term in ("off-prem", "off premise", "package")):
+    if "-PK-" in license_number.upper() or "off premise" in license_type.lower():
         return "off"
     return "on"
 
 
-def parse_workbook(raw: bytes) -> list[list[str]]:
-    workbook = load_workbook(BytesIO(raw), read_only=True, data_only=True)
-    records: dict[str, list[str]] = {}
-    for sheet, header_row, columns in find_tables(workbook):
-        for row in sheet.iter_rows(min_row=header_row + 1, values_only=True):
-            license_number = cell(row, columns, "license").upper()
-            address = clean_address(cell(row, columns, "address"))
-            if not license_number or not address:
-                continue
-            town = cell(row, columns, "city")
-            if town:
-                if "norwood" not in town.casefold():
-                    continue
-            elif not license_number.endswith("-" + NORWOOD_CODE):
-                continue
-            status = normalize(cell(row, columns, "status"))
-            if status in INACTIVE_STATUS:
-                continue
-            if re.search(r"\b(?:p\.?\s*o\.?\s*box|post office box)\b", address, re.IGNORECASE):
-                continue
-            dba = cell(row, columns, "dba")
-            name = dba if dba and normalize(dba) not in {"unknown", "notspecified", "none"} else cell(row, columns, "name")
-            if not name:
-                continue
-            records[license_number] = [name, address, license_number, classify(license_number, cell(row, columns, "type"))]
-    workbook.close()
-    result = sorted(records.values(), key=lambda row: (row[0].casefold(), row[1].casefold(), row[2]))
+def refresh_records(previous: list[list[str]]) -> tuple[list[list[str]], bytes]:
+    locations = {
+        clean(row[2]).upper(): clean(row[1])
+        for row in previous
+        if len(row) >= 4 and clean(row[2]) and clean(row[1])
+    }
+    all_exports = []
+    digests = []
+    for license_type in LICENSE_TYPES:
+        raw = fetch_license_export(license_type)
+        digests.append(raw)
+        parsed = records_from_export(raw)
+        all_exports.extend(
+            row for row in parsed
+            if normalize(row["city"]) == "norwood"
+            and normalize(row["status"]) not in INACTIVE_STATUS
+            and normalize(row["type"]) == normalize(license_type)
+        )
+
+    by_license: dict[str, list[str]] = {}
+    unknown = []
+    for record in all_exports:
+        number = record["license"].upper()
+        if not number:
+            continue
+        address = locations.get(number)
+        if not address:
+            unknown.append((number, record["dba"] or record["name"]))
+            continue
+        name = record["dba"] or record["name"]
+        if name:
+            by_license[number] = [
+                name, address, number, classify(number, record["type"])
+            ]
+
+    if unknown:
+        sample = ", ".join(f"{number} ({name})" for number, name in unknown[:5])
+        raise RuntimeError(
+            f"{len(unknown)} active Norwood license(s) have no existing mapped address "
+            f"({sample}). The previous map data was preserved."
+        )
+
+    result = sorted(
+        by_license.values(),
+        key=lambda row: (row[0].casefold(), row[1].casefold(), row[2]),
+    )
     if not MIN_RECORDS <= len(result) <= MAX_RECORDS:
-        raise RuntimeError(f"ABCC download produced {len(result)} Norwood licenses; expected {MIN_RECORDS}–{MAX_RECORDS}. Snapshot was not changed.")
-    return result
+        raise RuntimeError(
+            f"The ABCC portal returned {len(result)} mapped active Norwood licenses; "
+            f"expected {MIN_RECORDS}–{MAX_RECORDS}. Snapshot was not changed."
+        )
+    return result, b"\n".join(digests)
 
 
 def main() -> None:
-    request = urllib.request.Request(
-        SOURCE_URL,
-        headers={
-            "Accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/octet-stream,*/*",
-            "User-Agent": "Norwood.ma public-data refresh (https://www.norwood.ma)"
-        },
-    )
-    with urllib.request.urlopen(request, timeout=60) as response:
-        raw = response.read()
-        content_type = response.headers.get("Content-Type", "")
-        last_modified = response.headers.get("Last-Modified", "")
-    if len(raw) < 1000:
-        raise RuntimeError(f"ABCC download is unexpectedly small ({len(raw)} bytes; {content_type}). Snapshot was not changed.")
-    if not raw.startswith(b"PK"):
-        preview = raw[:160].decode("utf-8", "replace").replace("\n", " ")
-        raise RuntimeError(f"ABCC download was not an Excel workbook ({content_type}); response begins: {preview}")
-    licenses = parse_workbook(raw)
+    current = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    licenses, raw = refresh_records(current.get("licenses", []))
     checked = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     data = {
         "source": "Massachusetts ABCC Active Retail Licenses",
         "source_url": SOURCE_PAGE,
-        "source_download_url": SOURCE_URL,
+        "source_search_url": SOURCE_PORTAL,
         "source_checked": checked,
-        "source_last_modified": last_modified or None,
         "download_sha256": hashlib.sha256(raw).hexdigest(),
         "licenses": licenses,
     }
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUTPUT.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     on_premises = sum(row[3] == "on" for row in licenses)
     off_premises = sum(row[3] == "off" for row in licenses)
-    print(f"Validated {len(licenses)} Norwood licenses: {on_premises} on-premises, {off_premises} off-premises.")
-    print(f"Source checked {checked}; workbook SHA-256 {data['download_sha256']}.")
-    summary = Path(__import__("os").environ.get("GITHUB_STEP_SUMMARY", "/dev/null"))
-    if str(summary) != "/dev/null":
-        with summary.open("a", encoding="utf-8") as output:
-            output.write("## Norwood liquor-license refresh\n\n")
-            output.write(f"- Source check: {checked}\n")
-            output.write(f"- Records: {len(licenses)} ({on_premises} on-premises, {off_premises} off-premises)\n")
-            output.write(f"- Source: [Massachusetts ABCC active licenses]({SOURCE_PAGE})\n")
+    print(
+        f"Validated {len(licenses)} mapped active Norwood licenses "
+        f"({on_premises} on-premises, {off_premises} off-premises); "
+        f"checked {checked}."
+    )
 
 
 if __name__ == "__main__":
