@@ -9,6 +9,7 @@ if(!map||!L||!toggle||!status)return;
 const RADIUS_NM=15,POLL_MS=180000;
 const API='aircraft-feed.php';
 const aircraftLayer=L.layerGroup();
+const sourceCredit='Aircraft data © <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol</a> (ODbL 1.0)';
 let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const timeLabel=d=>new Date(d).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
@@ -110,6 +111,7 @@ toggle.addEventListener('change',async()=>{
  if(!toggle.checked){
   aircraftLayer.clearLayers();
   map.removeLayer(aircraftLayer);
+  map.attributionControl?.removeAttribution(sourceCredit);
   status.textContent='Live aircraft layer is off. Positions load only while this layer is on.';
   return;
  }
