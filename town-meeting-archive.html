@@ -703,7 +703,7 @@ function runArchiveSearch(){
     });
     const generalHit=!q || matchesRelaxed(m.dataset.searchIndex||'');
     const matchedDocuments=q?sourceDocumentsForMeeting(m,terms,relaxed):[];
-    const sourceHit=!!q&&(matchedDocuments.length>0||(!rowHit&&matchesRelaxed([m.dataset.sourceIndex||'',m.dataset.registrySourceIndex||''].join(' ')));
+    const sourceHit=!!q&&(matchedDocuments.length>0||(!rowHit&&matchesRelaxed([m.dataset.sourceIndex||'',m.dataset.registrySourceIndex||''].join(' '))));
     let note=m.querySelector('.archive-source-match');
     if(sourceHit){
       if(!note){note=document.createElement('div');note.className='archive-source-match';const cardBody=m.querySelector('.body');if(cardBody)cardBody.insertBefore(note,cardBody.firstChild);}
