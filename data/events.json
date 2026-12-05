@@ -56,839 +56,6 @@
     ]
   },
   {
-    "id": "2026-12-04-sunnyside-up-aa",
-    "title": "Sunnyside Up AA",
-    "start": {
-      "date": "2026-12-04",
-      "time": "07:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "08:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "category": "recovery",
-    "source_id": "recovery-aa",
-    "source_url": "https://www.gracenor.org/groups",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Sunnyside Up AA",
-    "publish_candidate": true,
-    "verification_status": "official_recurring_schedule_verified_2026-09-26",
-    "notes": "Open Alcoholics Anonymous meeting. Weekdays, 7:00–8:00 AM. Verify current schedule with the linked local host page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-sports",
-      "recovery-aa"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-bc81380d7d8f-2026-12-04",
-    "title": "Drop-In Pickleball",
-    "start": {
-      "date": "2026-12-04",
-      "time": "08:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "10:00"
-    },
-    "venue": "11/06/2026 - 05/07/2027 08:00 AM - 10:00 AM Norwood Civic Center - Gymnasium",
-    "category": "drop_in",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30942",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30942",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$5.00 Res, $7.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": true,
-    "session_start": "2026-11-06",
-    "session_end": "2027-05-07",
-    "days": "F",
-    "notes": "A combination of tennis, badminton, ping pong and racquetball - one of the fastest growing sports in America! A few racquets and balls are available for newcomers. Participants must help set up and break down at the end of each class. Drop in style pickleball - players of all skill levels and ages are welcome to join. Friday mornings from 8:00am-10:00am Civic Center Gym Drop-In Fee: Res: $5.00/NR: $7.00 Schedule is subject to change, please call ahead. 781-762-0466. Closed on holidays and school vacation weeks!",
-    "rec_program_id": "rec-bc81380d7d8f",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-sports",
-      "rec-all",
-      "rec-drop-in",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-04-wacky-day-come-to-school-with-a-wacky-hair-st-f8ea91b",
-    "title": "Wacky Day! Come to school with a wacky hair style, crazy hat and/or socks! — Oldham Elementary School",
-    "start": {
-      "date": "2026-12-04",
-      "time": "08:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "14:00"
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9274670/wacky-day-come-to-school-with-a-wacky-hair-style-crazy-hat-and-or-socks",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-9b0b4fa0fc3c-2026-12-04",
-    "title": "Music with Miss Maura - Babies & Waddlers Fall 3",
-    "start": {
-      "date": "2026-12-04",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "10:15"
-    },
-    "venue": "12/04/2026 - 12/18/2026 09:30 AM - 10:15 AM Norwood Civic Center - Dance Room",
-    "category": "youth_programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$85.00 Res, $95.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-04",
-    "session_end": "2026-12-18",
-    "days": "F",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-9b0b4fa0fc3c",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-youth",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-95a7bc5485e8-2026-12-04",
-    "title": "Music with Miss Maura - Toddlers Fall 3",
-    "start": {
-      "date": "2026-12-04",
-      "time": "10:30"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "11:15"
-    },
-    "venue": "12/04/2026 - 12/18/2026 10:30 AM - 11:15 AM Norwood Civic Center - Dance Room",
-    "category": "youth_programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$85.00 Res, $95.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-04",
-    "session_end": "2026-12-18",
-    "days": "F",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-95a7bc5485e8",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-youth",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-04-sensory-friendly-art-classes-for-adults-c903908",
-    "title": "Sensory-friendly Art Classes for Adults",
-    "start": {
-      "date": "2026-12-04",
-      "time": "10:30"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "11:45"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "category": "arts",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-art-classes-for-adults-131/",
-    "cost": "Free",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-03",
-    "notes": "Art with Stephanie Enloe, in partnership with Norwood-based Lifeworks, for adults 18+ with different cognitive abilities. Free; registration required. Arrive at 10:15 AM for the 10:30 AM activity.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-arts",
-      "norwood-community"
-    ],
-    "town": "Norwood",
-    "description": "Art with Stephanie Enloe, in partnership with Norwood-based Lifeworks, for adults 18+ with different cognitive abilities. Free; registration required. Arrive at 10:15 AM for the 10:30 AM activity.",
-    "organizer": "Morrill Memorial Library",
-    "curated_default": true,
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-art-classes-for-adults-131/"
-  },
-  {
-    "id": "2026-12-04-town-common-books-5483",
-    "title": "Story Time with Stacy",
-    "description": "Stacy Dooley from Little Things Academy in Walpole reads a wintery story for preschool-age children, with puppets and interactive play. Registration is open through the bookstore’s event page; registration deadline December 4.",
-    "start": {
-      "date": "2026-12-04",
-      "time": "10:30"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "11:30"
-    },
-    "venue": "Town Common Books",
-    "address": "679 Washington Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "family",
-    "source_id": "town-common-books",
-    "source_url": "https://shop.towncommonbooks.com/event/5483",
-    "organizer": "Town Common Books",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "verified",
-    "notes": "Stacy Dooley from Little Things Academy in Walpole reads a wintery story for preschool-age children, with puppets and interactive play. Registration is open through the bookstore’s event page; registration deadline December 4.",
-    "discovered_by": "official_organization_review",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-7c686bdbe82c-2026-12-04",
-    "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
-    "start": {
-      "date": "2026-12-04",
-      "time": "11:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "20:00"
-    },
-    "venue": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$135.00 Res, $135.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-07",
-    "session_end": "2027-03-31",
-    "days": "MTuWThF",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-7c686bdbe82c",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-f4d682758b3d-2026-12-04",
-    "title": "Music with Miss Maura - Preschool Fall 3",
-    "start": {
-      "date": "2026-12-04",
-      "time": "11:30"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "12:15"
-    },
-    "venue": "Music with Miss Maura - Preschool Fall 3",
-    "category": "youth_programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$85.00 Res, $95.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-04",
-    "session_end": "2026-12-18",
-    "days": "F",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-f4d682758b3d",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-youth",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "venue": "Norwood Senior Center",
-    "address": "275 Prospect Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "source_id": "town-senior-newsletter",
-    "source_url": "https://www.norwoodma.gov/document_center/Senior/Newsletters/20261201N.pdf?t=202611301052010",
-    "organizer": "Norwood Senior Center",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_december_2026_newsletter_visually_verified_2026-12-01",
-    "discovered_by": "official_organization_review",
-    "calendar_ids": [
-      "norwood-community",
-      "senior-calendar"
-    ],
-    "audience": "Older adults",
-    "id": "2026-12-04-coa-movie-elf",
-    "title": "Movie Day: Elf",
-    "start": {
-      "date": "2026-12-04",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "category": "community",
-    "cost": null,
-    "description": "Senior Center movie afternoon with popcorn. Sign up at the front desk; the newsletter does not state a price.",
-    "notes": "Senior Center movie afternoon with popcorn. Sign up at the front desk; the newsletter does not state a price."
-  },
-  {
-    "id": "2026-12-04-zoom-with-a-law-librarian-7b2d5d7",
-    "title": "Zoom with a Law Librarian",
-    "start": {
-      "date": "2026-12-04",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "14:00"
-    },
-    "venue": "Online via Zoom",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/zoom-with-a-law-librarian-650/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-03",
-    "notes": "One-on-one help finding Massachusetts legal information from Trial Court law librarians via Zoom. No registration required. Librarians provide legal information, not legal advice. Follow the library event page for the current Zoom link; this is a virtual service.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "town": null,
-    "description": "One-on-one help finding Massachusetts legal information from Trial Court law librarians via Zoom. No registration required. Librarians provide legal information, not legal advice. Follow the library event page for the current Zoom link; this is a virtual service.",
-    "organizer": "Morrill Memorial Library",
-    "curated_default": true,
-    "registration_url": null
-  },
-  {
-    "id": "2026-12-04-beyond-beginner-mah-jongg-fffcae4",
-    "title": "Beyond Beginner Mah Jongg",
-    "start": {
-      "date": "2026-12-04",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "16:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/beyond-beginner-mahjong-14/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-03",
-    "notes": "American Mah Jongg for intermediate players and confident beginners, recommended ages 18+. Bring your own current National Mah Jongg League game card; sets provided. No instructor. Registration required for each session. Supported by the Friends of Morrill Memorial Library.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "town": "Norwood",
-    "description": "American Mah Jongg for intermediate players and confident beginners, recommended ages 18+. Bring your own current National Mah Jongg League game card; sets provided. No instructor. Registration required for each session. Supported by the Friends of Morrill Memorial Library.",
-    "organizer": "Morrill Memorial Library",
-    "curated_default": true,
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/beyond-beginner-mahjong-14/"
-  },
-  {
-    "id": "2026-12-04-panda-express-model-un",
-    "title": "Panda Express Fundraiser for Norwood High School Model UN Club",
-    "description": "Support Norwood High School’s Model UN Club. 20% of event sales will be donated to the club. For online orders, use PandaExpress.com or the app and enter fundraiser code 3869682. For in-person orders, show the paper or digital flyer.",
-    "start": {
-      "date": "2026-12-04",
-      "time": "15:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "21:00"
-    },
-    "venue": "Panda Express",
-    "address": "166 Providence Hwy, Dedham, MA 02026",
-    "town": "Dedham",
-    "category": "community",
-    "source_id": "user-submitted",
-    "source_url": null,
-    "registration_url": "https://www.pandaexpress.com/",
-    "organizer": "Norwood High School Model UN Club",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "user_flyer_verified_2026-11-23",
-    "notes": "Out of Town — Dedham, MA. Fundraiser is for Norwood High School Model UN Club. The flyer says 20% of event sales will be donated. Online orders must use code 3869682; show the paper or digital flyer for in-person orders.",
-    "discovered_by": "user_flyer",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-fundraisers"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-f9f4ffa2f00f-2026-12-04",
-    "title": "Batting Cage",
-    "start": {
-      "date": "2026-12-04",
-      "time": "15:15"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "16:15"
-    },
-    "venue": "12/04/2026 03:15 PM - 04:15 PM Norwood Civic Center - Batting Cage",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$30.00 Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-04",
-    "session_end": "2026-12-04",
-    "days": "F",
-    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
-    "rec_program_id": "rec-f9f4ffa2f00f",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-04-morrill-book-tree-lighting-and-holiday-story-time-2",
-    "title": "Book Tree Lighting and Holiday Story Time",
-    "description": "Light the library’s book tree, hear holiday stories with Library Director Clayton Cheever, and decorate cards for homebound patrons. All ages; no registration required.",
-    "start": {
-      "date": "2026-12-04",
-      "time": "15:30"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "16:15"
-    },
-    "venue": "Morrill Memorial Library · Reference Computers",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "family",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/book-tree-lighting-and-holiday-story-time-2/",
-    "registration_url": null,
-    "organizer": "Morrill Memorial Library",
-    "cost": null,
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Light the library’s book tree, hear holiday stories with Library Director Clayton Cheever, and decorate cards for homebound patrons. All ages; no registration required.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-04-first-friday-adoration-vigil-b3ca342",
-    "title": "First Friday Adoration Vigil",
-    "start": {
-      "date": "2026-12-04",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "19:00"
-    },
-    "venue": "Saint Catherine of Siena Parish",
-    "address": null,
-    "category": "community",
-    "source_id": "st-catherine-calendar",
-    "source_url": "https://stcatherinenorwood.org/",
-    "cost": null,
-    "organizer": "Saint Catherine of Siena Parish",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "All Night Vigil begins at Friday at 6 p.m. through Saturday till 6:30 a.m.",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-04-dreidels",
-    "title": "Turn Tops and Dreidels — Craft Gifts from the Heart",
-    "start": {
-      "date": "2026-12-04",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": "21:00"
-    },
-    "venue": "Mill Forge Makerspace",
-    "address": "61 Endicott St, Building 46, Norwood, MA",
-    "category": "workshop",
-    "source_id": "mill-forge-events",
-    "source_url": "https://millforge.org/events/list/",
-    "cost": "$75–$150",
-    "public_access": "ticketed_public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "web_verified_2026-09-17",
-    "notes": null,
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-04-madrigals-banquet-3735b65",
-    "title": "Madrigals Banquet",
-    "start": {
-      "date": "2026-12-04",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "venue": "Knights of Columbus, Nichols Street",
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "unknown",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": false,
-    "verification_status": "web_verified_editorial_public_access_review_2026-12-04",
-    "notes": "Public attendance has not been confirmed. PMA lists the date and venue but no audience, invitation, ticket or registration details. Retained for scheduling/conflict reference; not promoted as a public community event.",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-02 13:30:41",
-    "public_access_status": "unknown",
-    "access_type": "unknown",
-    "public_access_evidence": "Audience not confirmed; public calendar placement alone is not evidence of open attendance.",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "pma-fine-arts"
-    ],
-    "calendar_only": true,
-    "curated_default": false
-  },
-  {
-    "id": "2026-12-04-mike-benjamin-the-bend-in-the-road-band-third-bfe7728",
-    "title": "Mike Benjamin & The Bend In The Road Band Third Appearance In A Year!",
-    "start": {
-      "date": "2026-12-04",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "fallout-shelter",
-    "source_url": "https://grcpac.yapsody.com/event/index/878883/MIKE-BENJAMIN-AND-THE-BEND-IN-THE-ROAD-BAND",
-    "cost": null,
-    "public_access": "public",
-    "series": "The Fallout Shelter / Extended Play Sessions",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mike Benjamin & The Bend In The Road Band Third Appearance In A Year! Fri, Dec 4, 20 26 7:00pm Mike Benjamin and The Bend In The Road Band return for the third time in a year with a sound that’s part Little Feat, part Steely Dan, and part The Beatles. Born in Cambridge and seasoned by Harvard Square busking, New York studio work, and Martha’s Vineyard stages, Benjamin leads the band through Americana, New Orleans funk, Delta blues, and classic rock. Melodic songwriting, soulful vocals, and veter",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "town": "Norwood",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_november_29_2026_parish_bulletin_visually_verified_2026-12-01",
-    "discovered_by": "official_organization_review",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "id": "2026-12-04-dedham-choral-tidings-of-joy",
-    "title": "Tidings of Joy — Dedham Choral Society",
-    "description": "Dedham Choral Society presents a holiday concert at St. Timothy Catholic Church in Norwood. Tickets: $35 adults, $30 seniors, $20 students and $5 children; consult the organizer for child-ticket eligibility and current availability. For ticket questions, contact Dedham Choral Society at 781-326-1520 or info@dedhamchoral.org.",
-    "start": {
-      "date": "2026-12-04",
-      "time": "20:00"
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "venue": "St. Timothy Catholic Church",
-    "address": "650 Nichols Street, Norwood, MA 02062",
-    "category": "music",
-    "organizer": "Dedham Choral Society",
-    "source_id": "dedham-choral-society",
-    "source_url": "https://files.ecatholic.com/33705/bulletins/20261129.pdf?t=1795452464000",
-    "cost": "$35 adults; $30 seniors; $20 students; $5 children",
-    "notes": "Dedham Choral Society presents a holiday concert at St. Timothy Catholic Church in Norwood. Tickets: $35 adults, $30 seniors, $20 students and $5 children; consult the organizer for child-ticket eligibility and current availability. For ticket questions, contact Dedham Choral Society at 781-326-1520 or info@dedhamchoral.org."
-  },
-  {
-    "id": "2026-12-04-chanukah-5787-2026-78ca002",
-    "title": "Chanukah 5787/2026",
-    "start": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Chanukah 5787/2026 Chanukah is here and there are many opportunities to learn and celebrate at Temple Beth David! Chanukah begins on Friday night, December 4th. Click here for more information about ways to celebrate at Temple Beth David.",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-04-chanukah-is-here-and-there-are-many-opportuni-6a467ad",
-    "title": "Chanukah is here and there are many opportunities to learn and celebrate at Temple Beth David! Chanukah begins on Friday night, December 4th.",
-    "start": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Chanukah is here and there are many opportunities to learn and celebrate at Temple Beth David! Chanukah begins on Friday night, December 4th. Click here for more information about ways to celebrate at Temple Beth David.",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-04-draft-school-committee-policies-for-public-in-4910dd8",
-    "title": "Draft School Committee Policies For Public Input",
-    "start": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "nps-news",
-    "source_url": "https://www.norwood.k12.ma.us/sc/school-committee-proposed-policy",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Public Schools — News",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Draft School Committee Policies For Public Input December 4, 2026 Please click on the headline for a list of the latest draft school committee policies. If you would like to share input on any of these policies, please contact the Norwood Public Schools superintendent's office by emailing preardon@norwood.k12.ma.us. Read Article",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-04-norwood-school-news-95f9031",
-    "title": "Norwood School News",
-    "start": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-04",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "nps-news",
-    "source_url": "https://drive.google.com/file/d/1HQIkYdz-_q37lCY9ftglAFgszqMxRQ6J/view?usp=sharing",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Public Schools — News",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Norwood School News December 4, 2026 Check out the news and events from around your Norwood Public Schools community for the week ending 12.04.2026, including, Students of the Month at NHS and CMS, Character Strong at the Callahan, STMath at the Willett, and much more! Read Article",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-05-mass-cultural-council-publishes-updates-daily-1d7c0c0",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-05",
-      "time": "00:06"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 5, 2026 at 12:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-05-first-saturday-devotions-cd19cf6",
     "title": "First Saturday Devotions",
     "start": {
@@ -917,6 +84,36 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-05-mass-cultural-council-publishes-updates-daily-1d7c0c0",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-05",
+      "time": "08:06"
+    },
+    "end": {
+      "date": "2026-12-05",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 5, 2026 at 08:06 AM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
       "norwood-community"
     ]
   },
@@ -1399,96 +596,6 @@
     ]
   },
   {
-    "id": "2026-12-05-celebrate-shabbat-b338135",
-    "title": "Celebrate Shabbat",
-    "start": {
-      "date": "2026-12-05",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Celebrate Shabbat Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayeishev Shabbat, Dec 5 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-05-friday-night-6e273ed",
-    "title": "Friday Night",
-    "start": {
-      "date": "2026-12-05",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayeishev Shabbat, Dec 5",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-05-upcoming-shabbat-services-b681029",
-    "title": "Upcoming Shabbat Services",
-    "start": {
-      "date": "2026-12-05",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/shabbat-services---bat-mitzvah-margo-pickering.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bat Mitzvah Margo Pickering : 10:30am This week's Torah portion is Parashat Vayeishev Shabbat, Dec 5 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-05-the-tom-hambridge-band-highly-anticipated-ret-c8a36dc",
     "title": "The Tom Hambridge Band Highly Anticipated Return to The Fallout Shelter!",
     "start": {
@@ -1585,33 +692,35 @@
     ]
   },
   {
-    "id": "2026-12-05-shabbat-443d27d",
-    "title": "Shabbat",
+    "id": "2026-12-06-sunday-dec-5ed0fc0",
+    "title": "Sunday , Dec",
     "start": {
-      "date": "2026-12-05",
-      "time": null
+      "date": "2026-12-06",
+      "time": "11:30"
     },
     "end": {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "time": null
     },
     "venue": null,
     "address": null,
     "category": "community",
     "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/",
+    "source_url": "https://www.templebethdavid.net/event/hannukah-happening.html",
     "cost": null,
     "public_access": "public",
     "series": "Temple Beth David — Westwood",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Shabbat, Dec 5",
+    "notes": "Sunday , Dec December 6 , 2026 Hanukkah Happening! Sunday, Dec 6th 9:30a to 11:30a Fun, hands-on Chanukah activities, games and food for K-6 children and parents. Preschool room opens at 10am. Chanukah sing-a-long and candle lighting 11-11:30am. All are welcome! MORE INFO",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
-      "norwood-community"
+      "norwood-community",
+      "norwood-family",
+      "norwood-food-markets"
     ]
   },
   {
@@ -1848,36 +957,6 @@
     "cost": "$20 per person",
     "series": "Norwood Sunday Social Dance",
     "notes": "Public social dancing with ballroom, Latin and swing music, partner and line dances, and snacks and beverages. Newcomers welcome; no partner required. Dancing 6–9 PM. The organizer's current schedule confirms this date; check for changes.",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-06-sunday-dec-5ed0fc0",
-    "title": "Sunday , Dec",
-    "start": {
-      "date": "2026-12-06",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-06",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/hannukah-happening.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Sunday , Dec December 6 , 2026 Hanukkah Happening Sunday, Dec 6th 9:30a to 11:30a MORE INFO",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
     ]
@@ -25975,6 +25054,36 @@
       "rec-all",
       "rec-youth",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2027-01-30-norwood-food-pantry-food-assistance-5a52d09",
+    "title": "Norwood Food Pantry — Food Assistance",
+    "start": {
+      "date": "2027-01-30",
+      "time": "09:00"
+    },
+    "end": {
+      "date": "2027-01-30",
+      "time": "11:40"
+    },
+    "venue": "Norwood Food Pantry",
+    "address": "150 Chapel Street, Norwood, MA 02062",
+    "category": "assistance",
+    "source_id": "norwood-food-pantry-hours",
+    "source_url": "https://www.norwoodpantry.org/food",
+    "cost": "Free",
+    "public_access": "eligibility_applies",
+    "series": "Norwood Food Pantry Saturday Hours",
+    "publish_candidate": true,
+    "verification_status": "official_schedule",
+    "notes": "Food assistance for eligible Norwood and Westwood residents; new clients may register during pantry hours.",
+    "discovered_by": "scheduled_recurring_service",
+    "public_access_status": "inferred_public",
+    "access_type": "paid",
+    "public_access_evidence": "public attendance/registration signal",
+    "calendar_ids": [
+      "norwood-food-markets"
     ]
   },
   {
