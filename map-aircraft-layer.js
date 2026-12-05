@@ -6,11 +6,11 @@ const toggle=document.getElementById('aircraftToggle');
 const status=document.getElementById('aircraftStatus');
 if(!map||!L||!toggle||!status)return;
 
-const RADIUS_NM=15,POLL_MS=180000;
+const RADIUS_NM=15,DEFAULT_POLL_MS=180000;
 const API='aircraft-feed.php';
 const aircraftLayer=L.layerGroup();
 const sourceCredit='Aircraft data © <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol</a> (ODbL 1.0)';
-let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null;
+let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null,pollDelayMs=DEFAULT_POLL_MS;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const timeLabel=d=>new Date(d).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
 const isNum=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n));
@@ -54,6 +54,7 @@ async function refresh(token){
  if(refreshing||!toggle.checked||token!==generation)return;
  if(document.visibilityState==='hidden')return;
  if(Date.now()<nextAllowed){
+  pollDelayMs=Math.max(60000,nextAllowed-Date.now());
   status.textContent='ADSB.lol has temporarily rate-limited this browser. The layer will retry at '+timeLabel(nextAllowed)+'.';
   return;
  }
@@ -63,11 +64,14 @@ async function refresh(token){
  try{
   const response=await fetch(API,{signal:controller.signal,cache:'no-store'});
   if(response.status===429){
-   nextAllowed=Date.now()+retryDelay(response);
+   pollDelayMs=retryDelay(response);
+   nextAllowed=Date.now()+pollDelayMs;
    status.textContent='The shared free ADSB.lol request limit was reached. The layer will retry at '+timeLabel(nextAllowed)+'.';
    return;
   }
   if(!response.ok)throw new Error('HTTP '+response.status);
+  const suggestedDelay=Number(response.headers.get('X-Aircraft-Refresh-After'));
+  if(Number.isFinite(suggestedDelay)&&suggestedDelay>0)pollDelayMs=Math.max(60000,suggestedDelay*1000);
   const data=await response.json();
   if(token!==generation||!toggle.checked)return;
   const received=Array.isArray(data.ac)?data.ac:[];
@@ -86,6 +90,7 @@ async function refresh(token){
    :'No current/recently reported aircraft positions within 15 nautical miles · updated '+timeLabel(lastUpdated)+'.';
  }catch(error){
   if(token===generation&&toggle.checked){
+   pollDelayMs=Math.max(pollDelayMs,300000);
    status.textContent=lastUpdated
     ?'Aircraft refresh is temporarily unavailable; showing the last reported positions from '+timeLabel(lastUpdated)+'.'
     :'Aircraft positions are temporarily unavailable. The layer will retry in three minutes.';
@@ -98,11 +103,21 @@ async function refresh(token){
  }
 }
 function stopTimer(){
- if(timer){clearInterval(timer);timer=null}
+ if(timer){clearTimeout(timer);timer=null}
+}
+function schedulePoll(token,delay=pollDelayMs){
+ stopTimer();
+ timer=setTimeout(()=>{
+  timer=null;
+  if(!toggle.checked||token!==generation)return;
+  refresh(token).finally(()=>{if(toggle.checked&&token===generation)schedulePoll(token,pollDelayMs)});
+ },Math.max(1000,delay));
 }
 function poll(){
+ if(!toggle.checked)return;
  const token=generation;
- if(toggle.checked)refresh(token);
+ stopTimer();
+ refresh(token).finally(()=>{if(toggle.checked&&token===generation)schedulePoll(token,pollDelayMs)});
 }
 toggle.addEventListener('change',async()=>{
  generation++;
@@ -119,10 +134,10 @@ toggle.addEventListener('change',async()=>{
  aircraftLayer.addTo(map);
  map.attributionControl?.addAttribution(sourceCredit);
  await refresh(token);
- if(toggle.checked&&token===generation)timer=setInterval(poll,POLL_MS);
+ if(toggle.checked&&token===generation)schedulePoll(token,pollDelayMs);
 });
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'&&toggle.checked)poll();
 });
-status.textContent='Current and recently reported aircraft within 15 nautical miles. Positions refresh every 3 minutes while enabled; the feed is not a flight schedule.';
+status.textContent='Aircraft positions refresh faster during busy daytime periods and more slowly overnight or when few are reported. This is not a flight schedule.';
 })();
