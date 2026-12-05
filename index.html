@@ -751,7 +751,7 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
    const exact=report.updated||report.reported_at||report.price_updated_at||report.observed_at||p.updated||p.reported_at||p.price_updated_at;
    const parsed=exact?Date.parse(exact):NaN;
    if(Number.isFinite(parsed))return parsed;
-   const relative=String(report.reported_text||'').match(/last seen\\s+(\\d+)\\s+(minute|hour|day)s?\\s+ago/i);
+   const relative=String(report.reported_text||'').match(/last seen\s+(\d+)\s+(minute|hour|day)s?\s+ago/i);
    if(!relative)return NaN;
    const units={minute:60000,hour:3600000,day:86400000};
    return now-Number(relative[1])*units[relative[2].toLowerCase()];
