@@ -11,6 +11,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     exit;
 }
 
+function distanceFromNorwoodNm(float $latitude, float $longitude): float
+{
+    $earthRadiusNm = 3440.065;
+    $norwoodLatitude = deg2rad(42.1945);
+    $norwoodLongitude = deg2rad(-71.1990);
+    $aircraftLatitude = deg2rad($latitude);
+    $aircraftLongitude = deg2rad($longitude);
+    $latitudeDelta = $aircraftLatitude - $norwoodLatitude;
+    $longitudeDelta = $aircraftLongitude - $norwoodLongitude;
+    $a = sin($latitudeDelta / 2) ** 2
+        + cos($norwoodLatitude) * cos($aircraftLatitude) * sin($longitudeDelta / 2) ** 2;
+    return 2 * $earthRadiusNm * asin(min(1.0, sqrt($a)));
+}
+
 function displayedAircraftCount(array $data): int
 {
     $count = 0;
@@ -20,6 +34,9 @@ function displayedAircraftCount(array $data): int
         }
         $age = $aircraft['seen_pos'] ?? null;
         if (is_numeric($age) && (float) $age > 180) {
+            continue;
+        }
+        if (distanceFromNorwoodNm((float) $aircraft['lat'], (float) $aircraft['lon']) > 15) {
             continue;
         }
         $count++;
@@ -40,9 +57,9 @@ function refreshSeconds(array $data): int
     return $busy ? 300 : 480;
 }
 
-// Fixed endpoint and Norwood search area; callers cannot proxy arbitrary URLs or locations.
-$url = 'https://api.adsb.lol/v2/lat/42.1945/lon/-71.1990/dist/15';
-$cachePath = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'norwood-aircraft-feed-v1.json';
+// Fixed regional endpoint; callers cannot proxy arbitrary URLs or locations.
+$url = 'https://api.adsb.lol/v2/point/42.1945/-71.1990/250';
+$cachePath = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'norwood-aircraft-feed-v2.json';
 $lockPath = $cachePath . '.lock';
 
 $lock = @fopen($lockPath, 'c');
