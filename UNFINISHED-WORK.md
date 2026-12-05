@@ -2,9 +2,12 @@
 
 This file is a handoff/worklog for tasks that have been started but are **not yet complete**. Remove items only after the work has been implemented and verified in the live/deployed site.
 
-_Last updated: October 7, 2026_
+_Last updated: December 5, 2026_
 
 ## Town Meeting Archive — active
+
+**Review-branch progress (December 5, 2026; not yet live):** The branch `codex/town-meeting-archive-improvements` adds direct NCM recordings and related sessions for verified 2019 and 2021–2025 entries, corrects the 2016 Annual Town Meeting date sequence and report link, adds OCR fallback for scanned PDFs, and connects extracted PDF text to archive search with snippets and links to both the extracted page and original PDF. Reconstructed-detail links now use buttons, and Escape closes their modal. These items remain pending deployment and live desktop/mobile/link verification; the broader source/video audit and meeting-by-meeting records review remain open.
+
 
 ### NCM video audit
 - [ ] Finish the comprehensive Norwood Community Media audit for every Town Meeting from 2016–2026.
