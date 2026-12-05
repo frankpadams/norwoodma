@@ -37,7 +37,7 @@ function refreshSeconds(array $data): int
     if ($awakeHours) {
         return $busy ? 150 : 300;
     }
-    return $busy ? 360 : 600;
+    return $busy ? 300 : 480;
 }
 
 // Fixed endpoint and Norwood search area; callers cannot proxy arbitrary URLs or locations.
