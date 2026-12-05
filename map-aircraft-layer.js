@@ -19,22 +19,80 @@ function altitudeLabel(a){
  const altitude=a.alt_baro==='ground'?'On the ground':isNum(a.alt_baro)?numberLabel(a.alt_baro)+' ft (barometric)':isNum(a.alt_geom)?numberLabel(a.alt_geom)+' ft (geometric)':'Unavailable';
  return altitude;
 }
+const aircraftFieldLabels={
+ hex:'ICAO address',
+ type:'Position source',
+ flight:'Callsign',
+ t:'Aircraft type code',
+ r:'Registration',
+ dbFlags:'Database flags',
+ seen:'Report age',
+ seen_pos:'Position age',
+ lat:'Latitude',
+ lon:'Longitude',
+ baro_rate:'Vertical rate (barometric)',
+ geom_rate:'Vertical rate (geometric)',
+ squawk:'Transponder code',
+ emergency:'Emergency status',
+ spi:'Special position identification',
+ gs:'Ground speed',
+ track:'Track',
+ baro_altitude:'Altitude (barometric)',
+ alt_baro:'Altitude (barometric)',
+ alt_geom:'Altitude (geometric)',
+ category:'Emitter category',
+ nav_altitude_mcp:'Selected altitude (MCP)',
+ nav_altitude_fms:'Selected altitude (FMS)',
+ nav_heading:'Selected heading',
+ nav_modes:'Autopilot modes',
+ mag_heading:'Magnetic heading',
+ true_heading:'True heading',
+ wd:'Wind direction',
+ ws:'Wind speed',
+ oat:'Outside air temperature',
+ tat:'Total air temperature',
+ messages:'Messages received',
+ rssi:'Signal strength',
+ nic:'Navigation integrity category',
+ nac_p:'Position accuracy category',
+ nac_v:'Velocity accuracy category',
+ sil:'Surveillance integrity level',
+ sil_type:'Integrity level type',
+ gva:'Geometric vertical accuracy',
+ sda:'System design assurance',
+ version:'ADS-B version',
+ mlat:'MLAT-derived fields',
+ tisb:'TIS-B-derived fields'
+};
+function aircraftFieldLabel(key){
+ return aircraftFieldLabels[key]||key.replace(/_/g,' ').replace(/\\b[a-z]/g,letter=>letter.toUpperCase());
+}
+function aircraftFieldValue(key,value){
+ if(value===null||value===undefined||value==='')return '';
+ if(Array.isArray(value))value=value.join(', ');
+ else if(typeof value==='object')value=JSON.stringify(value);
+ if(typeof value==='boolean')value=value?'Yes':'No';
+ if(key==='alt_baro'&&value==='ground')return 'On the ground';
+ if(['lat','lon'].includes(key)&&isNum(value))return Number(value).toFixed(5)+'°';
+ if(['alt_baro','alt_geom','baro_altitude','nav_altitude_mcp','nav_altitude_fms'].includes(key)&&isNum(value))return numberLabel(value)+' ft';
+ if(key==='gs'&&isNum(value))return numberLabel(value,1)+' kt';
+ if(['track','nav_heading','mag_heading','true_heading','wd'].includes(key)&&isNum(value))return numberLabel(value,1)+'°';
+ if(['baro_rate','geom_rate','ws'].includes(key)&&isNum(value))return numberLabel(value)+' '+(key==='ws'?'kt':'ft/min');
+ if(['seen','seen_pos'].includes(key)&&isNum(value))return numberLabel(value,1)+' seconds ago';
+ if(key==='rssi'&&isNum(value))return numberLabel(value,1)+' dBFS';
+ return String(value);
+}
 function aircraftPopup(a){
- const callsign=String(a.flight||'').trim()||'No callsign broadcast';
- const kind=String(a.t||'').trim();
- const registration=String(a.r||'').trim();
  const hex=String(a.hex||'').trim().toUpperCase();
- const speed=isNum(a.gs)?numberLabel(a.gs)+' kt':'Unavailable';
- const heading=isNum(a.track)?numberLabel(a.track)+'°':'Unavailable';
- const age=isNum(a.seen_pos)?Math.max(0,Math.round(Number(a.seen_pos)))+' seconds ago':'age unavailable';
- const route=hex?'<br><a href="https://globe.adsb.lol/?icao='+encodeURIComponent(hex)+'" target="_blank" rel="noopener">Open aircraft on ADSB.lol ↗</a>':'';
- return '<strong>'+esc(callsign)+'</strong>'+
-  (kind?'<br>Aircraft type: '+esc(kind):'')+
-  (registration?'<br>Registration: '+esc(registration):'')+
-  '<br>Altitude: '+esc(altitudeLabel(a))+
-  '<br>Ground speed: '+esc(speed)+
-  '<br>Track: '+esc(heading)+
-  '<br>Position reported: '+esc(age)+route;
+ const mapLink=hex?'https://globe.adsb.lol/?icao='+encodeURIComponent(hex):'https://globe.adsb.lol/';
+ const details=Object.entries(a)
+  .filter(([,value])=>value!==null&&value!==undefined&&value!=='')
+  .map(([key,value])=>'<div style="display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:8px;padding:3px 0;border-bottom:1px solid #e5edf1"><dt style="font-weight:750">'+esc(aircraftFieldLabel(key))+'</dt><dd style="margin:0;overflow-wrap:anywhere">'+esc(aircraftFieldValue(key,value))+'</dd></div>')
+  .join('');
+ return '<div style="max-height:300px;overflow:auto;min-width:240px">'+
+  '<strong>'+esc(String(a.flight||'').trim()||'Aircraft details')+'</strong>'+
+  '<p style="margin:5px 0 9px"><a href="'+mapLink+'" target="_blank" rel="noopener">View this aircraft on the ADSB.lol live map ↗</a></p>'+
+  '<dl style="margin:0">'+(details||'<dd>Aircraft details are unavailable.</dd>')+'</dl></div>';
 }
 function aircraftIcon(track){
  const bearing=isNum(track)?Number(track):0;
