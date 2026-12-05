@@ -17,7 +17,7 @@
 
 .rep-finder{margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#f8fafb}.rep-finder h2{font-size:1.05rem;margin:0 0 5px}.rep-finder p{margin:.3rem 0 .7rem}.rep-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.rep-row select{min-width:180px;padding:10px 12px;border:1px solid #b9c9d3;border-radius:8px;background:#fff;font:inherit}.rep-result{margin-top:10px;font-size:.9rem}.member-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;margin:10px 0}.member-list span{padding:4px 0;border-bottom:1px solid #e6ecef}@media(max-width:650px){.member-list{grid-template-columns:1fr}}.earlier-research{margin-top:24px}.earlier-research a{color:var(--blue);font-weight:700}@media(max-width:650px){.rep-row select{width:100%;min-height:44px}}
 .meeting-watch{display:inline-flex;align-items:center;margin-top:9px;padding:7px 10px;border:1px solid #b9c9d3;border-radius:999px;background:#f5f9fc;color:var(--blue);font:800 .86rem/1.2 inherit;text-decoration:none;cursor:pointer}.meeting-watch:hover,.meeting-watch:focus-visible{background:#eaf2f7;border-color:#8da9bb}.video-related-heading{font-size:1rem;margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--line);color:var(--deep)}#videoList p{margin:8px 0}.ncm-video-link::before{content:"";display:inline-block;width:22px;height:14px;margin-right:4px;vertical-align:-2px;background:url("https://norwoodcommunitymedia.org/wp-content/themes/ncm/img/norwood-community-media-logo.png") center/contain no-repeat}@media(max-width:650px){.ncm-video-link::before{width:20px;height:13px}}.archive-masthead{background:var(--deep);color:#fff;border-bottom:5px solid var(--gold)}.archive-masthead .wrap{padding:28px 0 26px}.archive-masthead h1{color:#fff}.member-guide{margin:0 0 16px;border:1px solid #cbd6dc;border-radius:10px;background:#fff;overflow:hidden}.member-guide>summary{position:relative;list-style:none;cursor:pointer;padding:14px 48px 14px 16px;font-weight:850;color:var(--deep)}.member-guide>summary::-webkit-details-marker{display:none}.member-guide>summary:after{content:"+";position:absolute;right:15px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}.member-guide[open]>summary{border-bottom:1px solid var(--line)}.member-guide[open]>summary:after{content:"−"}.member-guide-body{padding:15px 16px 17px}.member-guide-body p{margin:.35rem 0 .8rem}.guide-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}.guide-link{display:block;padding:10px 11px;border:1px solid #d8e0e5;border-radius:8px;text-decoration:none;color:var(--blue);font-weight:750;background:#f8fafb}.guide-link small{display:block;color:var(--muted);font-weight:500;margin-top:2px}@media(max-width:650px){.guide-links{grid-template-columns:1fr}.member-guide>summary{min-height:48px}}
-.archive-source-match{display:none;margin:8px 0 12px;padding:9px 11px;border-radius:8px;background:#f7f8fb;border:1px solid #dfe4ec;font-size:.9rem;line-height:1.35}.archive-source-match strong{color:var(--blue)}
+.archive-source-match{display:none;margin:8px 0 12px;padding:9px 11px;border-radius:8px;background:#f7f8fb;border:1px solid #dfe4ec;font-size:.9rem;line-height:1.35}.archive-source-match strong{color:var(--blue)}.archive-source-match ul{margin:7px 0 0;padding-left:20px}.archive-source-match li{margin:5px 0}.archive-source-snippet{display:block;margin-top:2px;color:var(--muted);font-size:.84rem}.archive-original-source{margin-left:7px;font-weight:650}
 .reconstructed-link{display:inline;padding:0;border:0;background:transparent;color:var(--blue);font:inherit;font-weight:750;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.reconstructed-link:hover{color:var(--deep)}.reconstructed-link:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:2px}
 .archive-tools{display:flex;align-items:flex-end;gap:12px;margin-top:10px}.archive-search-group{flex:1 1 520px;max-width:620px}.archive-search-group>label{display:block;margin-bottom:4px}.archive-tools .archive-search-shell{margin:0}.archive-tools .archive-help{flex:0 0 auto;margin:0;min-height:46px}@media(max-width:680px){.archive-tools{align-items:stretch;gap:8px}.archive-search-group{min-width:0;max-width:none}.archive-tools .archive-help{min-height:44px;padding-left:12px;padding-right:12px;white-space:nowrap}}@media(max-width:480px){.archive-tools{flex-direction:column}.archive-search-group{flex:0 0 auto;width:100%}.archive-tools .archive-help{align-self:flex-start}} .next-town-meeting{border-left:4px solid var(--gold)}.next-town-meeting h2{margin:0 0 8px;color:var(--deep)}.next-town-meeting p{margin:7px 0}.next-meeting-date{font-size:1.16rem}@media(max-width:480px){.next-town-meeting{padding:16px}}
 .archive-suggestions{background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 7px 20px #0002;margin-top:4px;overflow:hidden}.archive-suggestions[hidden]{display:none}.archive-suggestion{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e8edf1;background:#fff;padding:11px 13px;font:inherit;color:var(--ink);cursor:pointer;white-space:normal}.archive-suggestion:last-child{border-bottom:0}.archive-suggestion:hover,.archive-suggestion:focus-visible{background:#fff6d5;outline:2px solid var(--gold);outline-offset:-2px}
@@ -620,6 +620,33 @@ reconClose.addEventListener('click',closeRecon);reconModal.addEventListener('cli
 const search=document.getElementById('archiveSearch');
 const meetings=[...document.querySelectorAll('.meeting')];
 const normalizeSearch=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let documentSearchIndex=null,documentSearchLoad=null,documentSearchLoadStarted=false;
+function loadDocumentSearchIndex(){
+  if(!documentSearchLoad)documentSearchLoad=fetch('town-meeting-documents/search-index.json',{cache:'no-cache'})
+    .then(r=>r.ok?r.json():Promise.reject(new Error('document search index unavailable')))
+    .then(data=>{documentSearchIndex=Array.isArray(data.documents)?data.documents:[];return documentSearchIndex;})
+    .catch(()=>{documentSearchIndex=[];return documentSearchIndex;});
+  return documentSearchLoad;
+}
+function sourceDocumentsForMeeting(m,terms,relaxed){
+  if(!Array.isArray(documentSearchIndex)||!terms.length)return [];
+  const id=m.dataset.meetingId||'';
+  const title=normalizeSearch(m.querySelector(':scope > details > summary')?.textContent||'');
+  return documentSearchIndex.filter(doc=>{
+    const contextMatch=(doc.meetings||[]).some(c=>(id&&c.meeting_id===id)||normalizeSearch(c.meeting_title||'')===title);
+    if(!contextMatch)return false;
+    const text=normalizeSearch(doc.text||'');
+    return relaxed?terms.some(t=>text.includes(t)):terms.every(t=>text.includes(t));
+  });
+}
+function sourceSnippet(doc,terms){
+  const text=String(doc.text||'').replace(/\\s+/g,' ').trim();
+  const lower=text.toLowerCase();
+  const positions=terms.map(t=>lower.indexOf(t)).filter(i=>i>=0);
+  const at=positions.length?Math.min(...positions):0;
+  const start=Math.max(0,at-120),end=Math.min(text.length,at+260);
+  return (start?'…':'')+text.slice(start,end)+(end<text.length?'…':'');
+}
 function buildMeetingSearchIndex(m){
   const links=[...m.querySelectorAll('a')].map(a=>[a.textContent,a.getAttribute('href')].join(' ')).join(' ');
   const videos=[...m.querySelectorAll('[data-videos]')].map(x=>x.dataset.videos).join(' ');
@@ -651,6 +678,7 @@ const sourceRegistryReady=fetch('data/town-meeting-sources.json',{cache:'no-cach
   .catch(()=>null);
 function runArchiveSearch(){
   const q=normalizeSearch(search.value);
+  if(q&&!documentSearchLoadStarted){documentSearchLoadStarted=true;loadDocumentSearchIndex().then(()=>runArchiveSearch());}
   const terms=q.split(' ').filter(Boolean);
   const matches=text=>{const hay=normalizeSearch(text);return terms.every(term=>hay.includes(term));};
   const indexes=meetings.map(m=>m.dataset.searchIndex||'');
@@ -673,15 +701,31 @@ function runArchiveSearch(){
       if(q&&hit)rowHit=true;
     });
     const generalHit=!q || matchesRelaxed(m.dataset.searchIndex||'');
-    const sourceHit=!!q&&!rowHit&&matchesRelaxed([m.dataset.sourceIndex||'',m.dataset.registrySourceIndex||''].join(' '));
+    const matchedDocuments=q?sourceDocumentsForMeeting(m,terms,relaxed):[];
+    const sourceHit=!!q&&!rowHit&&(matchesRelaxed([m.dataset.sourceIndex||'',m.dataset.registrySourceIndex||''].join(' '))||matchedDocuments.length>0);
     let note=m.querySelector('.archive-source-match');
     if(sourceHit){
-      if(!note){note=document.createElement('div');note.className='archive-source-match';const body=m.querySelector('.body');if(body)body.insertBefore(note,body.firstChild);}
-      note.innerHTML='<strong>Source-document match.</strong> This term appears in material indexed from this meeting’s underlying sources, even if it is not in the short article descriptions below.';
+      if(!note){note=document.createElement('div');note.className='archive-source-match';const cardBody=m.querySelector('.body');if(cardBody)cardBody.insertBefore(note,cardBody.firstChild);}
+      note.replaceChildren();
+      const lead=document.createElement('strong');lead.textContent=matchedDocuments.length?'Matching source documents':'Source-document match';note.appendChild(lead);
+      if(matchedDocuments.length){
+        const list=document.createElement('ul');
+        matchedDocuments.slice(0,4).forEach(doc=>{
+          const item=document.createElement('li'),link=document.createElement('a'),snippet=document.createElement('span');
+          link.href='town-meeting-documents/'+doc.page;link.textContent=doc.title||'Indexed source document';
+          item.appendChild(link);
+          if(doc.url){const original=document.createElement('a');original.href=doc.url;original.target='_blank';original.rel='noopener';original.textContent='Original PDF';original.className='archive-original-source';item.append(' · ',original);}
+          snippet.className='archive-source-snippet';snippet.textContent=sourceSnippet(doc,terms);item.appendChild(snippet);list.appendChild(item);
+        });
+        note.appendChild(list);
+        if(matchedDocuments.some(doc=>doc.truncated)){const caveat=document.createElement('span');caveat.className='archive-note';caveat.textContent='Search text for some long documents is abbreviated; open the document page to search the full extracted text.';note.appendChild(caveat);}
+      }else{
+        note.append(' This term appears in material indexed from this meeting’s underlying sources, even if it is not in the short article descriptions below.');
+      }
       note.style.display='block';
       rows.forEach(row=>row.style.display='');
     }else if(note){note.style.display='none';}
-    const show=!q||rowHit||generalHit;
+    const show=!q||rowHit||generalHit||sourceHit;
     m.style.display=show?'':'none';
     if(show)shown++;
     if(q&&show)d.open=true;
