@@ -11,11 +11,39 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     exit;
 }
 
-// Fixed endpoint and fixed Norwood search area: this relay cannot be used as a proxy for arbitrary URLs.
+function displayedAircraftCount(array $data): int
+{
+    $count = 0;
+    foreach ($data['ac'] ?? [] as $aircraft) {
+        if (!is_array($aircraft) || !is_numeric($aircraft['lat'] ?? null) || !is_numeric($aircraft['lon'] ?? null)) {
+            continue;
+        }
+        $age = $aircraft['seen_pos'] ?? null;
+        if (is_numeric($age) && (float) $age > 180) {
+            continue;
+        }
+        $count++;
+    }
+    return $count;
+}
+
+function refreshSeconds(array $data): int
+{
+    $now = new DateTimeImmutable('now', new DateTimeZone('America/New_York'));
+    $hour = (int) $now->format('G');
+    $awakeHours = $hour >= 6 && $hour < 22;
+    $busy = displayedAircraftCount($data) >= 8;
+
+    if ($awakeHours) {
+        return $busy ? 150 : 300;
+    }
+    return $busy ? 360 : 600;
+}
+
+// Fixed endpoint and Norwood search area; callers cannot proxy arbitrary URLs or locations.
 $url = 'https://api.adsb.lol/v2/lat/42.1945/lon/-71.1990/dist/15';
 $cachePath = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'norwood-aircraft-feed-v1.json';
 $lockPath = $cachePath . '.lock';
-$cacheSeconds = 180;
 
 $lock = @fopen($lockPath, 'c');
 if ($lock === false || !flock($lock, LOCK_EX)) {
@@ -25,11 +53,16 @@ if ($lock === false || !flock($lock, LOCK_EX)) {
 }
 
 $cached = @file_get_contents($cachePath);
-if (is_string($cached) && strlen($cached) > 0 && (time() - (int) @filemtime($cachePath)) < $cacheSeconds) {
-    flock($lock, LOCK_UN);
-    fclose($lock);
-    echo $cached;
-    exit;
+$cachedData = is_string($cached) ? json_decode($cached, true) : null;
+if (is_string($cached) && strlen($cached) > 0 && is_array($cachedData) && isset($cachedData['ac']) && is_array($cachedData['ac'])) {
+    $cacheSeconds = refreshSeconds($cachedData);
+    if ((time() - (int) @filemtime($cachePath)) < $cacheSeconds) {
+        header('X-Aircraft-Refresh-After: ' . $cacheSeconds);
+        flock($lock, LOCK_UN);
+        fclose($lock);
+        echo $cached;
+        exit;
+    }
 }
 
 $body = false;
@@ -61,13 +94,15 @@ if (function_exists('curl_init')) {
             'method' => 'GET',
             'timeout' => 12,
             'ignore_errors' => true,
-            'header' => "Accept: application/json\r\nUser-Agent: Norwood.ma live aircraft map\r\n",
+            'header' => "Accept: application/json\\r\\nUser-Agent: Norwood.ma live aircraft map\\r\\n",
         ],
     ]);
     $body = @file_get_contents($url, false, $context);
     foreach ($http_response_header ?? [] as $header) {
-        if (preg_match('/^HTTP\/\S+\s+(\d{3})/', $header, $match)) {
+        if (preg_match('/^HTTP\\/\\S+\\s+(\\d{3})/', $header, $match)) {
             $status = (int) $match[1];
+        } elseif (preg_match('/^Retry-After:\\s*(\\d+)/i', $header, $match)) {
+            $retryAfter = (int) $match[1];
         }
     }
 }
@@ -77,13 +112,17 @@ if ($status < 200 || $status >= 300 || !is_array($data) || !isset($data['ac']) |
     flock($lock, LOCK_UN);
     fclose($lock);
     http_response_code($status === 429 ? 429 : 502);
-    if ($status === 429) header('Retry-After: ' . max(180, min(86400, $retryAfter ?? 180)));
+    if ($status === 429) {
+        header('Retry-After: ' . max(180, min(86400, $retryAfter ?? 180)));
+    }
     echo json_encode(['error' => 'ADSB.lol aircraft data is temporarily unavailable.']);
     exit;
 }
 
 $cleanBody = json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 if (is_string($cleanBody)) {
+    $cacheSeconds = refreshSeconds($data);
+    header('X-Aircraft-Refresh-After: ' . $cacheSeconds);
     $temporary = $cachePath . '.' . bin2hex(random_bytes(6)) . '.tmp';
     if (@file_put_contents($temporary, $cleanBody, LOCK_EX) !== false) {
         @rename($temporary, $cachePath);
