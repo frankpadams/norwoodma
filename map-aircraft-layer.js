@@ -144,8 +144,17 @@ async function refresh(token){
   const nearby=visible.some(a=>NORWOOD_CENTER.distanceTo([Number(a.lat),Number(a.lon)])<=NEARBY_RADIUS_NM*1852);
   if(nearby&&!regionalModeActive){
    regionalModeActive=true;
-   const bounds=L.latLngBounds(visible.map(a=>[Number(a.lat),Number(a.lon)]));
-   if(bounds.isValid())map.fitBounds(bounds.pad(0.08),{padding:[28,28],maxZoom:7});
+   const closest=visible
+    .map(a=>({aircraft:a,distance:NORWOOD_CENTER.distanceTo([Number(a.lat),Number(a.lon)])}))
+    .filter(item=>item.distance<=NEARBY_RADIUS_NM*1852)
+    .sort((a,b)=>a.distance-b.distance)[0];
+   if(closest){
+    const bounds=L.latLngBounds([
+     [NORWOOD_CENTER.lat,NORWOOD_CENTER.lng],
+     [Number(closest.aircraft.lat),Number(closest.aircraft.lon)]
+    ]);
+    map.fitBounds(bounds.pad(0.45),{padding:[48,48],maxZoom:10});
+   }
   }
   aircraftLayer.clearLayers();
   if(regionalModeActive){
