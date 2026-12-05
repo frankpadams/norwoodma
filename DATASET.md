@@ -112,6 +112,12 @@ Name matching uses normalized full names or unique compatible given names and mi
 Every member-record motion has a nonempty description drawn from its linked article. Bare article labels and procedural labels are enriched with the subject so the record is intelligible before opening the article. Run `enrich-article-descriptions.py` after importing or updating source records.
 
 
+## Map: live aircraft
+
+The optional Super Map aircraft layer requests current positions from the community ADS-B network at ADSB.lol. `map-aircraft-layer.js` displays aircraft reported within 15 nautical miles of Norwood, with callsign, reported aircraft type, registration when available, altitude, speed, track, and position age. The source is licensed under ODbL 1.0; the map links to the source and states that coverage may be incomplete and the display is not an operational tool.
+
+The browser requests the fixed, same-origin `aircraft-feed.php` endpoint only while the visitor enables the layer and keeps the page visible. The relay has no caller-controlled URL or search area and caches one shared response for all visitors on the same server. It varies the cache and browser polling together: 2.5 minutes from 6 a.m. to 10 p.m. Eastern when at least eight aircraft have recent positions, 5 minutes in quieter daytime periods, 5 minutes overnight when activity is high, and 8 minutes overnight when activity is low. In the worst continuous-use case, this schedule makes at most about 480 upstream requests per 24 hours on one server, below ADSB.lol's documented keyless allowance of 500 requests per source IP per day, leaving 20 requests of headroom. The upstream feed provides current/recent positions, not future scheduled overflights.
+
 ## Map: ALPR cameras
 
 The Explore Norwood map has an optional ALPR camera overlay, off by default. It consumes the public hourly U.S. vector-tile feed at `https://tiles.dontgetflocked.com/cameras-us-hourly.json`, sourced from community-mapped OpenStreetMap data through DeFlock. The layer uses viewport tiles rather than downloading the national dataset. Popups show available brand, operator and direction tags and link back to the OpenStreetMap record. Coverage may be incomplete; the site does not present this as a complete inventory. Attribute OpenStreetMap contributors and DeFlock when displaying this dataset.
