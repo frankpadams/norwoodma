@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build crawlable, searchable text pages from public Town Meeting PDFs.
-Run in CI; PDFs remain on their original hosts. No OCR or invented text.
+Run in CI; PDFs remain on their original hosts. Scanned pages use Tesseract OCR.
 """
-import hashlib, html, json, re, time
+import hashlib, html, json, re, shutil, subprocess, time
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 import requests
@@ -40,19 +40,37 @@ for n,(url,label) in enumerate(urls.items(),1):
                 data=bytearray()
                 for chunk in response.iter_content(65536):
                     data.extend(chunk)
-                    if len(data)>12_000_000:raise ValueError("PDF exceeds 12MB limit")
+                    if len(data)>30_000_000:raise ValueError("PDF exceeds 30MB indexing limit")
             doc=fitz.open(stream=bytes(data),filetype="pdf")
-            pages=[p.get_text("text",sort=True).strip() for p in doc]
-            text="\n\n".join(p for p in pages if p)
-            if len(text)<80:raise ValueError("No extractable text (likely scanned PDF)")
+            pages=[]
+            ocr_used=False
+            for page in doc:
+                page_text=page.get_text("text",sort=True).strip()
+                # OCR only image-based pages with little or no native text.
+                if len(page_text)<25 and page.get_images(full=True):
+                    if not shutil.which("tesseract"):
+                        raise RuntimeError("Scanned PDF needs Tesseract OCR, which is unavailable")
+                    pix=page.get_pixmap(matrix=fitz.Matrix(1.6,1.6),alpha=False)
+                    ocr=subprocess.run(
+                        ["tesseract","stdin","stdout","--psm","6"],
+                        input=pix.tobytes("png"),capture_output=True,timeout=60,check=False
+                    )
+                    if ocr.returncode==0:
+                        page_text=ocr.stdout.decode("utf-8","replace").strip()
+                        ocr_used=bool(page_text) or ocr_used
+                if page_text:
+                    pages.append(page_text)
+            text="\n\n".join(pages)
+            if len(text)<80:raise ValueError("No usable text after native extraction and OCR")
             # Avoid massive low-quality index pages.
             text=text[:400000]
             title=html.escape(label)
             body=html.escape(text)
             source=html.escape(url,quote=True)
-            markup=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://www.norwood.ma/town-meeting-documents/{filename}"><title>{title} — Norwood Town Meeting document text | Norwood.ma</title><meta name="description" content="Searchable text extracted from a public Town Meeting source document. Consult the original PDF for the authoritative record."></head><body><main><p><a href="../town-meeting-archive.html">← Norwood Town Meeting &amp; Archive</a></p><h1>{title}</h1><p>Text extracted from a publicly linked PDF. Formatting and extraction may be imperfect. The original document is authoritative: <a href="{source}">View original PDF</a>.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5">{body}</pre></main><footer>Independent community information site. Not affiliated with the Town of Norwood government.</footer></body></html>'''
+            extraction_note="OCR was used for scanned page(s); recognition and formatting may contain errors." if ocr_used else "Text was extracted from the PDF; formatting may be imperfect."
+            markup=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://www.norwood.ma/town-meeting-documents/{filename}"><title>{title} — Norwood Town Meeting document text | Norwood.ma</title><meta name="description" content="Searchable text extracted from a public Town Meeting source document. Consult the original PDF for the authoritative record."></head><body><main><p><a href="../town-meeting-archive.html">← Norwood Town Meeting &amp; Archive</a></p><h1>{title}</h1><p>{extraction_note} The original document is authoritative: <a href="{source}">View original PDF</a>.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5">{body}</pre></main><footer>Independent community information site. Not affiliated with the Town of Norwood government.</footer></body></html>'''
             target.write_text(markup,encoding="utf-8")
-            status="indexed"
+            status="indexed (OCR)" if ocr_used else "indexed"
         except Exception as ex:
             status="unavailable: "+str(ex)[:110]
     manifest.append({"url":url,"title":label,"page":filename if target.exists() else None,"status":status})
