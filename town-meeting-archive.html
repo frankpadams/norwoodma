@@ -682,7 +682,8 @@ function runArchiveSearch(){
   const terms=q.split(' ').filter(Boolean);
   const matches=text=>{const hay=normalizeSearch(text);return terms.every(term=>hay.includes(term));};
   const indexes=meetings.map(m=>m.dataset.searchIndex||'');
-  const strictHits=terms.length?indexes.filter(matches).length:meetings.length;
+  const documentStrictHits=terms.length?(documentSearchIndex||[]).filter(doc=>matches(doc.text||'')).length:0;
+  const strictHits=terms.length?indexes.filter(matches).length+documentStrictHits:meetings.length;
   const relaxed=terms.length>1&&strictHits===0;
   const matchesRelaxed=text=>{const hay=normalizeSearch(text);return relaxed?terms.some(term=>hay.includes(term)):matches(text);};
   const termCoverage=terms.map(term=>({term,count:indexes.filter(index=>normalizeSearch(index).includes(term)).length}));
@@ -702,7 +703,7 @@ function runArchiveSearch(){
     });
     const generalHit=!q || matchesRelaxed(m.dataset.searchIndex||'');
     const matchedDocuments=q?sourceDocumentsForMeeting(m,terms,relaxed):[];
-    const sourceHit=!!q&&!rowHit&&(matchesRelaxed([m.dataset.sourceIndex||'',m.dataset.registrySourceIndex||''].join(' '))||matchedDocuments.length>0);
+    const sourceHit=!!q&&(matchedDocuments.length>0||(!rowHit&&matchesRelaxed([m.dataset.sourceIndex||'',m.dataset.registrySourceIndex||''].join(' ')));
     let note=m.querySelector('.archive-source-match');
     if(sourceHit){
       if(!note){note=document.createElement('div');note.className='archive-source-match';const cardBody=m.querySelector('.body');if(cardBody)cardBody.insertBefore(note,cardBody.firstChild);}
