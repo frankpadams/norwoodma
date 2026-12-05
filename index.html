@@ -758,10 +758,9 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
    if(dateLabel)dateLabel.textContent='';
    return;
   }
-  const prices=recent.map(p=>p.regular).sort((a,b)=>a-b);
-  const middle=Math.floor(prices.length/2);
-  const median=prices.length%2?prices[middle]:(prices[middle-1]+prices[middle])/2;
-  avg.textContent=String.fromCharCode(36)+median.toFixed(2)+' / gal';
+  const prices=recent.map(p=>p.regular);
+  const average=prices.reduce((sum,price)=>sum+price,0)/prices.length;
+  avg.textContent=String.fromCharCode(36)+average.toFixed(2)+' / gal';
   const newest=Math.max(...recent.map(p=>Date.parse(p.updated||p.reported_at||p.price_updated_at||p.checked)));
   const date=new Date(newest);
   if(count)count.textContent=recent.length+' stations';
