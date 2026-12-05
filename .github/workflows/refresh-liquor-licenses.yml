@@ -1,0 +1,64 @@
+name: Refresh Norwood liquor licenses
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-liquor-licenses.yml'
+      - 'scripts/refresh_liquor_licenses.py'
+      - 'map-liquor-licenses.js'
+  schedule:
+    - cron: '23 14 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-liquor-licenses
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install spreadsheet reader
+        run: python -m pip install openpyxl==3.1.5
+
+      - name: Download and validate the official ABCC list
+        run: python scripts/refresh_liquor_licenses.py
+
+      - name: Publish the refreshed data
+        shell: bash
+        run: |
+          git add data/liquor-licenses.json
+          if git diff --cached --quiet; then
+            echo "No liquor-license snapshot changes."
+            exit 0
+          fi
+
+          cp data/liquor-licenses.json /tmp/norwood-liquor-licenses.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/norwood-liquor-licenses.json data/liquor-licenses.json
+
+          if git diff --quiet -- data/liquor-licenses.json; then
+            echo "Latest main already has this snapshot."
+            exit 0
+          fi
+
+          git config user.name "Norwood.ma automation"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/liquor-licenses.json
+          git commit -m "Refresh ABCC liquor licenses"
+          git push origin HEAD:main
