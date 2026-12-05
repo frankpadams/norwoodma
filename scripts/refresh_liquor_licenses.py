@@ -188,7 +188,7 @@ def records_from_results_page(page: str) -> tuple[list[dict[str, str]], str | No
     parser.feed(page)
     records = []
     for row in parser.rows:
-        if len(row) < 14 or not re.fullmatch(r"[A-Z0-9]+-[A-Z0-9]+-\\d{4}", row[0], re.I):
+        if len(row) < 14 or not re.fullmatch(r"[A-Z0-9]+-[A-Z0-9]+-\d{4}", row[0], re.I):
             continue
         records.append({
             "license": row[0],
