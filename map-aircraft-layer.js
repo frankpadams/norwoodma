@@ -12,9 +12,10 @@ const aircraftLayer=L.layerGroup();
 let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const timeLabel=d=>new Date(d).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
-const numberLabel=(n,digits=0)=>Number.isFinite(Number(n))?Number(n).toLocaleString('en-US',{maximumFractionDigits:digits}):'';
+const isNum=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n));
+const numberLabel=(n,digits=0)=>isNum(n)?Number(n).toLocaleString('en-US',{maximumFractionDigits:digits}):'';
 function altitudeLabel(a){
- const altitude=a.alt_baro==='ground'?'On the ground':Number.isFinite(Number(a.alt_baro))?numberLabel(a.alt_baro)+' ft (barometric)':Number.isFinite(Number(a.alt_geom))?numberLabel(a.alt_geom)+' ft (geometric)':'Unavailable';
+ const altitude=a.alt_baro==='ground'?'On the ground':isNum(a.alt_baro)?numberLabel(a.alt_baro)+' ft (barometric)':isNum(a.alt_geom)?numberLabel(a.alt_geom)+' ft (geometric)':'Unavailable';
  return altitude;
 }
 function aircraftPopup(a){
@@ -22,9 +23,9 @@ function aircraftPopup(a){
  const kind=String(a.t||'').trim();
  const registration=String(a.r||'').trim();
  const hex=String(a.hex||'').trim().toUpperCase();
- const speed=Number.isFinite(Number(a.gs))?numberLabel(a.gs)+' kt':'Unavailable';
- const heading=Number.isFinite(Number(a.track))?numberLabel(a.track)+'°':'Unavailable';
- const age=Number.isFinite(Number(a.seen_pos))?Math.max(0,Math.round(Number(a.seen_pos)))+' seconds ago':'age unavailable';
+ const speed=isNum(a.gs)?numberLabel(a.gs)+' kt':'Unavailable';
+ const heading=isNum(a.track)?numberLabel(a.track)+'°':'Unavailable';
+ const age=isNum(a.seen_pos)?Math.max(0,Math.round(Number(a.seen_pos)))+' seconds ago':'age unavailable';
  const route=hex?'<br><a href="https://globe.adsb.lol/?icao='+encodeURIComponent(hex)+'" target="_blank" rel="noopener">Open aircraft on ADSB.lol ↗</a>':'';
  return '<strong>'+esc(callsign)+'</strong>'+
   (kind?'<br>Aircraft type: '+esc(kind):'')+
@@ -35,7 +36,7 @@ function aircraftPopup(a){
   '<br>Position reported: '+esc(age)+route;
 }
 function aircraftIcon(track){
- const bearing=Number.isFinite(Number(track))?Number(track):0;
+ const bearing=isNum(track)?Number(track):0;
  const html='<div role="img" aria-label="Aircraft, heading '+Math.round(bearing)+' degrees" style="width:30px;height:30px;display:grid;place-items:center;background:#fff;border:1px solid #315a73;border-radius:50%;box-shadow:0 1px 4px #0005">'+
   '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;transform:rotate('+bearing+'deg);fill:#075985"><path d="M12 1.5 15 9.4 22.5 12 15 14.6 12 22.5 9 14.6 1.5 12 9 9.4z"/></svg></div>';
  return L.divIcon({className:'aircraft-div-icon',html,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-13]});
@@ -69,9 +70,9 @@ async function refresh(token){
   const data=await response.json();
   if(token!==generation||!toggle.checked)return;
   const received=Array.isArray(data.ac)?data.ac:[];
-  const visible=received.filter(a=>Number.isFinite(Number(a.lat))&&Number.isFinite(Number(a.lon))&&
+  const visible=received.filter(a=>isNum(a.lat)&&isNum(a.lon)&&
     Number(a.lat)>=-90&&Number(a.lat)<=90&&Number(a.lon)>=-180&&Number(a.lon)<=180&&
-    (!Number.isFinite(Number(a.seen_pos))||Number(a.seen_pos)<=180));
+    (!isNum(a.seen_pos)||Number(a.seen_pos)<=180));
   aircraftLayer.clearLayers();
   visible.forEach(a=>{
    const marker=L.marker([Number(a.lat),Number(a.lon)],{icon:aircraftIcon(a.track),title:String(a.flight||a.hex||'Aircraft position').trim()})
