@@ -112,6 +112,10 @@ Name matching uses normalized full names or unique compatible given names and mi
 Every member-record motion has a nonempty description drawn from its linked article. Bare article labels and procedural labels are enriched with the subject so the record is intelligible before opening the article. Run `enrich-article-descriptions.py` after importing or updating source records.
 
 
+## Map: liquor licenses
+
+The Super Map reads active Norwood retail liquor licenses from `data/liquor-licenses.json`. The snapshot is refreshed monthly from the Massachusetts ABCC's official [active retail-license list](https://www.mass.gov/info-details/abcc-active-licenses) by `.github/workflows/refresh-liquor-licenses.yml` and `scripts/refresh_liquor_licenses.py`. The refresh validates the workbook structure and record count before replacing the previous snapshot; a failed download or unexpected list leaves the current map data intact. The browser fetches the snapshot when the layer is enabled and displays the last checked date. Marker coordinates are geocoded approximately on demand and cached in the visitor's browser. The layer shows license locations and on/off-premises classification; it does not contain violation history.
+
 ## Map: live aircraft
 
 The optional Super Map aircraft layer requests current positions from the community ADS-B network at ADSB.lol. `map-aircraft-layer.js` requests a 250-nautical-mile regional snapshot and displays it after at least one recent aircraft position appears within 15 nautical miles of Norwood. Aircraft cluster at regional zoom; selecting an aircraft opens its available feed data and a link to the ADSB.lol live map. The source is licensed under ODbL 1.0; the map links to the source and states that coverage may be incomplete and the display is not an operational tool.
