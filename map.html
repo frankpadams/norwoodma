@@ -269,7 +269,7 @@
 <p id="accessibilityStatus" class="map-layer-status" aria-live="polite">Accessibility layers use community-contributed OpenStreetMap data around Norwood. Missing information does not mean a place or route is inaccessible. Verify access details before travel.</p>
 <p id="workZoneStatus" class="map-layer-status" aria-live="polite">Active MassDOT work zones near Norwood. Refreshes every 60 seconds while enabled.</p>
 <p id="mbtaStatus" class="map-layer-status" aria-live="polite">Show 34E buses, Franklin/Foxboro Line trains, routes and Norwood stops. Live positions refresh every 30 seconds while enabled.</p>
-<p id="aircraftStatus" class="map-layer-status" aria-live="polite">Current and recently reported aircraft within 15 nautical miles. Positions refresh every 3 minutes while enabled. This is not a flight schedule; receiver coverage is incomplete. Source: <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol (ODbL 1.0)</a>.</p></div>
+<p id="aircraftStatus" class="map-layer-status" aria-live="polite">Current/recent aircraft within 15 nautical miles. Refresh pace adapts to local time and reported traffic, only while enabled. This is not a flight schedule; receiver coverage is incomplete. Source: <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol (ODbL 1.0)</a>.</p></div>
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
@@ -291,7 +291,7 @@
 <script src="map-test.js?v=20261202-shared-gas-data"></script>
 <script src="map-integrated-trails.js?v=town-pdf-links"></script>
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
-<script src="map-aircraft-layer.js?v=20261205-adsblol"></script>
+<script src="map-aircraft-layer.js?v=20261205-adaptive"></script>
 <script src="map-work-zones.js?v=scheduled-shifts"></script>
 <script src="map-road-safety.js?v=20261112-stations-v2"></script>
 <script src="map-police-activity.js?v=20261120-police-source-credit"></script>
@@ -551,7 +551,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
-  aircraftToggle: 'Positions come from volunteer-receiver reports and may be incomplete or delayed. A same-origin relay caches one sitewide response for three minutes, keeping keyless API use below 500 requests per server IP per day during continuous use. This feed shows current/recently received positions, not future schedules, and is not for operational use.',
+  aircraftToggle: 'Positions come from volunteer-receiver reports and may be incomplete or delayed. The same-origin relay shares one sitewide response. It refreshes every 2.5 minutes during busy local daytime hours, every 5 minutes during quieter daytime hours, every 6 minutes during busy overnight hours, and every 10 minutes during quiet overnight hours. Busy means at least 8 recently positioned aircraft within 15 nautical miles; daytime is 6 a.m.–10 p.m. Eastern. This schedule is designed for at most 464 upstream requests per 24 hours during continuous use on one server, below the keyless 500-request daily limit. The feed shows current/recent positions, not future schedules, and is not for operational use.',
   assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.'
  };
  const categories = {
