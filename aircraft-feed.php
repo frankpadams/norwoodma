@@ -94,7 +94,7 @@ if (function_exists('curl_init')) {
             'method' => 'GET',
             'timeout' => 12,
             'ignore_errors' => true,
-            'header' => "Accept: application/json\\r\\nUser-Agent: Norwood.ma live aircraft map\\r\\n",
+            'header' => "Accept: application/json\r\nUser-Agent: Norwood.ma live aircraft map\r\n",
         ],
     ]);
     $body = @file_get_contents($url, false, $context);
