@@ -14,7 +14,6 @@ from io import BytesIO, StringIO
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "liquor-licenses.json"
