@@ -6,9 +6,9 @@ const toggle=document.getElementById('aircraftToggle');
 const status=document.getElementById('aircraftStatus');
 if(!map||!L||!toggle||!status)return;
 
-const NEARBY_RADIUS_NM=15,DEFAULT_POLL_MS=180000;
+const NEARBY_RADIUS_NM=15,DEFAULT_POLL_MS=300000,MIN_POLL_MS=300000;
 const NORWOOD_CENTER=L.latLng(42.1945,-71.1990);
-const API='aircraft-feed.php';
+const API='https://api.adsb.lol/v2/point/42.1945/-71.1990/250';
 const aircraftPane=map.createPane('norwoodAircraftMarkers');
 aircraftPane.style.zIndex='640';
 aircraftPane.style.pointerEvents='auto';
@@ -117,7 +117,7 @@ async function refresh(token){
  if(refreshing||!toggle.checked||token!==generation)return;
  if(document.visibilityState==='hidden')return;
  if(Date.now()<nextAllowed){
-  pollDelayMs=Math.max(60000,nextAllowed-Date.now());
+  pollDelayMs=Math.max(MIN_POLL_MS,nextAllowed-Date.now());
   status.textContent='ADSB.lol has temporarily rate-limited this browser. The layer will retry at '+timeLabel(nextAllowed)+'.';
   return;
  }
@@ -134,7 +134,7 @@ async function refresh(token){
   }
   if(!response.ok)throw new Error('HTTP '+response.status);
   const suggestedDelay=Number(response.headers.get('X-Aircraft-Refresh-After'));
-  if(Number.isFinite(suggestedDelay)&&suggestedDelay>0)pollDelayMs=Math.max(60000,suggestedDelay*1000);
+  if(Number.isFinite(suggestedDelay)&&suggestedDelay>0)pollDelayMs=Math.max(MIN_POLL_MS,suggestedDelay*1000);
   const data=await response.json();
   if(token!==generation||!toggle.checked)return;
   const received=Array.isArray(data.ac)?data.ac:[];
@@ -161,7 +161,7 @@ async function refresh(token){
    :'No aircraft reported within 15 nautical miles of Norwood · updated '+timeLabel(lastUpdated)+'.';
  }catch(error){
   if(token===generation&&toggle.checked){
-   pollDelayMs=Math.max(pollDelayMs,300000);
+   pollDelayMs=Math.max(pollDelayMs,MIN_POLL_MS);
    status.textContent=lastUpdated
     ?'Aircraft refresh is temporarily unavailable; showing the last reported positions from '+timeLabel(lastUpdated)+'.'
     :'Aircraft positions are temporarily unavailable. The layer will retry in three minutes.';
