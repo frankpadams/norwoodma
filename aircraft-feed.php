@@ -34,6 +34,7 @@ if (is_string($cached) && strlen($cached) > 0 && (time() - (int) @filemtime($cac
 
 $body = false;
 $status = 0;
+$retryAfter = null;
 if (function_exists('curl_init')) {
     $ch = curl_init($url);
     curl_setopt_array($ch, [
@@ -44,6 +45,12 @@ if (function_exists('curl_init')) {
         CURLOPT_TIMEOUT => 12,
         CURLOPT_HTTPHEADER => ['Accept: application/json'],
         CURLOPT_USERAGENT => 'Norwood.ma live aircraft map',
+        CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use (&$retryAfter): int {
+            if (preg_match('/^Retry-After:\\s*(\\d+)/i', trim($line), $match)) {
+                $retryAfter = (int) $match[1];
+            }
+            return strlen($line);
+        },
     ]);
     $body = curl_exec($ch);
     $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
@@ -70,7 +77,7 @@ if ($status < 200 || $status >= 300 || !is_array($data) || !isset($data['ac']) |
     flock($lock, LOCK_UN);
     fclose($lock);
     http_response_code($status === 429 ? 429 : 502);
-    if ($status === 429) header('Retry-After: 180');
+    if ($status === 429) header('Retry-After: ' . max(180, min(86400, $retryAfter ?? 180)));
     echo json_encode(['error' => 'ADSB.lol aircraft data is temporarily unavailable.']);
     exit;
 }
