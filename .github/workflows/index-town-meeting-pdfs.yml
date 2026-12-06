@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install Tesseract OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
       - run: pip install pymupdf beautifulsoup4 requests
       - name: Extract public PDF text and build crawlable pages
         run: python scripts/index_town_meeting_pdfs.py
