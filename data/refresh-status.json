@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:43:36.184695-05:00",
+  "generated_at": "2026-12-05T22:22:04.207896-05:00",
   "offline": false,
   "events_published": 1332,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1332,
-      "generated_at": "2026-12-05T15:43:36.009765-05:00"
+      "generated_at": "2026-12-05T22:22:03.787265-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 107,
-      "generated_at": "2026-12-05T15:43:36.015594-05:00"
+      "generated_at": "2026-12-05T22:22:03.795045-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 766,
-      "generated_at": "2026-12-05T15:43:36.028871-05:00"
+      "generated_at": "2026-12-05T22:22:03.812623-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 555,
-      "generated_at": "2026-12-05T15:43:36.038635-05:00"
+      "generated_at": "2026-12-05T22:22:03.825392-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 18,
-      "generated_at": "2026-12-05T15:43:36.044007-05:00"
+      "generated_at": "2026-12-05T22:22:03.832369-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 25,
-      "generated_at": "2026-12-05T15:43:36.049797-05:00"
+      "generated_at": "2026-12-05T22:22:03.840016-05:00"
     }
   ],
   "recreation_programs": 106,
@@ -209,9 +209,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 3,
+      "found": 0,
       "note": null,
-      "outcome": "events",
+      "outcome": "empty",
       "access_limited": false
     },
     {
@@ -411,12 +411,13 @@
     },
     {
       "source_id": "norwood-kofc-events",
-      "ok": true,
+      "ok": false,
       "method": "secondary_org_event_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
-      "access_limited": false
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/calendar: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/calendar | https://iccnorwood.org/events",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 0
     },
     {
       "source_id": "norwood-little-league",
@@ -616,7 +617,7 @@
       "source_id": "nps-athletics-arbiter-boys-jv-soccer",
       "ok": true,
       "method": "ical",
-      "found": 11,
+      "found": 10,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -697,7 +698,7 @@
       "source_id": "nps-athletics-arbiter-boys-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 11,
+      "found": 10,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -751,7 +752,7 @@
       "source_id": "nps-athletics-arbiter-girls-freshman-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 8,
+      "found": 7,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -787,7 +788,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-soccer",
       "ok": true,
       "method": "ical",
-      "found": 9,
+      "found": 8,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -805,7 +806,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 11,
+      "found": 10,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -895,7 +896,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 9,
+      "found": 8,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -931,7 +932,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 12,
+      "found": 11,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1181,12 +1182,13 @@
     },
     {
       "source_id": "nrrc-events",
-      "ok": true,
+      "ok": false,
       "method": "html_hub",
-      "found": 1,
-      "note": null,
-      "outcome": "events",
-      "access_limited": false
+      "found": 0,
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "parser_gap",
+      "access_limited": false,
+      "retained_events": 0
     },
     {
       "source_id": "pcrinc-events",
@@ -1213,13 +1215,12 @@
     },
     {
       "source_id": "recovery-alanon",
-      "ok": false,
+      "ok": true,
       "method": "html_calendar",
       "found": 0,
-      "note": "all configured pages failed: https://al-anon.org/al-anon-meetings/find-an-al-anon-meeting/: HTTPSConnectionPool(host='al-anon.org', port=443): Read timed out. (read timeout=18)",
-      "outcome": "failed",
-      "access_limited": false,
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "empty",
+      "access_limited": false
     },
     {
       "source_id": "recovery-na",
@@ -1425,7 +1426,7 @@
       "source_id": "town-senior-newsletter",
       "ok": true,
       "method": "newsletter_calendar",
-      "found": 2,
+      "found": 3,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1606,9 +1607,10 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": true,
-      "found": 3,
-      "method": "rss"
+      "ok": false,
+      "found": 0,
+      "method": "rss",
+      "note": "not well-formed (invalid token): line 1, column 119"
     },
     {
       "source": "Norwood Town News",
@@ -1630,7 +1632,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 92,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1638,7 +1640,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 34,
+      "found": 33,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1646,16 +1648,17 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 35,
+      "found": 34,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
     {
       "source": "The Norwood Record",
       "url": "https://www.norwoodrecord.com/news",
-      "ok": true,
-      "found": 53,
-      "method": "jsonld+semantic_html+visible_dates"
+      "ok": false,
+      "found": 0,
+      "method": "page_parsers",
+      "note": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
     },
     {
       "source": "The Norwood Record — Latest",
@@ -1718,8 +1721,8 @@
         "Norwood Public Schools": 5,
         "Seeking Alpha": 1,
         "Business Wire": 1,
-        "The Norwood Record": 24,
-        "The Norwood Record — Latest": 15,
+        "The Norwood Record": 23,
+        "The Norwood Record — Latest": 16,
         "Norwood Town News": 8,
         "Patch": 4,
         "Town of Norwood": 2,

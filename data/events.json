@@ -468,37 +468,6 @@
     ]
   },
   {
-    "id": "2026-12-05-circle-of-hope-luminary-night-740932b",
-    "title": "Circle of Hope Luminary Night",
-    "start": {
-      "date": "2026-12-05",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "18:00"
-    },
-    "venue": "Norwood Circle of Hope Foundation",
-    "address": "PO Box 421, Norwood, MA, 02062",
-    "category": "community",
-    "source_id": "friends-center-events",
-    "source_url": "https://www.norwoodcenter.org/event/circle-of-hope-luminary-night/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Purchase Lumina $5 PO Box 421 Norwood MA 02062 info@norwoodcoh.org www.norwoodcoh.org",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "friends-norwood-center",
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-05-holiday-season-open-house-461527a",
     "title": "Holiday Season Open House",
     "start": {
@@ -597,14 +566,14 @@
     ]
   },
   {
-    "id": "2026-12-05-mass-cultural-council-publishes-updates-daily-1d7c0c0",
+    "id": "2026-12-06-mass-cultural-council-publishes-updates-daily-312b521",
     "title": "Mass Cultural Council publishes updates daily. Last update was made on",
     "start": {
-      "date": "2026-12-05",
-      "time": "20:06"
+      "date": "2026-12-06",
+      "time": "00:06"
     },
     "end": {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "time": null
     },
     "venue": null,
@@ -617,7 +586,7 @@
     "series": "Norwood Cultural Council",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 5, 2026 at 08:06 PM UTC",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 6, 2026 at 12:06 AM UTC",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -9127,6 +9096,37 @@
     ]
   },
   {
+    "id": "2026-12-19-intro-to-laser-cutter-december-2026-2770470",
+    "title": "Intro to Laser Cutter (December 2026)",
+    "start": {
+      "date": "2026-12-19",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2026-12-19",
+      "time": "12:30"
+    },
+    "venue": "Mill Forge Makerspace",
+    "address": "61 Endicott St., Building 46, Norwood, MA, 02062",
+    "category": "arts",
+    "source_id": "mill-forge-events",
+    "source_url": "https://millforge.org/event/intro-to-laser-cutter-december-2026/",
+    "cost": "Free – $90.00",
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "@ Introductory course for basic safety and operation of the 54″ 130W laser cutter/engraver at Mill Forge Makerspace. This class will cover basic care and feeding of the machine and use of the control & design software for it. Anticipated co",
+    "discovered_by": "scheduled_tribe_api",
+    "public_access_status": "confirmed_public",
+    "access_type": "paid",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-5cfef8d3a42e-2026-12-19",
     "title": "Band Gig School of Music and Performance - Fall/Winter Saturdays",
     "start": {
@@ -9698,6 +9698,37 @@
     "verification_status": "user_flyer_verified_2026-09-24",
     "notes": "Winter-solstice somatic yoga class led by Squat + Reset instructors at Emerald City, followed by an hour-long water journey at Bodhi Spa Norwood. Bring a mat, water bottle, bathing suit and comfortable clothing; limited spots.",
     "registration_url": "https://www.emeraldcityplantshop.com/",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-20-longest-night-service-12b0ff4",
+    "title": "Longest Night Service",
+    "start": {
+      "date": "2026-12-20",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2026-12-20",
+      "time": "20:00"
+    },
+    "venue": "First Congregational Church in Norwood",
+    "address": null,
+    "category": "community",
+    "source_id": "first-congregational-events",
+    "source_url": "https://www.fccnorwood.org/events",
+    "cost": null,
+    "organizer": "First Congregational Church in Norwood",
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
     ]
@@ -12424,37 +12455,6 @@
       "norwood-family",
       "rec-all",
       "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-29-intro-to-laser-cutter-december-2026-778bac2",
-    "title": "Intro to Laser Cutter (December 2026)",
-    "start": {
-      "date": "2026-12-29",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-29",
-      "time": "16:00"
-    },
-    "venue": "Mill Forge Makerspace",
-    "address": "61 Endicott St., Building 46, Norwood, MA, 02062",
-    "category": "arts",
-    "source_id": "mill-forge-events",
-    "source_url": "https://millforge.org/event/intro-to-laser-cutter-december-2026/",
-    "cost": "Free – $90.00",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "@ Introductory course for basic safety and operation of the 54″ 130W laser cutter/engraver at Mill Forge Makerspace. This class will cover basic care and feeding of the machine and use of the control & design software for it. Anticipated co",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "paid",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
     ]
   },
   {
