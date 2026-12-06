@@ -56,546 +56,6 @@
     ]
   },
   {
-    "id": "2026-12-05-first-saturday-devotions-cd19cf6",
-    "title": "First Saturday Devotions",
-    "start": {
-      "date": "2026-12-05",
-      "time": "07:30"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "08:30"
-    },
-    "venue": "Saint Catherine of Siena Parish",
-    "address": null,
-    "category": "arts",
-    "source_id": "st-catherine-calendar",
-    "source_url": "https://stcatherinenorwood.org/",
-    "cost": null,
-    "organizer": "Saint Catherine of Siena Parish",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Please join us as we answer Our Lady’s request to make reparation for the offenses committed against Her Immaculate Heart.",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-05-breakfast-with-santa",
-    "title": "Breakfast with Santa",
-    "start": {
-      "date": "2026-12-05",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "11:00"
-    },
-    "venue": "Norwood Civic Center",
-    "address": "165 Nahatan St, Norwood, MA 02062",
-    "category": "family",
-    "source_id": "norwood-recreation",
-    "source_url": "https://norwoodma.myrec.com/info/activities/",
-    "cost": "$15 child (ages 12 and under); $5 adult",
-    "public_access": "public",
-    "series": "Norwood Recreation annual special event",
-    "publish_candidate": true,
-    "verification_status": "web_verified_2026-09-19",
-    "notes": "Pancake breakfast, crafts and photos with Santa. Current 2026 Norwood Recreation Fall/Winter guide confirms the event.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "rec-all"
-    ]
-  },
-  {
-    "id": "2026-12-05-home-depot-kids-workshop",
-    "title": "Home Depot Kids Workshop — Holiday Train",
-    "description": "Free hands-on building workshop for children ages 5–12, with parent or guardian participation. Kits and tools provided while supplies last.",
-    "start": {
-      "date": "2026-12-05",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "12:00"
-    },
-    "venue": "The Home Depot — participating stores",
-    "town": "Norwood area (choose store when registering)",
-    "category": "family",
-    "source_id": "home-depot-official-kids-workshops",
-    "source_url": "https://www.homedepot.com/c/kids-workshop",
-    "registration_url": "https://www.homedepot.com/c/kids-workshop",
-    "cost": "Free",
-    "organizer": "The Home Depot",
-    "recurrence": "monthly",
-    "recurrence_details": "Usually first Saturday monthly; additional holiday workshop November 21, 2026.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "official_home_depot_schedule_checked_2026-11-13",
-    "notes": "Participating Home Depot stores; select and confirm your preferred store on the registration page. Out-of-town location must be clearly indicated if a neighboring store is selected. Free while supplies last; registration recommended and early arrival advised.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-05-norwood-food-pantry-food-assistance-3ff17b1",
-    "title": "Norwood Food Pantry — Food Assistance",
-    "start": {
-      "date": "2026-12-05",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "11:40"
-    },
-    "venue": "Norwood Food Pantry",
-    "address": "150 Chapel Street, Norwood, MA 02062",
-    "category": "assistance",
-    "source_id": "norwood-food-pantry-hours",
-    "source_url": "https://www.norwoodpantry.org/food",
-    "cost": "Free",
-    "public_access": "eligibility_applies",
-    "series": "Norwood Food Pantry Saturday Hours",
-    "publish_candidate": true,
-    "verification_status": "official_schedule",
-    "notes": "Food assistance for eligible Norwood and Westwood residents; new clients may register during pantry hours.",
-    "discovered_by": "scheduled_recurring_service",
-    "public_access_status": "inferred_public",
-    "access_type": "paid",
-    "public_access_evidence": "public attendance/registration signal",
-    "calendar_ids": [
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-12-05-evergreen-faire-6d4a783",
-    "title": "Evergreen Faire & Silent Auction",
-    "description": "Holiday craft vendors, baked goods, jewelry, secondhand finds and a silent auction at First Congregational Church Norwood. Public fair hours are 9:30 AM–2 PM.",
-    "start": {
-      "date": "2026-12-05",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "14:00"
-    },
-    "venue": "First Congregational Church Norwood",
-    "address": "100 Winter Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "first-congregational-events",
-    "source_url": "https://www.fccnorwood.org/events/evergreen-faire-2",
-    "organizer": "First Congregational Church Norwood",
-    "cost": null,
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Holiday craft vendors, baked goods, jewelry, secondhand finds and a silent auction at First Congregational Church Norwood, 100 Winter Street. Public fair hours: 9:30 AM–2 PM.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-food-markets",
-      "norwood-fundraisers"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "rec-occurrence-rec-5cfef8d3a42e-2026-12-05",
-    "title": "Band Gig School of Music and Performance - Fall/Winter Saturdays",
-    "start": {
-      "date": "2026-12-05",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "15:00"
-    },
-    "venue": "Band Gig School of Music and Performance - Fall/Winter Saturdays",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$135.00 Res, $135.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-05",
-    "session_end": "2027-03-27",
-    "days": "Sa",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-5cfef8d3a42e",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-05-dedham-square-winter-farmers-market",
-    "title": "Dedham Square Winter Farmers Market",
-    "description": "Indoor winter farmers market with local vendors and live music each week.",
-    "start": {
-      "date": "2026-12-05",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "13:00"
-    },
-    "venue": "Dedham Square Winter Farmers Market",
-    "address": "670 High Street, Dedham, MA",
-    "town": "Dedham",
-    "category": "farmers_market",
-    "source_id": "dedham-farmers-market-flyer",
-    "source_url": "https://www.dedhamfarmersmarket.org",
-    "organizer": "Dedham Square Farmers Market",
-    "recurrence": "weekly",
-    "recurrence_details": "Saturdays, 10 AM–1 PM; 2026–2027 winter schedule per organizer flyer. Verify individual dates with organizer.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "owner_supplied_2026_2027_schedule_flyer_2026-11-13",
-    "notes": "Out of Town — Dedham, MA. Indoor market at 670 High Street. Live music each week. Weekly Saturday schedule shown on organizer flyer; confirm holiday exceptions.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-12-05-most-excellent-party-d923877",
-    "title": "Most Excellent Party",
-    "start": {
-      "date": "2026-12-05",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "22:00"
-    },
-    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "category": "arts",
-    "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar",
-    "cost": null,
-    "organizer": "Castle Island Brewing",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-05-lumos-holiday-candlelight",
-    "title": "A Festive Holiday Candlelight Experience",
-    "description": "Lumos Experiences presents a holiday string trio concert for ages 8 and up. The ticket page lists four one-hour sittings at 2pm, 4pm, 6pm and 8pm. Check ticket availability before going.",
-    "start": {
-      "date": "2026-12-05",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "21:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "performance",
-    "source_id": "lumos-experiences",
-    "source_url": "https://www.fatsoma.com/e/e7x83voz/a-festive-holiday-candlelight-experience-in-norwood-ma-saturday-december-5th",
-    "organizer": "Lumos Experiences",
-    "cost": "$27.50–$77 including booking fees",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "verified_official_ticketing_2026-11-09",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-sports"
-    ]
-  },
-  {
-    "id": "2026-12-05-morrill-squat-reset-somatic-strength-class",
-    "title": "Squat + Reset - Somatic Strength Class",
-    "description": "Ages 18+. Somatic meditation, strength and movement, journaling and discussion. Free; bring a yoga mat and journal if available. Registration is currently full; the official page accepts wait-list requests.",
-    "start": {
-      "date": "2026-12-05",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "15:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/squat-reset-somatic-strength-class/",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/squat-reset-somatic-strength-class/",
-    "organizer": "Morrill Memorial Library",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Ages 18+. Somatic meditation, strength and movement, journaling and discussion. Free; bring a yoga mat and journal if available. Registration is currently full; the official page accepts wait-list requests.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-05-vfw-post-2452-meat-raffle-34158e0",
-    "title": "VFW Post 2452 Meat Raffle",
-    "start": {
-      "date": "2026-12-05",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "17:00"
-    },
-    "venue": "Norwood VFW Post 2452",
-    "address": "193 Dean St, Norwood, MA 02062",
-    "category": "community",
-    "source_id": "vfw-post-2452-meat-raffle",
-    "source_url": "https://www.norwoodtownnews.com/2026/04/28/570769/calendar-may-2026",
-    "cost": "$2 per drawing; $20 pre-buy",
-    "public_access": "public",
-    "series": "VFW Post 2452 Meat Raffle",
-    "publish_candidate": true,
-    "verification_status": "established_recurring_schedule",
-    "notes": "Open to the public. Established weekly Saturday raffle, 2-5 p.m., during the September-May season.",
-    "discovered_by": "scheduled_recurring_series",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-05-varsity-basketball-boys-basketball-apponequet-d38a21b",
-    "title": "Varsity Basketball Boys Basketball @ Apponequet Regional High School — Norwood High School",
-    "start": {
-      "date": "2026-12-05",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "15:00"
-    },
-    "venue": "100 Howland Rd, Lakeville MA 02347",
-    "address": "100 Howland Rd, Lakeville MA 02347",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys Varsity Basketball",
-    "public_access": "public",
-    "series": "Norwood Boys Varsity Basketball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Boys Basketball Level: Varsity Basketball Team: Norwood High School Site: Apponequet Regional High School Subsite: Gym",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
-    "id": "2026-12-05-middlesex-girls-varisty-hockey-arlington-high-1b9eb52",
-    "title": "Middlesex Girls Varisty Hockey @ Arlington High School — Norwood High School",
-    "start": {
-      "date": "2026-12-05",
-      "time": "14:20"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "14:50"
-    },
-    "venue": "422 Summer Street, Arlington MA 02476",
-    "address": "422 Summer Street, Arlington MA 02476",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Hockey",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Hockey",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Hockey Level: Middlesex Girls Varisty Team: Norwood High School Site: Ed Burns Ice Arena (Arlington) Subsite: Ed Burns Arena Veterans Mem. (Arlington)",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
-    "id": "2026-12-05-holiday-season-open-house-461527a",
-    "title": "Holiday Season Open House",
-    "start": {
-      "date": "2026-12-05",
-      "time": "17:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "19:00"
-    },
-    "venue": "93 Day Street, Norwood, Ma, 02062",
-    "address": "93 Day Street, Norwood, 02062",
-    "category": "sports",
-    "source_id": "historical-society-events",
-    "source_url": "https://norwoodhistoricalsociety.org/event/holiday-open-house-2/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "@ We are delighted to welcome you to the F Holland Day House for an open house to mark the holiday season. Enjoy refreshments and take a self-guided tour of the F Holland Day House. The house is enhanced with holiday trimmings and items fro",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-historical-society",
-      "norwood-sports"
-    ]
-  },
-  {
-    "id": "2026-12-05-the-tom-hambridge-band-highly-anticipated-ret-c8a36dc",
-    "title": "The Tom Hambridge Band Highly Anticipated Return to The Fallout Shelter!",
-    "start": {
-      "date": "2026-12-05",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "fallout-shelter",
-    "source_url": "https://grcpac.yapsody.com/event/index/877783/THE-TOM-HAMBRIDGE-BAND",
-    "cost": null,
-    "public_access": "public",
-    "series": "The Fallout Shelter / Extended Play Sessions",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "The Tom Hambridge Band Highly Anticipated Return to The Fallout Shelter! Sat, Dec 5, 20 26 7:00pm This event is SOLD OUT! Please join us for a free live stream on YouTube and Facebook at 7PM EST. Tom Hambridge has produced 15 Grammy-nominated albums, won 5 Grammys, and earned countless other awards and honors, with his songs recorded by everyone from Eric Clapton and Van Morrison to Buddy Guy, B.B. King, and Lynyrd Skynyrd. Backed by his killer band, he’ll perform songs he’s written and produced",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-05-john-denver-christmas",
-    "title": "John Denver Christmas — Chris Collins & Boulder Canyon",
-    "start": {
-      "date": "2026-12-05",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": null
-    },
-    "venue": "Norwood Theatre",
-    "address": "109 Central St, Norwood, MA 02062",
-    "category": "live_music",
-    "source_id": "norwood-theatre-season",
-    "source_url": "https://norwoodstage.com/john-denver-christmas",
-    "cost": "Premium $65; adults $56–$60; seniors/students $51–$55",
-    "organizer": "Norwood Theatre",
-    "public_access": "ticketed_public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Chris Collins and Boulder Canyon perform the music of John Denver. Children under five are not permitted. See the official ticket page for availability.",
-    "town": "Norwood",
-    "ticket_url": "https://ci.ovationtix.com/35817/performance/11788813",
-    "description": "Chris Collins and Boulder Canyon perform the music of John Denver. Children under five are not permitted. See the official ticket page for availability.",
-    "curated_default": true,
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "supersedes_event_ids": [
-      "2026-12-05-john-denver-christmas-6e2773f"
-    ]
-  },
-  {
-    "id": "2026-12-06-mass-cultural-council-publishes-updates-daily-312b521",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-06",
-      "time": "00:06"
-    },
-    "end": {
-      "date": "2026-12-06",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 6, 2026 at 12:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-06-sunday-dec-5ed0fc0",
     "title": "Sunday , Dec",
     "start": {
@@ -657,6 +117,36 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-food-markets"
+    ]
+  },
+  {
+    "id": "2026-12-06-mass-cultural-council-publishes-updates-daily-312b521",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-06",
+      "time": "12:06"
+    },
+    "end": {
+      "date": "2026-12-06",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 6, 2026 at 12:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -1972,7 +1462,7 @@
     "discovered_by": "official_organization_review"
   },
   {
-    "id": "2026-12-08-musical-bingo-eb12ba5",
+    "id": "2026-12-08-musical-bingo-1da205e",
     "title": "Musical Bingo",
     "start": {
       "date": "2026-12-08",
@@ -1980,25 +1470,27 @@
     },
     "end": {
       "date": "2026-12-08",
-      "time": null
+      "time": "20:30"
     },
-    "venue": null,
-    "address": null,
-    "category": "community",
+    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
+    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
+    "category": "school_theatre",
     "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar/musical-bingo-4-d2mnz-5785z-ypd9r-r5wpf-bb43e-l8ey2",
+    "source_url": "https://www.castleislandbeer.com/calendar",
     "cost": null,
+    "organizer": "Castle Island Brewing",
     "public_access": "public",
-    "series": "Castle Island Brewing — Calendar",
+    "series": null,
     "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Musical Bingo Tuesday, December 8, 2026 6:30 PM 8:30 PM Norwood Taproom (map) Google Calendar ICS Join us for a night of Musical Bingo where your favorite songs replace the numbers and every round turns into a singalong. THIS IS A FREE, NON-TICKETED EVENT View Event →",
-    "discovered_by": "visible_dated_page",
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
-      "norwood-community"
+      "norwood-arts",
+      "norwood-family"
     ]
   },
   {
@@ -4896,6 +4388,102 @@
     ]
   },
   {
+    "id": "2026-12-12-celebrate-shabbat-d44c4bc",
+    "title": "Celebrate Shabbat",
+    "start": {
+      "date": "2026-12-12",
+      "time": "17:30"
+    },
+    "end": {
+      "date": "2026-12-12",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Celebrate Shabbat Upcoming Shabbat Services Friday Night Pre-Oneg : 5:30pm Shabbat Evening & Chanukah Service : 6:00pm Shorashim Shabbat and Chanukah Family Experience & Dinner : 6:00pm Congregational Shabbat & Chanukah Dinner : 7:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bar Mitzvah Theodore Zaks : 10:30am This week's Torah portion is Parashat Mikeitz Shabbat, Dec 12 Join Shabbat Livestream Here",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-food-markets"
+    ]
+  },
+  {
+    "id": "2026-12-12-friday-night-f5bfe3f",
+    "title": "Friday Night",
+    "start": {
+      "date": "2026-12-12",
+      "time": "17:30"
+    },
+    "end": {
+      "date": "2026-12-12",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Friday Night Pre-Oneg : 5:30pm Shabbat Evening & Chanukah Service : 6:00pm Shorashim Shabbat and Chanukah Family Experience & Dinner : 6:00pm Congregational Shabbat & Chanukah Dinner : 7:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bar Mitzvah Theodore Zaks : 10:30am This week's Torah portion is Parashat Mikeitz Shabbat, Dec 12",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-food-markets"
+    ]
+  },
+  {
+    "id": "2026-12-12-upcoming-shabbat-services-7ffce49",
+    "title": "Upcoming Shabbat Services",
+    "start": {
+      "date": "2026-12-12",
+      "time": "17:30"
+    },
+    "end": {
+      "date": "2026-12-12",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Upcoming Shabbat Services Friday Night Pre-Oneg : 5:30pm Shabbat Evening & Chanukah Service : 6:00pm Shorashim Shabbat and Chanukah Family Experience & Dinner : 6:00pm Congregational Shabbat & Chanukah Dinner : 7:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bar Mitzvah Theodore Zaks : 10:30am This week's Torah portion is Parashat Mikeitz Shabbat, Dec 12 Join Shabbat Livestream Here",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-food-markets"
+    ]
+  },
+  {
     "id": "2026-12-12-great-american-soulbook",
     "title": "The Great American SoulBook Holiday Show",
     "start": {
@@ -4965,6 +4553,36 @@
       "norwood-arts",
       "norwood-community",
       "pma-fine-arts"
+    ]
+  },
+  {
+    "id": "2026-12-12-shabbat-96ec156",
+    "title": "Shabbat",
+    "start": {
+      "date": "2026-12-12",
+      "time": null
+    },
+    "end": {
+      "date": "2026-12-12",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Shabbat, Dec 12",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -6127,24 +5745,26 @@
     },
     "end": {
       "date": "2026-12-15",
-      "time": null
+      "time": "20:00"
     },
-    "venue": null,
-    "address": null,
-    "category": "community",
+    "venue": "Castle Island Brewing · Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
+    "category": "arts",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/paint-sip-the-winter-lantern",
-    "cost": null,
+    "cost": "$30 plus tax; Eventbrite listed $33.85 at verification",
     "public_access": "public",
     "series": "Castle Island Brewing — Calendar",
     "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Paint & Sip: The Winter Lantern Tuesday, December 15, 2026 6:00 PM 8:00 PM Norwood Taproom (map) Google Calendar ICS Get your tickets here: https://www.eventbrite.com/e/the-winter-lantern-paint-sip-norwood-tickets-2004745466657?utm_campaign=social&utm_content=attendeeshare&utm_medium=discovery&utm_term=listing&aff=ebdsshcopyurl View Event →",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
+    "verification_status": "official_host_and_ticket_page_verified_2026-12-06",
+    "notes": "Official host calendar and linked Eventbrite ticket page confirm December 15, 2026, 6–8 PM at 31 Astor Avenue, Norwood; 21+ audience, materials included, and $30 plus tax. Tickets listed in stock on December 6.",
+    "town": "Norwood",
+    "organizer": "Happy Canvas",
+    "registration_url": "https://www.eventbrite.com/e/the-winter-lantern-paint-sip-norwood-tickets-2004745466657",
+    "curated_default": true,
+    "description": "Paint a winter lantern scene at Castle Island Brewing with Happy Canvas. Ages 21 and older; no painting experience needed. All painting supplies are included. Doors open at 5:45 PM; workshop runs 6–8 PM. Advance tickets through the organizer.",
     "calendar_ids": [
+      "norwood-arts",
       "norwood-community"
     ]
   },
@@ -9552,6 +9172,37 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
+    ]
+  },
+  {
+    "id": "2026-12-20-style-exchange-norwood-thrift-market",
+    "title": "Style Exchange: Norwood Thrift Market",
+    "start": {
+      "date": "2026-12-20",
+      "time": "12:00"
+    },
+    "end": {
+      "date": "2026-12-20",
+      "time": "15:00"
+    },
+    "venue": "Grandview Studio",
+    "address": "83 Morse Street, Studio 6D, Norwood, MA 02062",
+    "town": "Norwood",
+    "organizer": "Style Exchange",
+    "category": "market_festival",
+    "source_id": "eventbrite-public",
+    "source_url": "https://www.eventbrite.com/e/style-exchange-norwood-thrift-market-registration-2005643081447",
+    "registration_url": "https://www.eventbrite.com/e/style-exchange-norwood-thrift-market-registration-2005643081447",
+    "cost": "Free admission",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_organizer_registration_verified_2026-12-06",
+    "description": "Indoor community thrift market with more than 40 neighbors selling clothing from their closets. Free parking. Sellers must register separately in advance through Style Exchange; unregistered walk-in sellers cannot be accommodated.",
+    "notes": "Organizer Eventbrite page and structured event data confirm December 20, 2026, noon–3 PM, the Norwood venue and free admission. Free registration is available; seller registration is separate at https://www.stylexchangeboston.com/store.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-food-markets"
     ]
   },
   {
@@ -16894,6 +16545,36 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-01-09-letter-to-myself-volume-iii",
+    "title": "A Letter to Myself — Volume III",
+    "start": {
+      "date": "2027-01-09",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-09",
+      "time": "21:30"
+    },
+    "venue": "Emerald City Plant Shop",
+    "address": "702 Washington Street, Norwood, MA 02062",
+    "town": "Norwood",
+    "organizer": "Black.Brown.Boston.",
+    "category": "community",
+    "source_id": "eventbrite-public",
+    "source_url": "https://www.eventbrite.com/e/a-letter-to-myself-volume-iii-tickets-2003703259387",
+    "registration_url": "https://www.eventbrite.com/e/a-letter-to-myself-volume-iii-tickets-2003703259387",
+    "cost": "$65.87–$87.21 at verification; check current ticket total",
+    "public_access": "ticketed_public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_organizer_registration_verified_2026-12-06",
+    "description": "A dinner and reflection gathering for women ages 21 and older, with a moderated conversation and a letter-writing activity. Tickets include dinner, letter-writing materials, a flower bar and chair massage. Doors open at 6:15 PM. Advance tickets required; no refunds.",
+    "notes": "Organizer Eventbrite heading, agenda and structured event data agree on January 9, 2027, 6:30–9:30 PM at Emerald City Plant Shop. Tickets are listed in stock. Some promotional copy retains an older year-end theme; use the explicit current event date.",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -45047,6 +44728,35 @@
     "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
     "discovered_by": "civic_meeting_monitor",
     "calendar_ids": [
+      "town-meetings"
+    ]
+  },
+  {
+    "id": "2027-06-09-conservation-commission-meeting-b0e6dea",
+    "title": "Conservation Commission Meeting",
+    "start": {
+      "date": "2027-06-09",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-06-09",
+      "time": "21:00"
+    },
+    "venue": "Town of Norwood",
+    "address": null,
+    "category": "government",
+    "source_id": "norwood-civic-meetings",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Boards & Committees",
+    "publish_candidate": true,
+    "verification_status": "verified_civic_source",
+    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
+    "discovered_by": "civic_meeting_monitor",
+    "calendar_ids": [
+      "norwood-community",
       "town-meetings"
     ]
   },
