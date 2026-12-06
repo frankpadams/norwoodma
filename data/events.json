@@ -56,38 +56,6 @@
     ]
   },
   {
-    "id": "2026-12-06-sunday-dec-5ed0fc0",
-    "title": "Sunday , Dec",
-    "start": {
-      "date": "2026-12-06",
-      "time": "11:30"
-    },
-    "end": {
-      "date": "2026-12-06",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/hannukah-happening.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Sunday , Dec December 6 , 2026 Hanukkah Happening! Sunday, Dec 6th 9:30a to 11:30a Fun, hands-on Chanukah activities, games and food for K-6 children and parents. Preschool room opens at 10am. Chanukah sing-a-long and candle lighting 11-11:30am. All are welcome! MORE INFO",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-food-markets"
-    ]
-  },
-  {
     "id": "2026-12-06-holiday-fair-4e11d32",
     "title": "Holiday Fair",
     "start": {
@@ -117,36 +85,6 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-12-06-mass-cultural-council-publishes-updates-daily-312b521",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-06",
-      "time": "12:06"
-    },
-    "end": {
-      "date": "2026-12-06",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 6, 2026 at 12:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
     ]
   },
   {
@@ -351,6 +289,36 @@
     "cost": "$20 per person",
     "series": "Norwood Sunday Social Dance",
     "notes": "Public social dancing with ballroom, Latin and swing music, partner and line dances, and snacks and beverages. Newcomers welcome; no partner required. Dancing 6–9 PM. The organizer's current schedule confirms this date; check for changes.",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-06-mass-cultural-council-publishes-updates-daily-312b521",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-06",
+      "time": "20:06"
+    },
+    "end": {
+      "date": "2026-12-06",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 6, 2026 at 08:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
     ]
@@ -45380,34 +45348,5 @@
       "norwood-fundraisers"
     ],
     "curated_default": true
-  },
-  {
-    "id": "2027-03-26-dancing-with-the-norwood-stars",
-    "title": "Dancing with the Norwood Stars",
-    "description": "Norwood Circle of Hope’s annual Dancing with the Norwood Stars fundraiser. Additional details will be posted by the organizer.",
-    "start": {
-      "date": "2027-03-26",
-      "time": null
-    },
-    "end": {
-      "date": "2027-03-26",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "norwood-circle-of-hope-upcoming-events",
-    "source_url": "https://norwoodcoh.org/upcoming-events",
-    "organizer": "Norwood Circle of Hope Foundation",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "official_organizer_verified_2026-12-06",
-    "notes": "The official organizer page confirms the date; venue, time, tickets and other details are not yet announced.",
-    "discovered_by": "official_organization_review",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-fundraisers"
-    ]
   }
 ]
