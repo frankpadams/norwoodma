@@ -3,7 +3,9 @@
  'use strict';
  const map=window.norwoodTrailMap, toggle=document.getElementById('roadSafetyCrashes'),status=document.getElementById('roadSafetyStatus');
  if(!map||!window.L||!toggle||!status)return;
- const layer=L.layerGroup(), years=[2024,2025];
+ const currentYear=new Date().getFullYear();
+ const years=[currentYear-2,currentYear-1,currentYear];
+ const layer=L.layerGroup();
  let loaded=false,loading=false;
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const say=s=>{status.textContent=s;};
@@ -38,7 +40,8 @@
    }
    loaded=true;
    const failed=results.filter(x=>x.status==='rejected').length;
-   say('MassDOT reported crash locations (2024–2025): '+layer.getLayers().length+' mapped'+(failed?'; one year could not load':'')+'. Reports may be incomplete or approximately located.');
+   const availableYears=years.filter((_,index)=>results[index].status==='fulfilled');
+   say('MassDOT reported crash locations ('+(availableYears.length?availableYears.join('–'):'latest available records')+'): '+layer.getLayers().length+' mapped'+(failed?'; a requested year is not available yet':'')+'. Data is requested directly from MassDOT each time this layer is enabled. Reports may be incomplete or approximately located.');
   }catch(err){say('Crash locations could not load from MassDOT. Please try again later.');console.warn('Norwood road safety layer',err);}
   finally{loading=false;}
  });
