@@ -225,6 +225,26 @@
 <label class="map-layer-choice"><input type="checkbox" id="ebirdToggle"><span>Recent bird sightings (eBird)</span></label>
 <p id="ebirdMapStatus" class="map-layer-status" aria-live="polite" hidden>Recent public observations from eBird. Sensitive species locations are withheld by eBird; sightings do not guarantee a bird is still present.</p>
 <p id="ebirdContributionHelp" class="map-layer-status">This layer shows public eBird reports within 10 miles of Norwood, including nearby towns. To contribute, <a href="https://support.ebird.org/en/support/solutions/articles/48000957911" target="_blank" rel="noopener">learn how to submit sightings</a> or <a href="https://ebird.org/submit" target="_blank" rel="noopener">submit an eBird checklist</a>. Some reports may be delayed or withheld under eBird’s review and privacy rules.</p>
+<label class="map-layer-choice"><input type="checkbox" id="weatherRadarToggle"><span>Live weather radar (NOAA/NWS)</span></label>
+<p id="weatherRadarStatus" class="map-layer-status" aria-live="polite" hidden>NOAA/NWS quality-controlled composite radar. Updates about every 5 minutes.</p>
+<label class="map-layer-choice"><input type="checkbox" id="usgsGaugeToggle"><span>Neponset River stream gauges (USGS)</span></label>
+<p id="usgsGaugeStatus" class="map-layer-status" aria-live="polite" hidden>Gauge readings are station-specific; gage heights use different reference points and should not be compared directly between stations.</p>
+<details class="map-layer-more"><summary>Nature sightings (iNaturalist)</summary>
+<p class="map-layer-status">Public observations within 10 miles of Norwood from the past five years. Select groups to view recent records; counts are limited to the latest 100 per group.</p>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Plantae"><span>Plants</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Fungi"><span>Fungi</span></label>
+<p class="map-layer-section-label">Animals</p>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Aves"><span>Birds</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Actinopterygii"><span>Fish</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Amphibia"><span>Amphibians</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Reptilia"><span>Reptiles</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Mammalia"><span>Mammals</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Insecta"><span>Insects</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Arachnida"><span>Arachnids</span></label>
+<label class="map-layer-choice"><input type="checkbox" data-inat-taxon="Mollusca"><span>Mollusks</span></label>
+<p id="inatStatus" class="map-layer-status" aria-live="polite"></p>
+<p class="map-layer-status">iNaturalist submissions are identified by community members; locations may be approximate or hidden. <a href="https://www.inaturalist.org/pages/getting+started" target="_blank" rel="noopener">Learn how to contribute sightings</a>.</p>
+</details>
 </details>
 <details class="map-layer-more"><summary>Road Safety &amp; Transportation</summary>
 <label class="map-layer-choice"><input type="checkbox" id="roadSafetyCrashes"><span>Reported traffic crashes (2024–2025)</span></label>
@@ -515,6 +535,8 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 
 <script src="map-assessment-layer.js?v=20261202-owner-overflow-cue"></script>
 <script src="map-ebird-layer.js?v=20261207-ebird-feed"></script>
+<script src="map-nature-layers.js?v=20261207-inaturalist"></script>
+<script src="map-weather-hydrology-layers.js?v=20261207-weather-gauges"></script>
 <script>
 (function(){
  const control=document.getElementById('mapBasemapControl');
@@ -564,6 +586,18 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   massgisOpenSpace: [['MassGIS protected and recreational open space', 'https://www.mass.gov/info-details/massgis-data-protected-and-recreational-openspace']],
   massgisTreeCanopy: [['MassGIS 2016 land cover and land use', 'https://www.mass.gov/info-details/massgis-data-2016-land-coverland-use']],
   ebirdToggle: [["Recent observations via eBird API (Norwood, 10-mile radius; sensitive species withheld by eBird)", "https://ebird.org/"], ["Data privacy and use policy", "https://support.ebird.org/en/support/solutions/articles/48001078113-ebird-data-privacy-and-data-use"]],
+  weatherRadarToggle: [["NOAA/NWS quality-controlled composite radar", "https://mapservices.weather.noaa.gov/eventdriven/rest/services/radar/radar_base_reflectivity/MapServer"], ["NWS radar viewer", "https://radar.weather.gov/"]],
+  usgsGaugeToggle: [["USGS Neponset River stream gauge data", "https://api.waterdata.usgs.gov/"], ["Norwood gauge station page", "https://waterdata.usgs.gov/monitoring-location/USGS-01105000/"], ["Greenlodge Street gauge station page", "https://waterdata.usgs.gov/monitoring-location/USGS-01105554/"], ["Neponset River Watershed Association gauge guide", "https://neponset.org/stream-gauges/"]],
+  inatPlantsToggle: [["iNaturalist public plant observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatFungiToggle: [["iNaturalist public fungi observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatBirdsToggle: [["iNaturalist public bird observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatFishToggle: [["iNaturalist public fish observations (Actinopterygii)", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatAmphibiaToggle: [["iNaturalist public amphibian observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatReptiliaToggle: [["iNaturalist public reptile observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatMammaliaToggle: [["iNaturalist public mammal observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatInsectaToggle: [["iNaturalist public insect observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatArachnidaToggle: [["iNaturalist public arachnid observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
+  inatMolluscaToggle: [["iNaturalist public mollusk observations", "https://www.inaturalist.org/"], ["iNaturalist API", "https://api.inaturalist.org/v1/docs"]],
   massgisWater: [['MassGIS drinking-water protection layers', 'https://www.mass.gov/info-details/massgis-data-layers']],
   roadSafetyCrashes: [2024, 2025].map(year => ['MassDOT reported crashes (' + year + ')', 'https://gis.crashdata.dot.mass.gov/arcgis/rest/services/MassDOT/MASSDOT_ODP_OPEN_' + year + '/FeatureServer/0']),
   roadSafetyCounts: [['MassDOT traffic count stations', 'https://gisstg.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficCountLocations/MapServer/0']],

@@ -38,7 +38,7 @@ These are follow-ups identified from the week's development conversations. A com
 
 ### Media, maps and municipal records
 
-- [ ] **Activate and verify the eBird Super Map layer.** Add the `EBIRD_API_KEY` secret to Cloudflare Worker `norwood-ebird-feed`, deploy, and confirm the Worker returns recent Norwood observations and the map renders species, timestamps, counts, and checklist links correctly.
+- [x] **Activate and verify the eBird Super Map layer.** The `EBIRD_API_KEY` secret is set on Cloudflare Worker `norwood-ebird-feed`; the live map returns public sightings and links to checklist-submission guidance.
 
 - [ ] **Fix Real Estate / Moving to Norwood video navigation.** Each linked eLocalLink video must open its specific segment, not the default welcome video. Verify sponsor visibility, test the requested in-page popup player and mobile behavior, and check deployment.
 - [ ] **Finish Town Meeting Archive quality audit.** Replace remaining placeholders with sourced records, fix popup/external-link double activation and broken Town document links, verify article votes/outcomes/NCM video references and multi-night meetings, and confirm deep indexing works in archive and sitewide search.
