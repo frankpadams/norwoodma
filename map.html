@@ -165,7 +165,7 @@
  <span style="color:#eff4f6;text-shadow:0 0 2px #ff0505,0 0 2px #ff0505">●</span> Closed
  <div id="liveRoadTrafficStatus" role="status"></div>
 </div>
-<label class="map-layer-choice"><input type="checkbox" id="evChargerToggle"><span>Public EV chargers</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="evChargerToggle"><span>Public EV chargers</span></label>\n<label class="map-layer-choice"><input type="checkbox" id="wifiHotspotsToggle"><span>Wi-Fi access for visitors</span></label>\n<p id="wifiHotspotsStatus" class="map-layer-status" aria-live="polite">Public and customer Wi-Fi locations from OpenStreetMap. Missing places may not be mapped yet.</p>
 <p id="evChargerInfo" class="map-layer-status" hidden><strong>21 charging locations.</strong> <span style="color:#05745e">●</span> Level 1 or 2 <span style="color:#7c3aed">●</span> DC fast charging. <a href="https://afdc.energy.gov/stations/" target="_blank" rel="noopener">U.S. Department of Energy AFDC</a>, checked November 26, 2026. Ports shown are installed counts. Check the charging network for live availability.</p>
 <div id="mapLayerChoices" class="map-layer-choices"></div>
 <div id="mapEventDateFilter" class="map-layer-status" hidden><label for="mapEventDays">Upcoming events through <output id="mapEventThrough" for="mapEventDays"></output></label><input id="mapEventDays" type="range" min="0" value="0" style="display:block;width:100%;max-width:225px"></div>
@@ -564,7 +564,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 <script src="map-assessment-layer.js?v=20261202-owner-overflow-cue"></script>
 <script src="map-ebird-layer.js?v=20261207-ebird-feed"></script>
 <script src="map-nature-layers.js?v=20261207-inaturalist"></script>
-<script src="map-weather-hydrology-layers.js?v=20261207-radar-legend"></script>
+<script src="map-wifi-layer.js?v=20261207-osm-wifi"></script>\n<script src="map-weather-hydrology-layers.js?v=20261207-radar-legend"></script>
 <script>
 (function(){
  const control=document.getElementById('mapBasemapControl');
@@ -608,7 +608,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   norwoodNativeOutagesToggle: [['Norwood Light outage information', 'https://norwoodlight.com/report-an-outage/'], ['Map outage data (GeoJSON)', 'data/norwood-utility-outages.geojson']],
   townAccessInventoryToggle: [['Town of Norwood recreation accessibility evaluation (2020 PDF)', 'https://www.norwoodma.gov/Planning/AppendixB_ADAEval_v2.pdf']],
   accessibilityPlacesToggle: [osm],
-  accessibilityPathsToggle: [osm],
+  accessibilityPathsToggle: [osm],\n  wifiHotspotsToggle: [['Visitor-accessible Wi-Fi locations from OpenStreetMap', 'https://wiki.openstreetmap.org/wiki/Key:internet_access'], ['Contribute or correct a location in OpenStreetMap', 'https://www.openstreetmap.org/']],
   environmentCleanupToggle: [['MassGIS / MassDEP tier-classified cleanup sites (feature service)', 'https://services7.arcgis.com/vZE8iWev3YlXRRXa/arcgis/rest/services/NRWA_RDG_Feature_Datasets/FeatureServer/1']],
   massgisWetlands: [['MassDEP wetlands data', 'https://www.mass.gov/info-details/massgis-data-massdep-wetlands-2005']],
   massgisOpenSpace: [['MassGIS protected and recreational open space', 'https://www.mass.gov/info-details/massgis-data-protected-and-recreational-openspace']],
