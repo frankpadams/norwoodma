@@ -12123,5 +12123,44 @@
     "description": "Decorate a book at the bookstore's craft night. All decorating supplies are provided; bring a book or buy one at the store. A paperback or hardcover without a dust jacket is recommended. Advance registration required by December 29.",
     "notes": "Official bookstore event 5482 confirms December 30, 2026, 7–9 PM America/New_York (December 31 at 00:00–02:00 UTC), $15, registration deadline December 29 and registration open when checked December 6. Capacity is limited.",
     "discovered_by": "official_organization_review"
+  },
+  {
+    "id": "2026-12-11-temple-beth-david-pre-oneg",
+    "title": "Pre-Oneg at Temple Beth David",
+    "start": {
+      "date": "2026-12-11",
+      "time": "17:30"
+    },
+    "end": {
+      "date": "2026-12-11",
+      "time": "18:00"
+    },
+    "venue": "Temple Beth David",
+    "address": "7 Clapboardtree Street, Westwood, MA 02090",
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_calendar_verified_2026-12-06",
+    "notes": "The organizer’s calendar confirms Friday, December 11, from 5:30 to 6:00 p.m.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ],
+    "town": "Westwood",
+    "organizer": "Temple Beth David",
+    "description": "A half-hour gathering before the Friday evening Shabbat and Chanukah service at Temple Beth David in Westwood. See the Temple’s event page for details.",
+    "curated_default": true,
+    "supersedes_event_ids": [
+      "2026-12-12-celebrate-shabbat-d44c4bc",
+      "2026-12-12-friday-night-f5bfe3f",
+      "2026-12-12-upcoming-shabbat-services-7ffce49"
+    ]
   }
 ]
