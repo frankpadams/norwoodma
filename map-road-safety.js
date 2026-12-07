@@ -1,12 +1,11 @@
-/* Optional MassDOT crash locations. Official geocoded crash reports, not a live feed. */
+/* MassDOT crash locations, queried directly when a year is enabled. */
 (()=>{
  'use strict';
- const map=window.norwoodTrailMap, toggle=document.getElementById('roadSafetyCrashes'),status=document.getElementById('roadSafetyStatus');
- if(!map||!window.L||!toggle||!status)return;
+ const map=window.norwoodTrailMap, choices=document.getElementById('roadSafetyCrashChoices'),status=document.getElementById('roadSafetyStatus');
+ if(!map||!window.L||!choices||!status)return;
  const currentYear=new Date().getFullYear();
- const years=[currentYear-2,currentYear-1,currentYear];
- const layer=L.layerGroup();
- let loaded=false,loading=false;
+ const years=[currentYear,currentYear-1,currentYear-2];
+ const layers=new Map(), loaded=new Set(), loading=new Set();
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const say=s=>{status.textContent=s;};
  async function getYear(year){
@@ -18,32 +17,48 @@
   if(json.error)throw Error(json.error.message||'MassDOT service error');
   return json.features||[];
  }
- toggle.addEventListener('change',async()=>{
-  if(!toggle.checked){map.removeLayer(layer);return;}
-  layer.addTo(map);
-  if(loaded||loading)return;
-  loading=true;say('Loading Norwood crash locations from MassDOT…');
+ function addFeatures(year,features){
+  const layer=L.layerGroup();
+  for(const f of features){
+   if(f.geometry?.type!=='Point')continue;
+   const [lon,lat]=f.geometry.coordinates||[];
+   if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+   const p=f.properties||{};
+   const severity=String(p.CRASH_SEVERITY_DESCR||'').toLowerCase();
+   const color=severity.includes('fatal')?'#9f2330':severity.includes('injur')?'#dc8426':'#376b9b';
+   L.circleMarker([lat,lon],{radius:5,color:'#fff',weight:1,fillColor:color,fillOpacity:.82})
+    .bindPopup('<strong>Reported traffic crash</strong><div>'+escape(p.CRASH_DATE_TEXT||p.YEAR||year)+'</div><div>'+escape(p.CRASH_SEVERITY_DESCR||'Severity not specified')+'</div><div>'+escape([p.RDWY,p.NEAR_INT_RDWY].filter(Boolean).join(' near '))+'</div><small>Source: MassDOT crash records; locations may be approximate.</small>')
+    .addTo(layer);
+  }
+  layers.set(year,layer);
+ }
+ async function updateYear(year,input){
+  const layer=layers.get(year);
+  if(!input.checked){layer?.remove();return;}
+  if(layer){layer.addTo(map);return;}
+  if(loading.has(year))return;
+  loading.add(year);say('Loading '+year+' Norwood crash locations from MassDOT…');
   try{
-   const results=await Promise.allSettled(years.map(getYear));
-   const features=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
-   if(!features.length&&results.some(x=>x.status==='rejected'))throw Error('MassDOT crash service unavailable');
-   for(const f of features){
-    if(f.geometry?.type!=='Point')continue;
-    const [lon,lat]=f.geometry.coordinates||[];
-    if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
-    const p=f.properties||{};
-    const severity=String(p.CRASH_SEVERITY_DESCR||'').toLowerCase();
-    const color=severity.includes('fatal')?'#9f2330':severity.includes('injur')?'#dc8426':'#376b9b';
-    const marker=L.circleMarker([lat,lon],{radius:5,color:'#fff',weight:1,fillColor:color,fillOpacity:.82});
-    marker.bindPopup('<strong>Reported traffic crash</strong><div>'+escape(p.CRASH_DATE_TEXT||p.YEAR||'Date unavailable')+'</div><div>'+escape(p.CRASH_SEVERITY_DESCR||'Severity not specified')+'</div><div>'+escape([p.RDWY,p.NEAR_INT_RDWY].filter(Boolean).join(' near '))+'</div><small>Source: MassDOT crash records; locations may be approximate.</small>');
-    layer.addLayer(marker);
-   }
-   loaded=true;
-   const failed=results.filter(x=>x.status==='rejected').length;
-   const availableYears=years.filter((_,index)=>results[index].status==='fulfilled');
-   say('MassDOT reported crash locations ('+(availableYears.length?availableYears.join('–'):'latest available records')+'): '+layer.getLayers().length+' mapped'+(failed?'; a requested year is not available yet':'')+'. Data is requested directly from MassDOT each time this layer is enabled. Reports may be incomplete or approximately located.');
-  }catch(err){say('Crash locations could not load from MassDOT. Please try again later.');console.warn('Norwood road safety layer',err);}
-  finally{loading=false;}
+   const features=await getYear(year);
+   addFeatures(year,features);
+   layers.get(year).addTo(map);
+   loaded.add(year);
+   say('MassDOT '+year+' reported crash locations: '+layers.get(year).getLayers().length+' mapped. Data is requested directly from MassDOT when enabled; recent reports may not yet be published or geocoded.');
+  }catch(err){
+   input.checked=false;
+   say('MassDOT has not made '+year+' crash locations available yet. Please try again later.');
+   console.warn('Norwood road safety layer',err);
+  }finally{loading.delete(year);}
+ }
+ years.forEach(year=>{
+  const label=document.createElement('label');
+  label.className='map-layer-choice';
+  const input=document.createElement('input');
+  input.type='checkbox'; input.dataset.crashYear=String(year);
+  const text=document.createElement('span');
+  text.textContent=year+' reported traffic crashes (MassDOT)';
+  label.append(input,text); choices.append(label);
+  input.addEventListener('change',()=>updateYear(year,input));
  });
 })();
 
