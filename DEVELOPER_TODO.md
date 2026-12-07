@@ -2,7 +2,7 @@
 
 This is a shared working log for unfinished development, data-quality issues, and follow-up work. It is not an authority on what is true: Frank's decisions govern project direction, and automated entries are leads to review rather than conclusions. When Frank asks for the developer to-do list, project work log, outstanding issues, next steps, or similar, review this file as a useful project record and update it as work is completed or new issues are identified.
 
-_Last updated: 2026-10-22_
+_Last updated: 2026-12-07_
 
 ## Upcoming: Schools & Education quick link
 
@@ -37,6 +37,8 @@ These are follow-ups identified from the week's development conversations. A com
 - [ ] **Verify How Do I and resource-directory navigation.** Confirm the Norwood.ma trash/recycling pickup-day link is prominent and working after the Oct. 15 commit. Audit the Town's How Do I topics for missing Norwood.ma internal links, verify resource categorization and map links, and test on mobile.
 
 ### Media, maps and municipal records
+
+- [ ] **Activate and verify the eBird Super Map layer.** Add the `EBIRD_API_KEY` secret to Cloudflare Worker `norwood-ebird-feed`, deploy, and confirm the Worker returns recent Norwood observations and the map renders species, timestamps, counts, and checklist links correctly.
 
 - [ ] **Fix Real Estate / Moving to Norwood video navigation.** Each linked eLocalLink video must open its specific segment, not the default welcome video. Verify sponsor visibility, test the requested in-page popup player and mobile behavior, and check deployment.
 - [ ] **Finish Town Meeting Archive quality audit.** Replace remaining placeholders with sourced records, fix popup/external-link double activation and broken Town document links, verify article votes/outcomes/NCM video references and multi-night meetings, and confirm deep indexing works in archive and sitewide search.
