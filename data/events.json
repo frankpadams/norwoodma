@@ -294,14 +294,14 @@
     ]
   },
   {
-    "id": "2026-12-06-mass-cultural-council-publishes-updates-daily-312b521",
+    "id": "2026-12-07-mass-cultural-council-publishes-updates-daily-0381b80",
     "title": "Mass Cultural Council publishes updates daily. Last update was made on",
     "start": {
-      "date": "2026-12-06",
-      "time": "20:06"
+      "date": "2026-12-07",
+      "time": "00:06"
     },
     "end": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "time": null
     },
     "venue": null,
@@ -314,7 +314,7 @@
     "series": "Norwood Cultural Council",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 6, 2026 at 08:06 PM UTC",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 7, 2026 at 12:06 AM UTC",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -3767,6 +3767,45 @@
     ]
   },
   {
+    "id": "2026-12-11-temple-beth-david-pre-oneg",
+    "title": "Pre-Oneg at Temple Beth David",
+    "start": {
+      "date": "2026-12-11",
+      "time": "17:30"
+    },
+    "end": {
+      "date": "2026-12-11",
+      "time": "18:00"
+    },
+    "venue": "Temple Beth David",
+    "address": "7 Clapboardtree Street, Westwood, MA 02090",
+    "category": "community",
+    "source_id": "faith-temple-beth-david-westwood",
+    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
+    "cost": null,
+    "public_access": "public",
+    "series": "Temple Beth David — Westwood",
+    "publish_candidate": true,
+    "verification_status": "official_calendar_verified_2026-12-06",
+    "notes": "The organizer’s calendar confirms Friday, December 11, from 5:30 to 6:00 p.m.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ],
+    "town": "Westwood",
+    "organizer": "Temple Beth David",
+    "description": "A half-hour gathering before the Friday evening Shabbat and Chanukah service at Temple Beth David in Westwood. See the Temple’s event page for details.",
+    "curated_default": true,
+    "supersedes_event_ids": [
+      "2026-12-12-celebrate-shabbat-d44c4bc",
+      "2026-12-12-friday-night-f5bfe3f",
+      "2026-12-12-upcoming-shabbat-services-7ffce49"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-d3ea911e9c05-2026-12-11",
     "title": "Kids Night Out",
     "start": {
@@ -4353,102 +4392,6 @@
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-12-celebrate-shabbat-d44c4bc",
-    "title": "Celebrate Shabbat",
-    "start": {
-      "date": "2026-12-12",
-      "time": "17:30"
-    },
-    "end": {
-      "date": "2026-12-12",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Celebrate Shabbat Upcoming Shabbat Services Friday Night Pre-Oneg : 5:30pm Shabbat Evening & Chanukah Service : 6:00pm Shorashim Shabbat and Chanukah Family Experience & Dinner : 6:00pm Congregational Shabbat & Chanukah Dinner : 7:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bar Mitzvah Theodore Zaks : 10:30am This week's Torah portion is Parashat Mikeitz Shabbat, Dec 12 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-12-12-friday-night-f5bfe3f",
-    "title": "Friday Night",
-    "start": {
-      "date": "2026-12-12",
-      "time": "17:30"
-    },
-    "end": {
-      "date": "2026-12-12",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Friday Night Pre-Oneg : 5:30pm Shabbat Evening & Chanukah Service : 6:00pm Shorashim Shabbat and Chanukah Family Experience & Dinner : 6:00pm Congregational Shabbat & Chanukah Dinner : 7:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bar Mitzvah Theodore Zaks : 10:30am This week's Torah portion is Parashat Mikeitz Shabbat, Dec 12",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-12-12-upcoming-shabbat-services-7ffce49",
-    "title": "Upcoming Shabbat Services",
-    "start": {
-      "date": "2026-12-12",
-      "time": "17:30"
-    },
-    "end": {
-      "date": "2026-12-12",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/event/pre-oneg5.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Upcoming Shabbat Services Friday Night Pre-Oneg : 5:30pm Shabbat Evening & Chanukah Service : 6:00pm Shorashim Shabbat and Chanukah Family Experience & Dinner : 6:00pm Congregational Shabbat & Chanukah Dinner : 7:00pm Shabbat Day Early Shabbat Service and Study : 9:00am Shabbat Services - Bar Mitzvah Theodore Zaks : 10:30am This week's Torah portion is Parashat Mikeitz Shabbat, Dec 12 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-food-markets"
     ]
   },
   {
