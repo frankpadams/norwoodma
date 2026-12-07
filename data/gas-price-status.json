@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T02:36:26.765812Z",
+  "generated_at": "2026-12-07T22:57:26.220743Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -33,8 +33,8 @@
             "types": [
               "gas_station",
               "store",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -49,6 +49,25 @@
               "MA"
             ],
             "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "point_of_interest",
+              "service",
+              "establishment"
+            ]
+          },
+          {
+            "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Citgo",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "960 Boston Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
             "station_verified": true,
             "types": [
               "gas_station",
@@ -74,9 +93,9 @@
               "convenience_store",
               "food_store",
               "food",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           }
@@ -97,6 +116,7 @@
       },
       "google": {
         "accepted_grades": [
+          "diesel",
           "premium",
           "midgrade"
         ],
@@ -155,8 +175,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -179,7 +199,10 @@
         "outcome": "no_address_match"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium",
+          "regular"
+        ],
         "candidates": [
           {
             "address": "162 Old Post Rd, Sharon, MA 02067, USA",
@@ -258,6 +281,7 @@
         "accepted_grades": [
           "diesel",
           "premium",
+          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -300,9 +324,9 @@
               "food_store",
               "restaurant",
               "food",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           },
@@ -341,7 +365,9 @@
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-kanc4sc0"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium"
+        ],
         "candidates": [
           {
             "address": "499 Washington St, Norwood, MA 02062, USA",
@@ -357,8 +383,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -379,7 +405,6 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel",
           "premium",
           "midgrade"
         ],
@@ -482,16 +507,16 @@
             ]
           },
           {
-            "address": "496 Washington St, Norwood, MA 02062, USA",
+            "address": "683 Washington St, Norwood, MA 02062, USA",
             "address_verified": false,
-            "name": "Quick Stop",
+            "name": "Norwood Convenience and News",
             "outcome": "address_or_station_type_mismatch",
             "parsed_address": [
-              "496 Washington St",
+              "683 Washington St",
               "Norwood",
               "MA"
             ],
-            "place_id": "ChIJsfhtF9p_5IkR3S9AAJHPmmg",
+            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
             "station_verified": false,
             "types": [
               "convenience_store",
@@ -503,16 +528,16 @@
             ]
           },
           {
-            "address": "683 Washington St, Norwood, MA 02062, USA",
+            "address": "496 Washington St, Norwood, MA 02062, USA",
             "address_verified": false,
-            "name": "Norwood Convenience and News",
+            "name": "Quick Stop",
             "outcome": "address_or_station_type_mismatch",
             "parsed_address": [
-              "683 Washington St",
+              "496 Washington St",
               "Norwood",
               "MA"
             ],
-            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
+            "place_id": "ChIJsfhtF9p_5IkR3S9AAJHPmmg",
             "station_verified": false,
             "types": [
               "convenience_store",
@@ -560,8 +585,8 @@
             "types": [
               "gas_station",
               "car_repair",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -592,9 +617,9 @@
             "station_verified": true,
             "types": [
               "car_repair",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           },
@@ -614,10 +639,48 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "food",
               "store",
-              "point_of_interest",
               "service",
+              "food",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
+            "address": "971 Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Mobil",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "971 Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "service",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
+            "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Citgo",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "960 Boston Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -637,46 +700,8 @@
               "supplier",
               "manufacturer",
               "store",
-              "point_of_interest",
               "service",
-              "establishment"
-            ]
-          },
-          {
-            "address": "971 Providence Hwy, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Mobil",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "971 Providence Hwy",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
-            "station_verified": true,
-            "types": [
-              "gas_station",
               "point_of_interest",
-              "service",
-              "establishment"
-            ]
-          },
-          {
-            "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Citgo",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "960 Boston Providence Hwy",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
-            "station_verified": true,
-            "types": [
-              "gas_station",
-              "point_of_interest",
-              "service",
               "establishment"
             ]
           },
@@ -694,8 +719,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -716,8 +741,7 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel",
-          "premium"
+          "diesel"
         ],
         "candidates": [
           {
@@ -813,9 +837,9 @@
               "convenience_store",
               "food_store",
               "food",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           }
