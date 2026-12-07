@@ -222,6 +222,8 @@
 <label class="map-layer-choice"><input type="checkbox" id="massgisOpenSpace"><span>Conservation &amp; open space</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="massgisTreeCanopy"><span>Tree canopy &amp; land cover (2016)</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="massgisWater"><span>Drinking-water protection areas</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="ebirdToggle"><span>Recent bird sightings (eBird)</span></label>
+<p id="ebirdMapStatus" class="map-layer-status" aria-live="polite" hidden>Recent public observations from eBird. Sensitive species locations are withheld by eBird; sightings do not guarantee a bird is still present.</p>
 </details>
 <details class="map-layer-more"><summary>Road Safety &amp; Transportation</summary>
 <label class="map-layer-choice"><input type="checkbox" id="roadSafetyCrashes"><span>Reported traffic crashes (2024–2025)</span></label>
@@ -511,6 +513,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 <script src="map-accessibility-layers.js?v=20261124-town-inventory"></script>
 
 <script src="map-assessment-layer.js?v=20261202-owner-overflow-cue"></script>
+<script src="map-ebird-layer.js?v=20261207-ebird-feed"></script>
 <script>
 (function(){
  const control=document.getElementById('mapBasemapControl');
@@ -559,6 +562,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   massgisWetlands: [['MassDEP wetlands data', 'https://www.mass.gov/info-details/massgis-data-massdep-wetlands-2005']],
   massgisOpenSpace: [['MassGIS protected and recreational open space', 'https://www.mass.gov/info-details/massgis-data-protected-and-recreational-openspace']],
   massgisTreeCanopy: [['MassGIS 2016 land cover and land use', 'https://www.mass.gov/info-details/massgis-data-2016-land-coverland-use']],
+  ebirdToggle: [["Recent observations via eBird API (Norwood, 10-mile radius; sensitive species withheld by eBird)", "https://ebird.org/"], ["Data privacy and use policy", "https://support.ebird.org/en/support/solutions/articles/48001078113-ebird-data-privacy-and-data-use"]],
   massgisWater: [['MassGIS drinking-water protection layers', 'https://www.mass.gov/info-details/massgis-data-layers']],
   roadSafetyCrashes: [2024, 2025].map(year => ['MassDOT reported crashes (' + year + ')', 'https://gis.crashdata.dot.mass.gov/arcgis/rest/services/MassDOT/MASSDOT_ODP_OPEN_' + year + '/FeatureServer/0']),
   roadSafetyCounts: [['MassDOT traffic count stations', 'https://gisstg.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficCountLocations/MapServer/0']],
