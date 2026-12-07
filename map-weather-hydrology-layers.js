@@ -2,8 +2,8 @@
 'use strict';
 const map=window.norwoodTrailMap,L=window.L;
 if(!map||!L)return;
-const radarToggle=document.getElementById('weatherRadarToggle'),radarStatus=document.getElementById('weatherRadarStatus');
-if(radarToggle&&radarStatus){
+const radarToggle=document.getElementById('weatherRadarToggle'),radarStatus=document.getElementById('weatherRadarStatus'),radarLegend=document.getElementById('weatherRadarLegend');
+if(radarToggle&&radarStatus&&radarLegend){
  const pane=map.createPane('norwoodWeatherRadar');pane.style.zIndex='380';pane.style.pointerEvents='none';
  const radar=L.tileLayer.wms('https://opengeo.ncep.noaa.gov/geoserver/conus/conus_bref_qcd/wms',{
   layers:'conus_bref_qcd',format:'image/png',transparent:true,version:'1.1.1',opacity:.58,pane:'norwoodWeatherRadar',
@@ -12,7 +12,7 @@ if(radarToggle&&radarStatus){
  let timer;
  radar.on('tileerror',()=>{radarStatus.textContent='NOAA radar tiles are temporarily unavailable.';});
  function refresh(){if(document.hidden||!radarToggle.checked)return;radar.setParams({refresh:Math.floor(Date.now()/60000)});}
- function update(){clearInterval(timer);radarStatus.hidden=!radarToggle.checked;if(!radarToggle.checked){radar.remove();radarStatus.textContent='NOAA/NWS quality-controlled composite radar. Updates about every 5 minutes.';return;}radarStatus.textContent='NOAA/NWS composite radar enabled; the source updates about every 5 minutes.';radar.addTo(map);timer=setInterval(refresh,5*60*1000);}
+ function update(){clearInterval(timer);radarStatus.hidden=!radarToggle.checked;radarLegend.hidden=!radarToggle.checked;if(!radarToggle.checked){radar.remove();radarStatus.textContent='NOAA/NWS quality-controlled composite radar. Updates about every 5 minutes.';return;}radarStatus.textContent='NOAA/NWS composite radar enabled; the source updates about every 5 minutes.';radar.addTo(map);timer=setInterval(refresh,5*60*1000);}
  radarToggle.addEventListener('change',update);document.addEventListener('visibilitychange',refresh);update();
 }
 const gaugeToggle=document.getElementById('usgsGaugeToggle'),gaugeStatus=document.getElementById('usgsGaugeStatus');

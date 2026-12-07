@@ -40,6 +40,17 @@
 .map-disclaimer p{margin:0;color:#5f707b;font-size:.75rem;line-height:1.5}
 .map-shell{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:620px;border:1px solid #d5e0e6;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 28px rgba(0,42,74,.08)}
 #prototypeMap{min-height:620px}
+#weatherRadarLegend{padding:13px 16px;border-top:1px solid #d5e0e6;background:#fff;color:#17384d}
+.weather-radar-legend-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.weather-radar-legend-heading strong{font-size:.92rem}
+.weather-radar-legend-heading small{color:#657681;font-size:.74rem}
+.weather-radar-legend-content{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+.weather-radar-legend-content img{display:block;width:min(100%,310px);max-height:190px;object-fit:contain;object-position:left center}
+.weather-radar-ranges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;flex:1;min-width:min(100%,300px)}
+.weather-radar-ranges span{display:grid;gap:2px;padding:7px 9px;border-left:3px solid #2584aa;background:#f4f7f9;font-size:.72rem;line-height:1.35}
+.weather-radar-ranges span strong{color:#17384d;font-size:.74rem}
+.weather-radar-note{margin:10px 0 0;color:#5c6f7c;font-size:.74rem;line-height:1.45}
+.weather-radar-note a{font-weight:750;color:#003b71}
 .map-list{border-left:1px solid #d5e0e6;overflow:auto;max-height:620px;background:#fbfcfd}
 .map-list-head{position:sticky;top:0;z-index:2;background:#f3f7f9;border-bottom:1px solid #d5e0e6;padding:14px 16px}
 .map-list-head b{display:block;color:#153b56}.map-list-head small{color:#71808a}
@@ -141,6 +152,8 @@
 <p class="map-layer-section-label">Layers</p>
 <p>Choose layers to load locations. Select more than one category to compare.</p>
 <label class="map-layer-choice"><input type="checkbox" id="mbtaToggle"><span>Live MBTA transit</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="weatherRadarToggle" aria-controls="weatherRadarLegend"><span>Live weather radar (NOAA/NWS)</span></label>
+<p id="weatherRadarStatus" class="map-layer-status" aria-live="polite" hidden>NOAA/NWS quality-controlled composite radar. Updates about every 5 minutes.</p>
 <label class="map-layer-choice"><input type="checkbox" id="aircraftToggle"><span>Live aircraft near Norwood</span></label>
 
 <label class="map-layer-choice"><input type="checkbox" id="liveRoadTrafficToggle"><span>Live road traffic</span></label>
@@ -225,8 +238,6 @@
 <label class="map-layer-choice"><input type="checkbox" id="ebirdToggle"><span>Recent bird sightings (eBird)</span></label>
 <p id="ebirdMapStatus" class="map-layer-status" aria-live="polite" hidden>Recent public observations from eBird. Sensitive species locations are withheld by eBird; sightings do not guarantee a bird is still present.</p>
 <p id="ebirdContributionHelp" class="map-layer-status">This layer shows public eBird reports within 10 miles of Norwood, including nearby towns. To contribute, <a href="https://support.ebird.org/en/support/solutions/articles/48000957911" target="_blank" rel="noopener">learn how to submit sightings</a> or <a href="https://ebird.org/submit" target="_blank" rel="noopener">submit an eBird checklist</a>. Some reports may be delayed or withheld under eBird’s review and privacy rules.</p>
-<label class="map-layer-choice"><input type="checkbox" id="weatherRadarToggle"><span>Live weather radar (NOAA/NWS)</span></label>
-<p id="weatherRadarStatus" class="map-layer-status" aria-live="polite" hidden>NOAA/NWS quality-controlled composite radar. Updates about every 5 minutes.</p>
 <label class="map-layer-choice"><input type="checkbox" id="usgsGaugeToggle"><span>Neponset River stream gauges (USGS)</span></label>
 <p id="usgsGaugeStatus" class="map-layer-status" aria-live="polite" hidden>Gauge readings are station-specific; gage heights use different reference points and should not be compared directly between stations.</p>
 <details class="map-layer-more"><summary>Nature sightings (iNaturalist)</summary>
@@ -280,6 +291,23 @@
 </nav>
 </aside><div class="map-main-column"><div class="map-shell">
 <div id="prototypeMap" aria-label="Interactive map of Norwood locations"></div>
+<section id="weatherRadarLegend" aria-labelledby="weatherRadarLegendTitle" hidden>
+ <div class="weather-radar-legend-heading">
+  <strong id="weatherRadarLegendTitle">Weather radar color legend</strong>
+  <small>NOAA/NWS base reflectivity · dBZ</small>
+ </div>
+ <div class="weather-radar-legend-content">
+  <img src="https://opengeo.ncep.noaa.gov/geoserver/conus/conus_bref_qcd/wms?service=WMS&amp;version=1.1.1&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;layer=conus_bref_qcd" alt="NOAA/NWS reflectivity scale: colors progress from weak echoes through increasingly strong radar returns." loading="lazy">
+  <div class="weather-radar-ranges">
+   <span><strong>Below 20 dBZ</strong>Very weak returns; may be trace precipitation or clutter.</span>
+   <span><strong>20–40 dBZ</strong>Usually light precipitation.</span>
+   <span><strong>40–50 dBZ</strong>Usually moderate precipitation.</span>
+   <span><strong>50–65 dBZ</strong>Heavy precipitation; hail is possible at the higher end.</span>
+   <span><strong>Above 65 dBZ</strong>Very intense returns; hail may be present.</span>
+  </div>
+ </div>
+ <p class="weather-radar-note">Radar measures returned energy, not rainfall directly. Hail and non-weather echoes can affect reflectivity. A strong color by itself is not an official warning. <a href="https://www.weather.gov/jetstream/reflectivity" target="_blank" rel="noopener">How to read radar reflectivity</a>.</p>
+</section>
 <div id="mapBasemapControl" style="position:absolute;top:12px;right:12px;z-index:800;font-size:13px">
  <details style="background:#fff;border:1px solid #c9d4de;border-radius:7px;box-shadow:0 2px 9px #0002">
   <summary style="cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 10px;font-weight:600;list-style:none;white-space:nowrap">Map view <span aria-hidden="true">▾</span></summary>
