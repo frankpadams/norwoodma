@@ -1,10 +1,10 @@
-# Norwood.ma v2.6.1
+# Norwood.ma v2.6.2
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.6.1 — moves weather radar into the main Super Map layer list and adds an under-map color legend explaining NOAA reflectivity values.
+**Current release:** v2.6.2 — keeps the NOAA radar legend synchronized with the live radar layer and updates its colors and intensity labels beneath the map.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.
