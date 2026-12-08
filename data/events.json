@@ -87,36 +87,6 @@
     ]
   },
   {
-    "id": "2026-12-08-mass-cultural-council-publishes-updates-daily-308910e",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-08",
-      "time": "04:06"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 8, 2026 at 04:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-08-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -345,6 +315,36 @@
       "norwood-family",
       "rec-all",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2026-12-08-mass-cultural-council-publishes-updates-daily-308910e",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-08",
+      "time": "12:06"
+    },
+    "end": {
+      "date": "2026-12-08",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 8, 2026 at 12:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -2389,6 +2389,34 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2026-12-10-commission-on-disability-meeting-473c02c",
+    "title": "Commission on Disability Meeting",
+    "start": {
+      "date": "2026-12-10",
+      "time": null
+    },
+    "end": {
+      "date": "2026-12-10",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-master-calendar",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": null,
+    "public_access": "public",
+    "series": "Town of Norwood",
+    "publish_candidate": true,
+    "verification_status": "verified_town_master_calendar",
+    "notes": null,
+    "discovered_by": "town_revize_master_calendar",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -5550,6 +5578,38 @@
       "rec-all",
       "recreation-calendar"
     ]
+  },
+  {
+    "id": "2026-12-16-weekend-craft-beaded-snowflake",
+    "title": "DIY Beaded Snowflake Ornament Workshop",
+    "description": "Make sparkling snowflake ornaments using wire and beads, with all materials provided. Ages 14+. Advance tickets required.",
+    "start": {
+      "date": "2026-12-16",
+      "time": "11:00"
+    },
+    "end": {
+      "date": "2026-12-16",
+      "time": "13:00"
+    },
+    "venue": "Weekend Craft Cafe",
+    "address": "61 Endicott Street, Building 25, #25-122, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "workshop",
+    "source_id": "eventbrite-public",
+    "source_url": "https://www.eventbrite.com/e/diy-beaded-snowflake-ornament-tickets-2006101137505",
+    "registration_url": "https://www.eventbrite.com/e/diy-beaded-snowflake-ornament-tickets-2006101137505",
+    "organizer": "Weekend Craft Cafe",
+    "cost": "$44.52 listed ticket price",
+    "public_access": "ticketed_public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "web_verified_official_organizer_2026-12-08",
+    "notes": "Make sparkling snowflake ornaments using wire and beads, with all materials provided. Ages 14+. Advance tickets required.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ],
+    "discovered_by": "official_organization_review"
   },
   {
     "id": "2026-12-16-morrill-community-connections-the-library-13",
