@@ -56,636 +56,6 @@
     ]
   },
   {
-    "id": "2026-12-07-sunnyside-up-aa",
-    "title": "Sunnyside Up AA",
-    "start": {
-      "date": "2026-12-07",
-      "time": "07:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "08:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "category": "recovery",
-    "source_id": "recovery-aa",
-    "source_url": "https://www.gracenor.org/groups",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Sunnyside Up AA",
-    "publish_candidate": true,
-    "verification_status": "official_recurring_schedule_verified_2026-09-26",
-    "notes": "Open Alcoholics Anonymous meeting. Weekdays, 7:00–8:00 AM. Verify current schedule with the linked local host page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-sports",
-      "recovery-aa"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-b2c972dfe681-2026-12-07",
-    "title": "Pre-School Prep Session 13",
-    "start": {
-      "date": "2026-12-07",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "12:00"
-    },
-    "venue": "Pre-School Prep Session 13",
-    "category": "camps_vacation",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30922",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30922",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$125.00 Res, $135.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-07",
-    "session_end": "2026-12-10",
-    "days": "MTuWTh",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-b2c972dfe681",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-camps",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-07-mondays-with-moms-4551fb5",
-    "title": "Mondays with Moms",
-    "start": {
-      "date": "2026-12-07",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "11:00"
-    },
-    "venue": "Saint Catherine of Siena Parish",
-    "address": null,
-    "category": "community",
-    "source_id": "st-catherine-calendar",
-    "source_url": "https://stcatherinenorwood.org/",
-    "cost": null,
-    "organizer": "Saint Catherine of Siena Parish",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Moms of all ages are invited to join us on the first Monday of each month in the chapel at 9:30 a.m. for Adoration, confession, and a short reflection followed by time for fellowship. Children are welcome!",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-07-morrill-parachute-playtime-29",
-    "title": "Parachute Playtime",
-    "description": "Stories, movement games and parachute play for ages 2–5. Children must be at least two and wear shoes. Registration required.",
-    "start": {
-      "date": "2026-12-07",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "10:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "family",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/parachute-playtime-29/",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/parachute-playtime-29/",
-    "organizer": "Morrill Memorial Library",
-    "cost": null,
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Stories, movement games and parachute play for ages 2–5. Children must be at least two and wear shoes. Registration required.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-07-career-planning-session-cfb24e9",
-    "title": "Career Planning Session",
-    "start": {
-      "date": "2026-12-07",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "10:00"
-    },
-    "venue": "MassHire Norwood Events",
-    "address": null,
-    "category": "arts",
-    "source_id": "masshire-norwood-events",
-    "source_url": "https://masshiremsw.com/event/career-planning-session-dec-07/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Date — Monday, December 7 Time — 10:00 am Platform — Zoom In this session, participants will learn about the eligibility process that is necessary in order to be assigned to a career advisor to explore training opportunities and to receive ",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-07-rejuvenate-your-r-sum-67c897b",
-    "title": "Rejuvenate Your Résumé",
-    "start": {
-      "date": "2026-12-07",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "10:00"
-    },
-    "venue": "MassHire Norwood Events",
-    "address": null,
-    "category": "market",
-    "source_id": "masshire-norwood-events",
-    "source_url": "https://masshiremsw.com/event/ryr-dec-07/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Date — Monday, December 7 Time — 10:00 am Platform — Zoom This résumé workshop will explain current trends in résumé writing. Does your résumé include accomplishments? Are you using PAR statements? Are you aware of Applicant Tracking Softwa",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2026-12-07-baby-sign-and-play-8fc1900",
-    "title": "Baby Sign and Play",
-    "start": {
-      "date": "2026-12-07",
-      "time": "11:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "12:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Avenue, Norwood, MA 02062",
-    "category": "family",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-sign-and-play-5/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-03",
-    "notes": "Sheryl White of Baby Kneads leads an interactive sign-language workshop for caregivers with pre-verbal babies and toddlers. Caregiver and child participate together. Registration required through the library. Held off-site at Poirier Village Center, 82 Roosevelt Avenue.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "town": "Norwood",
-    "description": "Sheryl White of Baby Kneads leads an interactive sign-language workshop for caregivers with pre-verbal babies and toddlers. Caregiver and child participate together. Registration required through the library. Held off-site at Poirier Village Center, 82 Roosevelt Avenue.",
-    "organizer": "Morrill Memorial Library",
-    "curated_default": true,
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-sign-and-play-5/"
-  },
-  {
-    "id": "rec-occurrence-rec-7c686bdbe82c-2026-12-07",
-    "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
-    "start": {
-      "date": "2026-12-07",
-      "time": "11:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "20:00"
-    },
-    "venue": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$135.00 Res, $135.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-07",
-    "session_end": "2027-03-31",
-    "days": "MTuWThF",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-7c686bdbe82c",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-07-mass-cultural-council-publishes-updates-daily-0381b80",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-07",
-      "time": "12:06"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 7, 2026 at 12:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "venue": "Norwood Senior Center",
-    "address": "275 Prospect Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "source_id": "town-senior-newsletter",
-    "source_url": "https://www.norwoodma.gov/document_center/Senior/Newsletters/20261201N.pdf?t=202611301052010",
-    "organizer": "Norwood Senior Center",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_december_2026_newsletter_visually_verified_2026-12-01",
-    "discovered_by": "official_organization_review",
-    "calendar_ids": [
-      "norwood-community",
-      "senior-calendar"
-    ],
-    "audience": "Older adults",
-    "id": "2026-12-07-coa-holiday-traditions",
-    "title": "Holiday Traditions in Boston — Anthony Sammarco",
-    "start": {
-      "date": "2026-12-07",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "category": "community",
-    "cost": null,
-    "description": "Anthony Sammarco explores Boston's shared holiday traditions and memories. Senior Center program for older adults; sign up at the front desk. Price is not stated.",
-    "notes": "Anthony Sammarco explores Boston's shared holiday traditions and memories. Senior Center program for older adults; sign up at the front desk. Price is not stated."
-  },
-  {
-    "id": "2026-12-07-zoom-with-a-law-librarian-8ee706f",
-    "title": "Zoom with a Law Librarian",
-    "start": {
-      "date": "2026-12-07",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "14:00"
-    },
-    "venue": "Online via Zoom",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/zoom-with-a-law-librarian-646/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-03",
-    "notes": "One-on-one help finding Massachusetts legal information from Trial Court law librarians via Zoom. No registration required. Librarians provide legal information, not legal advice. Follow the library event page for the current Zoom link; this is a virtual service.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "town": null,
-    "description": "One-on-one help finding Massachusetts legal information from Trial Court law librarians via Zoom. No registration required. Librarians provide legal information, not legal advice. Follow the library event page for the current Zoom link; this is a virtual service.",
-    "organizer": "Morrill Memorial Library",
-    "curated_default": true,
-    "registration_url": null
-  },
-  {
-    "id": "2026-12-07-tvl-girls-varsity-ice-hockey-bef3dcc",
-    "title": "TVL Girls Varsity Ice Hockey — Norwood High School",
-    "start": {
-      "date": "2026-12-07",
-      "time": "15:30"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "17:15"
-    },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
-    "address": "750 University Avenue, Norwood Massachusetts 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Hockey",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Hockey",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Ice Hockey Level: TVL Girls Varsity Team: Norwood High School Site: Skating Club of Boston (Norwood) Subsite: East Rink",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-039a0385f508-2026-12-07",
-    "title": "Batting Cage",
-    "start": {
-      "date": "2026-12-07",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "17:00"
-    },
-    "venue": "12/07/2026 04:00 PM - 05:00 PM Norwood Civic Center - Batting Cage",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$30.00 Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-07",
-    "session_end": "2026-12-07",
-    "days": "M",
-    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
-    "rec_program_id": "rec-039a0385f508",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-49f9c3ee68a1-2026-12-07",
-    "title": "Paint Night",
-    "start": {
-      "date": "2026-12-07",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "19:00"
-    },
-    "venue": "12/07/2026 06:00 PM - 07:00 PM Norwood Civic Center - Willett Room",
-    "category": "special_events",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30900",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30900",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$30.00 Res, $40.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-07",
-    "session_end": "2026-12-07",
-    "days": "M",
-    "notes": "Join Letiana from Let's Paint Club for these fun monthly paint nights. Art supplies provided to create your own masterpiece. Participants will listen to music, be creative, and have fun. At the end of each session, painters will have their own 11\"x14\" painting to keep. So put down the screens and pick up a brush and Let's Paint! Program takes place on Monday evenings from 6:00pm-7:00pm at the Civic Center for ages 6 years and up. Sign up for one or all - they fill fast!",
-    "rec_program_id": "rec-49f9c3ee68a1",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "rec-special-events",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-07-nps-parent-technology-forum",
-    "title": "Norwood Public Schools Technology Forum for Parents and Guardians",
-    "description": "An in-person forum for Norwood Public Schools parents and guardians on balanced screen use, artificial intelligence, and cellphone/social-media use. The district announcement lists 6:30–9:30 PM; local reporting gives a 9 PM ending, so confirm the final schedule and RSVP instructions with the district.",
-    "start": {
-      "date": "2026-12-07",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "21:30"
-    },
-    "venue": "Coakley Middle School · Cafeteria",
-    "address": "1315 Washington Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "organizer": "Norwood Public Schools",
-    "category": "community",
-    "audience": "Norwood Public Schools parents and guardians",
-    "cost": null,
-    "source_id": "nps-news",
-    "source_url": "https://www.norwood.k12.ma.us/about/news/1834086/superintendents-technology-sdvisory-for-parents-guardians-monday-decemeber-7th",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ],
-    "verification_status": "official_district_announcement_and_local_reporting_verified_2026-12-04",
-    "discovered_by": "official_organization_review",
-    "notes": "The district’s current public announcement names Coakley Middle School Cafeteria and December 7, 6:30–9:30 PM, with RSVP instructions through the headline. Local reporting independently confirms the December 7 parent forum and a 6:30 PM start but gives a 9 PM ending: https://www.norwoodrecord.com/article/norwood-schools-tech-meeting-proposal-about-ai . Confirm the ending time with the district. Separate Tuesday advisory meetings are invitation-based and are not included in this public listing.",
-    "supersedes_event_ids": [
-      "2026-12-07-superintendent-s-technology-advisory-for-pare-ee44797",
-      "2026-12-07-the-norwood-public-schools-is-holding-an-in-p-1312858"
-    ]
-  },
-  {
-    "id": "2026-12-07-morrill-reverse-coloring-for-adults-relax-and-create-9",
-    "title": "Reverse Coloring for Adults: Relax and Create",
-    "description": "Draw lines and designs over colorful backgrounds in a relaxed adult art session. Materials provided; no experience needed. Free, ages 18+; registration required. Supported by the Friends of Morrill Memorial Library.",
-    "start": {
-      "date": "2026-12-07",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": "20:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/reverse-coloring-for-adults-relax-and-create-9/",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/reverse-coloring-for-adults-relax-and-create-9/",
-    "organizer": "Morrill Memorial Library",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Draw lines and designs over colorful backgrounds in a relaxed adult art session. Materials provided; no experience needed. Free, ages 18+; registration required. Supported by the Friends of Morrill Memorial Library.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-07-housing-advisory-committee-3c4a7f6",
-    "title": "Housing Advisory Committee",
-    "start": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "venue": "165 Nahatan Street Norwood MA 02062",
-    "address": null,
-    "category": "community",
-    "source_id": "town-master-calendar",
-    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
-    "registration_url": null,
-    "cost": null,
-    "public_access": "public",
-    "series": "Town of Norwood",
-    "publish_candidate": true,
-    "verification_status": "verified_town_master_calendar",
-    "notes": null,
-    "discovered_by": "town_revize_master_calendar",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-07-norwood-cultural-council-5f42438",
-    "title": "Norwood Cultural Council",
-    "start": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "venue": "Norwood Town Hall, FinCom Room, 566 Washington Street Norwood, MA 02062",
-    "address": null,
-    "category": "community",
-    "source_id": "town-master-calendar",
-    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
-    "registration_url": null,
-    "cost": null,
-    "public_access": "public",
-    "series": "Town of Norwood",
-    "publish_candidate": true,
-    "verification_status": "verified_town_master_calendar",
-    "notes": null,
-    "discovered_by": "town_revize_master_calendar",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-07-squat-reset-teen-series",
-    "title": "Squat + Reset Teen Series (Free)",
-    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
-    "start": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-07",
-      "time": null
-    },
-    "venue": "Squat + Reset",
-    "address": "650 Washington St, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "impact-norwood-squat-reset",
-    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "organizer": "Impact Norwood / Squat + Reset",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "user_flyer_qr_verified_2026-11-09",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2026-12-08-zoom-with-a-law-librarian-b88bf71",
     "title": "Zoom with a Law Librarian",
     "start": {
@@ -713,6 +83,36 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "library-calendar",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-08-mass-cultural-council-publishes-updates-daily-308910e",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-08",
+      "time": "04:06"
+    },
+    "end": {
+      "date": "2026-12-08",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 8, 2026 at 04:06 AM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
       "norwood-community"
     ]
   },
@@ -1725,6 +1125,35 @@
     ]
   },
   {
+    "id": "2026-12-09-community-preservation-committee-meeting-5f148a3",
+    "title": "Community Preservation Committee Meeting",
+    "start": {
+      "date": "2026-12-09",
+      "time": "17:30"
+    },
+    "end": {
+      "date": "2026-12-09",
+      "time": "18:30"
+    },
+    "venue": "Town of Norwood",
+    "address": null,
+    "category": "government",
+    "source_id": "norwood-civic-meetings",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Boards & Committees",
+    "publish_candidate": true,
+    "verification_status": "verified_civic_source",
+    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
+    "discovered_by": "civic_meeting_monitor",
+    "calendar_ids": [
+      "norwood-community",
+      "town-meetings"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-85cbcf0c0842-2026-12-09",
     "title": "Just Bake It Basics Session 1 - Grades 6-12",
     "start": {
@@ -2104,6 +1533,32 @@
     "calendar_ids": [
       "norwood-community"
     ]
+  },
+  {
+    "id": "2026-12-09-personnel-board-meeting-8e227be",
+    "title": "Personnel Board Meeting",
+    "start": {
+      "date": "2026-12-09",
+      "time": null
+    },
+    "end": {
+      "date": "2026-12-09",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-master-calendar",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": null,
+    "public_access": "public",
+    "series": "Town of Norwood",
+    "publish_candidate": true,
+    "verification_status": "verified_town_master_calendar",
+    "notes": null,
+    "discovered_by": "town_revize_master_calendar",
+    "calendar_ids": []
   },
   {
     "id": "2026-12-09-wednesday-dec-6aae3dc",
@@ -4757,6 +4212,35 @@
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-14-board-of-health-meeting-913bcc2",
+    "title": "Board of Health Meeting",
+    "start": {
+      "date": "2026-12-14",
+      "time": "10:30"
+    },
+    "end": {
+      "date": "2026-12-14",
+      "time": "12:00"
+    },
+    "venue": "Town of Norwood",
+    "address": null,
+    "category": "government",
+    "source_id": "norwood-civic-meetings",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Boards & Committees",
+    "publish_candidate": true,
+    "verification_status": "verified_civic_source",
+    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
+    "discovered_by": "civic_meeting_monitor",
+    "calendar_ids": [
+      "norwood-community",
+      "town-meetings"
     ]
   },
   {
@@ -13756,6 +13240,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-01-04",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-01-04",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-04",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-01-04",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -13784,6 +13306,44 @@
     "days": "M",
     "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
     "rec_program_id": "rec-dbad3ed0b0e4",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-01-04",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-01-04",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-01-04",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
     "verification_status": "auto_primary_source",
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
@@ -16809,6 +16369,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-01-11",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-01-11",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-11",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-01-11",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -16837,6 +16435,44 @@
     "days": "M",
     "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
     "rec_program_id": "rec-dbad3ed0b0e4",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-01-11",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-01-11",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-01-11",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
     "verification_status": "auto_primary_source",
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
@@ -18399,41 +18035,6 @@
     "series": "Sensory-friendly Monthly Movie"
   },
   {
-    "id": "2027-01-14-freshman-boys-basketball-vs-ashland-high-scho-6c792bc",
-    "title": "Freshman Boys Basketball vs Ashland High School — Norwood High School",
-    "start": {
-      "date": "2027-01-14",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2027-01-14",
-      "time": "16:30"
-    },
-    "venue": "245 Nichols St, Norwood MA 02062",
-    "address": "245 Nichols St, Norwood MA 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys Freshman Basketball",
-    "public_access": "public",
-    "series": "Norwood Boys Freshman Basketball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Basketball Level: Freshman Boys Team: Norwood High School Site: Norwood High School Subsite: Gym",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-d302594e3d48-2027-01-14",
     "title": "Lift Pass & Bus",
     "start": {
@@ -18507,6 +18108,41 @@
       "rec-all",
       "rec-youth",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2027-01-14-junior-varsity-boys-basketball-vs-ashland-hig-6797184",
+    "title": "Junior Varsity Boys Basketball vs Ashland High School — Norwood High School",
+    "start": {
+      "date": "2027-01-14",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-01-14",
+      "time": "18:00"
+    },
+    "venue": "245 Nichols St, Norwood MA 02062",
+    "address": "245 Nichols St, Norwood MA 02062",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-boys-jv-basketball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Boys JV Basketball",
+    "public_access": "public",
+    "series": "Norwood Boys JV Basketball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Basketball Level: Junior Varsity Boys Team: Norwood High School Site: Norwood High School Subsite: Gym",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
     ]
   },
   {
@@ -18655,41 +18291,6 @@
       "rec-adult-fitness",
       "rec-all",
       "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2027-01-14-junior-varsity-boys-basketball-vs-ashland-hig-6797184",
-    "title": "Junior Varsity Boys Basketball vs Ashland High School — Norwood High School",
-    "start": {
-      "date": "2027-01-14",
-      "time": "17:30"
-    },
-    "end": {
-      "date": "2027-01-14",
-      "time": "18:00"
-    },
-    "venue": "245 Nichols St, Norwood MA 02062",
-    "address": "245 Nichols St, Norwood MA 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-jv-basketball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys JV Basketball",
-    "public_access": "public",
-    "series": "Norwood Boys JV Basketball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Basketball Level: Junior Varsity Boys Team: Norwood High School Site: Norwood High School Subsite: Gym",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
     ]
   },
   {
@@ -19930,6 +19531,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-01-18",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-01-18",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-18",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-01-18",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -19958,6 +19597,44 @@
     "days": "M",
     "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
     "rec_program_id": "rec-dbad3ed0b0e4",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-01-18",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-01-18",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-01-18",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
     "verification_status": "auto_primary_source",
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
@@ -22194,28 +21871,28 @@
     ]
   },
   {
-    "id": "2027-01-22-junior-varsity-boys-basketball-vs-millis-high-2d15362",
-    "title": "Junior Varsity Boys Basketball vs Millis High School — Norwood High School",
+    "id": "2027-01-22-freshman-boys-basketball-vs-millis-high-schoo-a400424",
+    "title": "Freshman Boys Basketball vs Millis High School — Norwood High School",
     "start": {
       "date": "2027-01-22",
       "time": "17:00"
     },
     "end": {
       "date": "2027-01-22",
-      "time": "17:30"
+      "time": "18:30"
     },
     "venue": "245 Nichols St, Norwood MA 02062",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-jv-basketball",
+    "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
     "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
     "cost": null,
-    "organizer": "Norwood Boys JV Basketball",
+    "organizer": "Norwood Boys Freshman Basketball",
     "public_access": "public",
-    "series": "Norwood Boys JV Basketball",
+    "series": "Norwood Boys Freshman Basketball",
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
-    "notes": "Sport: Basketball Level: Junior Varsity Boys Team: Norwood High School Site: Norwood High School Subsite: Gym",
+    "notes": "Sport: Basketball Level: Freshman Boys Team: Norwood High School Site: Norwood High School Subsite: Gym",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -23051,6 +22728,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-01-25",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-01-25",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-25",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-01-25",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -23079,6 +22794,44 @@
     "days": "M",
     "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
     "rec_program_id": "rec-dbad3ed0b0e4",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-01-25",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-01-25",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-01-25",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
     "verification_status": "auto_primary_source",
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
@@ -26362,6 +26115,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-02-01",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-02-01",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-02-01",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-02-01",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -26390,6 +26181,44 @@
     "days": "M",
     "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
     "rec_program_id": "rec-dbad3ed0b0e4",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-02-01",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-02-01",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-02-01",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
     "verification_status": "auto_primary_source",
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
@@ -28474,6 +28303,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-02-08",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-02-08",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-02-08",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-02-08",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -28502,6 +28369,44 @@
     "days": "M",
     "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
     "rec_program_id": "rec-dbad3ed0b0e4",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-02-08",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-02-08",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-02-08",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
     "verification_status": "auto_primary_source",
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
@@ -30634,6 +30539,82 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-02-15",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-02-15",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-02-15",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-02-15",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-02-15",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-02-15",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-7c686bdbe82c-2027-02-15",
     "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
     "start": {
@@ -31877,6 +31858,82 @@
       "norwood-community",
       "norwood-sports",
       "recovery-aa"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-99f04d91096c-2027-02-22",
+    "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
+    "start": {
+      "date": "2027-02-22",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-02-22",
+      "time": "10:15"
+    },
+    "venue": "01/04/2027 - 02/22/2027 09:30 AM - 10:15 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-99f04d91096c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-ab406dddea6e-2027-02-22",
+    "title": "Tot Fitness Session 2 - Ages 2-4 years",
+    "start": {
+      "date": "2027-02-22",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-02-22",
+      "time": "11:00"
+    },
+    "venue": "01/04/2027 - 02/22/2027 10:15 AM - 11:00 AM Norwood Civic Center - Lydon Suite",
+    "category": "adult_fitness",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30909",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$65.00 Res, $75.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-02-22",
+    "days": "M",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-ab406dddea6e",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-adult-fitness",
+      "rec-all",
+      "recreation-calendar"
     ]
   },
   {
@@ -41557,8 +41614,8 @@
     ]
   },
   {
-    "id": "2027-04-27-varsity-south-central-girls-lacrosse-m-connol-4eab1ff",
-    "title": "Varsity South Central Girls Lacrosse M Connolly @ Holliston High School — Norwood High School",
+    "id": "2027-04-27-varsity-central-girls-lacrosse-holliston-high-7afe638",
+    "title": "Varsity Central Girls Lacrosse @ Holliston High School — Norwood High School",
     "start": {
       "date": "2027-04-27",
       "time": "17:00"
@@ -41578,7 +41635,7 @@
     "series": "Norwood Girls Varsity Lacrosse",
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
-    "notes": "Sport: South Central Girls Lacrosse M Connolly Level: Varsity Team: Norwood High School Site: Holliston High School Subsite: Kamitian Field (Turf)",
+    "notes": "Sport: Central Girls Lacrosse Level: Varsity Team: Norwood High School Site: Holliston High School Subsite: Kamitian Field (Turf)",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
