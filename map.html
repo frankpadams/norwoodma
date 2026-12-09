@@ -167,7 +167,6 @@
 </div>
 <label class="map-layer-choice"><input type="checkbox" id="evChargerToggle"><span>Public EV chargers</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="wifiHotspotsToggle"><span>Wi-Fi access for visitors</span></label>
-<p id="wifiHotspotsStatus" class="map-layer-status" aria-live="polite">Verified Norwood visitor Wi-Fi locations plus community-mapped OpenStreetMap locations. Availability can change.</p>
 <p id="evChargerInfo" class="map-layer-status" hidden><strong>21 charging locations.</strong> <span style="color:#05745e">●</span> Level 1 or 2 <span style="color:#7c3aed">●</span> DC fast charging. <a href="https://afdc.energy.gov/stations/" target="_blank" rel="noopener">U.S. Department of Energy AFDC</a>, checked November 26, 2026. Ports shown are installed counts. Check the charging network for live availability.</p>
 <div id="mapLayerChoices" class="map-layer-choices"></div>
 <div id="mapEventDateFilter" class="map-layer-status" hidden><label for="mapEventDays">Upcoming events through <output id="mapEventThrough" for="mapEventDays"></output></label><input id="mapEventDays" type="range" min="0" value="0" style="display:block;width:100%;max-width:225px"></div>
@@ -238,12 +237,9 @@
 <label class="map-layer-choice"><input type="checkbox" id="massgisTreeCanopy"><span>Tree canopy &amp; land cover (2016)</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="massgisWater"><span>Drinking-water protection areas</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="ebirdToggle"><span>Recent bird sightings (eBird)</span></label>
-<p id="ebirdMapStatus" class="map-layer-status" aria-live="polite" hidden>Recent public observations from eBird. Sensitive species locations are withheld by eBird; sightings do not guarantee a bird is still present.</p>
-<p id="ebirdContributionHelp" class="map-layer-status">This layer shows public eBird reports within 10 miles of Norwood, including nearby towns. To contribute, <a href="https://support.ebird.org/en/support/solutions/articles/48000957911" target="_blank" rel="noopener">learn how to submit sightings</a> or <a href="https://ebird.org/submit" target="_blank" rel="noopener">submit an eBird checklist</a>. Some reports may be delayed or withheld under eBird’s review and privacy rules.</p>
 <label class="map-layer-choice"><input type="checkbox" id="usgsGaugeToggle"><span>Neponset River stream gauges (USGS)</span></label>
 <p id="usgsGaugeStatus" class="map-layer-status" aria-live="polite" hidden>Gauge readings are station-specific; gage heights use different reference points and should not be compared directly between stations.</p>
 <details class="map-layer-more"><summary>Nature sightings (iNaturalist)</summary>
-<p class="map-layer-status">Public observations within 10 miles of Norwood from the past five years. Select groups to view recent records; counts are limited to the latest 100 per group.</p>
 <label class="map-layer-choice"><input type="checkbox" id="inatPlantsToggle" data-inat-taxon="Plantae"><span>Plants</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="inatFungiToggle" data-inat-taxon="Fungi"><span>Fungi</span></label>
 <p class="map-layer-section-label">Animals</p>
@@ -255,8 +251,6 @@
 <label class="map-layer-choice"><input type="checkbox" id="inatInsectaToggle" data-inat-taxon="Insecta"><span>Insects</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="inatArachnidaToggle" data-inat-taxon="Arachnida"><span>Arachnids</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="inatMolluscaToggle" data-inat-taxon="Mollusca"><span>Mollusks</span></label>
-<p id="inatStatus" class="map-layer-status" aria-live="polite"></p>
-<p class="map-layer-status">iNaturalist submissions are identified by community members; locations may be approximate or hidden. <a href="https://www.inaturalist.org/pages/getting+started" target="_blank" rel="noopener">Learn how to contribute sightings</a>.</p>
 </details>
 </details>
 <details class="map-layer-more"><summary>Road Safety &amp; Transportation</summary>
@@ -335,7 +329,7 @@
 <div id="assessmentMapTools" hidden style="padding:12px 16px;margin:10px 0;border:1px solid #d7e1e8;border-radius:8px"><strong>Assessments, Deeds & Property Documents</strong><p id="assessmentMapStatus" aria-live="polite" style="margin:6px 0">Zoom in to see property markers.</p><fieldset style="border:0;padding:0;margin:8px 0 4px"><legend style="font-weight:600;margin-bottom:3px">Search by</legend><label style="margin-right:14px"><input type="radio" name="assessmentSearchMode" value="address" checked> Address</label><label><input type="radio" name="assessmentSearchMode" value="owner"> Owner name</label></fieldset><label id="assessmentMapSearchLabel" for="assessmentMapSearch" style="display:block;margin:4px 0">Find a Norwood address</label><input id="assessmentMapSearch" type="search" placeholder="Search street address…" autocomplete="off" style="width:100%;max-width:430px;padding:9px;border:1px solid #9baec0;border-radius:5px"><p id="assessmentOwnerSearchNote" hidden style="margin:4px 0;color:#536675;font-size:.88em">Searches check public MassGIS assessor records on demand; owner names are not stored in Norwood.ma’s map data.</p><div id="assessmentMapMatches" role="status" aria-live="polite" style="max-height:220px;overflow:auto;max-width:430px"></div><p id="assessmentOwnerScrollHint" aria-live="polite" hidden style="margin:5px 0;padding:7px 9px;background:#eef5fa;border-left:3px solid #e6b74a;border-radius:4px;color:#163e5c;font-size:.88em;font-weight:600"><span aria-hidden="true">↓ </span>More records below. Scroll the list to continue.</p></div>
 <template id="zoningLayerInfoContent"><section aria-label="Zoning map information" style="margin:10px 0;padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px"><strong>Zoning districts &amp; overlays</strong><p class="map-layer-status">Base districts, local overlays and MBTA multifamily subdistricts load from the Town of Norwood’s GIS service. Check the town’s zoning bylaws and adopted map amendments for recent changes and parcel-specific decisions.</p><div class="zoning-info-links"><button type="button" class="zoning-info-button" data-zoning-info="districts">District names &amp; regulations</button><button type="button" class="zoning-info-button" data-zoning-info="disclaimer">Map disclaimer</button></div><p class="map-layer-status">Sources: <a href="https://www.axisgis.com/norwoodma/" target="_blank" rel="noopener">Official Norwood GIS viewer</a> · <a href="https://www.mass.gov/info-details/massgis-data-mbta-communities-3a-district-atlas" target="_blank" rel="noopener">MassGIS Section 3A Atlas</a>.</p></section>
 </template>
-<div id="mapLayerStatusStore" hidden><p id="roadSafetyStatus" class="map-layer-status">MassDOT reported crash locations, 2024–2025. Crash reports may be incomplete, delayed, or approximately geocoded. <a href="https://www.mass.gov/motor-vehicle-crash-data" target="_blank" rel="noopener">MassDOT crash data and methodology</a>.</p><p id="femaFloodStatus" class="map-layer-status" aria-live="polite">Official FEMA National Flood Hazard Layer. Off by default; zoom in to view flood zones.</p>
+<div id="mapLayerStatusStore" hidden><p id="wifiHotspotsStatus" class="map-layer-status" aria-live="polite"></p><p id="ebirdMapStatus" class="map-layer-status" aria-live="polite"></p><p id="inatStatus" class="map-layer-status" aria-live="polite"></p><p id="roadSafetyStatus" class="map-layer-status">MassDOT reported crash locations, 2024–2025. Crash reports may be incomplete, delayed, or approximately geocoded. <a href="https://www.mass.gov/motor-vehicle-crash-data" target="_blank" rel="noopener">MassDOT crash data and methodology</a>.</p><p id="femaFloodStatus" class="map-layer-status" aria-live="polite">Official FEMA National Flood Hazard Layer. Off by default; zoom in to view flood zones.</p>
 <p id="schoolZoneStatus" class="map-layer-status" aria-live="polite"></p>
 <p id="boundaryStatus" class="map-layer-status" aria-live="polite">Town boundary is loading. Voting precincts show the nine official Norwood precinct boundaries.</p>
 <p id="massgisStatus" class="map-layer-status" aria-live="polite">MassGIS reference layers are optional. Parcel boundaries appear at closer zoom levels. These maps are not surveys or legal determinations. <a href="https://www.mass.gov/info-details/massgis-data-layers" target="_blank" rel="noopener">MassGIS sources</a>.</p>
@@ -645,7 +639,19 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  };
  const overlayNotes = {
   aircraftToggle: 'When aircraft are reported within 15 nautical miles of Norwood, the map shows current/recent aircraft positions across the wider New England area. Receiver coverage may be incomplete or delayed; this is not a future flight schedule. Source: ADSB.lol (ODbL 1.0).',
-  assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.'
+  assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.',
+  wifiHotspotsToggle: 'Green markers identify free public access; blue markers identify free customer access; gold markers identify paid access; gray markers identify public reports that should be confirmed with the venue. Each maintained marker links to its location source. OpenStreetMap supplements coverage and may be incomplete.',
+  ebirdToggle: 'Shows recent public eBird reports within 10 miles of Norwood, including nearby towns. Sensitive-species locations can be withheld; sightings do not guarantee a bird is still present. Data can be delayed or omitted under eBird review and privacy rules.',
+  inatPlantsToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatFungiToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatBirdsToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatFishToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatAmphibiaToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatReptiliaToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatMammaliaToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatInsectaToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatArachnidaToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.',
+  inatMolluscaToggle: 'Shows public iNaturalist observations within 10 miles of Norwood from the past five years. Locations may be approximate or hidden, and the map shows up to 100 recent records per selected group.'
  };
  const categories = {
   'parks-athletic': [localPlaces, schools],
@@ -691,6 +697,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 
  trigger.addEventListener('click', () => {
   body.replaceChildren();
+  const shownNotes = new Set();
   for (const input of sidebar.querySelectorAll('input[type="checkbox"]:is(:checked, :indeterminate):not([hidden])')) {
    if (input.closest('#zoningControls')) continue;
    const label = input.closest('label');
@@ -704,11 +711,12 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
    if (trail) addSources(title, [['Town of Norwood trail brochure (PDF)', trail.href]]);
    else if (sources) {
     addSources(title, sources);
-    if (overlayNotes[input.id]) {
+    if (overlayNotes[input.id] && !shownNotes.has(overlayNotes[input.id])) {
      const note = document.createElement('p');
      note.textContent = overlayNotes[input.id];
      note.style.cssText = 'font-size:.9em;color:#526d7b;margin:8px 0';
      body.append(note);
+     shownNotes.add(overlayNotes[input.id]);
     }
    }
   }
