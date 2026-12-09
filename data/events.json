@@ -383,36 +383,6 @@
     "notes": "Make a flower arrangement at the Senior Center. Registration opens December 1; sign up at the front desk."
   },
   {
-    "id": "2026-12-09-mass-cultural-council-publishes-updates-daily-3449c1a",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-09",
-      "time": "12:06"
-    },
-    "end": {
-      "date": "2026-12-09",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 9, 2026 at 12:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-302d6a20273c-2026-12-09",
     "title": "Just Bake It Session 1",
     "start": {
@@ -446,6 +416,69 @@
     "calendar_ids": [
       "rec-all",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2026-12-09-school-committee-budget-sub-committee-meeting-c253b8a",
+    "title": "School Committee Budget Sub Committee Meeting - REMOTE MEETING ONLINE — All Norwood Public Schools",
+    "start": {
+      "date": "2026-12-09",
+      "time": "15:15"
+    },
+    "end": {
+      "date": "2026-12-09",
+      "time": "16:30"
+    },
+    "venue": "All Norwood Public Schools",
+    "address": null,
+    "category": "community",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9570623/school-committee-budget-sub-committee-meeting-remote-meeting-online-clone-clone-clone-clone-clone-clone-clone-clone-clone-clone-clone-clone-clone-clone-clone-clone",
+    "cost": null,
+    "organizer": "Norwood Public Schools",
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "All Norwood Public Schools",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ]
+  },
+  {
+    "id": "2026-12-09-school-committee-meeting-budget-subcommittee--d710310",
+    "title": "School Committee Meeting: Budget Subcommittee (Virtual)",
+    "start": {
+      "date": "2026-12-09",
+      "time": "15:15"
+    },
+    "end": {
+      "date": "2026-12-09",
+      "time": "16:30"
+    },
+    "venue": "Town of Norwood",
+    "address": null,
+    "category": "government",
+    "source_id": "norwood-civic-meetings",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Boards & Committees",
+    "publish_candidate": true,
+    "verification_status": "verified_civic_source",
+    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
+    "discovered_by": "civic_meeting_monitor",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "town-meetings"
     ]
   },
   {
@@ -642,42 +675,6 @@
     "calendar_ids": [
       "norwood-sports",
       "rec-adult-fitness",
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-dd5bcfb0e7cf-2026-12-09",
-    "title": "Hitting Lessons",
-    "start": {
-      "date": "2026-12-09",
-      "time": "18:20"
-    },
-    "end": {
-      "date": "2026-12-09",
-      "time": "18:50"
-    },
-    "venue": "12/09/2026 06:20 PM - 06:50 PM Norwood Civic Center - Batting Cage",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$55.00 Res, $65.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-09",
-    "session_end": "2026-12-09",
-    "days": "W",
-    "notes": "Individual hitting lessons with Baseball Coach Bill Andruskevich. 4 year player at Holy Cross Current Head Coach for GBG & Norwood Little League, winning multiple district championships Lessons focus on swing mechanics, confidence at the plate, offer targeted feedback. Registration Required! 30 minute lessons $55.00/half hour Wednesdays 4pm-7pm",
-    "rec_program_id": "rec-dd5bcfb0e7cf",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
       "rec-all",
       "recreation-calendar"
     ]
@@ -933,6 +930,36 @@
       "norwood-community"
     ],
     "notes": "Official club homepage confirms second-Wednesday 7:30 PM meetings at Conrad’s and welcomes newcomers. The specific December 9, 2026 announcement gives a 9 PM end and names January 13 as the next meeting: https://stayhappening.com/e/njwc-december-meeting-E2IT063YKAG . No admission charge is stated."
+  },
+  {
+    "id": "2026-12-09-mass-cultural-council-publishes-updates-daily-3449c1a",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-09",
+      "time": "20:06"
+    },
+    "end": {
+      "date": "2026-12-09",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 9, 2026 at 08:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "2026-12-09-personnel-board-meeting-8e227be",
@@ -9518,6 +9545,42 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-a3c823d8fe36-2026-12-23",
+    "title": "Hitting Lessons",
+    "start": {
+      "date": "2026-12-23",
+      "time": "15:00"
+    },
+    "end": {
+      "date": "2026-12-23",
+      "time": "15:30"
+    },
+    "venue": "12/23/2026 03:00 PM - 03:30 PM Norwood Civic Center - Batting Cage",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$55.00 Res, $65.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2026-12-23",
+    "session_end": "2026-12-23",
+    "days": "W",
+    "notes": "Individual hitting lessons with Baseball Coach Bill Andruskevich. 4 year player at Holy Cross Current Head Coach for GBG & Norwood Little League, winning multiple district championships Lessons focus on swing mechanics, confidence at the plate, offer targeted feedback. Registration Required! 30 minute lessons $55.00/half hour Wednesdays 4pm-7pm",
+    "rec_program_id": "rec-a3c823d8fe36",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-302d6a20273c-2026-12-23",
     "title": "Just Bake It Session 1",
     "start": {
@@ -11574,6 +11637,42 @@
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
       "norwood-family",
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-5807ad09e100-2026-12-30",
+    "title": "Hitting Lessons",
+    "start": {
+      "date": "2026-12-30",
+      "time": "15:00"
+    },
+    "end": {
+      "date": "2026-12-30",
+      "time": "15:30"
+    },
+    "venue": "12/30/2026 03:00 PM - 03:30 PM Norwood Civic Center - Batting Cage",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$55.00 Res, $65.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2026-12-30",
+    "session_end": "2026-12-30",
+    "days": "W",
+    "notes": "Individual hitting lessons with Baseball Coach Bill Andruskevich. 4 year player at Holy Cross Current Head Coach for GBG & Norwood Little League, winning multiple district championships Lessons focus on swing mechanics, confidence at the plate, offer targeted feedback. Registration Required! 30 minute lessons $55.00/half hour Wednesdays 4pm-7pm",
+    "rec_program_id": "rec-5807ad09e100",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
       "rec-all",
       "recreation-calendar"
     ]
