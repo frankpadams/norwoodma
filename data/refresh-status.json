@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T23:55:45.044484-05:00",
+  "generated_at": "2026-12-09T08:46:41.328513-05:00",
   "offline": false,
-  "events_published": 1359,
+  "events_published": 1344,
   "news_published": 120,
   "civic_notices": 79,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1359,
-      "generated_at": "2026-12-08T23:55:44.642761-05:00"
+      "events": 1344,
+      "generated_at": "2026-12-09T08:46:40.958417-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 107,
-      "generated_at": "2026-12-08T23:55:44.650165-05:00"
+      "events": 106,
+      "generated_at": "2026-12-09T08:46:40.965358-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 764,
-      "generated_at": "2026-12-08T23:55:44.667077-05:00"
+      "events": 755,
+      "generated_at": "2026-12-09T08:46:40.983376-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 567,
-      "generated_at": "2026-12-08T23:55:44.679628-05:00"
+      "events": 561,
+      "generated_at": "2026-12-09T08:46:40.995056-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 18,
-      "generated_at": "2026-12-08T23:55:44.686576-05:00"
+      "events": 17,
+      "generated_at": "2026-12-09T08:46:41.001882-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 20,
-      "generated_at": "2026-12-08T23:55:44.694039-05:00"
+      "generated_at": "2026-12-09T08:46:41.009350-05:00"
     }
   ],
-  "recreation_programs": 100,
-  "recreation_occurrences": 484,
+  "recreation_programs": 99,
+  "recreation_occurrences": 478,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 17,
+      "found": 16,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -255,11 +255,10 @@
     },
     {
       "source_id": "irish-brewing-events",
-      "ok": false,
+      "ok": true,
       "method": "html_hub",
       "found": 0,
-      "note": "all configured pages failed: https://www.irishbrewingboston.com/: 403 Client Error: Forbidden for url: https://www.irishbrewingboston.com/",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "junior-womans-club",
@@ -332,7 +331,7 @@
       "source_id": "masshire-norwood-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 25,
+      "found": 24,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -480,7 +479,7 @@
       "source_id": "norwood-space-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 5,
+      "found": 1,
       "note": ""
     },
     {
@@ -1402,8 +1401,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 100,
-      "note": "621 calendar occurrences generated"
+      "found": 99,
+      "note": "620 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1646,7 +1645,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 32,
+      "found": 30,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },

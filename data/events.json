@@ -56,65 +56,6 @@
     ]
   },
   {
-    "id": "2026-12-08-zoom-with-a-law-librarian-b88bf71",
-    "title": "Zoom with a Law Librarian",
-    "start": {
-      "date": "2026-12-08",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "00:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/zoom-with-a-law-librarian-655/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Get help finding and using Massachusetts legal information via ZoomEvery Weekday from 1PM to 2PM, patrons from anywhere in Massachusetts can Zoom one-on-one with a law librarian from the Trial Court Libraries of Massachusetts for legal info",
-    "discovered_by": "scheduled_jsonld",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-08-sunnyside-up-aa",
-    "title": "Sunnyside Up AA",
-    "start": {
-      "date": "2026-12-08",
-      "time": "07:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "08:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "category": "recovery",
-    "source_id": "recovery-aa",
-    "source_url": "https://www.gracenor.org/groups",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Sunnyside Up AA",
-    "publish_candidate": true,
-    "verification_status": "official_recurring_schedule_verified_2026-09-26",
-    "notes": "Open Alcoholics Anonymous meeting. Weekdays, 7:00–8:00 AM. Verify current schedule with the linked local host page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-sports",
-      "recovery-aa"
-    ]
-  },
-  {
     "id": "2026-12-08-oldham-pto-winter-wonderland-shop-798ac9e",
     "title": "Oldham PTO Winter Wonderland Shop — Oldham Elementary School",
     "start": {
@@ -145,485 +86,6 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-08-picture-retake-day-cc97d6e",
-    "title": "Picture Retake Day! — Oldham Elementary School",
-    "start": {
-      "date": "2026-12-08",
-      "time": "08:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "10:40"
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9521138/picture-retake-day",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-b2c972dfe681-2026-12-08",
-    "title": "Pre-School Prep Session 13",
-    "start": {
-      "date": "2026-12-08",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "12:00"
-    },
-    "venue": "Pre-School Prep Session 13",
-    "category": "camps_vacation",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30922",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30922",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$125.00 Res, $135.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-07",
-    "session_end": "2026-12-10",
-    "days": "MTuWTh",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-b2c972dfe681",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-camps",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-08-career-center-seminar-235b018",
-    "title": "Career Center Seminar",
-    "start": {
-      "date": "2026-12-08",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "09:30"
-    },
-    "venue": "MassHire Norwood Events",
-    "address": null,
-    "category": "arts",
-    "source_id": "masshire-norwood-events",
-    "source_url": "https://masshiremsw.com/event/ccs-dec-08/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "An overview of services, resources, and options available at your local career center. This event will be conducted at both the Framingham and Norwood Career Centers. To Register Please contact either the Framingham or Norwood Career Center",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-08-library-alphabits",
-    "title": "Alphabits — Ages 2–5",
-    "description": "Stories, songs and playful activities with Ms. Nicole, centered on letters of the alphabet. For ages 2–5; no registration required. For questions, call 781-769-0200 ext. 3 or email norchild@minlib.net.",
-    "start": {
-      "date": "2026-12-08",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "10:45"
-    },
-    "venue": "Morrill Memorial Library — Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "family",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/alphabits-208/",
-    "organizer": "Morrill Memorial Library",
-    "cost": null,
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_library_event_verified_2026-12-02",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "series": "Alphabits"
-  },
-  {
-    "id": "rec-occurrence-rec-7c686bdbe82c-2026-12-08",
-    "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
-    "start": {
-      "date": "2026-12-08",
-      "time": "11:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "20:00"
-    },
-    "venue": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$135.00 Res, $135.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-09-07",
-    "session_end": "2027-03-31",
-    "days": "MTuWThF",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-7c686bdbe82c",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-08-the-skating-club-of-boston-to-host-free-natio-cc2fb9c",
-    "title": "The Skating Club of Boston to host FREE National Send-Off event on December 18th",
-    "start": {
-      "date": "2026-12-08",
-      "time": "13:36"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": null
-    },
-    "venue": "Patch",
-    "address": null,
-    "category": "sports",
-    "source_id": "norwood-patch-fundraisers",
-    "source_url": "https://patch.com/massachusetts/norwood/skating-club-boston-host-free-national-send-event-december-18th",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_source_page",
-    "notes": null,
-    "discovered_by": "scheduled_semantic_html",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-fundraisers",
-      "norwood-sports"
-    ]
-  },
-  {
-    "id": "2026-12-08-morrill-paint-night-for-younger-kids",
-    "title": "Paint Night for Younger Kids",
-    "description": "Follow Ms. Nicole in creating an acrylic painting. Ages 5–8; wear clothes that can get paint on them. Registration is currently full; the official page accepts wait-list requests.",
-    "start": {
-      "date": "2026-12-08",
-      "time": "15:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "16:00"
-    },
-    "venue": "Morrill Memorial Library · Children’s Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "family",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/paint-night-for-younger-kids/",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/paint-night-for-younger-kids/",
-    "organizer": "Morrill Memorial Library",
-    "cost": null,
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Follow Ms. Nicole in creating an acrylic painting. Ages 5–8; wear clothes that can get paint on them. Registration is currently full; the official page accepts wait-list requests.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-08-tvl-boys-varsity-ice-hockey-vs-brookline-high-e9e65b2",
-    "title": "TVL Boys Varsity Ice Hockey vs Brookline High School — Norwood High School",
-    "start": {
-      "date": "2026-12-08",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "17:45"
-    },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
-    "address": "750 University Avenue, Norwood Massachusetts 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys Varsity Hockey",
-    "public_access": "public",
-    "series": "Norwood Boys Varsity Hockey",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Ice Hockey Level: TVL Boys Varsity Team: Norwood High School Site: Skating Club of Boston (Norwood) Subsite: East Rink",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-9c1a31905d07-2026-12-08",
-    "title": "Norwood Winter Wrestling Clinic",
-    "start": {
-      "date": "2026-12-08",
-      "time": "17:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "18:00"
-    },
-    "venue": "12/08/2026 - 01/28/2027 05:00 PM - 06:00 PM Coakley Middle School",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30953",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30953",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$100.00 Res, $110.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-08",
-    "session_end": "2027-01-28",
-    "days": "TuTh",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-9c1a31905d07",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-08-board-of-selectmen-meeting-5e7c219",
-    "title": "Board of Selectmen Meeting",
-    "start": {
-      "date": "2026-12-08",
-      "time": "17:30"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "18:30"
-    },
-    "venue": "Town of Norwood",
-    "address": null,
-    "category": "government",
-    "source_id": "norwood-civic-meetings",
-    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
-    "registration_url": null,
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Norwood Boards & Committees",
-    "publish_candidate": true,
-    "verification_status": "verified_civic_source",
-    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
-    "discovered_by": "civic_meeting_monitor",
-    "calendar_ids": [
-      "norwood-community",
-      "town-meetings"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-94cbc46a26a2-2026-12-08",
-    "title": "Beginner Session 3",
-    "start": {
-      "date": "2026-12-08",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "19:00"
-    },
-    "venue": "12/08/2026 - 01/19/2027 06:00 PM - 07:00 PM Norwood Civic Center - Gymnasium",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30943",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30943",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$80.00 Res, $90.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-08",
-    "session_end": "2027-01-19",
-    "days": "Tu",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-94cbc46a26a2",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-08-morrill-helping-you-age-well-your-way-2",
-    "title": "Helping You Age Well - Your Way",
-    "description": "Experts discuss aging in place, estate planning and downsizing for older adults and adult children supporting parents. Free and open to all; registration required.",
-    "start": {
-      "date": "2026-12-08",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "19:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/helping-you-age-well-your-way-2/",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/helping-you-age-well-your-way-2/",
-    "organizer": "Morrill Memorial Library",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Experts discuss aging in place, estate planning and downsizing for older adults and adult children supporting parents. Free and open to all; registration required.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-08-musical-bingo-1da205e",
-    "title": "Musical Bingo",
-    "start": {
-      "date": "2026-12-08",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "20:30"
-    },
-    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "category": "school_theatre",
-    "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar",
-    "cost": null,
-    "organizer": "Castle Island Brewing",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-ce04c035af2a-2026-12-08",
-    "title": "Intermediate Session 3",
-    "start": {
-      "date": "2026-12-08",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2026-12-08",
-      "time": "20:00"
-    },
-    "venue": "12/08/2026 - 01/19/2027 07:00 PM - 08:00 PM Norwood Civic Center - Gymnasium",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30943",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30943",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$80.00 Res, $90.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-08",
-    "session_end": "2027-01-19",
-    "days": "Tu",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-ce04c035af2a",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
     ]
   },
   {
@@ -751,36 +213,6 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "library-calendar",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-09-mass-cultural-council-publishes-updates-daily-3449c1a",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-09",
-      "time": "04:06"
-    },
-    "end": {
-      "date": "2026-12-09",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 9, 2026 at 04:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
       "norwood-community"
     ]
   },
@@ -949,6 +381,36 @@
     "cost": "$10",
     "description": "Make a flower arrangement at the Senior Center. Registration opens December 1; sign up at the front desk.",
     "notes": "Make a flower arrangement at the Senior Center. Registration opens December 1; sign up at the front desk."
+  },
+  {
+    "id": "2026-12-09-mass-cultural-council-publishes-updates-daily-3449c1a",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-09",
+      "time": "12:06"
+    },
+    "end": {
+      "date": "2026-12-09",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 9, 2026 at 12:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "rec-occurrence-rec-302d6a20273c-2026-12-09",
@@ -1410,36 +872,6 @@
     ]
   },
   {
-    "id": "2026-12-09-irish-brewing-boston-trivia-night-every-wedne-a2476a6",
-    "title": "Irish Brewing Boston- Trivia Night Every Wednesday",
-    "start": {
-      "date": "2026-12-09",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2026-12-09",
-      "time": "19:30"
-    },
-    "venue": "Irish Brewing Boston",
-    "address": "83 Morse Street - Building 4 AB, Norwood, MA, 02062",
-    "category": "community",
-    "source_id": "norwood-space-center-events",
-    "source_url": "https://norwoodspacecenter.com/event/irish-brewing-boston-trivia-night-every-wednesday/2026-12-09/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-09-njwc-december-meeting",
     "title": "Norwood Junior Woman’s Club — December Meeting",
     "description": "Meet the Norwood Junior Woman’s Club, a local group combining social activities, community service and fundraising. Newcomers are welcome; bring a friend to learn about the club. The organizer lists monthly meetings at Conrad’s on the second Wednesday at 7:30 PM.",
@@ -1877,6 +1309,37 @@
       "norwood-community"
     ],
     "discovered_by": "official_organization_review"
+  },
+  {
+    "id": "2026-12-10-norwood-closed-4552956",
+    "title": "NORWOOD CLOSED",
+    "start": {
+      "date": "2026-12-10",
+      "time": "16:00"
+    },
+    "end": {
+      "date": "2026-12-10",
+      "time": "22:00"
+    },
+    "venue": "Castle Island Brewing",
+    "address": null,
+    "category": "community",
+    "source_id": "castle-island-calendar",
+    "source_url": "https://www.castleislandbeer.com/calendar",
+    "cost": null,
+    "organizer": "Castle Island Brewing",
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "2026-12-10-tvl-girls-varsity-ice-hockey-vs-westwood-high-afabbcb",
@@ -3952,6 +3415,38 @@
     ]
   },
   {
+    "id": "2026-12-13-pawliday-christmas-party-get-pet-photos-with--1a6d0db",
+    "title": "Pawliday christmas party! Get Pet Photos with Santa and the Grinch",
+    "start": {
+      "date": "2026-12-13",
+      "time": "12:00"
+    },
+    "end": {
+      "date": "2026-12-13",
+      "time": "16:00"
+    },
+    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
+    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
+    "category": "arts",
+    "source_id": "castle-island-calendar",
+    "source_url": "https://www.castleislandbeer.com/calendar",
+    "cost": null,
+    "organizer": "Castle Island Brewing",
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "venue": "F. Holland Day House",
     "address": "93 Day Street, Norwood, MA 02062",
     "town": "Norwood",
@@ -5074,42 +4569,6 @@
     ]
   },
   {
-    "id": "rec-occurrence-rec-bbd700855ae7-2026-12-15",
-    "title": "Ugly Sweater Mahjong",
-    "start": {
-      "date": "2026-12-15",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2026-12-15",
-      "time": "20:30"
-    },
-    "venue": "12/15/2026 06:30 PM - 08:30 PM Norwood Civic Center - Willett Room",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30958",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30958",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$5.00 Res, $5.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-15",
-    "session_end": "2026-12-15",
-    "days": "Tu",
-    "notes": "Open play American Mahjong! Register alone or with friends and be sure to bring snacks for a night out. Instructed by Shivaun Brenzier and her crew will pick the ugliest sweater!",
-    "rec_program_id": "rec-bbd700855ae7",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-ce04c035af2a-2026-12-15",
     "title": "Intermediate Session 3",
     "start": {
@@ -6181,36 +5640,6 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
-    ]
-  },
-  {
-    "id": "2026-12-16-irish-brewing-boston-trivia-night-every-wedne-02f18db",
-    "title": "Irish Brewing Boston- Trivia Night Every Wednesday",
-    "start": {
-      "date": "2026-12-16",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2026-12-16",
-      "time": "19:30"
-    },
-    "venue": "Irish Brewing Boston",
-    "address": "83 Morse Street - Building 4 AB, Norwood, MA, 02062",
-    "category": "community",
-    "source_id": "norwood-space-center-events",
-    "source_url": "https://norwoodspacecenter.com/event/irish-brewing-boston-trivia-night-every-wednesday/2026-12-16/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
     ]
   },
   {
@@ -10199,36 +9628,6 @@
     ]
   },
   {
-    "id": "2026-12-23-irish-brewing-boston-trivia-night-every-wedne-b1ae0bc",
-    "title": "Irish Brewing Boston- Trivia Night Every Wednesday",
-    "start": {
-      "date": "2026-12-23",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "19:30"
-    },
-    "venue": "Irish Brewing Boston",
-    "address": "83 Morse Street - Building 4 AB, Norwood, MA, 02062",
-    "category": "community",
-    "source_id": "norwood-space-center-events",
-    "source_url": "https://norwoodspacecenter.com/event/irish-brewing-boston-trivia-night-every-wednesday/2026-12-23/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-23-early-release-11-40-dismissal-d9866bb",
     "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
     "start": {
@@ -12243,36 +11642,6 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-30-irish-brewing-boston-trivia-night-every-wedne-1afebc3",
-    "title": "Irish Brewing Boston- Trivia Night Every Wednesday",
-    "start": {
-      "date": "2026-12-30",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "19:30"
-    },
-    "venue": "Irish Brewing Boston",
-    "address": "83 Morse Street - Building 4 AB, Norwood, MA, 02062",
-    "category": "community",
-    "source_id": "norwood-space-center-events",
-    "source_url": "https://norwoodspacecenter.com/event/irish-brewing-boston-trivia-night-every-wednesday/2026-12-30/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
     ]
   },
   {
@@ -15438,6 +14807,43 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/3-body-qigong-for-health-healing-session-1-3/",
     "recurrence": "weekly",
     "series": "3 Body Qigong for Health & Healing Session 1"
+  },
+  {
+    "id": "2027-01-07-morrill-practical-philosophy-club",
+    "title": "Norwood Practical Philosophy Club",
+    "start": {
+      "date": "2027-01-07",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-07",
+      "time": "20:30"
+    },
+    "venue": "Morrill Memorial Library · Trustees Room",
+    "address": "33 Walpole Street, Norwood, MA 02062",
+    "category": "community",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-8/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Practical Philosophy Club",
+    "publish_candidate": true,
+    "verification_status": "web_verified_official_library_2026-12-09",
+    "notes": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-community"
+    ],
+    "town": "Norwood",
+    "description": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "organizer": "Norwood Practical Philosophy Club · Morrill Memorial Library",
+    "curated_default": true,
+    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-8/",
+    "recurrence": "weekly"
   },
   {
     "id": "rec-occurrence-rec-82871eb43ea9-2027-01-07",
@@ -18633,6 +18039,43 @@
     "series": "3 Body Qigong for Health & Healing Session 2"
   },
   {
+    "id": "2027-01-14-morrill-practical-philosophy-club",
+    "title": "Norwood Practical Philosophy Club",
+    "start": {
+      "date": "2027-01-14",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-14",
+      "time": "20:30"
+    },
+    "venue": "Morrill Memorial Library · Trustees Room",
+    "address": "33 Walpole Street, Norwood, MA 02062",
+    "category": "community",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-9/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Practical Philosophy Club",
+    "publish_candidate": true,
+    "verification_status": "web_verified_official_library_2026-12-09",
+    "notes": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-community"
+    ],
+    "town": "Norwood",
+    "description": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "organizer": "Norwood Practical Philosophy Club · Morrill Memorial Library",
+    "curated_default": true,
+    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-9/",
+    "recurrence": "weekly"
+  },
+  {
     "id": "rec-occurrence-rec-82871eb43ea9-2027-01-14",
     "title": "Drop-In Volleyball",
     "start": {
@@ -21698,6 +21141,43 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/3-body-qigong-for-health-healing-session-3-3/",
     "recurrence": "weekly",
     "series": "3 Body Qigong for Health & Healing Session 3"
+  },
+  {
+    "id": "2027-01-21-morrill-practical-philosophy-club",
+    "title": "Norwood Practical Philosophy Club",
+    "start": {
+      "date": "2027-01-21",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-21",
+      "time": "20:30"
+    },
+    "venue": "Morrill Memorial Library · Trustees Room",
+    "address": "33 Walpole Street, Norwood, MA 02062",
+    "category": "community",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-10/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Practical Philosophy Club",
+    "publish_candidate": true,
+    "verification_status": "web_verified_official_library_2026-12-09",
+    "notes": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-community"
+    ],
+    "town": "Norwood",
+    "description": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "organizer": "Norwood Practical Philosophy Club · Morrill Memorial Library",
+    "curated_default": true,
+    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-10/",
+    "recurrence": "weekly"
   },
   {
     "id": "rec-occurrence-rec-82871eb43ea9-2027-01-21",
@@ -25056,6 +24536,43 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/3-body-qigong-for-health-healing-session-4-3/",
     "recurrence": "weekly",
     "series": "3 Body Qigong for Health & Healing Session 4"
+  },
+  {
+    "id": "2027-01-28-morrill-practical-philosophy-club",
+    "title": "Norwood Practical Philosophy Club",
+    "start": {
+      "date": "2027-01-28",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-28",
+      "time": "20:30"
+    },
+    "venue": "Morrill Memorial Library · Trustees Room",
+    "address": "33 Walpole Street, Norwood, MA 02062",
+    "category": "community",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-11/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Practical Philosophy Club",
+    "publish_candidate": true,
+    "verification_status": "web_verified_official_library_2026-12-09",
+    "notes": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-community"
+    ],
+    "town": "Norwood",
+    "description": "Public practical philosophy discussion in the Trustees Room. All are welcome; no previous philosophical study or advance preparation is needed. Registration is required. The library’s event page currently shows registration closed; contact the Reference Desk at 781-769-0200 x2 for availability.",
+    "organizer": "Norwood Practical Philosophy Club · Morrill Memorial Library",
+    "curated_default": true,
+    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/norwood-practical-philosophy-club-11/",
+    "recurrence": "weekly"
   },
   {
     "id": "rec-occurrence-rec-82871eb43ea9-2027-01-28",
