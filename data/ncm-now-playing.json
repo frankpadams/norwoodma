@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-09T06:03:53.301540-05:00",
+  "updated_at": "2026-12-09T20:40:40.720738-05:00",
   "date": "2026-12-09",
   "timezone": "America/New_York",
   "channels": {
     "community": {
       "status": "scheduled",
-      "title": "Norwood Digest: A Christmas Carol Info, Luminary Night, Serving Our Town - Veterans Office, Flu Shots, Construction Update, CFGN",
+      "title": "Norwood Digest 12.2.26 Rebroadcast",
       "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
       "slots": [
         {
@@ -70,7 +70,7 @@
         },
         {
           "minute": 1140,
-          "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
+          "title": "South Norwood Cultural Info Meeting 12.2.26"
         },
         {
           "minute": 1200,
@@ -79,13 +79,17 @@
         {
           "minute": 1260,
           "title": "Ernie's Jukebox: Rock N' Roll Christmas"
+        },
+        {
+          "minute": 1350,
+          "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
         }
       ],
       "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-09"
     },
     "government": {
       "status": "scheduled",
-      "title": "Zoning Board of Appeals 12.1.26",
+      "title": "Planning Board 11.30.26",
       "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
       "slots": [
         {
@@ -138,11 +142,19 @@
         },
         {
           "minute": 870,
-          "title": "Town Meeting Night #2 11.19.26"
+          "title": "School Committee 12.2.26 Rebroadcast"
         },
         {
-          "minute": 1020,
-          "title": "Planning Board 11.30.26"
+          "minute": 930,
+          "title": "Zoning Board of Appeals 12.1.26"
+        },
+        {
+          "minute": 960,
+          "title": "Select Board 12.8.26"
+        },
+        {
+          "minute": 1050,
+          "title": "Library Board of Trustees 12.8.26"
         },
         {
           "minute": 1110,
@@ -169,7 +181,7 @@
     },
     "schools": {
       "status": "scheduled",
-      "title": "NHS Update - November 2026",
+      "title": "CMS Morning Announcements - Fall 2026",
       "url": "https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/",
       "slots": [
         {
@@ -254,13 +266,13 @@
   },
   "days": {
     "2026-12-09": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-09",
       "timezone": "America/New_York",
       "channels": {
         "community": {
           "status": "scheduled",
-          "title": "Norwood Digest: A Christmas Carol Info, Luminary Night, Serving Our Town - Veterans Office, Flu Shots, Construction Update, CFGN",
+          "title": "Norwood Digest 12.2.26 Rebroadcast",
           "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
           "slots": [
             {
@@ -325,7 +337,7 @@
             },
             {
               "minute": 1140,
-              "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
+              "title": "South Norwood Cultural Info Meeting 12.2.26"
             },
             {
               "minute": 1200,
@@ -334,13 +346,17 @@
             {
               "minute": 1260,
               "title": "Ernie's Jukebox: Rock N' Roll Christmas"
+            },
+            {
+              "minute": 1350,
+              "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
             }
           ],
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-09"
         },
         "government": {
           "status": "scheduled",
-          "title": "Zoning Board of Appeals 12.1.26",
+          "title": "Planning Board 11.30.26",
           "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
           "slots": [
             {
@@ -393,11 +409,19 @@
             },
             {
               "minute": 870,
-              "title": "Town Meeting Night #2 11.19.26"
+              "title": "School Committee 12.2.26 Rebroadcast"
             },
             {
-              "minute": 1020,
-              "title": "Planning Board 11.30.26"
+              "minute": 930,
+              "title": "Zoning Board of Appeals 12.1.26"
+            },
+            {
+              "minute": 960,
+              "title": "Select Board 12.8.26"
+            },
+            {
+              "minute": 1050,
+              "title": "Library Board of Trustees 12.8.26"
             },
             {
               "minute": 1110,
@@ -424,7 +448,7 @@
         },
         "schools": {
           "status": "scheduled",
-          "title": "NHS Update - November 2026",
+          "title": "CMS Morning Announcements - Fall 2026",
           "url": "https://norwoodcommunitymedia.org/programs/site/school-2/broadcast/",
           "slots": [
             {
@@ -509,7 +533,7 @@
       }
     },
     "2026-12-10": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-10",
       "timezone": "America/New_York",
       "channels": {
@@ -519,16 +543,88 @@
           "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
           "slots": [
             {
+              "minute": 0,
+              "title": "1997 Friends of St. Nick: Abdallah, Kinter, Lydon"
+            },
+            {
+              "minute": 90,
+              "title": "Ernie's Jukebox: Rock N' Roll Christmas"
+            },
+            {
+              "minute": 180,
+              "title": "2010 A Carillon Christmas by Lee Leach"
+            },
+            {
+              "minute": 240,
+              "title": "South Norwood Cultural Info Meeting 12.2.26"
+            },
+            {
+              "minute": 300,
+              "title": "Norwood Digest 12.2.26 Rebroadcast"
+            },
+            {
+              "minute": 360,
+              "title": "Ernie's Jukebox: Rock N' Roll Christmas"
+            },
+            {
+              "minute": 450,
+              "title": "The Kevin Broderick Show: Episode 17 - Matt Sheehan"
+            },
+            {
               "minute": 490,
               "title": "NHS UPDATE LIVE!"
+            },
+            {
+              "minute": 510,
+              "title": "1997 Friends of St. Nick: Abdallah, Kinter, Lydon"
             },
             {
               "minute": 600,
               "title": "Gentle Exercise with Steve"
             },
             {
+              "minute": 720,
+              "title": "2010 A Carillon Christmas by Lee Leach"
+            },
+            {
+              "minute": 780,
+              "title": "South Norwood Cultural Info Meeting 12.2.26"
+            },
+            {
               "minute": 840,
               "title": "Flex and Firm with Steve"
+            },
+            {
+              "minute": 900,
+              "title": "Norwood Library: Nutcracker"
+            },
+            {
+              "minute": 960,
+              "title": "Tales From Tiot!   Victorian Christmas"
+            },
+            {
+              "minute": 1020,
+              "title": "4th Annual YVC Film Festival"
+            },
+            {
+              "minute": 1080,
+              "title": "The Vehicle for Change 11.10.26"
+            },
+            {
+              "minute": 1140,
+              "title": "Norwood Community Chorale: Holiday Concert 12.5.19"
+            },
+            {
+              "minute": 1260,
+              "title": "2005 Search for Santa"
+            },
+            {
+              "minute": 1290,
+              "title": "2010 A Carillon Christmas by Lee Leach"
+            },
+            {
+              "minute": 1350,
+              "title": "2023 Friends of St. Nick: Bobby Conrad"
             }
           ],
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-10"
@@ -708,7 +804,7 @@
       }
     },
     "2026-12-11": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-11",
       "timezone": "America/New_York",
       "channels": {
@@ -875,7 +971,7 @@
       }
     },
     "2026-12-12": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-12",
       "timezone": "America/New_York",
       "channels": {
@@ -988,7 +1084,7 @@
       }
     },
     "2026-12-13": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-13",
       "timezone": "America/New_York",
       "channels": {
@@ -1109,7 +1205,7 @@
       }
     },
     "2026-12-14": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-14",
       "timezone": "America/New_York",
       "channels": {
@@ -1218,7 +1314,7 @@
       }
     },
     "2026-12-15": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-15",
       "timezone": "America/New_York",
       "channels": {
@@ -1303,7 +1399,7 @@
       }
     },
     "2026-12-16": {
-      "updated_at": "2026-12-09T06:03:53.301540-05:00",
+      "updated_at": "2026-12-09T20:40:40.720738-05:00",
       "date": "2026-12-16",
       "timezone": "America/New_York",
       "channels": {
