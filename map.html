@@ -260,6 +260,7 @@
 </details>
 <details class="map-layer-more"><summary>Property</summary>
 <label class="map-layer-choice"><input type="checkbox" id="massgisParcels"><span>Property parcel boundaries</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="townOwnedLandToggle"><span>Town-owned land</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="assessmentCardsToggle"><span>Assessments, Deeds & Property Documents</span></label>
 </details>
 <input type="checkbox" id="massgisAerial" hidden aria-hidden="true"><select id="massgisAerialYear" hidden aria-hidden="true"><option value="1990s">1990s</option><option value="2023">2023</option><option value="2025">2025</option></select>
@@ -343,6 +344,7 @@
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
 <div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
+<div id="townOwnedLandLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="display:inline-block;width:14px;height:14px;background:#35a65a;border:1px solid #176339;vertical-align:middle"></span> Town-owned land — <span>Assessor records</span></div>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
 <div class="map-filter-field map-filter-search map-inline-search"><label for="mapSearch">Search places</label><input id="mapSearch" type="search" placeholder="Restaurant, park, library, service…" autocomplete="off"></div>
 <aside class="map-list" aria-label="Mapped locations"><div class="map-list-head"><b id="placeCount">Loading mapped places…</b><small id="mapStatus">Click a place to center the map.</small></div><div id="placeList"></div><div id="mapSearchHelp" class="map-search-help" hidden></div></aside>
@@ -630,6 +632,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   massgisWater: [['MassGIS drinking-water protection layers', 'https://www.mass.gov/info-details/massgis-data-layers']],
   roadSafetyCrashes: [2024, 2025].map(year => ['MassDOT reported crashes (' + year + ')', 'https://gis.crashdata.dot.mass.gov/arcgis/rest/services/MassDOT/MASSDOT_ODP_OPEN_' + year + '/FeatureServer/0']),
   roadSafetyCounts: [['MassDOT traffic count stations', 'https://gisstg.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficCountLocations/MapServer/0']],
+  townOwnedLandToggle: [['MassGIS property tax parcels and assessor ownership', 'https://www.mass.gov/info-details/massgis-data-property-tax-parcels'], ['Norwood assessor property records', 'https://gis.vgsi.com/norwoodma/']],
   massgisParcels: [['MassGIS property tax parcels', 'https://www.mass.gov/info-details/massgis-data-property-tax-parcels']],
   assessmentCardsToggle: [
   ['Norwood property card and assessment records (Vision Government Solutions)', 'https://gis.vgsi.com/norwoodma/'],
@@ -744,6 +747,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 })();
 </script>
 <dialog id="streetImageryDialog" aria-label="Street View" style="width:min(920px,94vw);max-height:90vh;border:0;border-radius:12px;padding:16px;box-sizing:border-box"><button id="streetImageryClose" type="button" aria-label="Close street view" style="float:right;cursor:pointer">✕</button><h2 style="margin:0 0 10px">Street View</h2><div id="streetImageryViewer" style="height:min(58vh,540px);width:100%;background:#17252e"></div><p id="streetImageryStatus" aria-live="polite"></p><a id="streetImageryExternal" target="_blank" rel="noopener noreferrer">Open in Mapillary ↗</a> · <a id="streetImageryGoogle" target="_blank" rel="noopener noreferrer">Google Street View ↗</a> · <a href="https://www.mapillary.com/" target="_blank" rel="noopener">Contribute imagery ↗</a></dialog>
+<script src="map-town-owned-land.js?v=20261211"></script>
 <script src="map-street-imagery.js?v=20261211-google-fallback"></script>
 <script src="map-utility-outages.js?v=744d4f6eeb2f"></script>
 <script src="map-environmental-cleanup.js?v=20261115-spatial"></script>
