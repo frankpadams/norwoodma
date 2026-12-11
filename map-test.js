@@ -51,6 +51,7 @@ const staticPlaces=[
  {name:"Canton Urgent Care",category:'health',address:"95 Washington St Suite 204A, Canton, MA 02021",details:"Walk-in urgent care · 339-502-9889 · Mon–Fri 8am–8pm; Sat–Sun 10am–4pm",url:"https://www.actonuc.com/urgent-care-near-canton/",also:['care:urgent']},
  {name:"Atrius Health Norwood Urgent Care",category:'health',address:"1177 Providence Hwy, Norwood, MA 02062",details:"Urgent care for Atrius patients · Appointment required; no walk-ins · Call your Atrius primary care office",url:"https://www.atriushealth.org/locations/norwood",also:['care:urgent']},
 
+ {name:'Little Library / Book Box — First Congregational Church',category:'little-library',address:'100 Winter St, Norwood, MA 02062',lat:42.1914797,lng:-71.2058033,details:'Neighborhood book-sharing box beside the church driveway near the sidewalk · location confirmed by local observation',url:'resources.html'},
  {name:'Little Library / Book Box — 69 Longwood Terrace',category:'little-library',address:'69 Longwood Terrace, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
  {name:'Little Library / Book Box — 44 Blossom St',category:'little-library',address:'44 Blossom St, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
  {name:'Little Library / Book Box — 19 Crestwood Cir',category:'little-library',address:'19 Crestwood Cir, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
