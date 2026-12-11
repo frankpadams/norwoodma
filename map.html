@@ -342,6 +342,7 @@
 </div>
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
+<div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
 <div class="map-filter-field map-filter-search map-inline-search"><label for="mapSearch">Search places</label><input id="mapSearch" type="search" placeholder="Restaurant, park, library, service…" autocomplete="off"></div>
 <aside class="map-list" aria-label="Mapped locations"><div class="map-list-head"><b id="placeCount">Loading mapped places…</b><small id="mapStatus">Click a place to center the map.</small></div><div id="placeList"></div><div id="mapSearchHelp" class="map-search-help" hidden></div></aside>
@@ -558,7 +559,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 <script src="map-overlay-legends.js?v=20261124-town-inventory"></script>
 <script src="map-accessibility-layers.js?v=20261124-town-inventory"></script>
 
-<script src="map-assessment-layer.js?v=20261202-owner-overflow-cue"></script>
+<script src="map-assessment-layer.js?v=20261211-street-view"></script>
 <script src="map-ebird-layer.js?v=20261207-ebird-feed"></script>
 <script src="map-nature-layers.js?v=20261207-inaturalist"></script>
 <script src="map-wifi-layer.js?v=20261209-sky-removed"></script>
@@ -742,7 +743,6 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  });
 })();
 </script>
-<div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
 <dialog id="streetImageryDialog" aria-label="Street View" style="width:min(920px,94vw);max-height:90vh;border:0;border-radius:12px;padding:16px;box-sizing:border-box"><button id="streetImageryClose" type="button" aria-label="Close street view" style="float:right;cursor:pointer">✕</button><h2 style="margin:0 0 10px">Street View</h2><div id="streetImageryViewer" style="height:min(58vh,540px);width:100%;background:#17252e"></div><p id="streetImageryStatus" aria-live="polite"></p><a id="streetImageryExternal" target="_blank" rel="noopener noreferrer">Open in Mapillary ↗</a> · <a href="https://www.mapillary.com/" target="_blank" rel="noopener">Contribute imagery ↗</a></dialog>
 <script src="map-street-imagery.js?v=20261211"></script>
 <script src="map-utility-outages.js?v=744d4f6eeb2f"></script>
