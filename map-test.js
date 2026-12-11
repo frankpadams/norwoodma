@@ -67,7 +67,7 @@ const staticPlaces=[
  {name:'Little Library / Book Box — Callahan School',category:'little-library',address:'116 Garfield Ave, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
  {name:'Little Library / Book Box — Washington Street',category:'little-library',address:'169 Washington St, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
  {name:'Little Library / Book Box — Roosevelt Avenue',category:'little-library',address:'82 Roosevelt Ave, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
- {name:'Little Library / Book Box — Belnap & Cranmore',category:'little-library',address:'Belnap St at Cranmore Rd, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
+ {name:'Little Library / Book Box — Belnap & Cranmore',category:'little-library',address:'Belnap Rd at Cranmore Rd, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
  {name:'Little Library / Book Box — Father McAleer Playground',category:'little-library',address:'Father McAleer Playground, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
  {name:'Little Library / Book Box — Savage Center / Senior Center property',category:'little-library',address:'275 Prospect St, Norwood, MA 02062',details:'Neighborhood book-sharing box · exact location on the property to be confirmed',url:'resources.html'},
  {name:'Little Library / Book Box — Dean & Pellana',category:'little-library',address:'Dean St at Pellana Rd, Norwood, MA 02062',details:'Neighborhood book-sharing box',url:'resources.html'},
