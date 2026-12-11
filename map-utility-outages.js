@@ -42,5 +42,18 @@ function change(){
  else{requestId++;map.removeLayer(layer);layer.clearLayers();status.textContent='Outage markers off.';}
 }
 toggle.addEventListener('change',change);
-if(new URLSearchParams(location.search).get('outages')==='1'){const panel=document.getElementById('utilityOutages');if(panel)panel.open=true;toggle.checked=true;change();}
+function enableOutages(){const panel=document.getElementById('utilityOutages');if(panel)panel.open=true;toggle.checked=true;change();}
+let userChanged=false;
+toggle.addEventListener('change',()=>{userChanged=true;});
+if(new URLSearchParams(location.search).get('outages')==='1'){enableOutages();}
+else{
+ (async()=>{
+  try{
+   const response=await fetch(source+'?t='+Date.now(),{cache:'no-store'});
+   if(!response.ok)return;
+   const data=await response.json(),meta=data.metadata||{},now=Date.now(),age=now-Date.parse(meta.updated_at);
+   if(!userChanged&&!toggle.checked&&data.type==='FeatureCollection'&&meta.status==='connected'&&age>=0&&age<30*60000&&Array.isArray(data.features)&&data.features.some(f=>f?.geometry&&f.properties&&(!f.properties.expires_at||Date.parse(f.properties.expires_at)>now)))enableOutages();
+  }catch(e){}
+ })();
+}
 })();
