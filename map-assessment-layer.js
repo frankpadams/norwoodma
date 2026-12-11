@@ -36,6 +36,7 @@
    ['Older building records (1927–1991)',oldPermitsUrl]
   ]){const li=document.createElement('li'),link=document.createElement('a');link.textContent=label;link.href=href;link.target='_blank';link.rel='noopener noreferrer';li.append(link);links.append(li);}
   const streetLi=document.createElement('li'),street=document.createElement('a');street.textContent='View from street (Mapillary)';street.href='https://www.mapillary.com/app/?lat='+encodeURIComponent(r[2])+'&lng='+encodeURIComponent(r[3])+'&z=17';street.target='_blank';street.rel='noopener noreferrer';street.addEventListener('click',e=>{if(window.norwoodStreetView){e.preventDefault();window.norwoodStreetView(r[2],r[3]);}});streetLi.append(street);links.append(streetLi);
+  const googleLi=document.createElement('li'),google=document.createElement('a');google.textContent='Google Street View ↗';google.href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+encodeURIComponent(r[2]+','+r[3]);google.target='_blank';google.rel='noopener noreferrer';googleLi.append(google);links.append(googleLi);
   node.append(name,links);marker.bindPopup(node);
   return marker;
  }
