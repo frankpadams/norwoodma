@@ -3,9 +3,10 @@ sub init()
 end sub
 sub fetchAsset()
     url = m.top.url
-    if Left(url,24) <> "https://www.norwood.ma/" and Left(url,19) <> "https://norwood.ma/" then return
+    if Left(url,Len("https://www.norwood.ma/")) <> "https://www.norwood.ma/" and Left(url,Len("https://norwood.ma/")) <> "https://norwood.ma/" then return
     key = m.top.cacheKey
     if key = "" then return
+    if CreateObject("roRegex","^[A-Za-z0-9_-]+[.](jpg|jpeg|png)$","i").IsMatch(key) = false then return
     fs = CreateObject("roFileSystem")
     folder = "tmp:/norwood-images"
     fs.CreateDirectory(folder)
