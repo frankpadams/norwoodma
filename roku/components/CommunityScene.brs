@@ -10,6 +10,10 @@ sub init()
     m.tick.observeField("fire","updateClock")
     m.spin.observeField("fire","spinTick")
     m.slides = []
+    m.etag = ""
+    m.modified = ""
+    m.restaurants = []
+    m.task = invalid
     m.index = 0
     m.heading.text = "Norwood community information"
     addLine("Connecting to Norwood.ma...",0)
@@ -17,6 +21,12 @@ sub init()
     m.refresh.control = "start"
     m.tick.control = "start"
     updateClock()
+    cached = ReadAsciiFile("tmp:/norwood-feed.json")
+    if cached = "" then cached = ReadAsciiFile("pkg:/assets/demo-feed.json")
+    if cached <> ""
+        data = ParseJson(cached)
+        if type(data) = "roAssociativeArray" then applyFeed(data)
+    end if
     loadFeed()
 end sub
 sub updateClock()
@@ -29,15 +39,29 @@ sub loadFeed()
         if m.task.state = "run" then return
     end if
     m.task = CreateObject("roSGNode","FeedTask")
+    m.task.etag = m.etag
+    m.task.modified = m.modified
     m.task.observeField("payload","receiveFeed")
     m.task.control = "run"
 end sub
 sub receiveFeed()
-    p = m.task.payload
+    m.etag = m.task.etag
+    m.modified = m.task.modified
+    applyFeed(m.task.payload)
+end sub
+sub applyFeed(p as object)
     if p = invalid or p.slides = invalid then return
     if p.slides.Count() = 0 then return
     first = m.slides.Count() = 0
     m.slides = p.slides
+    if p.refreshSeconds <> invalid
+        seconds = p.refreshSeconds
+        if seconds >= 300 and seconds <= 3600
+            m.refresh.control = "stop"
+            m.refresh.duration = seconds + Rnd(30)
+            m.refresh.control = "start"
+        end if
+    end if
     if p.restaurants <> invalid then m.restaurants = p.restaurants
     if first
         m.index = Rnd(m.slides.Count())-1
