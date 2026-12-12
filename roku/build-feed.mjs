@@ -18,10 +18,10 @@ pages('events','Upcoming events',events.map(e=>[e.start.date.slice(5),e.start.ti
 const news=load('data/news-data.js','NORWOOD_NEWS').filter(n=>n.localVerified&&n.title&&!n.sponsored&&!n.isSponsored&&!n.advertisement&&!n.promotional&&!/sponsored|advertorial|advertisement|paid partnership|promotional content|affiliate content/i.test([n.title,n.category,n.type,n.label,...(Array.isArray(n.tags)?n.tags:[])].join(' '))&&now-new Date(n.date)>=0&&now-new Date(n.date)<=8*86400000).sort((a,b)=>new Date(b.date)-new Date(a.date));
 const seen=new Set();pages('news','Norwood headlines',news.filter(n=>{const k=n.title.trim().toLowerCase();if(seen.has(k)||n.url&&seen.has(n.url))return false;seen.add(k);if(n.url)seen.add(n.url);return true}).map(n=>n.title+'  ·  '+n.source));
 const trivia=load('data/trivia-questions.js','NORWOOD_TRIVIA_QUESTIONS').filter(x=>x.q&&Array.isArray(x.a)&&x.a.length===4&&Number.isInteger(x.c)&&x.c>=0&&x.c<4);
-if(trivia.length){const q=trivia[Math.floor(Math.random()*trivia.length)];add('trivia',q.q,q.a.map((a,i)=>'ABCD'[i]+'. '+a),{seconds:15});add('trivia','Answer: '+q.a[q.c],[q.fact||q.a[q.c]],{seconds:8});}
+if(trivia.length){const q=trivia[Math.floor(Date.parse(today+'T00:00:00Z')/86400000)%trivia.length];add('trivia',q.q,q.a.map((a,i)=>'ABCD'[i]+'. '+a),{seconds:15});add('trivia','Answer: '+q.a[q.c],[q.fact||q.a[q.c]],{seconds:8});}
 const restaurants=load('data/restaurants-data.js','NORWOOD_RESTAURANTS').filter(r=>r.name&&r.dinner_spinner!==false&&r.food_menu!==false&&(!String(r.municipality||r.city||r.coverage||'').trim()||String(r.municipality||r.city||r.coverage).trim().toLowerCase()==='norwood')).map(r=>r.name);
 if(restaurants.length)add('dinner','Dinner spinner',[]);
 add('station','Explore Norwood.ma',['Local news, events, restaurants and community resources.','www.Norwood.ma']);
 const order=new Map(config.slides.map((s,i)=>[s.type,i]));slides.sort((a,b)=>order.get(a.type)-order.get(b.type));
-fs.writeFileSync('tv/channel-feed.json',JSON.stringify({version:1,generatedAt:now.toISOString(),restaurants,slides},null,2)+'\n');
+fs.writeFileSync('tv/channel-feed.json',JSON.stringify({version:1,refreshSeconds:config.refreshSeconds,restaurants,slides})+'\n');
 console.log('Generated',slides.length,'slides');
