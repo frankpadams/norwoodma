@@ -15,9 +15,15 @@ sub init()
     m.restaurants = []
     m.task = invalid
     m.index = 0
+    m.backgrounds = []
+    m.photoIndex = 0
+    m.assetTask = invalid
+    m.logoTask = invalid
+    m.paused = false
     m.heading.text = "Norwood community information"
     addLine("Connecting to Norwood.ma...",0)
     drawQr()
+    loadLogo()
     m.top.setFocus(true)
     m.refresh.control = "start"
     m.tick.control = "start"
@@ -67,6 +73,7 @@ sub applyFeed(p as object)
             m.refresh.control = "start"
         end if
     end if
+    if p.backgrounds <> invalid then m.backgrounds = p.backgrounds
     if p.restaurants <> invalid then m.restaurants = p.restaurants
     if first
         m.index = Rnd(m.slides.Count())-1
@@ -97,6 +104,10 @@ sub nextSlide()
     m.current = s
     clearBody()
     m.heading.text = s.title
+    m.heading.visible = true
+    m.top.findNode("eyebrow").visible = true
+    m.top.findNode("credit").text = ""
+    setBackdrop(s)
     labels = {news:"LOCAL NEWS", events:"AROUND TOWN", fundraisers:"SUPPORT OUR COMMUNITY", trivia:"NORWOOD TRIVIA", weather:"FIVE-DAY FORECAST", photos:"NORWOOD IN PICTURES", station:"OUR TOWN. ONLINE."}
     prefixes = {news:"For more news, visit: ", events:"For more events, visit: ", fundraisers:"For more ways to give, visit: ", trivia:"For more trivia, visit: ", weather:"For more local weather information, visit: ", map:"For the full Norwood Super Map, visit: "}
     eyebrow = labels[s.type]
@@ -106,7 +117,11 @@ sub nextSlide()
     if prefix = invalid then prefix = ""
     if s.footerPrefix <> invalid then prefix = s.footerPrefix
     m.top.findNode("footer").text = prefix + "www.Norwood.ma"
-    if s.type = "dinner"
+    if s.type = "photos"
+        m.heading.visible = false
+        m.top.findNode("eyebrow").visible = false
+        if s.credit <> invalid then m.top.findNode("credit").text = s.title + "  •  " + s.credit
+    else if s.type = "dinner"
         startSpin()
     else
         if s.image <> invalid and s.image <> ""
@@ -126,7 +141,7 @@ sub nextSlide()
                         tile.translation = [x,y]
                         tile.width = 580
                         tile.height = 90
-                        tile.color = "0x0A2744FF"
+                        tile.color = "0x0A2744C8"
                         label = m.body.CreateChild("Label")
                         label.translation = [x+12,y+7]
                         label.width = 556
@@ -135,6 +150,25 @@ sub nextSlide()
                         label.font = "font:SmallBoldSystemFont"
                         label.text = line
                     end if
+                    i = i+1
+                end for
+            else if s.type = "trivia" and s.lines.Count() = 4
+                i = 0
+                for each line in s.lines
+                    x = (i mod 2)*605
+                    y = Int(i/2)*155
+                    tile = m.body.CreateChild("Rectangle")
+                    tile.translation = [x,y]
+                    tile.width = 580
+                    tile.height = 135
+                    tile.color = "0x103456E8"
+                    label = m.body.CreateChild("Label")
+                    label.translation = [x+22,y+12]
+                    label.width = 536
+                    label.height = 110
+                    label.wrap = true
+                    label.font = "font:MediumBoldSystemFont"
+                    label.text = line
                     i = i+1
                 end for
             else
@@ -153,7 +187,7 @@ sub nextSlide()
     if s.seconds <> invalid then seconds = s.seconds
     if seconds < 5 then seconds = 5
     m.advance.duration = seconds
-    m.advance.control = "start"
+    if not m.paused then m.advance.control = "start"
 end sub
 sub startSpin()
     clearBody()
@@ -176,6 +210,12 @@ sub spinTick()
 end sub
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
+    if key = "left"
+        m.index = m.index - 2
+        if m.index < 0 then m.index = m.slides.Count() + m.index
+        nextSlide()
+        return true
+    end if
     if key = "right"
         nextSlide()
         return true
@@ -189,6 +229,15 @@ function onKeyEvent(key as string, press as boolean) as boolean
                 return true
             end if
         end if
+    end if
+    if LCase(key) = "ok"
+        m.paused = not m.paused
+        if m.paused
+            m.advance.control = "stop"
+        else
+            m.advance.control = "start"
+        end if
+        return true
     end if
     return false
 end function
@@ -219,4 +268,41 @@ sub drawQr()
             end if
         end while
     end for
+end sub
+
+sub loadLogo()
+    m.logoTask = CreateObject("roSGNode","AssetTask")
+    m.logoTask.url = "https://www.norwood.ma/assets/logo-dark-approved.png"
+    m.logoTask.cacheKey = "logo-v1.png"
+    m.logoTask.observeField("localUri","logoReady")
+    m.logoTask.control = "run"
+end sub
+sub logoReady()
+    if m.logoTask.localUri <> ""
+        m.top.findNode("logo").uri = m.logoTask.localUri
+        m.top.findNode("logo").visible = true
+        m.top.findNode("wordmark").visible = false
+    end if
+end sub
+sub setBackdrop(s as object)
+    m.top.findNode("shade").visible = s.type <> "photos"
+    bg = invalid
+    if s.type = "photos"
+        if s.asset <> invalid then bg = s.asset
+    else if m.backgrounds.Count() > 0
+        bg = m.backgrounds[m.photoIndex mod m.backgrounds.Count()]
+        m.photoIndex = m.photoIndex+1
+    end if
+    if bg = invalid then return
+    if m.assetTask <> invalid
+        if m.assetTask.state = "run" then return
+    end if
+    m.assetTask = CreateObject("roSGNode","AssetTask")
+    m.assetTask.url = bg.url
+    m.assetTask.cacheKey = bg.key
+    m.assetTask.observeField("localUri","backdropReady")
+    m.assetTask.control = "run"
+end sub
+sub backdropReady()
+    if m.assetTask.localUri <> "" then m.top.findNode("backdrop").uri = m.assetTask.localUri
 end sub
