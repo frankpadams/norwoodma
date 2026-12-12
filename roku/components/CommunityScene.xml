@@ -3,13 +3,17 @@
 <script type="text/brightscript" uri="pkg:/components/CommunityScene.brs"/>
 <children>
 <Rectangle width="1280" height="720" color="0x103456FF"/>
+<Poster id="backdrop" translation="[0,86]" width="1280" height="569" loadDisplayMode="scaleToZoom"/>
+<Rectangle id="shade" translation="[0,86]" width="1280" height="569" color="0x07192BCC"/>
 <Rectangle width="1280" height="86" color="0x081D32FF"/>
-<Label translation="[38,17]" width="320" height="53" text="Norwood.ma" color="0xFFFFFFFF" font="font:LargeBoldSystemFont"/>
+<Label id="wordmark" translation="[38,17]" width="320" height="53" text="Norwood.ma" color="0xFFFFFFFF" font="font:LargeBoldSystemFont"/>
+<Poster id="logo" translation="[38,12]" width="305" height="62" loadDisplayMode="scaleToFit" visible="false"/>
 <Label id="weather" translation="[365,19]" width="550" height="48" horizAlign="center" color="0xFFFFFFFF" font="font:MediumSystemFont"/>
 <Label id="clock" translation="[925,17]" width="300" height="53" horizAlign="right" color="0xF3BE37FF" font="font:LargeBoldSystemFont"/>
 <Label id="eyebrow" translation="[38,101]" width="1190" height="30" color="0xF3BE37FF" font="font:SmallBoldSystemFont"/>
 <Label id="heading" translation="[38,137]" width="1200" height="90" font="font:LargeBoldSystemFont" wrap="true"/>
 <Group id="body" translation="[38,232]"/>
+<Label id="credit" translation="[38,608]" width="1160" height="40" font="font:SmallSystemFont" color="0xD5E3EFFF"/>
 <Rectangle translation="[0,655]" width="1280" height="65" color="0x081D32FF"/>
 <Label id="footer" translation="[45,663]" width="1120" height="43" horizAlign="center" color="0xF3BE37FF" font="font:MediumBoldSystemFont"/>
 <Group id="qr" translation="[1191,660]"/>
