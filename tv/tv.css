@@ -17,3 +17,6 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .compact-events .event-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5cqw;flex:1;min-height:0}.compact-events .event-column{min-width:0;min-height:0;overflow:hidden;--event-scale:1}.compact-events .event-date{font-size:calc(1.65cqw * var(--event-scale));margin:.12cqw 0 .3cqw}.compact-events .event-item{margin-bottom:.45cqw}.compact-events .event-item strong{font-size:calc(1.95cqw * var(--event-scale));line-height:1.08}.compact-events .event-item small{font-size:calc(1.3cqw * var(--event-scale));line-height:1.1}.tile .forecast-icon{border-radius:0;background:none}
 
 #stage.fundraiser-board h1{font-size:3.4cqw}.fundraiser-board .board-row strong{font-size:2.1cqw;line-height:1.1}.fundraiser-board .board-row small{font-size:1.35cqw;line-height:1.15}.fundraiser-cta{font-size:1.45cqw;color:#f3be37;text-align:center;margin:.4cqw 0 0;font-weight:bold}
+
+/* Persistent QR in bottom-right on every TV slide. */
+#screen footer,#screen footer.event-footer{justify-content:center;padding:0 8cqw;position:relative}#screen footer .footer-qr,#screen footer.event-footer .footer-qr{display:block;position:absolute;right:1.5cqw;top:50%;transform:translateY(-50%);width:4.4cqw;height:4.4cqw;object-fit:contain;background:white;border-radius:.15cqw}
