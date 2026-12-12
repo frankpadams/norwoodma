@@ -23,9 +23,12 @@ Every event receives the highest applicable priority below. Lower-numbered prior
 | 8 | Multi-session and recurring programs | Recreation classes, weekly activities, ongoing workshops, multi-week programs, recurring classes, and other recurring activities. |
 | 9 | Religious events | Worship services, religious education, church-sponsored activities, events held at churches, events organized by or held at the Knights of Columbus, and other faith-based programming. |
 
+| 10 | Out-of-town events (full calendar) | Explicitly identified regional events; label the municipality and display after all nine local tiers. |
+
 ## Classification and tie-breaking
 
-- A higher-priority category wins when an event matches more than one category. Elections always lead. Religious events remain last even when free or held at a prominent venue.
+- Classify confirmed out-of-town events first for the full calendar, regardless of category. Unknown or variable locations do not by themselves mean out of town.
+- Within the local tiers, a higher-priority category wins when an event matches more than one category. Elections lead. Religious events remain last among local listings even when free or held at a prominent venue.
 - Town Common events outrank other categories, including recurring events, subject to the election and religious rules above.
 - A multi-day festival or other special one-time event stays in its one-time category; a date range by itself does not make an event recurring.
 - Recreation classes, weekly activities, and other multi-session programs remain recurring even when one occurrence is listed on a particular date.
@@ -39,4 +42,4 @@ Show date, title, time, and location on one line when space and content length a
 
 Routine multi-session Norwood Recreation classes and programs appear as one expandable “Norwood Recreation classes & programs” listing per date in the combined default calendar. Expanding it reveals that day’s scheduled occurrences with their times, locations, descriptions, and registration links. One-time event listings remain separate; the grouping is a display rule and does not change event records or priority.
 
-The shared comparator in `event-agenda.js` implements this policy for the full calendar, generated event listings, and homepage feed. New and refreshed events pass through that comparator automatically. Public religious events and municipal board and committee meetings remain eligible for the calendar.
+The shared comparator in `event-agenda.js` implements this policy for the full calendar and generated event listings. New and refreshed events pass through that comparator automatically. Public religious events and municipal board and committee meetings remain eligible for the calendar.

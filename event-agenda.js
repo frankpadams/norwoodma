@@ -89,6 +89,12 @@ function groupRecreationPrograms(items){
 function recreationGroup(id){return recreationGroups.get(String(id||''))||null;}
 const recreationGroups=new Map();
 function rank(e){
+  // A confirmed regional location always follows the nine Norwood tiers.
+  const town=String(e.town||'').trim();
+  const namedRegionalTown=town&&!/^norwood\b/i.test(town)
+    &&!/^(?:location varies|various|multiple locations|online|virtual|unknown|tbd|massachusetts|ma|n\/?a)\b/i.test(town);
+  const regionalLabel=[e.title,e.notes,e.description].some(value=>/^out[ -]of[ -]town\s*[:–—-]/i.test(String(value||"").trim()));
+  if(namedRegionalTown||regionalLabel)return 10;
   const text=[e.title,e.notes,e.description,e.category,e.organizer,e.source_id].filter(Boolean).join(' ').toLowerCase();
   const location=[e.venue,e.address,typeof e.location==='string'?e.location:e.location?.name,e.location?.venue].filter(Boolean).join(' ').toLowerCase();
   const religious=/\b(church|parish|chapel|congregation|temple|synagogue|mosque|worship|bible|prayer|faith|religious|ministry|saint catherine|st\.? catherine)\b/.test(text+' '+location);
