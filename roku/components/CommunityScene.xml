@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="CommunityScene" extends="Scene">
+<script type="text/brightscript" uri="pkg:/components/CommunityScene.brs"/>
+<children>
+<Rectangle width="1280" height="720" color="0x102C48FF"/>
+<Label translation="[65,35]" width="500" height="45" text="Norwood.ma" color="0xFFFFFFFF" font="font:MediumBoldSystemFont"/>
+<Label id="clock" translation="[740,35]" width="470" height="45" horizAlign="right" font="font:MediumSystemFont"/>
+<Rectangle translation="[65,92]" width="1150" height="2" color="0xD9B75AFF"/>
+<Label id="heading" translation="[65,115]" width="1150" height="65" font="font:LargeBoldSystemFont"/>
+<Group id="body" translation="[65,195]"/>
+<Label id="footer" translation="[65,660]" width="1150" height="30" text="Our town. Online.   |   norwood.ma" font="font:SmallSystemFont" color="0xC5D3E0FF"/>
+<Timer id="advance" repeat="false"/>
+<Timer id="refresh" repeat="true" duration="300"/>
+<Timer id="tick" repeat="true" duration="1"/>
+<Timer id="spin" repeat="true" duration="0.15"/>
+</children>
+</component>
