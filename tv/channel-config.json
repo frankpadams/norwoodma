@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "refreshSeconds": 300,
+  "eventDays": 14,
+  "slides": [
+    {
+      "type": "weather",
+      "enabled": true,
+      "seconds": 20
+    },
+    {
+      "type": "events",
+      "enabled": true,
+      "seconds": 25
+    },
+    {
+      "type": "news",
+      "enabled": true,
+      "seconds": 25
+    },
+    {
+      "type": "fundraisers",
+      "enabled": true,
+      "seconds": 25
+    },
+    {
+      "type": "trivia",
+      "enabled": true,
+      "seconds": 23
+    },
+    {
+      "type": "dinner",
+      "enabled": true,
+      "seconds": 8
+    },
+    {
+      "type": "station",
+      "enabled": true,
+      "seconds": 8
+    },
+    {
+      "type": "photos",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "alerts",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "transit",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "gas",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "traffic",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "schoolSports",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "proSports",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "history",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "jobs",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "merchant",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "menu",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "poll",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "countdown",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "communityPhoto",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "lostPets",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "flyer",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "announcement",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "chart",
+      "enabled": false,
+      "seconds": 20
+    },
+    {
+      "type": "ticker",
+      "enabled": false,
+      "seconds": 20
+    }
+  ]
+}
