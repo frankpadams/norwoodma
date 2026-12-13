@@ -23,3 +23,6 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 
 /* Dedicated photo showcase: preserve the entire photograph and keep credits readable. */
 #stage.photo-slide{padding:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#07192b;gap:0;min-height:0}.showcase-photo{width:100%;height:100%;min-height:0;object-fit:contain;display:block}.photo-attribution{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:.65cqw 2.4cqw;background:#081d32;color:#e0e9f3;font-size:1.25cqw;line-height:1.2}.photo-attribution strong{font-size:1.65cqw;color:white}.photo-attribution span{text-align:right}
+
+/* Compact, consistent photo attribution. */
+.photo-attribution{font-size:1.05cqw;padding:.45cqw 2.4cqw}.photo-attribution strong{font-size:1.2cqw;font-weight:600}.photo-attribution span{font-size:1.05cqw}
