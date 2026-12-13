@@ -1,0 +1,2 @@
+# Norwood.ma native layout experiment
+The browser exporter converts actual computed HTML layout to a display list of text, rectangles and images. It does not stream video or screenshots. This is a first-stage experiment; CSS gradients, clipping, SVG, map tiles, animations and live data synchronization need additional work. To test, load /tv in a desktop browser at 16:9, run the exporter in the console, and save JSON.stringify(exportRokuLayout()) as layout.json. A native renderer and automated publishing pipeline are the next stages. No production TV files are changed.
