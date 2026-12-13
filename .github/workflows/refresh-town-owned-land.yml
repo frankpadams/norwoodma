@@ -15,9 +15,11 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Install GDAL for MassGIS FileGDB conversion
+        run: sudo apt-get update && sudo apt-get install -y gdal-bin
       - run: python3 scripts/refresh-town-owned-land.py
       - run: |
           git add data/town-owned-land.geojson

@@ -64,6 +64,8 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 - The optional USGS stream-gauge overlay shows the Neponset River gauges at Norwood and Greenlodge Street near Canton, with station-specific gage height and streamflow readings, timestamps, approval status, and direct station links. Readings are refreshed every 15 minutes while enabled; stale or unavailable values are labeled. Gage heights use each station's own datum and must not be directly compared between stations.
 - How Do I provides task-oriented resident guidance and links to authoritative departments/services.
 
+- The optional Town-owned land layer uses the [official Norwood MassGIS parcel download](https://www.mass.gov/info-details/massgis-data-property-tax-parcels#downloads). The monthly workflow joins assessor ownership to fee/tax polygons by `LOC_ID`, checks known public and private controls, and retains the last good snapshot on failure. The map displays the assessment fiscal year; boundaries and ownership labels do not establish legal title or public access.
+
 ### Civic information and alerts
 - Time-sensitive alerts are reserved for genuinely time-sensitive local information such as severe weather, major transit disruption/presence, emergency alerts, elections, major public meetings, and specially identified civic sessions.
 - Alerts and homepage civic notices are date-sensitive content and should expire or be removed when no longer useful.
