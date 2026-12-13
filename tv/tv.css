@@ -36,3 +36,5 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .tv-legend-icon.bus{background:#ed008c!important;border:2px solid #172033;box-shadow:0 0 0 1px white;color:white}
 
 #stage.photo-slide .photo-attribution span{font-size:.85cqw;font-weight:400;line-height:1.15}
+
+.tv-river{display:flex;align-items:center;justify-content:space-between;gap:2cqw;border-top:1px solid #ffffff55;margin-top:.7cqw;padding-top:.7cqw;font-size:1.65cqw}.tv-river-readings strong{color:#f3be37;font-size:1.2cqw}.tv-river-readings small,.tv-river-chart small{display:block;font-size:.95cqw;color:#d5e3ef}.tv-river-chart{width:29%;flex-shrink:0}.tv-river-chart svg{width:100%;height:4cqw}#stage:has(.tv-river) .cards{min-height:0;max-height:20cqw}#stage:has(.tv-river) .tile{padding:.6cqw}#stage:has(.tv-river) .tile b{margin:.3cqw 0}
