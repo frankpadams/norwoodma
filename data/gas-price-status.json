@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T02:33:24.501150Z",
+  "generated_at": "2026-12-13T01:14:36.303763Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -13,7 +13,10 @@
         "source_url": "https://gasdip.com/station/bj-s-gas-station-norwood-ma-fg2v4v44"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "diesel",
+          "premium"
+        ],
         "candidates": [
           {
             "address": "1412-1420 Boston-Providence Turnpike, Norwood, MA 02062, USA",
@@ -29,9 +32,9 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           }
@@ -52,8 +55,7 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel",
-          "premium"
+          "diesel"
         ],
         "candidates": [
           {
@@ -110,8 +112,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -216,7 +218,6 @@
         "accepted_grades": [
           "diesel",
           "premium",
-          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -259,9 +260,9 @@
               "food_store",
               "restaurant",
               "food",
-              "store",
               "point_of_interest",
               "service",
+              "store",
               "establishment"
             ]
           },
@@ -300,9 +301,7 @@
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-kanc4sc0"
       },
       "google": {
-        "accepted_grades": [
-          "premium"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "499 Washington St, Norwood, MA 02062, USA",
@@ -340,7 +339,8 @@
       },
       "google": {
         "accepted_grades": [
-          "premium"
+          "premium",
+          "midgrade"
         ],
         "candidates": [
           {
@@ -441,27 +441,6 @@
             ]
           },
           {
-            "address": "683 Washington St, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Norwood Convenience and News",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "683 Washington St",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
-            "station_verified": false,
-            "types": [
-              "convenience_store",
-              "food_store",
-              "food",
-              "store",
-              "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
             "address": "496 Washington St, Norwood, MA 02062, USA",
             "address_verified": false,
             "name": "Quick Stop",
@@ -477,8 +456,26 @@
               "convenience_store",
               "food_store",
               "food",
-              "store",
               "point_of_interest",
+              "store",
+              "establishment"
+            ]
+          },
+          {
+            "address": "713 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Norwood Vape and Smoke",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "713 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJTcRJMw5_5IkRlH0s_dZZC-Y",
+            "station_verified": false,
+            "types": [
+              "point_of_interest",
+              "store",
               "establishment"
             ]
           }
@@ -499,7 +496,6 @@
       },
       "google": {
         "accepted_grades": [
-          "premium",
           "midgrade"
         ],
         "candidates": [
@@ -580,25 +576,6 @@
             ]
           },
           {
-            "address": "971 Providence Hwy, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Mobil",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "971 Providence Hwy",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
-            "station_verified": true,
-            "types": [
-              "gas_station",
-              "point_of_interest",
-              "service",
-              "establishment"
-            ]
-          },
-          {
             "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
             "address_verified": true,
             "name": "Norwood Bottled Gas",
@@ -614,6 +591,25 @@
               "supplier",
               "manufacturer",
               "store",
+              "point_of_interest",
+              "service",
+              "establishment"
+            ]
+          },
+          {
+            "address": "971 Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Mobil",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "971 Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
+            "station_verified": true,
+            "types": [
+              "gas_station",
               "point_of_interest",
               "service",
               "establishment"
@@ -674,6 +670,7 @@
       },
       "google": {
         "accepted_grades": [
+          "diesel",
           "premium",
           "midgrade"
         ],
@@ -750,8 +747,7 @@
       },
       "google": {
         "accepted_grades": [
-          "premium",
-          "midgrade"
+          "premium"
         ],
         "candidates": [
           {
