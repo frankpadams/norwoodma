@@ -32,3 +32,5 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .tv-map-legend{display:flex;align-items:center;justify-content:center;gap:2cqw;font-size:1.2cqw}.tv-legend-item{display:inline-flex;align-items:center;gap:.5cqw}.tv-legend-icon{display:inline-grid;place-items:center;border:2px solid white;border-radius:50%;width:2cqw;height:2cqw;font:700 .65cqw Arial;color:white;background:#785a91}.tv-legend-icon.bus{background:#e5ac00}.tv-legend-icon.stop{width:1.1cqw;height:1.1cqw;background:white;border:2px solid #785a91}
 
 .tv-transit-status{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25;font-size:1.12cqw;flex-shrink:0}.tv-transit-body{min-height:0}.tv-departure span{font-weight:600}
+
+.tv-legend-icon.bus{background:#ed008c!important;border:2px solid #172033;box-shadow:0 0 0 1px white;color:white}
