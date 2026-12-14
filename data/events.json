@@ -56,286 +56,6 @@
     ]
   },
   {
-    "id": "2026-12-13-hello-world-snow-grab-and-go-461f588",
-    "title": "Hello World! Snow Grab and Go",
-    "start": {
-      "date": "2026-12-13",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": "00:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/hello-world-snow-grab-and-go/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Can you believe winter is just around the corner? Register today for our December Grab and Go featuring the book Hello World! Snow by Jill McDonald. Little ones will explore the wonders of snow and winter through a playful story and fun, ha",
-    "discovered_by": "scheduled_jsonld",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-13-south-norwood-storywalk-we-go-slow-79f4c49",
-    "title": "South Norwood Storywalk: We Go Slow",
-    "start": {
-      "date": "2026-12-13",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": null
-    },
-    "venue": "Morrill Memorial Library",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/south-norwood-storywalk-we-go-slow/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Take a walk through South Norwood and enjoy the latest selection in our StoryWalk series, featuring We Go Slow by Mariahadessa Ekere Tallie, illustrated by Aaron Becker. This gentle, beautifully illustrated story follows a young girl and he",
-    "discovered_by": "scheduled_jsonld",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-sports"
-    ]
-  },
-  {
-    "id": "2026-12-13-music-sunday-and-church-banquet-37141e7",
-    "title": "Music Sunday and Church Banquet",
-    "start": {
-      "date": "2026-12-13",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": "12:00"
-    },
-    "venue": "First Congregational Church in Norwood",
-    "address": null,
-    "category": "community",
-    "source_id": "first-congregational-events",
-    "source_url": "https://www.fccnorwood.org/events",
-    "cost": null,
-    "organizer": "First Congregational Church in Norwood",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-13-personalize-laser-engraved-wood-cutting-board-8dcda72",
-    "title": "Personalize Laser Engraved Wood Cutting Boards – Craft Gifts from the Heart! (December 2026)",
-    "start": {
-      "date": "2026-12-13",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": "13:00"
-    },
-    "venue": "Mill Forge Makerspace",
-    "address": "61 Endicott St., Building 46, Norwood, MA, 02062",
-    "category": "arts",
-    "source_id": "mill-forge-events",
-    "source_url": "https://millforge.org/event/personalize-laser-engraved-wood-cutting-boards-craft-gifts-from-the-heart-december-2026/",
-    "cost": "$80.00 – $160.00",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "@ A perfect date or family night activity to ramp up for the holidays! Learn all about using a laser engraver/cutter to customize wood crafts as you select from one of our handmade charcuterie boards to be engraved with your customized desi",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "paid",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-13-emerald-city-bedazzel-planter",
-    "title": "Bedazzel a Planter",
-    "start": {
-      "date": "2026-12-13",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": "14:00"
-    },
-    "venue": "Emerald City Plant Shop",
-    "address": "702 Washington St, Norwood, MA 02062",
-    "category": "workshop",
-    "source_id": "emerald-city-plant-shop",
-    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
-    "cost": "$25",
-    "public_access": "ticketed_public",
-    "series": null,
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "owner_in_store_calendar_photo_2026-11-29",
-    "notes": "Date, time, title, and $25 price transcribed from Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma. Contact the shop for registration details.",
-    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-13-castle-island-pawliday",
-    "title": "Pawliday Pet Photos with Santa and the Grinch",
-    "description": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
-    "organizer": "Castle Island Brewing · benefiting Charley’s Angels Pet Initiative",
-    "start": {
-      "date": "2026-12-13",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": "16:00"
-    },
-    "venue": "Castle Island Brewing — Norwood Taproom",
-    "address": "31 Astor Avenue, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar/pet-photos-with-santa-and-the-grinch",
-    "cost": "$10 donation per 4 × 6 photo",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-fundraisers"
-    ],
-    "verification_status": "official_host_event_verified_2026-12-02",
-    "supersedes_event_ids": [
-      "2026-12-13-pawliday-christmas-party-get-pet-photos-with--a47ffa0",
-      "curated-fundraiser-castle-island-pawliday-2026"
-    ]
-  },
-  {
-    "venue": "F. Holland Day House",
-    "address": "93 Day Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "arts",
-    "source_id": "norwood-historical-society",
-    "source_url": "https://norwoodhistoricalsociety.org/event/madrigals-2026/",
-    "organizer": "Norwood Historical Society",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-03",
-    "id": "2026-12-13-nhs-madrigals",
-    "title": "Norwood High School Madrigal Choir Concert",
-    "description": "Norwood High School Madrigals perform familiar holiday songs in the Great Hall of the F. Holland Day House. Seating opens at 12:45 p.m.",
-    "start": {
-      "date": "2026-12-13",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": null
-    },
-    "curated_default": true,
-    "supersedes_event_ids": [
-      "2026-12-13-madrigals-perform-at-the-day-house-6691709",
-      "2026-12-13-norwood-high-school-madrigals-2026-f0850ac"
-    ],
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-13-news-events-watch-our-services-on-zoom-logged-5f57074",
-    "title": "News & Events Watch our services on Zoom: Logged in members can click here for access.",
-    "start": {
-      "date": "2026-12-13",
-      "time": "15:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-sinai-sharon",
-    "source_url": "https://www.temple-sinai.com/shabbat-zoom-login.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Sinai of Sharon",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "News & Events Watch our services on Zoom: Logged in members can click here for access. 5787 Annual Appeal Give to the Annual Fund and help sustain Temple Sinai. Help us reach our goal of $100,000 and donate today! Click here to donate online. Coffee House with Shir Rhythm Sunday, December 13 | 3:00 PM Click here to RSVP and learn more! Donations For Israel Save a life in Israel from thousands of miles away. Click here to donate today to Magen David Adom. Donations for Ukraine The war in Ukraine ",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-13-mass-cultural-council-publishes-updates-daily-7d9543a",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-13",
-      "time": "20:06"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 13, 2026 at 08:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-14-baby-sign-and-play-26dfe5e",
     "title": "Baby Sign and Play",
     "start": {
@@ -456,6 +176,36 @@
       "norwood-community",
       "norwood-sports",
       "recovery-aa"
+    ]
+  },
+  {
+    "id": "2026-12-14-mass-cultural-council-publishes-updates-daily-6b2ca61",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-14",
+      "time": "08:06"
+    },
+    "end": {
+      "date": "2026-12-14",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 14, 2026 at 08:06 AM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -41923,6 +41673,36 @@
     "notes": "Annual benefit supporting Dana-Farber Cancer Institute at the Tiffany Ballroom at the Four Points by Sheraton Norwood. The 2026 honoree is Norwood Elks Lodge No. 1124. Buy a $60 ticket or a $600 table, or make a donation through the organizer’s purchase page.",
     "calendar_ids": [
       "norwood-community",
+      "norwood-fundraisers"
+    ],
+    "curated_default": true
+  },
+  {
+    "id": "curated-fundraiser-castle-island-pawliday-2026",
+    "title": "Pawliday Pet Photos with Santa and the Grinch",
+    "description": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
+    "start": {
+      "date": "2026-12-13",
+      "time": "12:00"
+    },
+    "end": {
+      "date": "2026-12-13",
+      "time": "16:00"
+    },
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "fundraiser",
+    "source_id": "curated-fundraiser",
+    "source_url": "https://www.castleislandbeer.com/calendar/pet-photos-with-santa-and-the-grinch",
+    "organizer": "Castle Island Brewing · benefiting Charley’s Angels Pet Initiative",
+    "public_access": "public",
+    "publish_candidate": true,
+    "verification_status": "curated_fundraiser_verified_2026-11-21",
+    "notes": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
       "norwood-fundraisers"
     ],
     "curated_default": true

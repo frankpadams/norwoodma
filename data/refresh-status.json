@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T18:58:18.000664-05:00",
+  "generated_at": "2026-12-14T05:19:20.493781-05:00",
   "offline": false,
-  "events_published": 1227,
+  "events_published": 1220,
   "news_published": 120,
   "civic_notices": 77,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1227,
-      "generated_at": "2026-12-13T18:58:17.279233-05:00"
+      "events": 1220,
+      "generated_at": "2026-12-14T05:19:19.866955-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 94,
-      "generated_at": "2026-12-13T18:58:17.286505-05:00"
+      "events": 92,
+      "generated_at": "2026-12-14T05:19:19.874516-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 705,
-      "generated_at": "2026-12-13T18:58:17.302963-05:00"
+      "events": 704,
+      "generated_at": "2026-12-14T05:19:19.891571-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 503,
-      "generated_at": "2026-12-13T18:58:17.315012-05:00"
+      "events": 502,
+      "generated_at": "2026-12-14T05:19:19.904063-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 17,
-      "generated_at": "2026-12-13T18:58:17.321619-05:00"
+      "generated_at": "2026-12-14T05:19:19.910872-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 22,
-      "generated_at": "2026-12-13T18:58:17.328750-05:00"
+      "generated_at": "2026-12-14T05:19:19.918041-05:00"
     }
   ],
   "recreation_programs": 100,
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 11,
+      "found": 10,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -234,7 +234,7 @@
       "source_id": "historical-society-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 1,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -340,7 +340,7 @@
       "source_id": "mill-forge-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 8,
+      "found": 7,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1645,7 +1645,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 33,
+      "found": 31,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1709,10 +1709,11 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 23,
+      "found": 24,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
+        "Fiorentino Legal, P.C.": 1,
         "The Norwood Record": 25,
         "Norwood Public Schools": 5,
         "The Norwood Record — Latest": 16,
@@ -1725,7 +1726,7 @@
         "Town of Norwood": 2,
         "Hoodline": 1,
         "Connect CRE": 1,
-        "CBS News": 36,
+        "CBS News": 35,
         "cedarnews.net": 2,
         "Wisevoter": 1,
         "cwibc.co.id": 1,
