@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="NorwoodTV" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/source/Time.brs"/>
+    <script type="text/brightscript" uri="NorwoodTV.brs"/>
+    <script type="text/brightscript" uri="Slides.brs"/>
+    <children>
+        <Group id="canvas">
+            <Poster id="template" width="1920" height="1080" loadWidth="1920" loadHeight="1080"/>
+            <Group id="body"/>
+            <Group id="header"/>
+            <Group id="footer"/>
+        </Group>
+        <Timer id="tick" repeat="true" duration="0.05"/>
+    </children>
+</component>
