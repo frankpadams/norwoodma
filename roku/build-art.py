@@ -77,6 +77,17 @@ def build_wheel():
     draw.ellipse((12,12,size-13,size-13), outline="white", width=22)
     wheel.resize((600,600), Image.Resampling.LANCZOS).save(IMAGES/"wheel.png", optimize=True)
 
+def build_mustang_hub():
+    size = 544
+    hub = Image.new("RGBA", (size, size))
+    draw = ImageDraw.Draw(hub)
+    draw.ellipse((16, 16, 528, 528), fill="#081d32", outline="white", width=16)
+    with Image.open(ROKU / "mustang-silhouette.png") as source:
+        silhouette = ImageOps.contain(source, (376, 216), Image.Resampling.LANCZOS)
+    hub.alpha_composite(silhouette, ((size - silhouette.width) // 2,
+                                    (size - silhouette.height) // 2))
+    hub.resize((272, 272), Image.Resampling.LANCZOS).save(IMAGES / "hub.png", optimize=True)
+
 def build_icons():
     # Keep every QR module sharp, including the four-module quiet zone.
     svg2png(url=str(SITE / "tv/qr.svg"), write_to=str(IMAGES / "qr.png"),
@@ -108,7 +119,7 @@ def build_icons():
     icon("rain", lambda d: cloud(d,"rain"))
     icon("snow", lambda d: cloud(d,"snow"))
     icon("pointer", lambda d: d.polygon([(24,19),(120,19),(72,135)], fill=gold, outline=navy, width=7))
-    svg2png(url=str(ROKU / "mustang-hub.svg"), write_to=str(IMAGES / "hub.png"))
+    build_mustang_hub()
     icon("bus", lambda d: d.ellipse((4,4,140,140), fill=pink, outline=white, width=9))
     icon("bus-arrow", lambda d: d.polygon([(42,53),(72,0),(102,53)], fill=pink, outline=navy, width=5))
     icon("train", lambda d: d.ellipse((4,4,140,140), fill="#785a91", outline=white, width=9))

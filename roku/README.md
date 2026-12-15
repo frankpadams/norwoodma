@@ -21,7 +21,7 @@ The screensaver reloads `data/roku-tv-settings.json` from the Norwood.ma GitHub 
 
 ## Build from source
 
-The art is checked in. To regenerate it after a photo or map change, run `python roku/build-art.py` from the repo root with Python with Pillow and CairoSVG, Node.js, and access to Esri’s map tiles. Set `CHROMIUM` to the browser executable if needed.
+The art is checked in. The Dinner Spinner hub uses the galloping horse silhouette from the cover of the Norwood High School Athletics 2024–2025 handbook, recolored gold for readability. To regenerate it after a photo or map change, run `python roku/build-art.py` from the repo root with Python with Pillow and CairoSVG, Node.js, and access to Esri’s map tiles. Set `CHROMIUM` to the browser executable if needed.
 
 To build the installable ZIP from the repo root:
 
