@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import urllib.request
 
+from cairosvg import svg2png
 from PIL import Image, ImageDraw
 
 ROKU = Path(__file__).resolve().parent
@@ -30,7 +31,7 @@ def build_templates(work):
         "trivia": ("tv-trivia", "NORWOOD TRIVIA", ""),
         "photo": ("photo-slide", "", ""),
         "dinner": ("dinner", "DINNER SPINNER", "Can’t decide<br>what to eat?"),
-        "station": ("station", "OUR TOWN. ONLINE.", ""),
+        "station": ("", "", ""),
     }
     for kind, (classes, eyebrow, title) in kinds.items():
         photo = "background-image:linear-gradient(90deg,rgba(5,25,45,.91),rgba(5,25,45,.76)),url('" + PHOTO.as_uri() + "');"
@@ -38,9 +39,6 @@ def build_templates(work):
             photo = ""
         footer = "event-footer" if kind in ("events", "giving") else ""
         static = ""
-        if kind == "station":
-            static = f'''<img class="promo" src="{(ASSETS/'norwood-social-preview.png').as_uri()}">
-            <div class="promo-panel"><img class="promo-qr" src="{(SITE/'tv/qr.svg').as_uri()}"><p>Scan to explore Norwood.ma</p></div>'''
         if kind == "dinner":
             static = "<p>Try the Dinner Spinner<br>at www.Norwood.ma</p>"
         # The current weather and time slots stay empty for native labels.
@@ -54,9 +52,9 @@ def build_templates(work):
         #stage.dinner h1{{align-self:start;margin-top:90px}}
         #stage.dinner p{{margin-bottom:49px}}
         #screen footer .footer-qr,#screen footer.event-footer .footer-qr{{right:75px;width:76px;height:76px}}
-        </style><main id="screen"><header><img src="{(ASSETS/'logo-dark-approved.png').as_uri()}"><div></div><time></time></header>
+        </style><main id="screen"><header><div></div><div></div><time></time></header>
         <section id="stage" class="{classes}" style="{photo}"><div class="eyebrow">{eyebrow}</div>{f'<h1>{title}</h1>' if title else ''}{static}</section>
-        <footer class="{footer}"><strong>www.Norwood.ma</strong><img class="footer-qr" src="{(SITE/'tv/qr.svg').as_uri()}"></footer><div id="progress"></div></main>''')
+        <footer class="{footer}"></footer><div id="progress"></div></main>''')
         capture = work / (kind + ".png")
         subprocess.run([os.environ.get("CHROMIUM", "chromium"), "--headless", "--no-sandbox",
                         "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
@@ -123,20 +121,12 @@ def build_icons():
         for step in range(8):
             a = math.pi * step / 4
             draw.line(tuple(72 + r * offset for r in (46,63) for offset in (math.cos(a),math.sin(a))), fill=gold, width=7)
-    def hub(draw):
-        draw.ellipse((4,4,140,140), fill=navy, outline=white, width=5)
-        # A small mustang silhouette, kept upright as the disk spins.
-        draw.polygon([(26,109),(43,80),(42,50),(56,32),(64,40),(80,34),(98,17),
-                      (100,43),(113,61),(126,81),(123,94),(111,98),(91,87),(72,90),
-                      (63,109),(72,124),(44,123)], fill=gold)
-        draw.ellipse((98,59,104,65), fill=navy)
-        draw.line((54,54,50,84,39,103), fill=navy, width=4)
     icon("sun", sun)
     icon("cloud", cloud)
     icon("rain", lambda d: cloud(d,"rain"))
     icon("snow", lambda d: cloud(d,"snow"))
     icon("pointer", lambda d: d.polygon([(24,19),(120,19),(72,135)], fill=gold, outline=navy, width=7))
-    icon("hub", hub)
+    svg2png(url=str(ROKU / "mustang-hub.svg"), write_to=str(IMAGES / "hub.png"))
     icon("bus", lambda d: d.ellipse((4,4,140,140), fill=pink, outline=white, width=9))
     icon("bus-arrow", lambda d: d.polygon([(42,53),(72,0),(102,53)], fill=pink, outline=navy, width=5))
     icon("train", lambda d: d.ellipse((4,4,140,140), fill="#785a91", outline=white, width=9))

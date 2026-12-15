@@ -23,20 +23,25 @@ sub init()
     m.slide = {kind:"station", seconds:9}
     m.age = CreateObject("roTimespan")
     m.session = CreateObject("roTimespan")
-    m.clock = label(m.header, "", 1465, 26, 394, 73, 58, m.colors.gold, true)
+    m.clock = label(m.header, "", 1420, 41, 394, 73, 58, m.colors.gold, true)
     m.clock.horizAlign = "right"
-    m.progress = block(m.footer, 0, 1074, 1920, 6, m.colors.gold)
+    m.progress = block(m.footer, 96, 1020, 1728, 4, m.colors.gold)
+    m.qr = picture(m.footer, "pkg:/images/qr.png", 1720, 920, 80, 80)
+    m.logo = picture(m.header, "pkg:/images/logo.png", 96, 24, 374, 106)
     m.alertGroup = CreateObject("roSGNode", "Group")
-    m.alertGroup.clippingRect = [0, 982, 1920, 92]
+    m.alertGroup.clippingRect = [96, 934, 1728, 92]
     m.footer.AppendChild(m.alertGroup)
-    block(m.alertGroup, 0, 982, 1920, 92, "0x86262CFF")
-    m.ticker = label(m.alertGroup, "", 1920, 985, 0, 84, 38, m.colors.white, true)
+    block(m.alertGroup, 96, 934, 1728, 92, "0x86262CFF")
+    m.ticker = label(m.alertGroup, "", 1824, 937, 0, 84, 38, m.colors.white, true)
     m.alertGroup.visible = false
     m.alertText = ""
+    m.alertRows = []
+    m.shownAlert = ""
     m.weatherHeader = CreateObject("roSGNode", "Group")
     m.header.AppendChild(m.weatherHeader)
     renderWeatherHeader()
     drawSlide()
+    preparePhoto()
     m.timer.ObserveField("fire", "tick")
     m.timer.control = "start"
 end sub
@@ -53,17 +58,26 @@ sub tick()
         if now mod 60 = 0 then renderWeatherHeader()
         if m.slide.kind = "transit" and (m.transitDirty = true or now mod 15 = 0) then renderTransitBoard()
     end if
+    if m.alertRows.Count() > 0 and m.alertText <> m.shownAlert
+        m.shownAlert = m.alertText
+        m.slide = {kind:"alerts", seconds:20, items:m.alertRows}
+        drawSlide()
+        m.age.Mark()
+        age = 0
+    end if
+    if m.slide.kind = "alerts" and m.alertRows.Count() = 0 then age = m.slide.seconds
     if age >= m.slide.seconds
         nextSlide()
         age = 0
     end if
-    m.progress.width = 1920 * (1 - age / m.slide.seconds)
+    m.progress.width = 1728 * (1 - age / m.slide.seconds)
     if m.alertGroup.visible
         distance = 1920 + m.ticker.boundingRect().width + 80
         moved = (elapsed - m.alertStart) * 155
-        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 985]
+        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 937]
     end if
     if m.slide.kind = "dinner" then animateDinner(age)
+    if m.slide.kind = "station" then bounceTick()
 end sub
 
 sub refreshFeeds(elapsed as double)
@@ -116,24 +130,39 @@ end function
 sub nextSlide()
     if m.round.Count() = 0 then buildRound()
     m.slide = m.round.Shift()
-    if m.slide.kind = "photo" then m.slide.item = selectUnique(photoPool(), m.photoSeen, "id")
+    while m.slide.kind = "hey"
+        m.slide.items = heyNorwood()
+        if m.slide.items.Count() > 0 then exit while
+        if m.round.Count() = 0 then buildRound()
+        m.slide = m.round.Shift()
+    end while
+    if m.slide.kind = "photo"
+        if m.preload = invalid or m.preload.loadStatus <> "ready"
+            preparePhoto()
+            m.slide = {kind:"station", seconds:8}
+        else
+            m.slide.item = m.preloadItem
+        end if
+    end if
     if m.slide.kind = "trivia" and not m.slide.reveal
         m.question = selectUnique(rows("trivia", "trivia"), m.triviaSeen, "q")
     end if
     drawSlide()
     m.age.Mark()
+    if m.slide.kind <> "photo" then preparePhoto()
 end sub
 
 sub buildRound()
     groups = []
     groups.Push([{kind:"weather", seconds:20}])
     groups.Push([{kind:"transit", seconds:30}])
+    if heyNorwood().Count() > 0 then groups.Push([{kind:"hey", seconds:18}])
     appendPages(groups, "events", upcomingEvents(), 12)
     appendPages(groups, "news", latestNews(), 8)
     appendPages(groups, "giving", activeGiving(), 8)
     groups.Push([{kind:"trivia", seconds:15, reveal:false}, {kind:"trivia", seconds:8, reveal:true}])
     groups.Push([{kind:"dinner", seconds:12}])
-    groups.Push([{kind:"station", seconds:8}])
+    groups.Push([{kind:"station", seconds:30}])
     if m.firstRound <> true
         start = Rnd(groups.Count()) - 1
         for i = 1 to start
@@ -207,6 +236,9 @@ function latestNews() as object
     seen = {}
     links = {}
     sourceSuffix = CreateObject("roRegex", " — Latest$", "i")
+    publishers = CreateObject("roRegex", "^(The Norwood Record|Norwood Town News|Norwood Public Schools|Norwood Community Media|Town of Norwood|Norwood (Police|Fire)( Department)?|Patch|NBC Boston|WCVB|WBZ|Boston 25 News|7News|The Boston Globe|Boston Herald|CBS Boston|Boston\.com)$", "i")
+    editorial = CreateObject("roRegex", "\b(editorial|opinion|op-ed|commentary|letter to the editor|guest (column|essay)|press release|sponsored|advertorial|advertisement|paid partnership)\b", "i")
+    columns = CreateObject("roRegex", "^(good deeds:|thank you from the arts|sowa\? sono|a .?gift.? that had to be given|the loneliness of the long-distance runner|i served in the air national guard|when a boss didn.t know best|what happens to my railroad retirement|in this issue)|shop local|grand opening|ribbon cutting|scratch ticket|junk teens|business spotlight|restaurant spotlight|meet the owner|now open|now hiring|special offer|\bdeal of the (day|week)\b", "i")
     promo = CreateObject("roRegex", "sponsored|advertorial|advertisement|paid content|promotional content|affiliate content", "i")
     promoTitle = CreateObject("roRegex", "^\s*\[?(sponsored|advertorial|advertisement|paid partnership|partner content|promoted content)|use (promo|coupon|discount) code|shop now and save|limited.time offer|buy one get one|exclusive discount|book now and save", "i")
     promoSummary = CreateObject("roRegex", "^\s*(this (article|post|content) (is|was) (paid for|sponsored)|paid advertisement|sponsored by|paid partnership with)", "i")
@@ -217,16 +249,20 @@ function latestNews() as object
         if item.localVerified <> true or title = "" or stamp > now or now - stamp > 691200
             continue for
         end if
+        source = sourceSuffix.Replace(strOr(item.source).Trim(), "")
+        if not publishers.IsMatch(source) or item.editorial = true or item.opinion = true or editorial.IsMatch(title) or columns.IsMatch(title)
+            continue for
+        end if
         if item.sponsored = true or item.isSponsored = true or item.advertisement = true or item.promotional = true
             continue for
         end if
         tags = strOr(item.category) + " " + strOr(item.type) + " " + strOr(item.contentType) + " " + strOr(item.label)
         if item.tags <> invalid then tags += FormatJson(item.tags)
         link = strOr(item.url)
-        if promo.IsMatch(tags) or promoTitle.IsMatch(title) or promoSummary.IsMatch(strOr(item.summary)) or promoUrl.IsMatch(link)
+        if editorial.IsMatch(tags) or editorial.IsMatch(link) or promo.IsMatch(tags) or promoTitle.IsMatch(title) or promoSummary.IsMatch(strOr(item.summary)) or promoUrl.IsMatch(link)
             continue for
         end if
-        headlines.Push({title:title, stamp:stamp, link:link, detail:sourceSuffix.Replace(strOr(item.source), "") + "  •  " + dateText(stamp)})
+        headlines.Push({title:title, stamp:stamp, link:link, detail:source + "  •  " + dateText(stamp)})
     end for
     headlines.SortBy("stamp", "r")
     unique = []
@@ -299,35 +335,97 @@ function activeGiving() as object
     return giving
 end function
 
+function heyNorwood() as object
+    now = utcNow().AsSeconds()
+    today = Left(eastern(now).ToISOString(), 10)
+    notices = []
+    parking = strOr(m.snapshot.homepage)
+    deadline = CreateObject("roRegex", "until April 1, ([0-9]{4})$", "i").Match(parking)
+    if deadline.Count() > 1 and today <= deadline[1] + "-04-01"
+        notices.Push({title:parking, detail:"Town parking rules and exemption details at Norwood.ma"})
+    end if
+    civic = m.snapshot.civic
+    if civic = invalid then return notices
+    if type(civic) = "roAssociativeArray" then civic = civic.notices
+    if type(civic) <> "roArray" then return notices
+    highlights = CreateObject("roRegex", "town meeting|select board|school committee|planning board|public hearing|zoning board", "i")
+    suffix = CreateObject("roRegex", " meeting$", "i")
+    normalized = CreateObject("roRegex", "[^a-z0-9]+", "i")
+    timePattern = CreateObject("roRegex", "^([0-9]{1,2}):([0-9]{2})", "")
+    seen = {}
+    meetings = []
+    for each notice in civic
+        if notice.kind <> "meeting" and notice.kind <> "community_meeting" then continue for
+        if notice.date <> today or notice.cancelled = true or notice.status = "cancelled" then continue for
+        title = strOr(notice.title).Trim()
+        if title = "" then continue for
+        if notice.kind <> "community_meeting" and notice.highlight <> true and not highlights.IsMatch(title) then continue for
+        timeMatch = timePattern.Match(strOr(notice.start_time))
+        if timeMatch.Count() <> 3 then continue for
+        startTime = localEpoch(today, Right("0" + timeMatch[1], 2) + ":" + timeMatch[2])
+        if now >= startTime + 3600 then continue for
+        key = normalized.ReplaceAll(LCase(suffix.Replace(title, "")), " ").Trim() + "|" + startTime.ToStr()
+        if seen.DoesExist(key) then continue for
+        seen[key] = true
+        meetings.Push({title:title, detail:"Today  •  " + clockText(eastern(startTime)), order:startTime})
+    end for
+    meetings.SortBy("order")
+    for each meeting in meetings
+        if notices.Count() >= 4 then exit for
+        notices.Push(meeting)
+    end for
+    return notices
+end function
+
 sub updateAlert(now as double)
-    messages = []
+    alerts = []
+    emergency = CreateObject("roRegex", "child abduction|amber alert|silver alert|missing person|evacuation|shelter in place|civil emergency|local area emergency|911 telephone outage", "i")
+    seen = {}
+    if recent("local", 300)
+        for each alert in rows("local")
+            severity = LCase(strOr(alert.severity))
+            title = strOr(alert.title, strOr(alert.event)).Trim()
+            if alert.active <> true or title = "" or epoch(strOr(alert.expires)) <= now then continue for
+            if severity = "major" or severity = "severe" or severity = "extreme" or severity = "emergency" or emergency.IsMatch(title)
+                key = LCase(title)
+                if seen.DoesExist(key) then continue for
+                seen[key] = true
+                alerts.Push({title:title, summary:strOr(alert.summary), detail:strOr(alert.source, "Norwood.ma local alerts")})
+            end if
+        end for
+    end if
     if recent("weather", 300)
         response = m.snapshot.weather
         if response.features <> invalid
             for each feature in response.features
                 p = feature.properties
-                if p = invalid
-                    continue for
-                end if
-                if epoch(strOr(p.expires)) > now and (p.severity = "Severe" or p.severity = "Extreme")
-                    messages.Push("NATIONAL WEATHER SERVICE  •  " + strOr(p.headline, strOr(p.event)))
+                if p = invalid then continue for
+                if p.status <> "Actual" or p.messageType = "Cancel" or epoch(strOr(p.expires)) <= now then continue for
+                title = strOr(p.event).Trim()
+                if title = "" then continue for
+                if p.severity = "Severe" or p.severity = "Extreme" or emergency.IsMatch(title)
+                    key = LCase(title)
+                    if seen.DoesExist(key) then continue for
+                    seen[key] = true
+                    alerts.Push({title:title, summary:strOr(p.headline), detail:strOr(p.senderName, "National Weather Service")})
                 end if
             end for
         end if
     end if
-    if recent("local", 300)
-        for each alert in rows("local")
-            severity = LCase(strOr(alert.severity))
-            if alert.active = true and epoch(strOr(alert.expires)) > now and (severity = "major" or severity = "severe" or severity = "extreme" or severity = "emergency")
-                messages.Push(strOr(alert.source, "LOCAL ALERT") + "  •  " + strOr(alert.title) + "  •  " + strOr(alert.summary))
-            end if
-        end for
-    end if
+    messages = []
+    for each alert in alerts
+        line = alert.detail + "  •  " + alert.title
+        if alert.summary <> "" then line += "  •  " + alert.summary
+        messages.Push(line)
+    end for
     content = messages.Join("           ◆           ")
     if content <> m.alertText
         m.alertText = content
+        m.alertRows = alerts
+        if content = "" then m.shownAlert = ""
         m.alertGroup.visible = content <> ""
         m.ticker.text = content
         m.alertStart = m.session.TotalMilliseconds() / 1000
+        layoutSafe()
     end if
 end sub

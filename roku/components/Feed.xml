@@ -5,5 +5,5 @@
         <field id="result" type="assocarray" alwaysNotify="true"/>
     </interface>
     <script type="text/brightscript" uri="pkg:/source/Time.brs"/>
-    <script type="text/brightscript" uri="Feed.brs"/>
+    <script type="text/brightscript" uri="pkg:/components/Feed.brs"/>
 </component>

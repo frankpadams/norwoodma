@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="NorwoodTV" extends="Scene">
     <script type="text/brightscript" uri="pkg:/source/Time.brs"/>
-    <script type="text/brightscript" uri="NorwoodTV.brs"/>
-    <script type="text/brightscript" uri="Slides.brs"/>
+    <script type="text/brightscript" uri="pkg:/components/NorwoodTV.brs"/>
+    <script type="text/brightscript" uri="pkg:/components/Slides.brs"/>
     <children>
         <Group id="canvas">
             <Poster id="template" width="1920" height="1080" loadWidth="1920" loadHeight="1080"/>

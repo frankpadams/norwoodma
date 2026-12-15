@@ -54,11 +54,17 @@ end sub
 sub drawSlide()
     clear(m.body)
     kind = m.slide.kind
-    m.template.uri = "pkg:/images/" + kind + ".jpg"
-    shifts = [[0,0], [4,3], [0,3], [4,0]]
-    m.canvas.translation = shifts[(Int(m.session.TotalMilliseconds() / 60000)) mod shifts.Count()]
+    m.header.visible = kind <> "station" and kind <> "photo"
+    m.qr.visible = m.header.visible
+    m.progress.visible = m.header.visible
+    background = kind
+    if kind = "hey" or kind = "alerts" then background = "station"
+    m.template.uri = "pkg:/images/" + background + ".jpg"
+    m.canvas.translation = [0,0]
     if kind = "news" or kind = "giving"
         renderBoard(m.slide.items, kind)
+    else if kind = "alerts" or kind = "hey"
+        renderNotices()
     else if kind = "events"
         renderEvents(m.slide.items)
     else if kind = "trivia"
@@ -71,12 +77,22 @@ sub drawSlide()
         renderPhoto(m.slide.item)
     else if kind = "transit"
         renderTransit()
+    else if kind = "station"
+        m.bounceLogo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
+        m.bounceQR = picture(m.body, "pkg:/images/qr.png", 1300, 700, 160, 160)
+        bottom = 1026
+        if m.alertGroup.visible then bottom = 934
+        edge = Rnd(4)
+        m.lv = startBounce(m.bounceLogo, 374, 106, bottom, edge, 5, 3)
+        m.qv = startBounce(m.bounceQR, 160, 160, bottom, (edge + Rnd(3) - 1) mod 4 + 1, 3, 2)
+        m.colliding = false
     end if
+    layoutSafe()
 end sub
 
 sub renderBoard(items as object, kind as string)
     maxHeight = 666
-    if kind = "giving" then maxHeight = 604
+    if kind = "giving" then maxHeight = 570
     height = maxHeight / Int((items.Count() + 1) / 2)
     for i = 0 to items.Count() - 1
         x = 47 + (i mod 2) * 942
@@ -92,7 +108,8 @@ sub renderBoard(items as object, kind as string)
         block(m.body, x, y + height - 4, width, 2, m.colors.line)
     end for
     if kind = "giving"
-        label(m.body, "Find details and ways to give in Fundraising & Giving", 47, 917, 1826, 52, 37, m.colors.gold, true)
+        cta = label(m.body, "Scan for Fundraising & Giving on Norwood.ma  →", 64, 977, 1715, 55, 32, m.colors.gold, true)
+        cta.horizAlign = "right"
     end if
 end sub
 
@@ -165,11 +182,11 @@ sub renderWeatherHeader()
         end if
     end if
     if temperature <> ""
-        picture(m.weatherHeader, "pkg:/images/" + weatherIcon(conditions) + ".png", 652, 27, 73, 73)
-        label(m.weatherHeader, temperature, 743, 21, 175, 81, 58, m.colors.gold, true)
-        label(m.weatherHeader, conditions, 915, 28, 469, 71, 34, m.colors.white, false, 2)
+        picture(m.weatherHeader, "pkg:/images/" + weatherIcon(conditions) + ".png", 652, 40, 73, 73)
+        label(m.weatherHeader, temperature, 743, 36, 175, 81, 58, m.colors.gold, true)
+        label(m.weatherHeader, conditions, 915, 41, 469, 71, 34, m.colors.white, false, 2)
     else
-        node = label(m.weatherHeader, "Norwood weather unavailable", 620, 28, 680, 71, 30, m.colors.soft)
+        node = label(m.weatherHeader, "Norwood weather unavailable", 620, 41, 680, 71, 30, m.colors.soft)
         node.horizAlign = "center"
     end if
 end sub
@@ -290,34 +307,130 @@ sub centerLabel(text as string, x as float, y as float, w as float, h as float, 
     node.horizAlign = "center"
 end sub
 
-sub renderPhoto(item as dynamic)
-    if item = invalid then item = {url:"pkg:/images/fallback-photo.jpg",title:"Rainbow over downtown Norwood"}
+sub preparePhoto()
+    if m.preload <> invalid
+        if m.preload.loadStatus = "ready" then return
+        if m.preload.loadStatus <> "failed" and m.session.TotalMilliseconds() - m.preloadStarted < 15000 then return
+        m.canvas.RemoveChild(m.preload)
+    end if
+    item = selectUnique(photoPool(), m.photoSeen, "id")
+    if item = invalid then return
     url = strOr(item.url)
-    if Left(url, 5) <> "pkg:/" and Left(url, 8) <> "https://"
-        if Left(url, 1) = "/" then url = Mid(url, 2)
+    if Left(url,5) <> "pkg:/" and Left(url,8) <> "https://"
+        if Left(url,1) = "/" then url = Mid(url,2)
         url = "https://norwood.ma/" + url
     end if
-    url = CreateObject("roRegex", " ", "").ReplaceAll(url, "%20")
-    m.photo = picture(m.body, "pkg:/images/fallback-photo.jpg", 0, 130, 1920, 808)
-    m.photoTitle = label(m.body, "Rainbow over downtown Norwood", 47, 939, 1300, 38, 27, m.colors.white, true)
-    m.photoCredit = label(m.body, "Photo: Frank Adams", 1280, 939, 588, 38, 20, m.colors.soft)
-    m.photoCredit.horizAlign = "right"
-    block(m.body, 0, 976, 1920, 6, m.colors.navy)
-    m.photoPending = picture(m.body, "", 0, 130, 1920, 808)
-    m.photoPending.opacity = 0
-    m.photoPending.ObserveField("loadStatus", "photoLoaded")
-    m.photoPending.uri = url
+    url = CreateObject("roRegex", " ", "").ReplaceAll(url,"%20")
+    m.preloadItem = item
+    m.preloadStarted = m.session.TotalMilliseconds()
+    m.preload = picture(m.canvas, "", 64,65,1792,815)
+    m.preload.opacity = 0
+    m.preload.uri = url
 end sub
 
-sub photoLoaded(event as object)
-    if m.slide.kind <> "photo" or m.slide.item = invalid then return
-    if event.GetData() = "ready" and m.photoPending.loadStatus = "ready"
-        m.photoPending.opacity = 1
-        m.photo.opacity = 0
-        m.photoTitle.text = m.slide.item.title
-        m.photoCredit.text = "Photo: Frank Adams"
-        if strOr(m.slide.item.date) <> "" then m.photoCredit.text += "  •  " + m.slide.item.date
+sub renderPhoto(item as dynamic)
+    if m.preload = invalid then return
+    m.canvas.RemoveChild(m.preload)
+    m.body.AppendChild(m.preload)
+    m.preload.opacity = 1
+    m.preload = invalid
+    label(m.body, item.title, 64, 898, 1240, 74, 32, m.colors.white, true, 2)
+    credit = label(m.body, "Photo: Frank Adams", 1325, 898, 530, 74, 22, m.colors.soft)
+    credit.horizAlign = "right"
+end sub
+
+sub layoutSafe()
+    m.body.scale = [1,1]
+    m.body.translation = [0,0]
+    if m.slide.kind = "station" then return
+    m.body.scale = [0.9,0.9]
+    m.body.translation = [96,35]
+    m.qr.translation = [1730, 921]
+    if m.alertGroup.visible
+        m.body.scale = [0.9,0.83]
+        m.qr.translation = [1730,853]
     end if
+end sub
+
+function startBounce(node as object, width as integer, height as integer, bottom as integer, edge as integer, dx as integer, dy as integer) as object
+    x = 95 + Rnd(1729 - width)
+    y = 53 + Rnd(bottom - 53 - height)
+    if Rnd(2) = 1 then dx = -dx
+    if Rnd(2) = 1 then dy = -dy
+    if edge = 1
+        x = 96
+        dx = Abs(dx)
+    else if edge = 2
+        x = 1824 - width
+        dx = -Abs(dx)
+    else if edge = 3
+        y = 54
+        dy = Abs(dy)
+    else
+        y = bottom - height
+        dy = -Abs(dy)
+    end if
+    node.translation = [x, y]
+    return [dx, dy]
+end function
+
+sub renderNotices()
+    heading = "Hey, Norwood!"
+    if m.slide.kind = "alerts" then heading = "Timely alerts"
+    label(m.body, heading, 64, 175, 1720, 92, 68, m.colors.gold, true)
+    items = m.slide.items
+    if items.Count() = 0 then return
+    if m.slide.kind = "alerts"
+        item = items[0]
+        label(m.body, item.title, 64, 305, 1740, 174, 51, m.colors.white, true, 3)
+        label(m.body, item.summary, 64, 495, 1740, 330, 39, m.colors.soft, false, 7)
+        label(m.body, item.detail, 64, 850, 1740, 55, 28, m.colors.gold, true)
+        return
+    end if
+    for i = 0 to items.Count() - 1
+        y = 295 + i * 150
+        label(m.body, items[i].title, 64, y, 1740, 88, 40, m.colors.white, true, 2)
+        label(m.body, items[i].detail, 64, y + 88, 1740, 42, 29, m.colors.soft)
+        block(m.body, 64, y + 138, 1740, 2, m.colors.line)
+    end for
+end sub
+
+sub bounceTick()
+    if m.bounceLogo = invalid or m.bounceQR = invalid then return
+    bottom = 1026
+    if m.alertGroup.visible then bottom = 934
+    moveBounce(m.bounceLogo,m.lv,374,106,bottom)
+    moveBounce(m.bounceQR,m.qv,160,160,bottom)
+    a = m.bounceLogo.translation
+    b = m.bounceQR.translation
+    if a[0] < b[0]+160 and a[0]+374 > b[0] and a[1] < b[1]+160 and a[1]+106 > b[1]
+        if m.colliding <> true
+            m.lv = [-m.lv[0],-m.lv[1]]
+            m.qv = [-m.qv[0],-m.qv[1]]
+        end if
+        m.colliding = true
+    else
+        m.colliding = false
+    end if
+end sub
+
+sub moveBounce(n as object,v as object,w as integer,h as integer,bottom as integer)
+    positionXY = n.translation
+    x = positionXY[0]+v[0]
+    y = positionXY[1]+v[1]
+    if x < 96 or x+w > 1824
+        v[0] = -v[0]
+        x = positionXY[0]+v[0]
+    end if
+    if y < 54 or y+h > bottom
+        v[1] = -v[1]
+        y = positionXY[1]+v[1]
+    end if
+    if x < 96 then x = 96
+    if x+w > 1824 then x = 1824-w
+    if y < 54 then y = 54
+    if y+h > bottom then y = bottom-h
+    n.translation = [x,y]
 end sub
 
 sub renderDinner()
@@ -338,11 +451,14 @@ sub renderDinner()
     m.wheel = picture(m.body, "pkg:/images/wheel.png", 1104, 252, 600, 600)
     m.wheel.scaleRotateCenter = [300, 300]
     picture(m.body, "pkg:/images/pointer.png", 1368, 210, 72, 78)
-    picture(m.body, "pkg:/images/hub.png", 1336, 484, 136, 136)
+    hub = picture(m.body, "", 1336, 484, 136, 136)
+    hub.loadWidth = 272
+    hub.loadHeight = 272
+    hub.uri = "pkg:/images/hub.png"
     m.dinnerStatus = label(m.body, "SPINNING…", 80, 573, 950, 67, 38, m.colors.gold, true)
     m.dinnerName = label(m.body, "", 80, 622, 935, 139, 54, m.colors.white, true, 2)
     m.dinnerDetails = label(m.body, "", 80, 750, 935, 52, 30, m.colors.soft, false, 2)
-    m.wheelStop = 6.2831853 * (3 + (Rnd(8) - 1) / 8) + 0.12
+    m.wheelStop = 6.2831853 * (3 + (Rnd(8) - 1) / 8)
     m.dinnerShown = false
 end sub
 
