@@ -57,25 +57,44 @@ sub drawSlide()
     m.header.visible = kind <> "station" and kind <> "photo"
     m.qr.visible = m.header.visible
     m.progress.visible = m.header.visible
-    background = kind
-    if kind = "hey" or kind = "alerts" then background = "station"
-    m.template.uri = "pkg:/images/" + background + ".jpg"
+    if kind = "photo" or kind = "station" or kind = "alerts"
+        m.template.uri = ""
+    else
+        index = m.backgroundIndex
+        if kind = "trivia" and m.slide.reveal
+            index = (index + 6) mod 7
+        else
+            m.backgroundIndex = (index + 1) mod 7
+        end if
+        m.template.uri = "pkg:/images/background-" + index.ToStr() + ".jpg"
+    end if
     m.canvas.translation = [0,0]
     if kind = "news" or kind = "giving"
+        if kind = "news"
+            slideHeading("LOCAL NEWS", "Norwood headlines", 47)
+        else
+            slideHeading("SUPPORT OUR COMMUNITY", "Current & upcoming fundraisers", 47)
+        end if
         renderBoard(m.slide.items, kind)
     else if kind = "alerts" or kind = "hey"
         renderNotices()
     else if kind = "events"
         renderEvents(m.slide.items)
     else if kind = "trivia"
+        slideHeading("NORWOOD TRIVIA", "", 77)
         renderTrivia()
     else if kind = "weather"
+        slideHeading("FIVE-DAY FORECAST • 02062", "Norwood Weather", 77)
         renderWeather()
     else if kind = "dinner"
+        slideHeading("DINNER SPINNER", "", 80)
+        label(m.body, "Can’t decide what to eat?", 80, 260, 900, 210, 92, m.colors.white, true, 2)
+        label(m.body, "Try the Dinner Spinner at Norwood.ma", 80, 846, 975, 80, 35, m.colors.gold, true, 2)
         renderDinner()
     else if kind = "photo"
         renderPhoto(m.slide.item)
     else if kind = "transit"
+        label(m.body, "LIVE TRAFFIC & TRANSIT", 47, 121, 1710, 55, 32, m.colors.gold, true)
         renderTransit()
     else if kind = "station"
         m.bounceLogo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
@@ -88,6 +107,11 @@ sub drawSlide()
         m.colliding = false
     end if
     layoutSafe()
+end sub
+
+sub slideHeading(eyebrow as string, title as string, x as integer)
+    label(m.body, eyebrow, x, 135, 1720 - x, 50, 33, m.colors.gold, true)
+    if title <> "" then label(m.body, title, x, 187, 1720 - x, 92, 68, m.colors.white, true)
 end sub
 
 sub renderBoard(items as object, kind as string)
@@ -114,25 +138,27 @@ sub renderBoard(items as object, kind as string)
 end sub
 
 sub renderEvents(items as object)
+    x = m.eventsInset
+    slideHeading("AROUND TOWN", "Upcoming Events", x)
     lastDate = ""
     y = 308
-    x = 47
+    columnWidth = 923 - m.eventsInset
     for i = 0 to items.Count() - 1
         if i = 6
             lastDate = ""
-            x = 985
+            x = m.eventsInset + 930
             y = 308
         end if
         item = items[i]
         if lastDate <> item.day
-            label(m.body, item.date, x, y, 885, 31, 28, m.colors.gold, true)
+            label(m.body, item.date, x, y, columnWidth, 31, 28, m.colors.gold, true)
             y += 34
             lastDate = item.day
         end if
         fontSize = 34
         if Len(item.title) > 58 then fontSize = 28
-        label(m.body, item.title, x, y, 885, 40, fontSize, m.colors.white, true)
-        label(m.body, item.detail, x, y + 37, 885, 31, 25, m.colors.soft)
+        label(m.body, item.title, x, y, columnWidth, 40, fontSize, m.colors.white, true)
+        label(m.body, item.detail, x, y + 37, columnWidth, 31, 25, m.colors.soft)
         y += 73
     end for
 end sub
@@ -555,11 +581,13 @@ sub renderTransitBoard()
         label(m.transitBoard, names[i], x, y, 718, 48, 38, m.colors.gold, true)
         prediction = "prediction"+i.ToStr()
         schedule = "schedule"+i.ToStr()
+        tomorrow = "tomorrow"+i.ToStr()
         for direction = 0 to 1
             text = "From South Station"
             if direction = 1 then text = "Toward South Station"
-            live = departure(prediction, direction, now)
-            planned = departure(schedule, direction, now)
+            live = departure(prediction, direction, now, 150)
+            planned = departure(schedule, direction, now, 1800)
+            if planned = 0 then planned = departure(tomorrow, direction, now, 1800)
             timeText = "No departure data"
             if live > 0
                 minutes = Int((live-now+59)/60)
@@ -571,8 +599,14 @@ sub renderTransitBoard()
                 timeText += "  ·  " + clockText(eastern(live))
             else if planned > 0
                 timeText = "Sched. " + clockText(eastern(planned))
-            else if not recent(prediction, 120) and not recent(schedule, 120)
+                if Left(eastern(planned).ToISOString(), 10) > Left(eastern(now).ToISOString(), 10)
+                    timeText = "Tomorrow " + clockText(eastern(planned))
+                end if
+            else if not recent(schedule, 1800) and not recent(tomorrow, 1800)
                 timeText = "Unavailable"
+                if m.session.TotalMilliseconds() < m.transitWarmup * 1000 then timeText = "Loading…"
+            else
+                timeText = "No upcoming train"
             end if
             lineY = y + 53 + direction * 54
             label(m.transitBoard, text, x, lineY, 452, 48, 27, m.colors.white, true)
@@ -634,8 +668,8 @@ sub renderTransitBoard()
     m.serviceLabel.text = trafficText + "  •  Basemap: Esri, HERE, Garmin, USGS  •  " + status
 end sub
 
-function departure(key as string, direction as integer, now as double) as double
-    if not recent(key, 120) or m.snapshot[key].data = invalid then return 0
+function departure(key as string, direction as integer, now as double, maxAge as integer) as double
+    if not recent(key, maxAge) or m.snapshot[key].data = invalid then return 0
     best = 0
     for each item in m.snapshot[key].data
         p = item.attributes

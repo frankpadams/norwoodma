@@ -9,7 +9,7 @@ sub refresh()
     m.port = CreateObject("roMessagePort")
     urls = {}
     if kind = "town"
-        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", homepage:site, events:site+"data/events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
+        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", homepage:site, tvsettings:site+"data/roku-tv-settings.json", events:site+"data/events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
     else if kind = "alerts"
         urls = {local:site+"data/alerts.json", weather:nws+"alerts/active?point=42.1945,-71.1995"}
     else if kind = "weather"
@@ -19,14 +19,26 @@ sub refresh()
         now.FromSeconds(now.AsSeconds() - 604800)
         since = now.ToISOString()
         urls.history = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01105000&parameter_code=00065&datetime=" + since + "%2F" + endIso + "&limit=1000"
-    else if kind = "transit"
+    else if kind = "transit" or kind = "railSchedule"
         mbta = "https://api-v3.mbta.com/"
-        urls = {vehicles:mbta+"vehicles?filter%5Broute%5D=34E,CR-Franklin", service:mbta+"alerts?filter%5Broute%5D=34E,CR-Franklin"}
+        if kind = "transit"
+            urls = {vehicles:mbta+"vehicles?filter%5Broute%5D=34E,CR-Franklin", service:mbta+"alerts?filter%5Broute%5D=34E,CR-Franklin"}
+        end if
         stops = ["place-FB-0143", "place-FB-0148", "place-FB-0166"]
+        serviceDay = eastern(utcNow().AsSeconds())
+        today = Left(serviceDay.ToISOString(), 10)
+        serviceDay.FromISO8601String(today + "T12:00:00Z")
+        serviceDay.FromSeconds(serviceDay.AsSeconds() + 86400)
+        tomorrow = Left(serviceDay.ToISOString(), 10)
         for i = 0 to 2
             query = "?filter%5Broute%5D=CR-Franklin&filter%5Bstop%5D=" + stops[i] + "&page%5Blimit%5D=100"
-            urls["prediction" + i.ToStr()] = mbta + "predictions" + query
-            urls["schedule" + i.ToStr()] = mbta + "schedules" + query
+            if kind = "transit"
+                urls["prediction" + i.ToStr()] = mbta + "predictions" + query
+            else
+                dateFilter = "&filter%5Bdate%5D="
+                urls["schedule" + i.ToStr()] = mbta + "schedules" + query + dateFilter + today
+                urls["tomorrow" + i.ToStr()] = mbta + "schedules" + query + dateFilter + tomorrow
+            end if
         end for
     end if
     requests = {}

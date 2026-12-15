@@ -11,8 +11,11 @@ sub init()
     m.snapshot = {}
     m.updated = {}
     m.tasks = {}
-    m.nextFetch = {town:0, weather:0, transit:0, alerts:0}
-    m.interval = {town:300, weather:300, transit:30, alerts:60}
+    m.nextFetch = {town:0, weather:0, transit:0, railSchedule:0, alerts:0}
+    m.interval = {town:300, weather:300, transit:30, railSchedule:300, alerts:60}
+    m.backgroundIndex = Rnd(7) - 1
+    m.eventsInset = 48
+    m.transitWarmup = 15
     m.round = []
     m.triviaSeen = {}
     m.photoSeen = {}
@@ -39,6 +42,7 @@ sub init()
     m.shownAlert = ""
     m.weatherHeader = CreateObject("roSGNode", "Group")
     m.header.AppendChild(m.weatherHeader)
+    refreshFeeds(0)
     renderWeatherHeader()
     drawSlide()
     preparePhoto()
@@ -104,9 +108,21 @@ sub feedArrived(event as object)
     m.snapshot[result.key] = result.value
     m.updated[result.key] = utcNow().AsSeconds()
     if result.key = "current" or result.key = "backup" then renderWeatherHeader()
-    if result.kind = "transit" then m.transitDirty = true
+    if result.kind = "transit" or result.kind = "railSchedule" then m.transitDirty = true
+    if result.key = "tvsettings" and type(result.value) = "roAssociativeArray"
+        m.eventsInset = settingNumber(result.value.eventsLeftInset, 48, 36, 120)
+        m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
+        m.interval.transit = settingNumber(result.value.transitRefreshSeconds, 30, 20, 120)
+    end if
     if result.kind = "alerts" then updateAlert(utcNow().AsSeconds())
 end sub
+
+function settingNumber(value as dynamic, fallback as integer, low as integer, high as integer) as integer
+    if type(value) <> "roInt" and type(value) <> "Integer" then return fallback
+    if value < low then return low
+    if value > high then return high
+    return value
+end function
 
 function rows(key as string, fallback = "" as string) as object
     values = m.snapshot[key]
@@ -130,6 +146,12 @@ end function
 sub nextSlide()
     if m.round.Count() = 0 then buildRound()
     m.slide = m.round.Shift()
+    if m.slide.kind = "transit" and m.session.TotalMilliseconds() < m.transitWarmup * 1000
+        if not railReady()
+            m.round.Push(m.slide)
+            m.slide = m.round.Shift()
+        end if
+    end if
     while m.slide.kind = "hey"
         m.slide.items = heyNorwood()
         if m.slide.items.Count() > 0 then exit while
@@ -151,6 +173,14 @@ sub nextSlide()
     m.age.Mark()
     if m.slide.kind <> "photo" then preparePhoto()
 end sub
+
+function railReady() as boolean
+    for i = 0 to 2
+        id = i.ToStr()
+        if m.updated["prediction" + id] = invalid and m.updated["schedule" + id] = invalid then return false
+    end for
+    return true
+end function
 
 sub buildRound()
     groups = []

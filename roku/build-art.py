@@ -4,63 +4,42 @@ import concurrent.futures
 import io
 import json
 import math
-import os
 from pathlib import Path
 import subprocess
-import tempfile
 import urllib.request
 
 from cairosvg import svg2png
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 ROKU = Path(__file__).resolve().parent
 SITE = ROKU.parent
 IMAGES = ROKU / "images"
 ASSETS = SITE / "assets"
-CSS = (SITE / "tv/tv.css").read_text()
 PHOTO = ASSETS / "3720BF82-0A69-4E0B-B5AB-0EAC6DB31F8A.JPG"
 WHEEL_COLORS = ("#f3be37", "#16578d") * 4
 
-def build_templates(work):
-    kinds = {
-        "news": ("board", "LOCAL NEWS", "Norwood headlines"),
-        "events": ("board events-board", "AROUND TOWN", "Upcoming events"),
-        "giving": ("board fundraiser-board", "SUPPORT OUR COMMUNITY", "Current &amp; upcoming fundraisers"),
-        "weather": ("", "FIVE-DAY FORECAST • 02062", "Norwood Weather"),
-        "transit": ("tv-transit", "LIVE TRAFFIC &amp; TRANSIT", ""),
-        "trivia": ("tv-trivia", "NORWOOD TRIVIA", ""),
-        "photo": ("photo-slide", "", ""),
-        "dinner": ("dinner", "DINNER SPINNER", "Can’t decide<br>what to eat?"),
-        "station": ("", "", ""),
-    }
-    for kind, (classes, eyebrow, title) in kinds.items():
-        photo = "background-image:linear-gradient(90deg,rgba(5,25,45,.91),rgba(5,25,45,.76)),url('" + PHOTO.as_uri() + "');"
-        if kind in ("transit", "photo", "station"):
-            photo = ""
-        footer = "event-footer" if kind in ("events", "giving") else ""
-        static = ""
-        if kind == "dinner":
-            static = "<p>Try the Dinner Spinner<br>at www.Norwood.ma</p>"
-        # The current weather and time slots stay empty for native labels.
-        html = work / (kind + ".html")
-        html.write_text(f'''<!doctype html><meta charset="utf-8"><style>{CSS}
-        #screen{{width:1920px;height:1080px}} #progress{{background:#081d32}}
-        header{{grid-template-columns:1fr 1.35fr 1fr}}
-        #stage:not(.station){{justify-content:flex-start}}
-        #stage:not(.station) .eyebrow{{min-height:0}}
-        #stage.dinner{{grid-template-columns:1fr 1fr;padding-top:54px}}
-        #stage.dinner h1{{align-self:start;margin-top:90px}}
-        #stage.dinner p{{margin-bottom:49px}}
-        #screen footer .footer-qr,#screen footer.event-footer .footer-qr{{right:75px;width:76px;height:76px}}
-        </style><main id="screen"><header><div></div><div></div><time></time></header>
-        <section id="stage" class="{classes}" style="{photo}"><div class="eyebrow">{eyebrow}</div>{f'<h1>{title}</h1>' if title else ''}{static}</section>
-        <footer class="{footer}"></footer><div id="progress"></div></main>''')
-        capture = work / (kind + ".png")
-        subprocess.run([os.environ.get("CHROMIUM", "chromium"), "--headless", "--no-sandbox",
-                        "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
-                        "--window-size=1920,1080", f"--screenshot={capture}", html.as_uri()],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        Image.open(capture).convert("RGB").save(IMAGES / f"{kind}.jpg", quality=92, optimize=True)
+BACKGROUNDS = (
+    ("F356F960-E970-40F6-A02E-AEBB6589B984.JPG", 0.50),  # Concerts on the Common
+    ("2D7ADE2E-A672-49EE-AE38-ABAF72D03D52.JPG", 0.72),  # Northern lights
+    ("03B0E103-D618-46AE-BA64-A59F3C5B746A.JPG", 0.48),  # Colonial Boys
+    ("3720BF82-0A69-4E0B-B5AB-0EAC6DB31F8A.JPG", 0.72),  # Downtown rainbow
+    ("A14D9380-15D7-4F60-84E5-1647EDC8CB61.JPG", 0.50),  # Town Hall chapel
+    ("IMG_8316.jpg", 0.50),  # Norwood High School
+    ("CommonGazeeboSeptember.png", 0.82),  # Town Common gazebo
+)
+
+def build_backgrounds():
+    size = (1920, 846)
+    gradient = Image.linear_gradient("L").rotate(90, expand=True).resize(size)
+    opacity = gradient.point(lambda value: round(232 + (194 - 232) * value / 255))
+    overlay = Image.new("RGB", size, "#05192d")
+    for index, (name, vertical) in enumerate(BACKGROUNDS):
+        with Image.open(ASSETS / name) as source:
+            photo = ImageOps.fit(ImageOps.exif_transpose(source).convert("RGB"), size,
+                                 centering=(0.5, vertical))
+        background = Image.new("RGB", (1920, 1080), "#081d32")
+        background.paste(Image.composite(overlay, photo, opacity), (0, 130))
+        background.save(IMAGES / f"background-{index}.jpg", quality=89, optimize=True)
 
 def web_mercator(lon, lat):
     scale = 256 * 2**13
@@ -149,7 +128,7 @@ def build_fallback():
 
 if __name__ == "__main__":
     IMAGES.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as path, concurrent.futures.ThreadPoolExecutor() as pool:
-        futures = [pool.submit(build_templates, Path(path)), pool.submit(build_map), pool.submit(build_wheel), pool.submit(build_fallback), pool.submit(build_icons)]
+    with concurrent.futures.ThreadPoolExecutor() as pool:
+        futures = [pool.submit(build_backgrounds), pool.submit(build_map), pool.submit(build_wheel), pool.submit(build_fallback), pool.submit(build_icons)]
         for future in futures:
             future.result()
