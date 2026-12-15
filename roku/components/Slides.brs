@@ -554,17 +554,16 @@ sub renderTransit()
     map.clippingRect = [0,0,1060,640]
     m.body.AppendChild(map)
     picture(map, "pkg:/images/map.jpg", 0, 0, 1060, 640, "scaleToFill")
-    scaleX = 1060 / 656
-    scaleY = 640 / 396
+    frame = ParseJson(ReadAsciiFile("pkg:/data/map-frame.json"))
+    m.mapFrame = frame
+    scaleX = 1060 / frame.width
+    scaleY = 640 / frame.height
     tileStamp = Int(utcNow().AsSeconds() / 300).ToStr()
     m.trafficTiles = []
-    for row = 0 to 1
-        for col = 0 to 2
-            z = 13
-            tileX = 2474 + col
-            tileY = 3034 + row
-            url = "https://norwood-tomtom.frankpadams.workers.dev/traffic/" + z.ToStr()+"/"+tileX.ToStr()+"/"+tileY.ToStr()+".png?v="+tileStamp
-            tile = picture(map, url, (col*256-112)*scaleX, (row*256-70)*scaleY, 256*scaleX, 256*scaleY, "scaleToFill")
+    for tileY = Int(frame.top / 256) to Int((frame.top + frame.height - 1) / 256)
+        for tileX = Int(frame.left / 256) to Int((frame.left + frame.width - 1) / 256)
+            url = "https://norwood-tomtom.frankpadams.workers.dev/traffic/13/" + tileX.ToStr()+"/"+tileY.ToStr()+".png?v="+tileStamp
+            tile = picture(map, url, (tileX*256-frame.left)*scaleX, (tileY*256-frame.top)*scaleY, 256*scaleX, 256*scaleY, "scaleToFill")
             m.trafficTiles.Push(tile)
         end for
     end for
@@ -579,11 +578,11 @@ sub renderTransit()
 end sub
 
 function mapPoint(lat as double, lon as double) as object
-    rad = lat * 0.0174532925199433
+    rad = lat * 0.0174532925199433#
     sinLat = Sin(rad)
-    tx = (lon + 180) / 360 * 2097152 - 2474 * 256 - 112
-    ty = (0.5 - Log((1 + sinLat)/(1 - sinLat)) / 12.5663706143592) * 2097152 - 3034 * 256 - 70
-    return [tx * 1060 / 656, ty * 640 / 396]
+    tx = (lon + 180#) / 360# * 2097152# - m.mapFrame.left
+    ty = (0.5# - Log((1 + sinLat)/(1 - sinLat)) / 12.5663706143592#) * 2097152# - m.mapFrame.top
+    return [tx * 1060 / m.mapFrame.width, ty * 640 / m.mapFrame.height]
 end function
 
 sub renderTransitBoard()

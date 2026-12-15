@@ -60,27 +60,44 @@ def web_mercator(lon, lat):
     return (lon + 180) * scale / 360, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) * scale / 2
 
 def build_map():
-    # Share this pixel origin and scale with the native tiles and markers.
-    atlas = Image.new("RGB", (768, 768), "#dbe5ed")
-    coords = [(x, y) for x in range(3) for y in range(3) if x != 0 or y != 2]
-    def tile(coord):
-        x, y = coord
-        url = f"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/13/{3034+y}/{2474+x}"
-        with urllib.request.urlopen(url, timeout=20) as response:
-            return coord, Image.open(io.BytesIO(response.read())).convert("RGB")
-    with concurrent.futures.ThreadPoolExecutor() as pool:
-        for (x, y), image in pool.map(tile, coords):
-            atlas.paste(image, (x * 256, y * 256))
     boundary = json.loads((SITE / "data/trails/norwood-boundary.geojson").read_text())
-    draw = ImageDraw.Draw(atlas)
+    rings = []
     for feature in boundary.get("features", [boundary]):
         geo = feature.get("geometry", feature)
         polygons = geo["coordinates"] if geo["type"] == "MultiPolygon" else [geo["coordinates"]]
         for polygon in polygons:
-            for ring in polygon:
-                points = [(x - 2474*256, y - 3034*256) for x, y in (web_mercator(*p[:2]) for p in ring)]
-                draw.line(points, fill="#103456", width=2)
-    atlas.crop((112, 70, 768, 466)).resize((1060, 640), Image.Resampling.LANCZOS).save(IMAGES/"map.jpg", quality=89)
+            rings.extend([web_mercator(*point[:2]) for point in ring] for ring in polygon)
+    xs, ys = zip(*(point for ring in rings for point in ring))
+    # Fit the town plus 24 map pixels of context in the 1060 × 640 viewport.
+    unit = math.ceil(max((max(xs) - min(xs) + 48) / 53, (max(ys) - min(ys) + 48) / 32))
+    width, height = 53 * unit, 32 * unit
+    left = round((min(xs) + max(xs) - width) / 2)
+    top = round((min(ys) + max(ys) - height) / 2)
+    tile_left, tile_top = left // 256, top // 256
+    tile_right, tile_bottom = (left + width - 1) // 256, (top + height - 1) // 256
+    atlas = Image.new("RGB", ((tile_right - tile_left + 1) * 256,
+                              (tile_bottom - tile_top + 1) * 256), "#dbe5ed")
+
+    def tile(coord):
+        x, y = coord
+        url = f"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/13/{y}/{x}"
+        with urllib.request.urlopen(url, timeout=20) as response:
+            return coord, Image.open(io.BytesIO(response.read())).convert("RGB")
+
+    coords = [(x, y) for y in range(tile_top, tile_bottom + 1)
+              for x in range(tile_left, tile_right + 1)]
+    with concurrent.futures.ThreadPoolExecutor() as pool:
+        for (x, y), image in pool.map(tile, coords):
+            atlas.paste(image, ((x - tile_left) * 256, (y - tile_top) * 256))
+    origin_x, origin_y = tile_left * 256, tile_top * 256
+    draw = ImageDraw.Draw(atlas)
+    for ring in rings:
+        draw.line([(x - origin_x, y - origin_y) for x, y in ring], fill="#103456", width=2)
+    crop_x, crop_y = left - origin_x, top - origin_y
+    atlas.crop((crop_x, crop_y, crop_x + width, crop_y + height)).resize(
+        (1060, 640), Image.Resampling.LANCZOS).save(IMAGES / "map.jpg", quality=89)
+    frame = {"left": left, "top": top, "width": width, "height": height}
+    (ROKU / "data/map-frame.json").write_text(json.dumps(frame, indent=2) + "\n")
 
 def build_wheel():
     size = 1200
