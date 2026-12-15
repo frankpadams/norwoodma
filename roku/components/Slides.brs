@@ -504,6 +504,7 @@ sub renderDinner()
     m.dinnerStatus = label(m.body, "SPINNING…", 80, 492, 950, 63, 38, m.colors.gold, true)
     m.dinnerName = label(m.body, "", 80, 566, 935, 156, 64, m.colors.white, true, 2)
     m.dinnerDetails = label(m.body, "", 80, 751, 935, 88, 34, m.colors.soft, false, 2)
+    m.dinnerNote = label(m.body, "", 80, 875, 935, 52, 26, m.colors.soft)
     m.wheelStop = 6.2831853 * (3 + (Rnd(8) - 1) / 8)
     m.dinnerShown = false
 end sub
@@ -542,6 +543,7 @@ sub animateDinner(age as double)
             m.dinnerStatus.text = "TODAY’S PICK"
             m.dinnerName.text = m.dinner.name
             m.dinnerDetails.text = strOr(m.dinner.cuisine) + "  •  " + strOr(m.dinner.address)
+            m.dinnerNote.text = "A random Norwood pick. Chosen by fate. No paid placement."
         end if
     end if
 end sub
