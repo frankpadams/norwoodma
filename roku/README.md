@@ -10,7 +10,7 @@ A new emergency appears on the Timely Alerts slide and scrolls in the footer unt
 
 Train data starts loading as soon as the screensaver opens. Franklin/Foxboro departure boards use predictions and fall back to the explicitly dated MBTA schedules for today and tomorrow in Eastern time.
 
-The screensaver reloads `data/roku-tv-settings.json` from Norwood.ma about every five minutes. That file controls the Events left inset (36–120 canvas pixels), initial transit warm-up (9–30 seconds), and live transit refresh (20–120 seconds). Layout settings take effect the next time the slide opens.
+The screensaver reloads `data/roku-tv-settings.json` from the Norwood.ma GitHub repository about every five minutes. That file controls the Events left inset (36–120 canvas pixels), initial transit warm-up (9–30 seconds), and live transit refresh (20–120 seconds). Layout settings take effect the next time the slide opens.
 
 ## Developer-mode install
 

@@ -26,15 +26,20 @@ sub init()
     m.slide = {kind:"station", seconds:9}
     m.age = CreateObject("roTimespan")
     m.session = CreateObject("roTimespan")
-    m.clock = label(m.header, "", 1420, 41, 394, 73, 58, m.colors.gold, true)
+    m.safeLeft = 120
+    m.safeRight = 1920 - m.safeLeft
+    m.safeWidth = m.safeRight - m.safeLeft
+    m.clock = label(m.header, "", 1420, 41, m.safeRight - 1420, 73, 58, m.colors.gold, true)
     m.clock.horizAlign = "right"
-    m.progress = block(m.footer, 96, 1020, 1728, 4, m.colors.gold)
-    m.qr = picture(m.footer, "pkg:/images/qr.png", 1720, 920, 80, 80)
-    m.logo = picture(m.header, "pkg:/images/logo.png", 96, 24, 374, 106)
+    m.progress = block(m.footer, m.safeLeft, 1020, m.safeWidth, 4, m.colors.gold)
+    m.qrSize = 111
+    m.stationQrSize = 148
+    m.qr = picture(m.footer, "pkg:/images/qr.png", m.safeRight - m.qrSize, 901, m.qrSize, m.qrSize)
+    m.logo = picture(m.header, "pkg:/images/logo.png", m.safeLeft, 24, 374, 106)
     m.alertGroup = CreateObject("roSGNode", "Group")
-    m.alertGroup.clippingRect = [96, 934, 1728, 92]
+    m.alertGroup.clippingRect = [m.safeLeft, 934, m.safeWidth, 92]
     m.footer.AppendChild(m.alertGroup)
-    block(m.alertGroup, 96, 934, 1728, 92, "0x86262CFF")
+    block(m.alertGroup, m.safeLeft, 934, m.safeWidth, 92, "0x86262CFF")
     m.ticker = label(m.alertGroup, "", 1824, 937, 0, 84, 38, m.colors.white, true)
     m.alertGroup.visible = false
     m.alertText = ""
@@ -74,7 +79,7 @@ sub tick()
         nextSlide()
         age = 0
     end if
-    m.progress.width = 1728 * (1 - age / m.slide.seconds)
+    m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
     if m.alertGroup.visible
         distance = 1920 + m.ticker.boundingRect().width + 80
         moved = (elapsed - m.alertStart) * 155

@@ -9,7 +9,7 @@ sub refresh()
     m.port = CreateObject("roMessagePort")
     urls = {}
     if kind = "town"
-        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", homepage:site, tvsettings:site+"data/roku-tv-settings.json", events:site+"data/events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
+        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", homepage:site, tvsettings:"https://raw.githubusercontent.com/frankpadams/norwoodma/main/data/roku-tv-settings.json", events:site+"data/events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
     else if kind = "alerts"
         urls = {local:site+"data/alerts.json", weather:nws+"alerts/active?point=42.1945,-71.1995"}
     else if kind = "weather"

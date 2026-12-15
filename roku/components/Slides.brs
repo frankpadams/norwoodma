@@ -88,22 +88,20 @@ sub drawSlide()
         renderWeather()
     else if kind = "dinner"
         slideHeading("DINNER SPINNER", "", 80)
-        label(m.body, "Can’t decide what to eat?", 80, 260, 900, 210, 92, m.colors.white, true, 2)
-        label(m.body, "Try the Dinner Spinner at Norwood.ma", 80, 846, 975, 80, 35, m.colors.gold, true, 2)
+        label(m.body, "Can’t decide what to eat?", 80, 222, 940, 210, 78, m.colors.white, true, 2)
         renderDinner()
     else if kind = "photo"
         renderPhoto(m.slide.item)
     else if kind = "transit"
-        label(m.body, "LIVE TRAFFIC & TRANSIT", 47, 121, 1710, 55, 32, m.colors.gold, true)
         renderTransit()
     else if kind = "station"
         m.bounceLogo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
-        m.bounceQR = picture(m.body, "pkg:/images/qr.png", 1300, 700, 160, 160)
+        m.bounceQR = picture(m.body, "pkg:/images/qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
         bottom = 1026
         if m.alertGroup.visible then bottom = 934
         edge = Rnd(4)
         m.lv = startBounce(m.bounceLogo, 374, 106, bottom, edge, 5, 3)
-        m.qv = startBounce(m.bounceQR, 160, 160, bottom, (edge + Rnd(3) - 1) mod 4 + 1, 3, 2)
+        m.qv = startBounce(m.bounceQR, m.stationQrSize, m.stationQrSize, bottom, (edge + Rnd(3) - 1) mod 4 + 1, 3, 2)
         m.colliding = false
     end if
     layoutSafe()
@@ -115,8 +113,7 @@ sub slideHeading(eyebrow as string, title as string, x as integer)
 end sub
 
 sub renderBoard(items as object, kind as string)
-    maxHeight = 666
-    if kind = "giving" then maxHeight = 570
+    maxHeight = 570
     height = maxHeight / Int((items.Count() + 1) / 2)
     for i = 0 to items.Count() - 1
         x = 47 + (i mod 2) * 942
@@ -131,10 +128,10 @@ sub renderBoard(items as object, kind as string)
         label(m.body, item.detail, x, y + height - 50, width, 39, 29, m.colors.soft)
         block(m.body, x, y + height - 4, width, 2, m.colors.line)
     end for
-    if kind = "giving"
-        cta = label(m.body, "Scan for Fundraising & Giving on Norwood.ma  →", 64, 977, 1715, 55, 32, m.colors.gold, true)
-        cta.horizAlign = "right"
-    end if
+    action = "More news at Norwood.ma →"
+    if kind = "giving" then action = "Scan for Fundraising & Giving on Norwood.ma →"
+    cta = label(m.body, action, 64, 967, 1695, 56, 32, m.colors.gold, true)
+    cta.horizAlign = "right"
 end sub
 
 sub renderEvents(items as object)
@@ -349,19 +346,39 @@ sub preparePhoto()
     url = CreateObject("roRegex", " ", "").ReplaceAll(url,"%20")
     m.preloadItem = item
     m.preloadStarted = m.session.TotalMilliseconds()
-    m.preload = picture(m.canvas, "", 64,65,1792,815)
+    m.preload = picture(m.canvas, "", 64,65,1792,815, "limitSize")
     m.preload.opacity = 0
     m.preload.uri = url
 end sub
 
 sub renderPhoto(item as dynamic)
     if m.preload = invalid then return
-    m.canvas.RemoveChild(m.preload)
-    m.body.AppendChild(m.preload)
-    m.preload.opacity = 1
+    photo = m.preload
+    width = photo.bitmapWidth
+    height = photo.bitmapHeight
+    if width = invalid or height = invalid or width <= 0 or height <= 0
+        width = photo.width
+        height = photo.height
+    end if
+    scale = photo.width / width
+    if photo.height / height < scale then scale = photo.height / height
+    if scale > 1 then scale = 1
+    width = width * scale
+    height = height * scale
+    left = (1920 - width) / 2
+    top = (1008 - height - 74) / 2
+    photo.width = width
+    photo.height = height
+    photo.translation = [left, top]
+    m.canvas.RemoveChild(photo)
+    m.body.AppendChild(photo)
+    photo.opacity = 1
     m.preload = invalid
-    label(m.body, item.title, 64, 898, 1240, 74, 32, m.colors.white, true, 2)
-    credit = label(m.body, "Photo: Frank Adams", 1325, 898, 530, 74, 22, m.colors.soft)
+    captionY = top + height + 14
+    creditWidth = 240
+    if width < 625 then creditWidth = width * 0.4
+    label(m.body, item.title, left, captionY, width - creditWidth - 16, 64, 32, m.colors.white, true, 2)
+    credit = label(m.body, "Photo: Frank Adams", left + width - creditWidth, captionY, creditWidth, 64, 22, m.colors.soft, false, 2)
     credit.horizAlign = "right"
 end sub
 
@@ -369,25 +386,28 @@ sub layoutSafe()
     m.body.scale = [1,1]
     m.body.translation = [0,0]
     if m.slide.kind = "station" then return
-    m.body.scale = [0.9,0.9]
-    m.body.translation = [96,35]
-    m.qr.translation = [1730, 921]
+    safeScale = m.safeWidth / 1920
+    verticalScale = safeScale
+    qrY = 901
     if m.alertGroup.visible
-        m.body.scale = [0.9,0.83]
-        m.qr.translation = [1730,853]
+        verticalScale = 0.83
+        qrY = 814
     end if
+    m.body.scale = [safeScale, verticalScale]
+    m.body.translation = [m.safeLeft, 35]
+    m.qr.translation = [m.safeRight - m.qrSize, qrY]
 end sub
 
 function startBounce(node as object, width as integer, height as integer, bottom as integer, edge as integer, dx as integer, dy as integer) as object
-    x = 95 + Rnd(1729 - width)
+    x = m.safeLeft - 1 + Rnd(m.safeWidth - width + 1)
     y = 53 + Rnd(bottom - 53 - height)
     if Rnd(2) = 1 then dx = -dx
     if Rnd(2) = 1 then dy = -dy
     if edge = 1
-        x = 96
+        x = m.safeLeft
         dx = Abs(dx)
     else if edge = 2
-        x = 1824 - width
+        x = m.safeRight - width
         dx = -Abs(dx)
     else if edge = 3
         y = 54
@@ -426,10 +446,10 @@ sub bounceTick()
     bottom = 1026
     if m.alertGroup.visible then bottom = 934
     moveBounce(m.bounceLogo,m.lv,374,106,bottom)
-    moveBounce(m.bounceQR,m.qv,160,160,bottom)
+    moveBounce(m.bounceQR,m.qv,m.stationQrSize,m.stationQrSize,bottom)
     a = m.bounceLogo.translation
     b = m.bounceQR.translation
-    if a[0] < b[0]+160 and a[0]+374 > b[0] and a[1] < b[1]+160 and a[1]+106 > b[1]
+    if a[0] < b[0]+m.stationQrSize and a[0]+374 > b[0] and a[1] < b[1]+m.stationQrSize and a[1]+106 > b[1]
         if m.colliding <> true
             m.lv = [-m.lv[0],-m.lv[1]]
             m.qv = [-m.qv[0],-m.qv[1]]
@@ -444,7 +464,7 @@ sub moveBounce(n as object,v as object,w as integer,h as integer,bottom as integ
     positionXY = n.translation
     x = positionXY[0]+v[0]
     y = positionXY[1]+v[1]
-    if x < 96 or x+w > 1824
+    if x < m.safeLeft or x+w > m.safeRight
         v[0] = -v[0]
         x = positionXY[0]+v[0]
     end if
@@ -452,8 +472,8 @@ sub moveBounce(n as object,v as object,w as integer,h as integer,bottom as integ
         v[1] = -v[1]
         y = positionXY[1]+v[1]
     end if
-    if x < 96 then x = 96
-    if x+w > 1824 then x = 1824-w
+    if x < m.safeLeft then x = m.safeLeft
+    if x+w > m.safeRight then x = m.safeRight-w
     if y < 54 then y = 54
     if y+h > bottom then y = bottom-h
     n.translation = [x,y]
@@ -481,9 +501,9 @@ sub renderDinner()
     hub.loadWidth = 272
     hub.loadHeight = 272
     hub.uri = "pkg:/images/hub.png"
-    m.dinnerStatus = label(m.body, "SPINNING…", 80, 573, 950, 67, 38, m.colors.gold, true)
-    m.dinnerName = label(m.body, "", 80, 622, 935, 139, 54, m.colors.white, true, 2)
-    m.dinnerDetails = label(m.body, "", 80, 750, 935, 52, 30, m.colors.soft, false, 2)
+    m.dinnerStatus = label(m.body, "SPINNING…", 80, 492, 950, 63, 38, m.colors.gold, true)
+    m.dinnerName = label(m.body, "", 80, 566, 935, 156, 64, m.colors.white, true, 2)
+    m.dinnerDetails = label(m.body, "", 80, 751, 935, 88, 34, m.colors.soft, false, 2)
     m.wheelStop = 6.2831853 * (3 + (Rnd(8) - 1) / 8)
     m.dinnerShown = false
 end sub
@@ -527,8 +547,10 @@ sub animateDinner(age as double)
 end sub
 
 sub renderTransit()
+    left = 82
+    label(m.body, "LIVE TRAFFIC & TRANSIT", left, 135, 1710, 55, 32, m.colors.gold, true)
     map = CreateObject("roSGNode", "Group")
-    map.translation = [47,196]
+    map.translation = [left,196]
     map.clippingRect = [0,0,1060,640]
     m.body.AppendChild(map)
     picture(map, "pkg:/images/map.jpg", 0, 0, 1060, 640, "scaleToFill")
@@ -550,9 +572,9 @@ sub renderTransit()
     map.AppendChild(m.markers)
     m.transitBoard = CreateObject("roSGNode", "Group")
     m.body.AppendChild(m.transitBoard)
-    label(m.body, "34E bus · arrow shows direction", 47, 839, 470, 42, 28, "0xFF7EC5FF", true)
-    label(m.body, "Commuter rail train  •  Rail station", 534, 839, 600, 42, 28, "0xE3C4FFFF", true)
-    m.serviceLabel = label(m.body, "", 47, 884, 1826, 84, 24, m.colors.soft, false, 3)
+    label(m.body, "34E bus · arrow shows direction", left, 839, 470, 42, 28, "0xFF7EC5FF", true)
+    label(m.body, "Commuter rail train  •  Rail station", left + 487, 839, 600, 42, 28, "0xE3C4FFFF", true)
+    m.serviceLabel = label(m.body, "", left, 884, 1791, 84, 24, m.colors.soft, false, 3)
     renderTransitBoard()
 end sub
 

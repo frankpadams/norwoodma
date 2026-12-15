@@ -78,6 +78,9 @@ def build_wheel():
     wheel.resize((600,600), Image.Resampling.LANCZOS).save(IMAGES/"wheel.png", optimize=True)
 
 def build_icons():
+    # Keep every QR module sharp, including the four-module quiet zone.
+    svg2png(url=str(SITE / "tv/qr.svg"), write_to=str(IMAGES / "qr.png"),
+            output_width=444, output_height=444)
     white = "#ffffff"
     navy = "#081d32"
     gold = "#f3be37"
