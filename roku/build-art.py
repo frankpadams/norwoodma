@@ -41,6 +41,20 @@ def build_backgrounds():
         background.paste(Image.composite(overlay, photo, opacity), (0, 130))
         background.save(IMAGES / f"background-{index}.jpg", quality=89, optimize=True)
 
+def build_posters():
+    logo = Image.open(IMAGES / "logo.png").convert("RGBA")
+    with Image.open(PHOTO) as source:
+        photo = ImageOps.exif_transpose(source).convert("RGB")
+    for resolution, size in (("fhd", (540, 405)), ("hd", (290, 218)), ("sd", (214, 144))):
+        width, height = size
+        backdrop = ImageOps.fit(photo, size, centering=(0.56, 0.60))
+        navy = Image.new("RGB", size, "#081d32")
+        poster = Image.blend(backdrop, navy, 0.67).convert("RGBA")
+        brand = ImageOps.contain(logo, (round(width * 0.79), round(height * 0.35)),
+                                 Image.Resampling.LANCZOS)
+        poster.alpha_composite(brand, ((width - brand.width) // 2, (height - brand.height) // 2))
+        poster.convert("RGB").save(IMAGES / f"screensaver-poster-{resolution}.png", optimize=True)
+
 def web_mercator(lon, lat):
     scale = 256 * 2**13
     return (lon + 180) * scale / 360, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) * scale / 2
@@ -143,6 +157,6 @@ def build_fallback():
 if __name__ == "__main__":
     IMAGES.mkdir(exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor() as pool:
-        futures = [pool.submit(build_backgrounds), pool.submit(build_map), pool.submit(build_wheel), pool.submit(build_fallback), pool.submit(build_icons)]
+        futures = [pool.submit(build_backgrounds), pool.submit(build_posters), pool.submit(build_map), pool.submit(build_wheel), pool.submit(build_fallback), pool.submit(build_icons)]
         for future in futures:
             future.result()
