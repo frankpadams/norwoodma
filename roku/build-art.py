@@ -68,8 +68,8 @@ def build_map():
         for polygon in polygons:
             rings.extend([web_mercator(*point[:2]) for point in ring] for ring in polygon)
     xs, ys = zip(*(point for ring in rings for point in ring))
-    # Fit the town plus 24 map pixels of context in the 1060 × 640 viewport.
-    unit = math.ceil(max((max(xs) - min(xs) + 48) / 53, (max(ys) - min(ys) + 48) / 32))
+    # Fit the town plus 16 map pixels of context in the 1060 × 640 viewport.
+    unit = math.ceil(max((max(xs) - min(xs) + 32) / 53, (max(ys) - min(ys) + 32) / 32))
     width, height = 53 * unit, 32 * unit
     left = round((min(xs) + max(xs) - width) / 2)
     top = round((min(ys) + max(ys) - height) / 2)
