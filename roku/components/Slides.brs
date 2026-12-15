@@ -605,9 +605,10 @@ sub renderTransitBoard()
         schedule = "schedule"+i.ToStr()
         tomorrow = "tomorrow"+i.ToStr()
         hasSchedule = recent(schedule, 1800) or recent(tomorrow, 1800)
-        for direction = 0 to 1
-            text = "From South Station"
-            if direction = 1 then text = "Toward South Station"
+        for row = 0 to 1
+            direction = 1 - row
+            text = "Inbound"
+            if direction = 0 then text = "Outbound"
             live = departure(prediction, direction, now, 150)
             planned = departure(schedule, direction, now, 1800)
             if planned = 0 then planned = departure(tomorrow, direction, now, 1800)
@@ -632,7 +633,7 @@ sub renderTransitBoard()
             else
                 timeText = "No upcoming train"
             end if
-            lineY = y + 53 + direction * 54
+            lineY = y + 53 + row * 54
             label(m.transitBoard, text, x, lineY, 452, 48, 27, m.colors.white, true)
             value = label(m.transitBoard, timeText, 1592, lineY, 275, 48, 27, m.colors.soft)
             value.horizAlign = "right"
