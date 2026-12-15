@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-15T03:05:05.003843-05:00",
+  "generated_at": "2026-12-15T07:51:02.058956-05:00",
   "offline": false,
-  "events_published": 1267,
+  "events_published": 1266,
   "news_published": 120,
   "civic_notices": 78,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1267,
-      "generated_at": "2026-12-15T03:05:04.212271-05:00"
+      "events": 1266,
+      "generated_at": "2026-12-15T07:51:01.535048-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 90,
-      "generated_at": "2026-12-15T03:05:04.220196-05:00"
+      "generated_at": "2026-12-15T07:51:01.539887-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 703,
-      "generated_at": "2026-12-15T03:05:04.237672-05:00"
+      "generated_at": "2026-12-15T07:51:01.551075-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 500,
-      "generated_at": "2026-12-15T03:05:04.250805-05:00"
+      "generated_at": "2026-12-15T07:51:01.559161-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 16,
-      "generated_at": "2026-12-15T03:05:04.258239-05:00"
+      "generated_at": "2026-12-15T07:51:01.563548-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 18,
-      "generated_at": "2026-12-15T03:05:04.266419-05:00"
+      "generated_at": "2026-12-15T07:51:01.568139-05:00"
     }
   ],
   "recreation_programs": 103,
@@ -53,11 +53,10 @@
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
-      "ok": false,
+      "ok": true,
       "method": "html_calendar",
       "found": 0,
-      "note": "all configured pages failed: https://massache.org/events/list/: HTTPSConnectionPool(host='massache.org', port=443): Max retries exceeded with url: /events/list/ (Ca",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "arts-luke-adams",
@@ -176,7 +175,7 @@
       "source_id": "first-congregational-events",
       "ok": true,
       "method": "squarespace_events",
-      "found": 4,
+      "found": 3,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -233,12 +232,13 @@
     },
     {
       "source_id": "historical-society-events",
-      "ok": true,
+      "ok": false,
       "method": "tribe_events",
-      "found": 1,
-      "note": null,
-      "outcome": "events",
-      "access_limited": false
+      "found": 0,
+      "note": "Expected calendar returned no events",
+      "outcome": "parser_gap",
+      "access_limited": false,
+      "retained_events": 0
     },
     {
       "source_id": "home-depot-norwood-kids-workshops",
@@ -1465,8 +1465,8 @@
       "source_id": "eventbrite-norwood-discovery",
       "ok": true,
       "method": "event_platform_discovery",
-      "found": 2,
-      "note": "1 configured page(s) unavailable; remaining sources checked",
+      "found": 1,
+      "note": "2 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1630,7 +1630,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 89,
+      "found": 90,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1638,7 +1638,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 35,
+      "found": 36,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
