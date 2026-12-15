@@ -57,7 +57,7 @@ sub drawSlide()
     m.header.visible = kind <> "station" and kind <> "photo"
     m.qr.visible = m.header.visible
     m.progress.visible = m.header.visible
-    if kind = "photo" or kind = "station" or kind = "alerts"
+    if kind = "photo" or kind = "alerts"
         m.template.uri = ""
     else
         index = m.backgroundIndex
