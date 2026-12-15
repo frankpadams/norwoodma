@@ -23,7 +23,7 @@ BACKGROUNDS = (
     ("2D7ADE2E-A672-49EE-AE38-ABAF72D03D52.JPG", 0.72),  # Northern lights
     ("03B0E103-D618-46AE-BA64-A59F3C5B746A.JPG", 0.48),  # Colonial Boys
     ("3720BF82-0A69-4E0B-B5AB-0EAC6DB31F8A.JPG", 0.72),  # Downtown rainbow
-    ("A14D9380-15D7-4F60-84E5-1647EDC8CB61.JPG", 0.50),  # Town Hall chapel
+    ("A14D9380-15D7-4F60-84E5-1647EDC8CB61.JPG", 0.50),  # Memorial Hall
     ("IMG_8316.jpg", 0.50),  # Norwood High School
     ("CommonGazeeboSeptember.png", 0.82),  # Town Common gazebo
 )
