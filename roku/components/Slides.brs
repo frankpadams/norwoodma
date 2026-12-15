@@ -604,12 +604,14 @@ sub renderTransitBoard()
         prediction = "prediction"+i.ToStr()
         schedule = "schedule"+i.ToStr()
         tomorrow = "tomorrow"+i.ToStr()
+        hasSchedule = recent(schedule, 1800) or recent(tomorrow, 1800)
         for direction = 0 to 1
             text = "From South Station"
             if direction = 1 then text = "Toward South Station"
             live = departure(prediction, direction, now, 150)
             planned = departure(schedule, direction, now, 1800)
             if planned = 0 then planned = departure(tomorrow, direction, now, 1800)
+            if planned = 0 and not hasSchedule then planned = bundledDeparture(i, direction, now)
             timeText = "No departure data"
             if live > 0
                 minutes = Int((live-now+59)/60)
@@ -624,7 +626,7 @@ sub renderTransitBoard()
                 if Left(eastern(planned).ToISOString(), 10) > Left(eastern(now).ToISOString(), 10)
                     timeText = "Tomorrow " + clockText(eastern(planned))
                 end if
-            else if not recent(schedule, 1800) and not recent(tomorrow, 1800)
+            else if not hasSchedule
                 timeText = "Unavailable"
                 if m.session.TotalMilliseconds() < m.transitWarmup * 1000 then timeText = "Loading…"
             else
@@ -691,8 +693,8 @@ sub renderTransitBoard()
 end sub
 
 function departure(key as string, direction as integer, now as double, maxAge as integer) as double
-    if not recent(key, maxAge) or m.snapshot[key].data = invalid then return 0
-    best = 0
+    if not recent(key, maxAge) or m.snapshot[key].data = invalid then return 0#
+    best = 0#
     for each item in m.snapshot[key].data
         p = item.attributes
         if p = invalid or p.direction_id <> direction or p.schedule_relationship = "CANCELLED"
@@ -702,4 +704,12 @@ function departure(key as string, direction as integer, now as double, maxAge as
         if stamp >= now - 60 and (best = 0 or stamp < best) then best = stamp
     end for
     return best
+end function
+
+function bundledDeparture(station as integer, direction as integer, now as double) as double
+    if m.bundledSchedules = invalid then return 0#
+    for each slot in m.bundledSchedules[station]
+        if slot[0] >= now - 60 and slot[1] = direction and slot[0] < now + 172800 then return slot[0] + 0#
+    end for
+    return 0#
 end function

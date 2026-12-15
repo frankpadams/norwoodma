@@ -3,7 +3,7 @@ sub init()
 end sub
 
 sub refresh()
-    kind = m.top.kind
+    kind = LCase(m.top.kind)
     site = "https://norwood.ma/"
     nws = "https://api.weather.gov/"
     m.port = CreateObject("roMessagePort")
@@ -19,7 +19,7 @@ sub refresh()
         now.FromSeconds(now.AsSeconds() - 604800)
         since = now.ToISOString()
         urls.history = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01105000&parameter_code=00065&datetime=" + since + "%2F" + endIso + "&limit=1000"
-    else if kind = "transit" or kind = "railSchedule"
+    else if kind = "transit" or kind = "railschedule"
         mbta = "https://api-v3.mbta.com/"
         if kind = "transit"
             urls = {vehicles:mbta+"vehicles?filter%5Broute%5D=34E,CR-Franklin", service:mbta+"alerts?filter%5Broute%5D=34E,CR-Franklin"}

@@ -3,10 +3,10 @@ function utcNow() as object
 end function
 
 function epoch(iso as dynamic) as double
-    if iso = invalid or iso = "" then return 0
+    if iso = invalid or iso = "" then return 0#
     clock = utcNow()
     clock.FromISO8601String(Left(iso, 19) + "Z")
-    result = clock.AsSeconds()
+    result = clock.AsSeconds() + 0#
     offset = Mid(iso, 20, 6)
     if Left(offset, 1) = "-" or Left(offset, 1) = "+"
         seconds = (Int(Val(Mid(offset, 2, 2))) * 60 + Int(Val(Right(offset, 2)))) * 60

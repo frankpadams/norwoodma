@@ -9,10 +9,11 @@ sub init()
     m.timer = m.top.FindNode("tick")
     m.colors = {gold:"0xF3BE37FF", white:"0xFFFFFFFF", soft:"0xE0E9F3FF", navy:"0x081D32FF", line:"0xFFFFFF45"}
     m.snapshot = {}
+    m.bundledSchedules = ParseJson(ReadAsciiFile("pkg:/data/rail-schedules.json"))
     m.updated = {}
     m.tasks = {}
-    m.nextFetch = {town:0, weather:0, transit:0, railSchedule:0, alerts:0}
-    m.interval = {town:300, weather:300, transit:30, railSchedule:300, alerts:60}
+    m.nextFetch = {town:0, weather:0, transit:0, railschedule:0, alerts:0}
+    m.interval = {town:300, weather:300, transit:30, railschedule:300, alerts:60}
     m.backgroundIndex = Rnd(7) - 1
     m.eventsInset = 48
     m.transitWarmup = 15
@@ -113,7 +114,7 @@ sub feedArrived(event as object)
     m.snapshot[result.key] = result.value
     m.updated[result.key] = utcNow().AsSeconds()
     if result.key = "current" or result.key = "backup" then renderWeatherHeader()
-    if result.kind = "transit" or result.kind = "railSchedule" then m.transitDirty = true
+    if result.kind = "transit" or result.kind = "railschedule" then m.transitDirty = true
     if result.key = "tvsettings" and type(result.value) = "roAssociativeArray"
         m.eventsInset = settingNumber(result.value.eventsLeftInset, 48, 36, 120)
         m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
