@@ -153,36 +153,6 @@
     ]
   },
   {
-    "id": "2026-12-16-mass-cultural-council-publishes-updates-daily-0562e26",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-16",
-      "time": "04:06"
-    },
-    "end": {
-      "date": "2026-12-16",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 16, 2026 at 04:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-16-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -473,6 +443,36 @@
       "norwood-community"
     ],
     "discovered_by": "official_organization_review"
+  },
+  {
+    "id": "2026-12-16-mass-cultural-council-publishes-updates-daily-0562e26",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-16",
+      "time": "12:06"
+    },
+    "end": {
+      "date": "2026-12-16",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 16, 2026 at 12:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "rec-occurrence-rec-24b25e397d7b-2026-12-16",
@@ -17199,6 +17199,38 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-01-23-a-love-supreme-kofc-walpole",
+    "title": "A Love Supreme: Marco Pignataro Jazzet featuring Mikayla Shirley",
+    "description": "Out of Town — Walpole, MA. Public charity jazz concert opening the Walpole Knights of Columbus’s 2027 series, featuring saxophonist Marco Pignataro, guest vocalist Mikayla Shirley, Mitch Livstone on guitar, Ehud Ettun on bass, and Jerry Leake on percussion.",
+    "start": {
+      "date": "2027-01-23",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "venue": "Blessed Sacrament School",
+    "address": "808 East Street, Walpole, MA 02081",
+    "town": "Walpole",
+    "category": "fundraiser_music",
+    "source_id": "kofc-walpole-jazz-series",
+    "source_url": "https://www.kofcwalpole.com/jazz-series.html",
+    "ticket_url": "https://www.kofcwalpole.com/jazz-series.html",
+    "organizer": "Walpole Knights of Columbus",
+    "cost": "$35 general admission; $350 reserved VIP table for eight",
+    "public_access": "ticketed_public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "approved_direct_submission_and_organizer_link_checked_2026-12-16",
+    "notes": "Out of Town — Walpole, MA. Cocktail hour at 6:30 PM; concert at 7:30 PM. Direct submission from Daniel Flaherty using the organizer's KofC Walpole address, with official event and ticket link; details also independently matched a current regional music listing. The organizer describes this as its 2027 charity jazz series.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-fundraisers"
     ]
   },
   {
