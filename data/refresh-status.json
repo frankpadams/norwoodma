@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T10:43:23.259909-05:00",
+  "generated_at": "2026-12-16T14:04:20.772212-05:00",
   "offline": false,
-  "events_published": 1270,
+  "events_published": 1274,
   "news_published": 120,
   "civic_notices": 77,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1270,
-      "generated_at": "2026-12-16T10:43:22.752407-05:00"
+      "events": 1274,
+      "generated_at": "2026-12-16T14:04:20.053367-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 101,
-      "generated_at": "2026-12-16T10:43:22.758265-05:00"
+      "generated_at": "2026-12-16T14:04:20.059389-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 692,
-      "generated_at": "2026-12-16T10:43:22.771172-05:00"
+      "generated_at": "2026-12-16T14:04:20.071838-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 495,
-      "generated_at": "2026-12-16T10:43:22.780436-05:00"
+      "generated_at": "2026-12-16T14:04:20.081190-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 17,
-      "generated_at": "2026-12-16T10:43:22.785928-05:00"
+      "generated_at": "2026-12-16T14:04:20.086378-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 20,
-      "generated_at": "2026-12-16T10:43:22.791798-05:00"
+      "generated_at": "2026-12-16T14:04:20.091964-05:00"
     }
   ],
   "recreation_programs": 103,
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 13,
+      "found": 17,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1290,10 +1290,11 @@
     },
     {
       "source_id": "resource-scouting-america-troop-42-norwood",
-      "ok": true,
+      "ok": false,
       "method": "html_page",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://www.troop42norwood.com/: HTTPSConnectionPool(host='www.troop42norwood.com', port=443): Read timed out. (read timeout=18)",
+      "retained_events": 0
     },
     {
       "source_id": "resource-scouting-america-troop-49-norwood",
@@ -1623,7 +1624,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 93,
+      "found": 92,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1631,7 +1632,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 93,
+      "found": 92,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1639,7 +1640,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 40,
+      "found": 42,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1647,7 +1648,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 44,
+      "found": 45,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1711,16 +1712,16 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 25,
+      "found": 24,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
+        "Patch": 6,
         "Fiorentino Legal, P.C.": 1,
         "The Norwood Record": 25,
         "Norwood Public Schools": 5,
         "The Norwood Record — Latest": 16,
         "NBC Boston": 4,
-        "Patch": 5,
         "WCVB": 3,
         "Seeking Alpha": 1,
         "Business Wire": 1,
@@ -1738,8 +1739,7 @@
         "YouTube": 1,
         "Franklin Observer": 1,
         "Insurance Journal": 1,
-        "Rhode Island Current": 1,
-        "Go Local Prov": 1
+        "Rhode Island Current": 1
       },
       "note": null
     }
