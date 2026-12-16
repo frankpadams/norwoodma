@@ -330,7 +330,16 @@ sub centerLabel(text as string, x as float, y as float, w as float, h as float, 
     node.horizAlign = "center"
 end sub
 
+sub onMemoryPressure()
+    if not m.top.memoryPressure or m.preload = invalid then return
+    m.canvas.RemoveChild(m.preload)
+    m.preload.uri = ""
+    m.preload = invalid
+    m.preloadItem = invalid
+end sub
+
 sub preparePhoto()
+    if m.top.memoryPressure then return
     if m.preload <> invalid
         if m.preload.loadStatus = "ready" then return
         if m.preload.loadStatus <> "failed" and m.session.TotalMilliseconds() - m.preloadStarted < 15000 then return

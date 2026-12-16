@@ -45,7 +45,7 @@ def build_posters():
     logo = Image.open(IMAGES / "logo.png").convert("RGBA")
     with Image.open(PHOTO) as source:
         photo = ImageOps.exif_transpose(source).convert("RGB")
-    for resolution, size in (("fhd", (540, 405)), ("hd", (290, 218)), ("sd", (214, 144))):
+    for resolution, size in (("fhd", (540, 405)), ("hd", (290, 218)), ("sd", (246, 140))):
         width, height = size
         backdrop = ImageOps.fit(photo, size, centering=(0.56, 0.60))
         navy = Image.new("RGB", size, "#081d32")
