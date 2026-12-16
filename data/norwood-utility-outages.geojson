@@ -3,9 +3,32 @@
   "metadata": {
     "source": "Norwood Light / DataCapable public outage map",
     "source_url": "https://utilisocial.io/datacapable/v2/p/norwood/map/events",
-    "updated_at": "2026-12-16T14:59:55.228594+00:00",
+    "updated_at": "2026-12-16T22:34:58.068620+00:00",
     "status": "connected",
-    "event_count": 0
+    "event_count": 1
   },
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2271582",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.22183,
+          42.19253
+        ]
+      },
+      "properties": {
+        "title": "Outage",
+        "provider": "Norwood Light",
+        "service": "Electric",
+        "source_url": "https://norwood.datacapable.com/map/",
+        "customers_affected": 5,
+        "reported_at": "1797460259000",
+        "updated_at": "1797460268000",
+        "status": "Investigating",
+        "identifier": "DFF85B9E-9909-4B06-4442-08DF5BC44205"
+      }
+    }
+  ]
 }
