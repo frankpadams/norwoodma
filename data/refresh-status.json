@@ -1,55 +1,55 @@
 {
-  "generated_at": "2026-12-15T23:02:23.430867-05:00",
+  "generated_at": "2026-12-16T02:04:53.426296-05:00",
   "offline": false,
-  "events_published": 1287,
+  "events_published": 1265,
   "news_published": 120,
-  "civic_notices": 79,
+  "civic_notices": 77,
   "calendar_feeds": [
     {
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1287,
-      "generated_at": "2026-12-15T23:02:22.638883-05:00"
+      "events": 1265,
+      "generated_at": "2026-12-16T02:04:53.014877-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 105,
-      "generated_at": "2026-12-15T23:02:22.644341-05:00"
+      "events": 101,
+      "generated_at": "2026-12-16T02:04:53.018988-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 705,
-      "generated_at": "2026-12-15T23:02:22.655966-05:00"
+      "events": 691,
+      "generated_at": "2026-12-16T02:04:53.028516-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 501,
-      "generated_at": "2026-12-15T23:02:22.664519-05:00"
+      "events": 495,
+      "generated_at": "2026-12-16T02:04:53.035345-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 16,
-      "generated_at": "2026-12-15T23:02:22.669593-05:00"
+      "generated_at": "2026-12-16T02:04:53.039287-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 20,
-      "generated_at": "2026-12-15T23:02:22.674970-05:00"
+      "generated_at": "2026-12-16T02:04:53.043586-05:00"
     }
   ],
   "recreation_programs": 103,
-  "recreation_occurrences": 468,
+  "recreation_occurrences": 466,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 10,
+      "found": 9,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -332,7 +332,7 @@
       "source_id": "masshire-norwood-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 37,
+      "found": 36,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -341,7 +341,7 @@
       "source_id": "mill-forge-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 7,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -480,7 +480,7 @@
       "source_id": "norwood-space-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 1,
+      "found": 0,
       "note": ""
     },
     {
@@ -1182,12 +1182,13 @@
     },
     {
       "source_id": "nrrc-events",
-      "ok": true,
+      "ok": false,
       "method": "html_hub",
-      "found": 1,
-      "note": null,
-      "outcome": "events",
-      "access_limited": false
+      "found": 0,
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "parser_gap",
+      "access_limited": false,
+      "retained_events": 0
     },
     {
       "source_id": "pcrinc-events",
@@ -1289,11 +1290,10 @@
     },
     {
       "source_id": "resource-scouting-america-troop-42-norwood",
-      "ok": false,
+      "ok": true,
       "method": "html_page",
       "found": 0,
-      "note": "all configured pages failed: https://www.troop42norwood.com/: HTTPSConnectionPool(host='www.troop42norwood.com', port=443): Read timed out. (read timeout=18)",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "resource-scouting-america-troop-49-norwood",
@@ -1466,8 +1466,8 @@
       "source_id": "eventbrite-norwood-discovery",
       "ok": true,
       "method": "event_platform_discovery",
-      "found": 2,
-      "note": null,
+      "found": 1,
+      "note": "2 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1623,7 +1623,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 91,
+      "found": 93,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1639,7 +1639,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 36,
+      "found": 40,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1647,7 +1647,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 36,
+      "found": 41,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
