@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-17T01:48:13.674669Z",
+  "generated_at": "2026-12-17T15:51:24.408043Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -33,15 +34,58 @@
               "point_of_interest",
               "establishment"
             ]
+          },
+          {
+            "address": "971 Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Mobil",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "971 Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "service",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
+            "address": "515 Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Sunoco",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "515 Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJJ985jXCA5IkRDjHiZEhtYqE",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "convenience_store",
+              "food_store",
+              "store",
+              "service",
+              "point_of_interest",
+              "food",
+              "establishment"
+            ]
           }
         ],
-        "outcome": "prices_returned"
+        "outcome": "partial_prices"
       }
     },
     "CITGO": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -49,7 +93,10 @@
         "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "diesel",
+          "premium"
+        ],
         "candidates": [
           {
             "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
@@ -65,8 +112,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -84,8 +131,9 @@
         "source_url": "https://www.costco.com/warehouse-locations-319.html"
       },
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "google": {
         "accepted_grades": [],
@@ -104,8 +152,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -123,11 +171,15 @@
         "source_url": "https://www.costco.com/warehouse-locations-1704.html"
       },
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium",
+          "regular"
+        ],
         "candidates": [
           {
             "address": "162 Old Post Rd, Sharon, MA 02067, USA",
@@ -143,8 +195,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -154,8 +206,9 @@
     },
     "Gulf — Broadway": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -192,8 +245,9 @@
     },
     "Irving Oil / Rojo": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -204,6 +258,7 @@
         "accepted_grades": [
           "diesel",
           "premium",
+          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -245,10 +300,10 @@
               "car_wash",
               "food_store",
               "store",
-              "service",
               "restaurant",
-              "point_of_interest",
               "food",
+              "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -266,8 +321,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -277,8 +332,9 @@
     },
     "Mobil / On the Run — Norwood Center": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -286,7 +342,9 @@
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-kanc4sc0"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium"
+        ],
         "candidates": [
           {
             "address": "499 Washington St, Norwood, MA 02062, USA",
@@ -313,8 +371,9 @@
     },
     "Mobil — Route 1": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -323,7 +382,8 @@
       },
       "google": {
         "accepted_grades": [
-          "premium"
+          "premium",
+          "midgrade"
         ],
         "candidates": [
           {
@@ -351,8 +411,9 @@
     },
     "Mr. Frank's Food Mart": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -378,8 +439,8 @@
               "store",
               "convenience_store",
               "food_store",
-              "point_of_interest",
               "food",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -398,8 +459,48 @@
             "types": [
               "barbecue_restaurant",
               "restaurant",
-              "point_of_interest",
               "food",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
+            "address": "499 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Mobil",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "499 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJWSd8Fdp_5IkRo64mO9N2rhU",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "point_of_interest",
+              "service",
+              "establishment"
+            ]
+          },
+          {
+            "address": "496 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Quick Stop",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "496 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJsfhtF9p_5IkR3S9AAJHPmmg",
+            "station_verified": false,
+            "types": [
+              "convenience_store",
+              "food_store",
+              "food",
+              "point_of_interest",
+              "store",
               "establishment"
             ]
           },
@@ -418,11 +519,11 @@
             "types": [
               "gas_station",
               "convenience_store",
-              "point_of_interest",
-              "service",
               "food_store",
-              "store",
               "food",
+              "point_of_interest",
+              "store",
+              "service",
               "establishment"
             ]
           }
@@ -432,8 +533,9 @@
     },
     "Norwood Gulf": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -441,9 +543,7 @@
         "source_url": "https://gasdip.com/station/norwood-gulf-norwood-ma-4a5ee8jk"
       },
       "google": {
-        "accepted_grades": [
-          "midgrade"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "707 Neponset St, Norwood, MA 02062, USA",
@@ -460,8 +560,8 @@
             "types": [
               "gas_station",
               "car_repair",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -471,8 +571,9 @@
     },
     "Route 1 Auto Services": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "google": {
         "accepted_grades": [],
@@ -491,9 +592,9 @@
             "station_verified": true,
             "types": [
               "car_repair",
-              "service",
               "store",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -512,10 +613,31 @@
             "types": [
               "gas_station",
               "convenience_store",
-              "service",
               "food_store",
               "store",
+              "service",
+              "point_of_interest",
               "food",
+              "establishment"
+            ]
+          },
+          {
+            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
+            "address_verified": true,
+            "name": "Norwood Bottled Gas",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "305 Boston-Providence Turnpike",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
+            "station_verified": false,
+            "types": [
+              "supplier",
+              "manufacturer",
+              "store",
+              "service",
               "point_of_interest",
               "establishment"
             ]
@@ -540,6 +662,31 @@
             ]
           },
           {
+            "address": "69 Boston Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Cravings On The Go",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "69 Boston Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJtQnH3-eB5IkREHkmbw_z3Uc",
+            "station_verified": true,
+            "types": [
+              "convenience_store",
+              "gas_station",
+              "car_wash",
+              "food_store",
+              "store",
+              "service",
+              "restaurant",
+              "point_of_interest",
+              "food",
+              "establishment"
+            ]
+          },
+          {
             "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
             "address_verified": false,
             "name": "Citgo",
@@ -557,52 +704,6 @@
               "point_of_interest",
               "establishment"
             ]
-          },
-          {
-            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Norwood Bottled Gas",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "305 Boston-Providence Turnpike",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
-            "station_verified": false,
-            "types": [
-              "service",
-              "supplier",
-              "store",
-              "point_of_interest",
-              "manufacturer",
-              "establishment"
-            ]
-          },
-          {
-            "address": "69 Boston Providence Hwy, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Cravings On The Go",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "69 Boston Providence Hwy",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJtQnH3-eB5IkREHkmbw_z3Uc",
-            "station_verified": true,
-            "types": [
-              "convenience_store",
-              "gas_station",
-              "car_wash",
-              "service",
-              "food_store",
-              "store",
-              "restaurant",
-              "food",
-              "point_of_interest",
-              "establishment"
-            ]
           }
         ],
         "outcome": "no_usable_fuel_prices"
@@ -610,8 +711,9 @@
     },
     "Shell — Pleasant Street": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -620,7 +722,8 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel"
+          "diesel",
+          "premium"
         ],
         "candidates": [
           {
@@ -637,8 +740,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -648,8 +751,9 @@
     },
     "Shell — Walpole Street": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gaswiser": {
         "error": "HTTPError",
@@ -683,8 +787,9 @@
     },
     "Sunoco — Route 1": {
       "gasbuddy": {
-        "error": "CloudflareBlocked",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "matched_stations": 0,
+        "outcome": "no_address_match"
       },
       "gasdip": {
         "accepted_grades": [],
@@ -692,7 +797,9 @@
         "source_url": "https://gasdip.com/station/sunoco-norwood-ma-s295jxg4"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "midgrade"
+        ],
         "candidates": [
           {
             "address": "515 Providence Hwy, Norwood, MA 02062, USA",
@@ -712,8 +819,8 @@
               "food_store",
               "store",
               "service",
-              "food",
               "point_of_interest",
+              "food",
               "establishment"
             ]
           }
