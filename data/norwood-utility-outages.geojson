@@ -3,95 +3,9 @@
   "metadata": {
     "source": "Norwood Light / DataCapable public outage map",
     "source_url": "https://utilisocial.io/datacapable/v2/p/norwood/map/events",
-    "updated_at": "2026-12-17T15:39:04.466584+00:00",
+    "updated_at": "2026-12-17T19:58:35.132765+00:00",
     "status": "connected",
-    "event_count": 1
+    "event_count": 0
   },
-  "features": [
-    {
-      "type": "Feature",
-      "id": "2271594",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.21806,
-          42.18054
-        ]
-      },
-      "properties": {
-        "title": "Outage",
-        "provider": "Norwood Light",
-        "service": "Electric",
-        "source_url": "https://norwood.datacapable.com/map/",
-        "customers_affected": 159,
-        "reported_at": "1797462659000",
-        "updated_at": "1797491891000",
-        "status": "Investigating",
-        "identifier": "E0E8285B-E51B-4922-4444-08DF5BC44205"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "2271594-area-0",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -71.204,
-              42.1822
-            ],
-            [
-              -71.2042,
-              42.182
-            ],
-            [
-              -71.223,
-              42.1714
-            ],
-            [
-              -71.2236,
-              42.1712
-            ],
-            [
-              -71.2249,
-              42.1725
-            ],
-            [
-              -71.2294,
-              42.1773
-            ],
-            [
-              -71.2322,
-              42.1827
-            ],
-            [
-              -71.2244,
-              42.1942
-            ],
-            [
-              -71.2113,
-              42.1881
-            ],
-            [
-              -71.2036,
-              42.1838
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "title": "Outage",
-        "provider": "Norwood Light",
-        "service": "Electric",
-        "source_url": "https://norwood.datacapable.com/map/",
-        "customers_affected": 159,
-        "reported_at": "1797462659000",
-        "updated_at": "1797491891000",
-        "status": "Investigating",
-        "identifier": "E0E8285B-E51B-4922-4444-08DF5BC44205",
-        "area_boundary": true
-      }
-    }
-  ]
+  "features": []
 }
