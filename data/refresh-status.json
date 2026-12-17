@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:44:33.108984-05:00",
+  "generated_at": "2026-12-17T03:37:17.662284-05:00",
   "offline": false,
   "events_published": 1246,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1246,
-      "generated_at": "2026-12-17T01:44:32.429554-05:00"
+      "generated_at": "2026-12-17T03:37:17.423172-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 95,
-      "generated_at": "2026-12-17T01:44:32.436981-05:00"
+      "generated_at": "2026-12-17T03:37:17.429630-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 674,
-      "generated_at": "2026-12-17T01:44:32.453365-05:00"
+      "generated_at": "2026-12-17T03:37:17.443693-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 489,
-      "generated_at": "2026-12-17T01:44:32.465119-05:00"
+      "generated_at": "2026-12-17T03:37:17.454139-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 17,
-      "generated_at": "2026-12-17T01:44:32.471688-05:00"
+      "generated_at": "2026-12-17T03:37:17.460141-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 20,
-      "generated_at": "2026-12-17T01:44:32.478965-05:00"
+      "generated_at": "2026-12-17T03:37:17.466273-05:00"
     }
   ],
   "recreation_programs": 97,
@@ -157,13 +157,12 @@
     },
     {
       "source_id": "faith-temple-sinai-sharon",
-      "ok": false,
+      "ok": true,
       "method": "html_calendar",
-      "found": 0,
-      "note": "all configured pages failed: https://www.temple-sinai.com/: HTTPSConnectionPool(host='www.temple-sinai.com', port=443): Read timed out. (read timeout=18)",
-      "outcome": "failed",
-      "access_limited": false,
-      "retained_events": 0
+      "found": 1,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "fallout-shelter",
@@ -1624,7 +1623,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 93,
+      "found": 92,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1632,7 +1631,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 93,
+      "found": 92,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
