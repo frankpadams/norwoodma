@@ -571,7 +571,8 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'}).format(d)};
  const news=Array.isArray(window.NORWOOD_NEWS)?window.NORWOOD_NEWS:[];
- const recent=[...news].filter(n=>n.title&&n.url&&(!n.date||new Date(n.date).getTime()<Date.now()+86400000)).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+ const nonNews=/^about (?:the )?district$|\bholiday guide\b|\bfinancial gifts? for kids\b|\b(?:real estate|commercial real estate)\s+(?:sales?|transaction)\b|\b(?:building|property|parcel|home|house|condo|land)\s+(?:sells?|sold|sale)\b|\bsale\b.{0,80}\b(?:building|property|parcel|home|house|condo|land)\b|\bsale of (?:a |the )?(?:norwood )?(?:building|property|parcel|home|house|condo|land)\b/i;
+ const recent=[...news].filter(n=>n.title&&n.url&&(!n.date||new Date(n.date).getTime()<Date.now()+86400000)&&!nonNews.test([n.title,n.summary,n.source].filter(Boolean).join(' '))).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
  const newsEl=$('todayNewsScroll');
  const candidates=recent.filter(n=>!/^(town of norwood|norwood (police|fire|dpw|public works|light)|norwoodma\\.gov)/i.test((n.source||'').trim()));
  const sourceKey=n=>String(n.source||'').trim().toLowerCase().replace(/^the\\s+/,'')||'unknown';
