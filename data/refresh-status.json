@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T08:33:38.405272-05:00",
+  "generated_at": "2026-12-18T11:25:49.504046-05:00",
   "offline": false,
-  "events_published": 1228,
+  "events_published": 1240,
   "news_published": 120,
   "civic_notices": 76,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1228,
-      "generated_at": "2026-12-18T08:33:37.578931-05:00"
+      "events": 1240,
+      "generated_at": "2026-12-18T11:25:49.054391-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 90,
-      "generated_at": "2026-12-18T08:33:37.583426-05:00"
+      "generated_at": "2026-12-18T11:25:49.060518-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 662,
-      "generated_at": "2026-12-18T08:33:37.594063-05:00"
+      "events": 668,
+      "generated_at": "2026-12-18T11:25:49.073898-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 483,
-      "generated_at": "2026-12-18T08:33:37.601992-05:00"
+      "generated_at": "2026-12-18T11:25:49.083592-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 15,
-      "generated_at": "2026-12-18T08:33:37.606524-05:00"
+      "generated_at": "2026-12-18T11:25:49.088919-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 18,
-      "generated_at": "2026-12-18T08:33:37.611378-05:00"
+      "generated_at": "2026-12-18T11:25:49.094631-05:00"
     }
   ],
-  "recreation_programs": 96,
-  "recreation_occurrences": 460,
+  "recreation_programs": 98,
+  "recreation_occurrences": 472,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -330,13 +330,12 @@
     },
     {
       "source_id": "masshire-norwood-events",
-      "ok": false,
+      "ok": true,
       "method": "tribe_events",
-      "found": 0,
-      "note": "403 Client Error: Forbidden for url: https://masshiremsw.com/events-calendar/category/norwood-event/",
-      "outcome": "blocked",
-      "access_limited": true,
-      "retained_events": 33
+      "found": 33,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "mill-forge-events",
@@ -1405,8 +1404,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 96,
-      "note": "608 calendar occurrences generated"
+      "found": 98,
+      "note": "620 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1469,7 +1468,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1713,15 +1712,15 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 24,
+      "found": 23,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
-        "Patch": 6,
+        "The Norwood Record": 32,
+        "The Norwood Record — Latest": 18,
+        "Patch": 5,
         "Fiorentino Legal, P.C.": 1,
-        "The Norwood Record": 25,
         "Norwood Public Schools": 5,
-        "The Norwood Record — Latest": 16,
         "NBC Boston": 4,
         "WCVB": 3,
         "Seeking Alpha": 1,
@@ -1730,17 +1729,16 @@
         "Town of Norwood": 2,
         "Hoodline": 1,
         "Connect CRE": 1,
-        "CBS News": 33,
+        "CBS News": 27,
         "cedarnews.net": 2,
         "Wisevoter": 1,
         "cwibc.co.id": 1,
         "Norwood Police Department": 1,
-        "Facebook": 3,
+        "Facebook": 2,
         "spectrumnewsnecn.com": 1,
         "YouTube": 1,
         "Franklin Observer": 1,
-        "Insurance Journal": 1,
-        "Rhode Island Current": 1
+        "Insurance Journal": 1
       },
       "note": null
     }

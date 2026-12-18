@@ -318,36 +318,6 @@
     "notes": "Holiday party with entertainment by Bo Winiker. Doors open at 11:30 AM; a separate performance start and end time are not stated. In-person registration opens December 2 for Norwood residents and December 4 for nonresidents. No phone reservations; maximum four tickets per person."
   },
   {
-    "id": "2026-12-18-mass-cultural-council-publishes-updates-daily-a5f6b98",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-18",
-      "time": "12:06"
-    },
-    "end": {
-      "date": "2026-12-18",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 18, 2026 at 12:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-54d37c4f7971-2026-12-18",
     "title": "Batting Cage",
     "start": {
@@ -418,6 +388,36 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2026-12-18-mass-cultural-council-publishes-updates-daily-a5f6b98",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-18",
+      "time": "16:06"
+    },
+    "end": {
+      "date": "2026-12-18",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 18, 2026 at 04:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -7308,6 +7308,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-0191e16fbb74-2027-01-06",
+    "title": "Friendship Explorers - Winter Adventure",
+    "start": {
+      "date": "2027-01-06",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-01-06",
+      "time": "17:30"
+    },
+    "venue": "01/06/2027 - 02/10/2027 04:30 PM - 05:30 PM Norwood Civic Center - Lydon Suite",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$190.00 Res, $190.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-06",
+    "session_end": "2027-02-10",
+    "days": "W",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-0191e16fbb74",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-01-06",
     "title": "Tri Valley Karate - 5-8yr Session 2 (10 week session)",
     "start": {
@@ -8438,6 +8476,42 @@
       "norwood-sports",
       "rec-all",
       "rec-drop-in",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-dd3e7aa54ff3-2027-01-08",
+    "title": "Little Scientists Session 3",
+    "start": {
+      "date": "2027-01-08",
+      "time": "09:15"
+    },
+    "end": {
+      "date": "2027-01-08",
+      "time": "10:00"
+    },
+    "venue": "01/08/2027 - 02/12/2027 09:15 AM - 10:00 AM Norwood Civic Center - Kennedy Room",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$70.00 Res, $80.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-12",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-dd3e7aa54ff3",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
       "recreation-calendar"
     ]
   },
@@ -10375,6 +10449,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-0191e16fbb74-2027-01-13",
+    "title": "Friendship Explorers - Winter Adventure",
+    "start": {
+      "date": "2027-01-13",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-01-13",
+      "time": "17:30"
+    },
+    "venue": "01/06/2027 - 02/10/2027 04:30 PM - 05:30 PM Norwood Civic Center - Lydon Suite",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$190.00 Res, $190.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-06",
+    "session_end": "2027-02-10",
+    "days": "W",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-0191e16fbb74",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-01-13",
     "title": "Tri Valley Karate - 5-8yr Session 2 (10 week session)",
     "start": {
@@ -11690,6 +11802,42 @@
       "norwood-sports",
       "rec-all",
       "rec-drop-in",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-dd3e7aa54ff3-2027-01-15",
+    "title": "Little Scientists Session 3",
+    "start": {
+      "date": "2027-01-15",
+      "time": "09:15"
+    },
+    "end": {
+      "date": "2027-01-15",
+      "time": "10:00"
+    },
+    "venue": "01/08/2027 - 02/12/2027 09:15 AM - 10:00 AM Norwood Civic Center - Kennedy Room",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$70.00 Res, $80.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-12",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-dd3e7aa54ff3",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
       "recreation-calendar"
     ]
   },
@@ -13502,6 +13650,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-0191e16fbb74-2027-01-20",
+    "title": "Friendship Explorers - Winter Adventure",
+    "start": {
+      "date": "2027-01-20",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-01-20",
+      "time": "17:30"
+    },
+    "venue": "01/06/2027 - 02/10/2027 04:30 PM - 05:30 PM Norwood Civic Center - Lydon Suite",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$190.00 Res, $190.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-06",
+    "session_end": "2027-02-10",
+    "days": "W",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-0191e16fbb74",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "2027-01-20-varsity-boys-winter-dcl-foley-swimming-1-west-b2bdfd5",
     "title": "Varsity Boys - Winter DCL Foley Swimming 1 @ Weston High School — Norwood High School",
     "start": {
@@ -14748,6 +14934,42 @@
       "norwood-sports",
       "rec-all",
       "rec-drop-in",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-dd3e7aa54ff3-2027-01-22",
+    "title": "Little Scientists Session 3",
+    "start": {
+      "date": "2027-01-22",
+      "time": "09:15"
+    },
+    "end": {
+      "date": "2027-01-22",
+      "time": "10:00"
+    },
+    "venue": "01/08/2027 - 02/12/2027 09:15 AM - 10:00 AM Norwood Civic Center - Kennedy Room",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$70.00 Res, $80.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-12",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-dd3e7aa54ff3",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
       "recreation-calendar"
     ]
   },
@@ -17121,6 +17343,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-0191e16fbb74-2027-01-27",
+    "title": "Friendship Explorers - Winter Adventure",
+    "start": {
+      "date": "2027-01-27",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-01-27",
+      "time": "17:30"
+    },
+    "venue": "01/06/2027 - 02/10/2027 04:30 PM - 05:30 PM Norwood Civic Center - Lydon Suite",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$190.00 Res, $190.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-06",
+    "session_end": "2027-02-10",
+    "days": "W",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-0191e16fbb74",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-01-27",
     "title": "Tri Valley Karate - 5-8yr Session 2 (10 week session)",
     "start": {
@@ -18232,6 +18492,42 @@
       "norwood-sports",
       "rec-all",
       "rec-drop-in",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-dd3e7aa54ff3-2027-01-29",
+    "title": "Little Scientists Session 3",
+    "start": {
+      "date": "2027-01-29",
+      "time": "09:15"
+    },
+    "end": {
+      "date": "2027-01-29",
+      "time": "10:00"
+    },
+    "venue": "01/08/2027 - 02/12/2027 09:15 AM - 10:00 AM Norwood Civic Center - Kennedy Room",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$70.00 Res, $80.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-12",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-dd3e7aa54ff3",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
       "recreation-calendar"
     ]
   },
@@ -20241,6 +20537,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-0191e16fbb74-2027-02-03",
+    "title": "Friendship Explorers - Winter Adventure",
+    "start": {
+      "date": "2027-02-03",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-02-03",
+      "time": "17:30"
+    },
+    "venue": "01/06/2027 - 02/10/2027 04:30 PM - 05:30 PM Norwood Civic Center - Lydon Suite",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$190.00 Res, $190.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-06",
+    "session_end": "2027-02-10",
+    "days": "W",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-0191e16fbb74",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-02-03",
     "title": "Tri Valley Karate - 5-8yr Session 2 (10 week session)",
     "start": {
@@ -21050,6 +21384,42 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-dd3e7aa54ff3-2027-02-05",
+    "title": "Little Scientists Session 3",
+    "start": {
+      "date": "2027-02-05",
+      "time": "09:15"
+    },
+    "end": {
+      "date": "2027-02-05",
+      "time": "10:00"
+    },
+    "venue": "01/08/2027 - 02/12/2027 09:15 AM - 10:00 AM Norwood Civic Center - Kennedy Room",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$70.00 Res, $80.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-12",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-dd3e7aa54ff3",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
+      "recreation-calendar"
     ]
   },
   {
@@ -22465,6 +22835,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-0191e16fbb74-2027-02-10",
+    "title": "Friendship Explorers - Winter Adventure",
+    "start": {
+      "date": "2027-02-10",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-02-10",
+      "time": "17:30"
+    },
+    "venue": "01/06/2027 - 02/10/2027 04:30 PM - 05:30 PM Norwood Civic Center - Lydon Suite",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30882",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$190.00 Res, $190.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-06",
+    "session_end": "2027-02-10",
+    "days": "W",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-0191e16fbb74",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-02-10",
     "title": "Tri Valley Karate - 5-8yr Session 2 (10 week session)",
     "start": {
@@ -23301,6 +23709,42 @@
       "norwood-sports",
       "rec-all",
       "rec-drop-in",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-dd3e7aa54ff3-2027-02-12",
+    "title": "Little Scientists Session 3",
+    "start": {
+      "date": "2027-02-12",
+      "time": "09:15"
+    },
+    "end": {
+      "date": "2027-02-12",
+      "time": "10:00"
+    },
+    "venue": "01/08/2027 - 02/12/2027 09:15 AM - 10:00 AM Norwood Civic Center - Kennedy Room",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30908",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$70.00 Res, $80.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-12",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-dd3e7aa54ff3",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
       "recreation-calendar"
     ]
   },
