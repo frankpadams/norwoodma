@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-17T15:51:29.800385Z",
+  "generated_at": "2026-12-18T00:41:47.816385Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
       "address": "1412–1420 Boston-Providence Turnpike",
-      "checked": "2026-12-16T19:29:41.237889Z",
+      "checked": "2026-12-18T00:41:40.903601Z",
       "city": "Norwood",
-      "diesel": 4.93,
+      "diesel": 5.05,
       "display_name": "BJ's Gas Station",
       "fuel_reports": {
         "diesel": {
           "place_id": "ChIJfwQD5eh_5IkRcqiccBaQhBE",
           "source": "Google Places API (New)",
-          "updated": "2026-12-16T07:43:13Z"
+          "updated": "2026-12-17T13:29:44Z"
         },
         "premium": {
           "place_id": "ChIJfwQD5eh_5IkRcqiccBaQhBE",
           "source": "Google Places API (New)",
-          "updated": "2026-12-14T15:06:00Z"
+          "updated": "2026-12-17T13:29:44Z"
         },
         "regular": {
           "payment": "membership",
@@ -31,14 +31,14 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=BJ's+Gas+Station+1412%E2%80%931420+Boston-Providence+Turnpike+Norwood+MA",
       "name": "BJ's Gas Station",
       "phone": "781-619-1250",
-      "premium": 4.0,
+      "premium": 3.93,
       "regular": 3.3,
       "reported_text": "last seen 6 hours ago",
       "source": "GasDip public listing"
     },
     "CITGO": {
       "address": "960 Boston Providence Hwy",
-      "checked": "2026-12-17T15:51:21.395304Z",
+      "checked": "2026-12-18T00:41:41.336500Z",
       "city": "Norwood",
       "diesel": 5.4,
       "display_name": "CITGO",
@@ -46,7 +46,7 @@
         "diesel": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
           "source": "Google Places API (New)",
-          "updated": "2026-12-17T06:05:20Z"
+          "updated": "2026-12-17T12:43:06Z"
         },
         "midgrade": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
@@ -77,18 +77,18 @@
     },
     "Costco Gas — Dedham": {
       "address": "200 Legacy Blvd, Dedham",
-      "checked": "2026-12-17T15:51:27.691797Z",
+      "checked": "2026-12-18T00:41:46.244730Z",
       "city": "Dedham",
       "display_name": "Costco Gas — Dedham",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-17T15:51:27.679496Z",
+          "observed_at": "2026-12-18T00:41:46.226792Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
         },
         "regular": {
-          "observed_at": "2026-12-17T15:51:27.679496Z",
+          "observed_at": "2026-12-18T00:41:46.226792Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
@@ -99,7 +99,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Dedham+200+Legacy+Blvd%2C+Dedham+Dedham+MA",
       "name": "Costco Gas — Dedham",
       "nearby": true,
-      "observed_at": "2026-12-17T15:51:27.679496Z",
+      "observed_at": "2026-12-18T00:41:46.226792Z",
       "phone": "781-251-9975",
       "premium": 3.829,
       "regular": 2.829,
@@ -107,18 +107,18 @@
     },
     "Costco Gas — Sharon": {
       "address": "160 Old Post Rd, Sharon",
-      "checked": "2026-12-17T15:51:28.803746Z",
+      "checked": "2026-12-18T00:41:47.624670Z",
       "city": "Sharon",
       "display_name": "Costco Gas — Sharon",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-17T15:51:28.792628Z",
+          "observed_at": "2026-12-18T00:41:47.608206Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
         },
         "regular": {
-          "observed_at": "2026-12-17T15:51:28.792628Z",
+          "observed_at": "2026-12-18T00:41:47.608206Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
@@ -129,7 +129,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Sharon+160+Old+Post+Rd%2C+Sharon+Sharon+MA",
       "name": "Costco Gas — Sharon",
       "nearby": true,
-      "observed_at": "2026-12-17T15:51:28.792628Z",
+      "observed_at": "2026-12-18T00:41:47.608206Z",
       "phone": "781-253-7640",
       "premium": 3.829,
       "regular": 2.829,
@@ -163,7 +163,7 @@
     },
     "Irving Oil / Rojo": {
       "address": "69 Providence Hwy",
-      "checked": "2026-12-17T15:51:20.324639Z",
+      "checked": "2026-12-18T00:41:40.347214Z",
       "city": "Norwood",
       "diesel": 5.14,
       "display_name": "Marathon / Rojo",
@@ -171,22 +171,22 @@
         "diesel": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-17T08:01:52Z"
+          "updated": "2026-12-17T12:40:22Z"
         },
         "midgrade": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-16T16:33:57Z"
+          "updated": "2026-12-17T10:40:14Z"
         },
         "premium": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-16T17:50:40Z"
+          "updated": "2026-12-17T12:56:43Z"
         },
         "regular": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-17T05:49:54Z"
+          "updated": "2026-12-17T15:33:38Z"
         }
       },
       "map_address": "69 Providence Highway, Norwood, MA 02062",
@@ -198,7 +198,7 @@
       "premium": 4.2,
       "regular": 3.2,
       "source": "Google Places API (New)",
-      "updated": "2026-12-17T05:49:54Z"
+      "updated": "2026-12-17T15:33:38Z"
     },
     "Mobil / On the Run — Norwood Center": {
       "address": "499 Washington St",
@@ -235,7 +235,7 @@
     },
     "Mobil — Route 1": {
       "address": "971 Providence Hwy",
-      "checked": "2026-12-17T15:51:19.429471Z",
+      "checked": "2026-12-18T00:41:39.511378Z",
       "city": "Norwood",
       "diesel": 5.6,
       "display_name": "Mobil — Route 1",
@@ -248,12 +248,12 @@
         "midgrade": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
           "source": "Google Places API (New)",
-          "updated": "2026-12-17T06:34:19Z"
+          "updated": "2026-12-17T14:13:47Z"
         },
         "premium": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
           "source": "Google Places API (New)",
-          "updated": "2026-12-16T17:04:53Z"
+          "updated": "2026-12-17T14:06:24Z"
         },
         "regular": {
           "reported_text": "last seen 7 hours ago",
@@ -293,15 +293,15 @@
     },
     "Norwood Gulf": {
       "address": "707 Neponset St",
-      "checked": "2026-12-17T01:48:07.295700Z",
+      "checked": "2026-12-18T00:41:36.585785Z",
       "city": "Norwood",
-      "diesel": 4.98,
+      "diesel": 4.68,
       "display_name": "Norwood Gulf",
       "fuel_reports": {
         "diesel": {
           "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
           "source": "Google Places API (New)",
-          "updated": "2026-12-15T16:32:46Z"
+          "updated": "2026-12-17T14:18:21Z"
         },
         "midgrade": {
           "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
@@ -311,7 +311,7 @@
         "premium": {
           "place_id": "ChIJH2U-bX2A5IkRMVnDFPLe8QI",
           "source": "Google Places API (New)",
-          "updated": "2026-12-15T13:47:44Z"
+          "updated": "2026-12-17T07:57:12Z"
         },
         "regular": {
           "reported_text": "last seen 7 hours ago",
@@ -325,7 +325,7 @@
       "midgrade": 3.8,
       "name": "Norwood Gulf",
       "phone": "781-255-7368",
-      "premium": 4.5,
+      "premium": 4.0,
       "regular": 3.5,
       "reported_text": "last seen 7 hours ago",
       "source": "GasDip public listing"
@@ -341,7 +341,7 @@
     },
     "Shell — Pleasant Street": {
       "address": "238 Pleasant St",
-      "checked": "2026-12-17T15:51:23.198700Z",
+      "checked": "2026-12-18T00:41:42.723627Z",
       "city": "Norwood",
       "diesel": 5.06,
       "display_name": "Shell — Pleasant Street",
@@ -349,7 +349,7 @@
         "diesel": {
           "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
           "source": "Google Places API (New)",
-          "updated": "2026-12-17T06:23:52Z"
+          "updated": "2026-12-17T06:54:00Z"
         },
         "midgrade": {
           "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
