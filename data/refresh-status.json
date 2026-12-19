@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T16:45:41.710761-05:00",
+  "generated_at": "2026-12-19T18:14:01.278425-05:00",
   "offline": false,
   "events_published": 1223,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1223,
-      "generated_at": "2026-12-19T16:45:41.214687-05:00"
+      "generated_at": "2026-12-19T18:14:00.501198-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 87,
-      "generated_at": "2026-12-19T16:45:41.220127-05:00"
+      "generated_at": "2026-12-19T18:14:00.505782-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 657,
-      "generated_at": "2026-12-19T16:45:41.232548-05:00"
+      "generated_at": "2026-12-19T18:14:00.516591-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 474,
-      "generated_at": "2026-12-19T16:45:41.241454-05:00"
+      "generated_at": "2026-12-19T18:14:00.524525-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 15,
-      "generated_at": "2026-12-19T16:45:41.246815-05:00"
+      "generated_at": "2026-12-19T18:14:00.529166-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 19,
-      "generated_at": "2026-12-19T16:45:41.252528-05:00"
+      "generated_at": "2026-12-19T18:14:00.534123-05:00"
     }
   ],
   "recreation_programs": 89,
@@ -209,9 +209,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 1,
+      "found": 0,
       "note": null,
-      "outcome": "events",
+      "outcome": "empty",
       "access_limited": false
     },
     {
@@ -330,12 +330,13 @@
     },
     {
       "source_id": "masshire-norwood-events",
-      "ok": true,
+      "ok": false,
       "method": "tribe_events",
-      "found": 33,
-      "note": null,
-      "outcome": "events",
-      "access_limited": false
+      "found": 0,
+      "note": "403 Client Error: Forbidden for url: https://masshiremsw.com/events-calendar/category/norwood-event/",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 33
     },
     {
       "source_id": "mill-forge-events",
@@ -698,7 +699,7 @@
       "source_id": "nps-athletics-arbiter-boys-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 6,
+      "found": 5,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -932,7 +933,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 7,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -941,7 +942,7 @@
       "source_id": "nps-athletics-arbiter-jv-football",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1468,7 +1469,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": "1 configured page(s) unavailable; remaining sources checked",
+      "note": null,
       "outcome": "events",
       "access_limited": false
     },
@@ -1608,9 +1609,10 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": true,
-      "found": 3,
-      "method": "rss"
+      "ok": false,
+      "found": 0,
+      "method": "rss",
+      "note": "not well-formed (invalid token): line 1, column 119"
     },
     {
       "source": "Norwood Town News",
