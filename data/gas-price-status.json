@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:01:36.564481Z",
+  "generated_at": "2026-12-19T23:55:02.094231Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -13,7 +13,9 @@
         "source_url": "https://gasdip.com/station/bj-s-gas-station-norwood-ma-fg2v4v44"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium"
+        ],
         "candidates": [
           {
             "address": "1412-1420 Boston-Providence Turnpike, Norwood, MA 02062, USA",
@@ -50,6 +52,29 @@
             "types": [
               "gas_station",
               "service",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
+            "address": "515 Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Sunoco",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "515 Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJJ985jXCA5IkRDjHiZEhtYqE",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "convenience_store",
+              "food_store",
+              "store",
+              "service",
+              "food",
               "point_of_interest",
               "establishment"
             ]
@@ -232,6 +257,7 @@
       },
       "google": {
         "accepted_grades": [
+          "diesel",
           "premium",
           "midgrade",
           "regular"
@@ -258,6 +284,31 @@
             ]
           },
           {
+            "address": "69 Boston Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": true,
+            "name": "Cravings On The Go",
+            "outcome": "no_usable_fuel_prices",
+            "parsed_address": [
+              "69 Boston Providence Hwy",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJtQnH3-eB5IkREHkmbw_z3Uc",
+            "station_verified": true,
+            "types": [
+              "convenience_store",
+              "car_wash",
+              "gas_station",
+              "food_store",
+              "store",
+              "service",
+              "restaurant",
+              "food",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
             "address": "69 Providence Hwy, Norwood, MA 02062, USA",
             "address_verified": true,
             "name": "Marathon",
@@ -271,8 +322,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -308,8 +359,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -329,7 +380,10 @@
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-jfef9x0t"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium",
+          "midgrade"
+        ],
         "candidates": [
           {
             "address": "971 Providence Hwy, Norwood, MA 02062, USA",
@@ -345,8 +399,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -386,49 +440,6 @@
               "food_store",
               "food",
               "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
-            "address": "917 Washington St, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Smokehouse BBQ",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "917 Washington St",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJRc3nUnF_5IkReh5h0CoNT4E",
-            "station_verified": false,
-            "types": [
-              "barbecue_restaurant",
-              "restaurant",
-              "food",
-              "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
-            "address": "515 Providence Hwy, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Sunoco",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "515 Providence Hwy",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJJ985jXCA5IkRDjHiZEhtYqE",
-            "station_verified": true,
-            "types": [
-              "gas_station",
-              "convenience_store",
-              "food_store",
-              "food",
-              "point_of_interest",
-              "store",
-              "service",
               "establishment"
             ]
           }
@@ -497,9 +508,9 @@
             "station_verified": true,
             "types": [
               "car_repair",
-              "point_of_interest",
               "store",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -518,32 +529,11 @@
             "types": [
               "gas_station",
               "convenience_store",
-              "service",
               "food_store",
-              "store",
               "food",
               "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
-            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Norwood Bottled Gas",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "305 Boston-Providence Turnpike",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
-            "station_verified": false,
-            "types": [
-              "supplier",
-              "service",
-              "manufacturer",
               "store",
-              "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -561,8 +551,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -580,8 +570,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -617,8 +607,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -653,8 +643,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -674,7 +664,9 @@
         "source_url": "https://gasdip.com/station/sunoco-norwood-ma-s295jxg4"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium"
+        ],
         "candidates": [
           {
             "address": "515 Providence Hwy, Norwood, MA 02062, USA",
@@ -692,10 +684,10 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "store",
-              "service",
               "food",
               "point_of_interest",
+              "store",
+              "service",
               "establishment"
             ]
           }
