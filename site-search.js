@@ -67,6 +67,7 @@
   {name:'Restaurants & Food',url:'restaurants.html',type:'Food & Drink',text:'restaurants dining food takeout dinner lunch breakfast brunch pizza italian indian asian mexican gluten free international grocers'},
   {name:'Explore Norwood by Map',url:'map.html',type:'Map',text:'map explore parks trails athletic fields schools playgrounds government historic restaurants parking businesses resources transit events landmarks voting precincts'},
   {name:'News',url:'news.html',type:'News',text:'news local news Norwood Record community updates town police public works schools headlines'},
+  {name:'Norwood Roku Screensaver',url:'roku.html',type:'Explore',text:'Roku screensaver Norwood.ma TV television streaming store download install theme screen saver photos news weather events traffic transit fundraisers'},
   {name:'Discover Norwood',url:'discover.html',type:'Explore',text:'discover community guides local places resources Norwood'},
   {name:'Contact Norwood.ma',url:'contact.html',type:'Norwood.ma',text:'contact submit suggestion correction event organization volunteer opportunity feedback'},
   {name:'About Norwood.ma',url:'about.html',type:'Norwood.ma',text:'about editorial standards independent community site not town government methodology corrections sources'},

@@ -1,15 +1,18 @@
-# Norwood.ma v2.6.2
+# Norwood.ma v2.7.0
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.6.2 — keeps the NOAA radar legend synchronized with the live radar layer and updates its colors and intensity labels beneath the map.
+**Current release:** v2.7.0 — introduces a dedicated Roku screensaver landing page, installation instructions and listing previews.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.
 
 ## Current architecture
+
+### Roku screensaver
+- `roku.html` introduces the published Norwood.ma TV screensaver with two-stage installation and activation instructions, the listing artwork, the installed screensaver thumbnail, and five clearly labeled listing previews. It is linked from Discover, site search, the sitemap and the homepage's Hey, Norwood! notices. The browser experience remains at `/tv/`; privacy and terms remain at `/tv/privacy-and-terms.html`.
 
 ### Events and calendars
 - Current and upcoming fundraisers are rendered daily by `.github/workflows/refresh-fundraisers.yml` from the shared calendar and `data/fundraisers-curated.json`. See `FUNDRAISERS.md` for the hybrid discovery and publication workflow.

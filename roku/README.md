@@ -12,6 +12,10 @@ Train data starts loading as soon as the screensaver opens. Franklin/Foxboro dep
 
 The screensaver reloads `data/roku-tv-settings.json` from the Norwood.ma GitHub repository about every five minutes. That file controls the Events left inset (36–120 canvas pixels), initial transit warm-up (9–30 seconds), and live transit refresh (20–120 seconds). Layout settings take effect the next time the slide opens.
 
+## Public installation
+
+The resident-facing installation guide, listing previews, Store poster and thumbnail are at [Norwood.ma/roku.html](https://www.norwood.ma/roku.html). The app is installed through the Roku Store and then activated in Settings → Theme → Screensavers. The web preview is at `/tv/`.
+
 ## Developer-mode install
 
 1. Open the Roku Development Application Installer at the IP shown on your developer-enabled Roku.
