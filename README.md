@@ -12,7 +12,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 ## Current architecture
 
 ### Roku screensaver
-- `roku.html` introduces the published Norwood.ma TV screensaver with two-stage installation and activation instructions, the listing artwork, the installed screensaver thumbnail, and five clearly labeled listing previews. It is linked from Discover, site search, the sitemap and the homepage's Hey, Norwood! notices. The browser experience remains at `/tv/`; privacy and terms remain at `/tv/privacy-and-terms.html`.
+- `roku.html` introduces the published Norwood.ma Screensaver with two-stage installation and activation instructions, the direct Roku Store listing, listing artwork, the installed screensaver thumbnail, and five clearly labeled listing previews. It is linked from Discover, site search, the sitemap and the homepage's Hey, Norwood! notices. The browser experience remains at `/tv/`; privacy and terms remain at `/tv/privacy-and-terms.html`.
 
 ### Events and calendars
 - Current and upcoming fundraisers are rendered daily by `.github/workflows/refresh-fundraisers.yml` from the shared calendar and `data/fundraisers-curated.json`. See `FUNDRAISERS.md` for the hybrid discovery and publication workflow.

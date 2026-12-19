@@ -14,7 +14,7 @@ The screensaver reloads `data/roku-tv-settings.json` from the Norwood.ma GitHub 
 
 ## Public installation
 
-The resident-facing installation guide, listing previews, Store poster and thumbnail are at [Norwood.ma/roku.html](https://www.norwood.ma/roku.html). The app is installed through the Roku Store and then activated in Settings → Theme → Screensavers. The web preview is at `/tv/`.
+The resident-facing installation guide, listing previews, Store poster and thumbnail are at [Norwood.ma/roku.html](https://www.norwood.ma/roku.html). The app is installed through the [Norwood.ma Screensaver Roku Store listing](https://channelstore.roku.com/details/5ab254801494c941af986518459bb887:c95dfb788eaa142444c98c685d986359/norwoodma-screensaver) and then activated in Settings → Theme → Screensavers. The web preview is at `/tv/`.
 
 ## Developer-mode install
 
