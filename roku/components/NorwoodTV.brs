@@ -234,7 +234,7 @@ sub appendEventPages(groups as object, items as object)
     for each item in items
         dateBreak = day <> item.day
         nextY = y
-        if dateBreak then nextY += 33
+        if dateBreak and batch.Count() > 0 then nextY += 4
         if nextY + 36 > 911
             group.Push({kind:"events", seconds:25, items:batch})
             batch = []
@@ -244,7 +244,7 @@ sub appendEventPages(groups as object, items as object)
         end if
         if dateBreak
             day = item.day
-            y += 33
+            if batch.Count() > 0 then y += 4
         end if
         item.boardY = y
         item.showDate = dateBreak
