@@ -10,7 +10,7 @@ A new emergency appears on the Timely Alerts slide and scrolls in the footer unt
 
 Train data starts loading as soon as the screensaver opens. Franklin/Foxboro departure boards use predictions and fall back to the explicitly dated MBTA schedules for today and tomorrow in Eastern time. The bundled Dec. 15–19, 2026 MBTA schedule provides a short-term backup if the device cannot fetch the current schedules. Times from that copy are shown as scheduled, and expired entries are ignored.
 
-The screensaver reloads `data/roku-tv-settings.json` from the Norwood.ma GitHub repository about every five minutes. That file controls the Events left inset (36–120 canvas pixels), initial transit warm-up (9–30 seconds), and live transit refresh (20–120 seconds). Layout settings take effect the next time the slide opens.
+The screensaver reloads `data/roku-tv-settings.json` from the Norwood.ma GitHub repository about every five minutes. That file controls the Events left inset (36–120 canvas pixels), initial transit warm-up (9–30 seconds), and live transit refresh (20–120 seconds). Layout settings take effect the next time the slide opens. The traffic map's bundled basemap uses a six-pixel dark-navy town outline; changes to this image require a new Roku application build and Store update.
 
 ## Public installation
 

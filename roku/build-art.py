@@ -90,12 +90,25 @@ def build_map():
         for (x, y), image in pool.map(tile, coords):
             atlas.paste(image, ((x - tile_left) * 256, (y - tile_top) * 256))
     origin_x, origin_y = tile_left * 256, tile_top * 256
-    draw = ImageDraw.Draw(atlas)
-    for ring in rings:
-        draw.line([(x - origin_x, y - origin_y) for x, y in ring], fill="#103456", width=2)
     crop_x, crop_y = left - origin_x, top - origin_y
-    atlas.crop((crop_x, crop_y, crop_x + width, crop_y + height)).resize(
-        (1060, 640), Image.Resampling.LANCZOS).save(IMAGES / "map.jpg", quality=89)
+    map_size = (1060, 640)
+    basemap = atlas.crop((crop_x, crop_y, crop_x + width, crop_y + height)).resize(
+        map_size, Image.Resampling.LANCZOS)
+    # Draw the town outline at its final display size, supersampled for smooth edges.
+    # Six dark-navy pixels remain recognizable at normal television viewing distance.
+    oversample = 4
+    mask = Image.new("L", tuple(value * oversample for value in map_size))
+    draw = ImageDraw.Draw(mask)
+    for ring in rings:
+        points = [((x - left) * map_size[0] / width * oversample,
+                   (y - top) * map_size[1] / height * oversample) for x, y in ring]
+        draw.line(points, fill=255, width=6 * oversample, joint="curve")
+        for x, y in (points[0], points[-1]):
+            radius = 3 * oversample
+            draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=255)
+    mask = mask.resize(map_size, Image.Resampling.LANCZOS)
+    Image.composite(Image.new("RGB", map_size, "#081d32"), basemap, mask).save(
+        IMAGES / "map.jpg", quality=94, subsampling=0)
     frame = {"left": left, "top": top, "width": width, "height": height}
     (ROKU / "data/map-frame.json").write_text(json.dumps(frame, indent=2) + "\n")
 
