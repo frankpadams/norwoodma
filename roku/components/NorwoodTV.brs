@@ -36,6 +36,9 @@ sub init()
     m.qrSize = 111
     m.stationQrSize = 148
     m.qr = picture(m.footer, "pkg:/images/qr.png", m.safeRight - m.qrSize, 901, m.qrSize, m.qrSize)
+    m.eventQR = label(m.footer, "Scan for more information", m.safeRight - 700, 940, 562, 45, 30, m.colors.gold, true)
+    m.eventQR.horizAlign = "right"
+    m.eventQR.visible = false
     m.logo = picture(m.header, "pkg:/images/logo.png", m.safeLeft, 24, 374, 106)
     m.alertGroup = CreateObject("roSGNode", "Group")
     m.alertGroup.clippingRect = [m.safeLeft, 934, m.safeWidth, 92]
@@ -193,7 +196,7 @@ sub buildRound()
     groups.Push([{kind:"weather", seconds:20}])
     groups.Push([{kind:"transit", seconds:30}])
     if heyNorwood().Count() > 0 then groups.Push([{kind:"hey", seconds:18}])
-    appendPages(groups, "events", upcomingEvents(), 12)
+    appendEventPages(groups, upcomingEvents())
     appendPages(groups, "news", latestNews(), 8)
     appendPages(groups, "giving", activeGiving(), 8)
     groups.Push([{kind:"trivia", seconds:15, reveal:false}, {kind:"trivia", seconds:8, reveal:true}])
@@ -220,6 +223,36 @@ sub buildRound()
             count = 0
         end if
     end for
+end sub
+
+sub appendEventPages(groups as object, items as object)
+    if items.Count() = 0 then return
+    group = []
+    batch = []
+    day = ""
+    y = 275
+    for each item in items
+        dateBreak = day <> item.day
+        nextY = y
+        if dateBreak then nextY += 33
+        if nextY + 36 > 911
+            group.Push({kind:"events", seconds:25, items:batch})
+            batch = []
+            day = ""
+            y = 275
+            dateBreak = true
+        end if
+        if dateBreak
+            day = item.day
+            y += 33
+        end if
+        item.boardY = y
+        item.showDate = dateBreak
+        batch.Push(item)
+        y += 36
+    end for
+    if batch.Count() > 0 then group.Push({kind:"events", seconds:25, items:batch})
+    groups.Push(group)
 end sub
 
 sub appendPages(groups as object, kind as string, items as object, limit as integer)
@@ -315,7 +348,9 @@ function latestNews() as object
 end function
 
 function upcomingEvents() as object
-    places = CreateObject("roRegex", "^(Norwood Town Hall|Town Hall|Morrill Memorial Library|Norwood High School|Coakley Middle School|Norwood Town Common|Town Common|Norwood Civic Center|Civic Center)$", "i")
+    noise = CreateObject("roRegex", "^(practice|no school|early release|first day back|180th|185th)", "i")
+    seen = {}
+    libraryCounts = {}
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
     lastDay = Left(eastern(now + 1209600).ToISOString(), 10)
@@ -330,9 +365,13 @@ function upcomingEvents() as object
         if day < today or day > lastDay or item.publish_candidate <> true or item.public_access <> "public"
             continue for
         end if
-        if strOr(item.town, "Norwood") <> "Norwood" or not places.IsMatch(venue) or Instr(1, LCase(title), "cancel") > 0
+        if strOr(item.town, "Norwood") <> "Norwood" or item.out_of_town = true or title = "" or noise.IsMatch(title) or Instr(1, LCase(title), "cancel") > 0
             continue for
         end if
+        if item.session_based = true or item.calendar_only = true then continue for
+        key = day + "|" + LCase(title)
+        if seen.DoesExist(key) then continue for
+        seen[key] = true
         hour = strOr(item.start.time)
         prettyTime = ""
         if hour <> "" and hour <> "00:00"
@@ -340,14 +379,26 @@ function upcomingEvents() as object
             if day = today and stamp < now - 3600
                 continue for
             end if
-            prettyTime = clockText(eastern(stamp)) + "  •  "
+            prettyTime = clockText(eastern(stamp))
         end if
         priority = "1"
         if Instr(1, LCase(venue), "common") > 0 then priority = "0"
-        events.Push({title:title, day:day, date:dateText(localEpoch(day, "12:00")), detail:prettyTime + venue, order:day + priority + hour})
+        isLibrary = Instr(1, LCase(venue), "library") > 0 or Instr(1, strOr(item.source_id), "library") > 0
+        if isLibrary then priority = "2"
+        events.Push({title:title, day:day, date:dateText(localEpoch(day, "12:00")), time:prettyTime, library:isLibrary, order:day + priority + hour})
     end for
     events.SortBy("order")
-    return events
+    selected = []
+    for each entry in events
+        if entry.library
+            count = libraryCounts[entry.day]
+            if count = invalid then count = 0
+            if count >= 4 then continue for
+            libraryCounts[entry.day] = count + 1
+        end if
+        selected.Push(entry)
+    end for
+    return selected
 end function
 
 function activeGiving() as object
