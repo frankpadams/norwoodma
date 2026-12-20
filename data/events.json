@@ -4450,34 +4450,6 @@
     ]
   },
   {
-    "id": "2027-01-01-demo-event-abd93dd",
-    "title": "demo event",
-    "start": {
-      "date": "2027-01-01",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-01",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-master-calendar",
-    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
-    "registration_url": null,
-    "cost": null,
-    "public_access": "public",
-    "series": "Town of Norwood",
-    "publish_candidate": true,
-    "verification_status": "verified_town_master_calendar",
-    "notes": null,
-    "discovered_by": "town_revize_master_calendar",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2027-01-02-home-depot-kids-workshop",
     "title": "Home Depot Kids Workshop — Claw Machine Bank",
     "description": "Free hands-on building workshop for children ages 5–12, with parent or guardian participation. Kits and tools provided while supplies last.",
@@ -4506,68 +4478,6 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
-    ]
-  },
-  {
-    "id": "2027-01-02-norwood-food-pantry-food-assistance-7336dbe",
-    "title": "Norwood Food Pantry — Food Assistance",
-    "start": {
-      "date": "2027-01-02",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2027-01-02",
-      "time": "11:40"
-    },
-    "venue": "Norwood Food Pantry",
-    "address": "150 Chapel Street, Norwood, MA 02062",
-    "category": "assistance",
-    "source_id": "norwood-food-pantry-hours",
-    "source_url": "https://www.norwoodpantry.org/food",
-    "cost": "Free",
-    "public_access": "eligibility_applies",
-    "series": "Norwood Food Pantry Saturday Hours",
-    "publish_candidate": true,
-    "verification_status": "official_schedule",
-    "notes": "Food assistance for eligible Norwood and Westwood residents; new clients may register during pantry hours.",
-    "discovered_by": "scheduled_recurring_service",
-    "public_access_status": "inferred_public",
-    "access_type": "paid",
-    "public_access_evidence": "public attendance/registration signal",
-    "calendar_ids": [
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "2027-01-02-our-mission-216a172",
-    "title": "Our MISSION",
-    "start": {
-      "date": "2027-01-02",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2027-01-02",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "food-pantry",
-    "source_url": "https://www.norwoodpantry.org/client-registration",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Food Pantry",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "​ Need Food? Click Here We warmly serve only Norwood and Westwood, MA, residents. We Will Be Closed ​​ ​ ​ ​ January 2, 2027 Our MISSION The Ecumenical Community Food Pantry of Norwood, Inc. serves over 350 families in the towns of Norwood and Westwood. We run 100% on volunteers! Donate Food Drop food in donation boxes at your local grocery store or directly at the Food Pantry. Monthly Food Donation Needs Pantry Hours We are open every Saturday for shopping from 9:00 am to 11:40 am. New clients ",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-food-markets"
     ]
   },
   {
@@ -4773,8 +4683,8 @@
     ]
   },
   {
-    "id": "2027-01-02-need-food-click-here-we-warmly-serve-only-nor-ecb72ad",
-    "title": "​ Need Food? Click Here We warmly serve only Norwood and Westwood, MA, residents. We Will Be Closed ​​ ​ ​ ​",
+    "id": "2027-01-02-norwood-food-pantry-closed",
+    "title": "Norwood Food Pantry closed",
     "start": {
       "date": "2027-01-02",
       "time": null
@@ -4783,23 +4693,17 @@
       "date": "2027-01-02",
       "time": null
     },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "food-pantry",
-    "source_url": "https://www.norwoodpantry.org/client-registration",
-    "cost": null,
+    "venue": "Norwood Food Pantry",
+    "address": "150 Chapel Street, Norwood, MA 02062",
+    "category": "assistance",
+    "source_id": "norwood-food-pantry-hours",
+    "source_url": "https://www.norwoodpantry.org/",
+    "organizer": "Norwood Food Pantry",
     "public_access": "public",
-    "series": "Norwood Food Pantry",
     "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "​ Need Food? Click Here We warmly serve only Norwood and Westwood, MA, residents. We Will Be Closed ​​ ​ ​ ​ January 2, 2027",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
+    "verification_status": "official_schedule",
+    "notes": "The pantry is closed Saturday, January 2, 2027.",
     "calendar_ids": [
-      "norwood-community",
       "norwood-food-markets"
     ]
   },

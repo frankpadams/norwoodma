@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-20T07:37:56.143428-05:00",
+  "generated_at": "2026-12-20T09:26:07.447597-05:00",
   "offline": false,
-  "events_published": 1204,
+  "events_published": 1201,
   "news_published": 120,
   "civic_notices": 76,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1204,
-      "generated_at": "2026-12-20T07:37:55.827712-05:00"
+      "events": 1201,
+      "generated_at": "2026-12-20T09:26:07.001085-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 78,
-      "generated_at": "2026-12-20T07:37:55.834159-05:00"
+      "generated_at": "2026-12-20T09:26:07.007166-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 646,
-      "generated_at": "2026-12-20T07:37:55.848360-05:00"
+      "events": 645,
+      "generated_at": "2026-12-20T09:26:07.021157-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 472,
-      "generated_at": "2026-12-20T07:37:55.858656-05:00"
+      "generated_at": "2026-12-20T09:26:07.031482-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 12,
-      "generated_at": "2026-12-20T07:37:55.864942-05:00"
+      "generated_at": "2026-12-20T09:26:07.037541-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 18,
-      "generated_at": "2026-12-20T07:37:55.871538-05:00"
+      "events": 16,
+      "generated_at": "2026-12-20T09:26:07.047271-05:00"
     }
   ],
   "recreation_programs": 89,
@@ -200,19 +200,21 @@
     },
     {
       "source_id": "friends-center-blog",
-      "ok": true,
+      "ok": false,
       "method": "html_list",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://www.norwoodcenter.org/blog/: HTTPSConnectionPool(host='www.norwoodcenter.org', port=443): Max retries exceeded with url: /blog/ (",
+      "retained_events": 0
     },
     {
       "source_id": "friends-center-events",
-      "ok": true,
+      "ok": false,
       "method": "tribe_events",
-      "found": 1,
-      "note": null,
-      "outcome": "events",
-      "access_limited": false
+      "found": 0,
+      "note": "HTTPSConnectionPool(host='www.norwoodcenter.org', port=443): Max retries exceeded with url: /events/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.norwoodcenter.org', p",
+      "outcome": "failed",
+      "access_limited": false,
+      "retained_events": 0
     },
     {
       "source_id": "friends-coa-dances",
@@ -297,10 +299,11 @@
     },
     {
       "source_id": "library-home",
-      "ok": true,
+      "ok": false,
       "method": "html_hub",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://norwoodlibrary.org/: HTTPSConnectionPool(host='norwoodlibrary.org', port=443): Max retries exceeded with url: / (Caused b",
+      "retained_events": 0
     },
     {
       "source_id": "lifeworks-events",
@@ -362,12 +365,13 @@
     },
     {
       "source_id": "norwood-blood-drives",
-      "ok": true,
+      "ok": false,
       "method": "secondary_org_event_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
-      "access_limited": false
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/calendar: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/calendar | https://www.norwoodcenter.org",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 0
     },
     {
       "source_id": "norwood-carillon-series",
@@ -380,12 +384,13 @@
     },
     {
       "source_id": "norwood-evening-garden-club",
-      "ok": true,
+      "ok": false,
       "method": "secondary_org_event_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
-      "access_limited": false
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/calendar: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/calendar | https://www.norwoodcenter.org",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 0
     },
     {
       "source_id": "norwood-food-pantry-hours",
@@ -544,12 +549,13 @@
     },
     {
       "source_id": "norwood-vfw-public-events",
-      "ok": true,
+      "ok": false,
       "method": "secondary_org_event_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
-      "access_limited": false
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/calendar: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/calendar | https://www.norwoodcenter.org",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 0
     },
     {
       "source_id": "norwood-women-business-networking",
@@ -1186,8 +1192,8 @@
       "ok": false,
       "method": "html_hub",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "parser_gap",
+      "note": "all configured pages failed: https://www.nrrchamber.com/: HTTPSConnectionPool(host='www.nrrchamber.com', port=443): Max retries exceeded with url: / (Caused b",
+      "outcome": "failed",
       "access_limited": false,
       "retained_events": 0
     },
@@ -1541,12 +1547,13 @@
     },
     {
       "source_id": "together-yes-events",
-      "ok": true,
+      "ok": false,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
-      "access_limited": false
+      "note": "all configured pages failed: https://www.norwoodlibrary.org/: HTTPSConnectionPool(host='www.norwoodlibrary.org', port=443): Max retries exceeded with url: / (Caus",
+      "outcome": "failed",
+      "access_limited": false,
+      "retained_events": 0
     },
     {
       "source_id": "norwood-trails-committee-events",
@@ -1608,9 +1615,10 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": true,
-      "found": 3,
-      "method": "rss"
+      "ok": false,
+      "found": 0,
+      "method": "rss",
+      "note": "HTTPSConnectionPool(host='www.norwoodcenter.org', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.norwoodcenter.org', por"
     },
     {
       "source": "Norwood Town News",
@@ -1624,7 +1632,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 94,
+      "found": 95,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1632,23 +1640,24 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 93,
+      "found": 95,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
-      "ok": true,
-      "found": 67,
+      "ok": false,
+      "found": 0,
       "method": "google_news_rss",
-      "query": "norwoodma"
+      "query": "norwoodma",
+      "note": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 57,
+      "found": 54,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
