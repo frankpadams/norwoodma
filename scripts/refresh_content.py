@@ -4299,7 +4299,9 @@ def main():
             status['method']='myrec_programs'
             status['found']=len(rec_programs)
             status['note']=f"{len(rec_occurrences)} calendar occurrences generated" if rec_programs else 'No Recreation programs available; last successful snapshot unavailable'
-    events=current_events(dedupe_events(events+civic_meetings_to_events(civic_notices)+rec_occurrences+news_events))
+    events=current_events(dedupe_events(apply_holiday_listing_corrections(
+        events+civic_meetings_to_events(civic_notices)+rec_occurrences+news_events
+    )))
     # Hand-curated seed records are editorial overrides. A later live-source merge or
     # fuzzy dedupe must never silently erase one from the published calendar.
     curated_seeds=[
