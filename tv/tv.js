@@ -2,7 +2,7 @@
 function tvEventTime(t){if(!/^\d{2}:\d{2}/.test(t||'')||t==='00:00')return '';let [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' AM':' PM')}
 const localTvSources=new Set(['fallout-shelter','first-congregational-events','library-assabet-calendar','library-cfce','norwood-space-center-events','norwood-theatre-season','norwood-civic-meetings','town-master-calendar','norwood-sunday-dance','town-recreation-programs','town-common-books','blackhole-comics','nps-district']);
 function tvEventPages(input,today,nowTime){
-  const end=new Date(today+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+14);const last=end.toISOString().slice(0,10);
+  const end=new Date(today+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+6);const last=end.toISOString().slice(0,10);
   const allow=new Set(['public','ticketed_public','registration_required','public_registration_required']);
   const locationIsNorwood=e=>{
     const place=[e.town,e.address,e.venue].filter(Boolean).join(' ');
