@@ -2293,6 +2293,7 @@ def apply_holiday_listing_corrections(events):
         'public_access': 'public',
         'publish_candidate': True,
         'verification_status': 'official_schedule',
+        'curated_default': True,
         'notes': 'The pantry is closed Saturday, January 2, 2027.',
     })
     return events
