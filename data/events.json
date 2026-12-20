@@ -1440,39 +1440,6 @@
     ]
   },
   {
-    "id": "2026-12-23-early-release-dismissal-at-12-30-pm-winter-br-64ea89e",
-    "title": "Early Release - Dismissal at 12:30 PM - Winter Break — Coakley Middle School",
-    "start": {
-      "date": "2026-12-23",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "12:30"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179647/early-release-dismissal-at-12-30-pm-winter-break",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-fc76a8ba20b7-2026-12-23",
     "title": "Pre-School Prep Session 15",
     "start": {
@@ -1620,41 +1587,8 @@
     ]
   },
   {
-    "id": "2026-12-23-early-release-11-40-dismissal-d9866bb",
-    "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
-    "start": {
-      "date": "2026-12-23",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": null
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9339145/early-release-11-40-dismissal",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2026-12-23-early-release-all-schools-december-break-9bbc78f",
-    "title": "Early Release All Schools - December Break — All Norwood Public Schools",
+    "title": "Early release before winter break — All Norwood Public Schools",
     "start": {
       "date": "2026-12-23",
       "time": null
@@ -1664,25 +1598,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174377/early-release-all-schools-december-break-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -1836,39 +1772,6 @@
     ]
   },
   {
-    "id": "2026-12-24-no-school-winter-break-10df772",
-    "title": "NO SCHOOL - WINTER BREAK — Coakley Middle School",
-    "start": {
-      "date": "2026-12-24",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-01-01",
-      "time": "15:20"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179649/no-school-winter-break",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-7c686bdbe82c-2026-12-24",
     "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
     "start": {
@@ -1944,7 +1847,7 @@
   },
   {
     "id": "2026-12-24-no-school-winter-break-25da535",
-    "title": "No School Winter Break — All Norwood Public Schools",
+    "title": "No school: Winter break — All Norwood Public Schools",
     "start": {
       "date": "2026-12-24",
       "time": null
@@ -1954,25 +1857,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174378/no-school-winter-break-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -11252,40 +11157,6 @@
     ]
   },
   {
-    "id": "2027-01-18-no-school-martin-luther-king-jr-holiday-06a95d0",
-    "title": "NO SCHOOL - MARTIN LUTHER KING JR. HOLIDAY — Coakley Middle School",
-    "start": {
-      "date": "2027-01-18",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-01-18",
-      "time": "15:20"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "arts",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179651/no-school-martin-luther-king-jr-holiday",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-99f04d91096c-2027-01-18",
     "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
     "start": {
@@ -11509,7 +11380,7 @@
   },
   {
     "id": "2027-01-18-no-school-holiday-dr-martin-luther-king-jr-da-494d603",
-    "title": "No School - Holiday - Dr. Martin Luther King Jr. Day — All Norwood Public Schools",
+    "title": "No school: Martin Luther King Jr. Day — All Norwood Public Schools",
     "start": {
       "date": "2027-01-18",
       "time": null
@@ -11519,26 +11390,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "arts",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174379/no-school-holiday-dr-martin-luther-king-jr-day-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
-      "norwood-arts",
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -16447,39 +16319,6 @@
     ]
   },
   {
-    "id": "2027-01-28-early-release-dismissal-at-12-30-pm-professio-4951f66",
-    "title": "Early Release - Dismissal at 12:30 PM - Professional Development — Coakley Middle School",
-    "start": {
-      "date": "2027-01-28",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-01-28",
-      "time": "12:30"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179654/early-release-dismissal-at-12-30-pm-professional-development",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-d1dfaee50e6b-2027-01-28",
     "title": "Pre-School Prep Session 19",
     "start": {
@@ -16906,41 +16745,8 @@
     ]
   },
   {
-    "id": "2027-01-28-early-release-11-40-dismissal-67965e6",
-    "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
-    "start": {
-      "date": "2027-01-28",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-28",
-      "time": null
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9339146/early-release-11-40-dismissal",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-01-28-early-release-all-schools-46f7c96",
-    "title": "Early Release All Schools — All Norwood Public Schools",
+    "title": "Early release: Professional development — All Norwood Public Schools",
     "start": {
       "date": "2027-01-28",
       "time": null
@@ -16950,25 +16756,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174380/early-release-all-schools-clone-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -22775,39 +22583,6 @@
     ]
   },
   {
-    "id": "2027-02-15-no-school-february-vacation-5adcbd5",
-    "title": "NO SCHOOL - FEBRUARY VACATION — Coakley Middle School",
-    "start": {
-      "date": "2027-02-15",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-02-19",
-      "time": "15:20"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179656/no-school-february-vacation",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-99f04d91096c-2027-02-15",
     "title": "Tot Fitness Session 2 - Ages 1.5-2 years",
     "start": {
@@ -23028,7 +22803,7 @@
   },
   {
     "id": "2027-02-15-no-school-february-break-c23aa44",
-    "title": "No School February Break — All Norwood Public Schools",
+    "title": "No school: February vacation — All Norwood Public Schools",
     "start": {
       "date": "2027-02-15",
       "time": null
@@ -23038,25 +22813,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174381/no-school-february-break-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -25605,39 +25382,6 @@
     ]
   },
   {
-    "id": "2027-03-02-early-release-dismissal-at-12-30-pm-professio-bcf9d61",
-    "title": "Early Release - Dismissal at 12:30 PM - Professional Development — Coakley Middle School",
-    "start": {
-      "date": "2027-03-02",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-03-02",
-      "time": "12:30"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179657/early-release-dismissal-at-12-30-pm-professional-development",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-7c686bdbe82c-2027-03-02",
     "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
     "start": {
@@ -25704,41 +25448,8 @@
     ]
   },
   {
-    "id": "2027-03-02-early-release-11-40-dismissal-4d06bb2",
-    "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
-    "start": {
-      "date": "2027-03-02",
-      "time": null
-    },
-    "end": {
-      "date": "2027-03-02",
-      "time": null
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9339147/early-release-11-40-dismissal",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-03-02-early-release-all-schools-4ad35dd",
-    "title": "Early Release All Schools — All Norwood Public Schools",
+    "title": "Early release: Professional development — All Norwood Public Schools",
     "start": {
       "date": "2027-03-02",
       "time": null
@@ -25748,25 +25459,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174382/early-release-all-schools-clone-clone-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -28972,72 +28685,6 @@
     ]
   },
   {
-    "id": "2027-03-25-early-release-dismissal-at-12-30-pm-professio-840c20b",
-    "title": "Early Release - Dismissal at 12:30 PM - Professional Development — Coakley Middle School",
-    "start": {
-      "date": "2027-03-25",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-03-25",
-      "time": "12:30"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179658/early-release-dismissal-at-12-30-pm-professional-development",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2027-03-25-early-release-11-40-dismissal-d43e885",
-    "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
-    "start": {
-      "date": "2027-03-25",
-      "time": "10:33"
-    },
-    "end": {
-      "date": "2027-03-25",
-      "time": "11:33"
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9339148/early-release-11-40-dismissal",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-7c686bdbe82c-2027-03-25",
     "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
     "start": {
@@ -29178,7 +28825,7 @@
   },
   {
     "id": "2027-03-25-early-release-all-schools-k-4-parent-conferen-d8aed55",
-    "title": "Early Release All Schools - K-4 Parent Conferences, 5-12 Educator PD — All Norwood Public Schools",
+    "title": "Early release: K–4 conferences and grades 5–12 professional development — All Norwood Public Schools",
     "start": {
       "date": "2027-03-25",
       "time": null
@@ -29188,25 +28835,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174383/early-release-all-schools-parent-conferences-clone-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -30863,39 +30512,6 @@
     ]
   },
   {
-    "id": "2027-04-05-no-school-election-day-94b5543",
-    "title": "NO SCHOOL - ELECTION DAY — Coakley Middle School",
-    "start": {
-      "date": "2027-04-05",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-04-05",
-      "time": "15:20"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179659/no-school-election-day",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-04-05-jv-baseball-vs-norton-high-school-d3ef8ee",
     "title": "JV baseball vs Norton High School — Norwood High School",
     "start": {
@@ -31040,7 +30656,7 @@
   },
   {
     "id": "2027-04-05-no-school-town-elections-1e9caff",
-    "title": "No School-Town Elections — All Norwood Public Schools",
+    "title": "No school: Town elections — All Norwood Public Schools",
     "start": {
       "date": "2027-04-05",
       "time": null
@@ -31050,25 +30666,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174384/school-closed-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -32479,39 +32097,6 @@
     ]
   },
   {
-    "id": "2027-04-12-early-release-dismissal-at-12-30-pm-professio-63a09b5",
-    "title": "Early Release - Dismissal at 12:30 PM - Professional Development — Coakley Middle School",
-    "start": {
-      "date": "2027-04-12",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-04-12",
-      "time": "12:30"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179660/early-release-dismissal-at-12-30-pm-professional-development",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-04-12-jv-baseball-vs-dedham-high-school-0f5b2c0",
     "title": "JV baseball vs Dedham High School — Norwood High School",
     "start": {
@@ -32683,41 +32268,8 @@
     ]
   },
   {
-    "id": "2027-04-12-early-release-11-40-dismissal-4166af1",
-    "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
-    "start": {
-      "date": "2027-04-12",
-      "time": null
-    },
-    "end": {
-      "date": "2027-04-12",
-      "time": null
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9339151/early-release-11-40-dismissal",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-04-12-early-release-all-schools-00e8876",
-    "title": "Early Release All Schools — All Norwood Public Schools",
+    "title": "Early release: Professional development — All Norwood Public Schools",
     "start": {
       "date": "2027-04-12",
       "time": null
@@ -32727,25 +32279,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174385/early-release-all-schools-clone-clone-clone-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -33851,39 +33405,6 @@
     ]
   },
   {
-    "id": "2027-04-19-no-school-april-vacation-8133f1f",
-    "title": "NO SCHOOL - APRIL VACATION — Coakley Middle School",
-    "start": {
-      "date": "2027-04-19",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-04-23",
-      "time": "15:20"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179661/no-school-april-vacation",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-6c709c8cb11b-2027-04-19",
     "title": "Zumba Session 3",
     "start": {
@@ -33923,7 +33444,7 @@
   },
   {
     "id": "2027-04-19-no-school-april-break-bcf31c2",
-    "title": "No School April Break — All Norwood Public Schools",
+    "title": "No school: April vacation — All Norwood Public Schools",
     "start": {
       "date": "2027-04-19",
       "time": null
@@ -33933,25 +33454,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174386/no-school-april-break-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -37814,74 +37337,8 @@
     ]
   },
   {
-    "id": "2027-05-14-early-release-dismissal-at-12-30-pm-professio-4a7b6c8",
-    "title": "Early Release - Dismissal at 12:30 PM - Professional Development — Coakley Middle School",
-    "start": {
-      "date": "2027-05-14",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-05-14",
-      "time": "12:30"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179662/early-release-dismissal-at-12-30-pm-professional-development",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2027-05-14-early-release-11-40-dismissal-20826e2",
-    "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
-    "start": {
-      "date": "2027-05-14",
-      "time": null
-    },
-    "end": {
-      "date": "2027-05-14",
-      "time": null
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9339152/early-release-11-40-dismissal",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-05-14-early-release-all-schools-c42a2ef",
-    "title": "Early Release All Schools — All Norwood Public Schools",
+    "title": "Early release: Professional development — All Norwood Public Schools",
     "start": {
       "date": "2027-05-14",
       "time": null
@@ -37891,25 +37348,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174388/early-release-all-schools-clone-clone-clone-clone-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -39691,39 +39150,6 @@
     ]
   },
   {
-    "id": "2027-05-31-no-school-memorial-day-holiday-3d90951",
-    "title": "NO SCHOOL - MEMORIAL DAY HOLIDAY — Coakley Middle School",
-    "start": {
-      "date": "2027-05-31",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-05-31",
-      "time": "15:20"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179663/no-school-memorial-day-holiday",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-05-31-pma-memorial-day-parade",
     "title": "Memorial Day Parade",
     "start": {
@@ -39753,7 +39179,7 @@
   },
   {
     "id": "2027-05-31-no-school-holiday-memorial-day-bcf46f7",
-    "title": "No School - Holiday - Memorial Day — All Norwood Public Schools",
+    "title": "No school: Memorial Day — All Norwood Public Schools",
     "start": {
       "date": "2027-05-31",
       "time": null
@@ -39763,25 +39189,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174389/no-school-holiday-memorial-day-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -40666,39 +40094,6 @@
     ]
   },
   {
-    "id": "2027-06-17-last-day-of-school-if-no-snow-days-early-rele-3b52936",
-    "title": "LAST DAY OF SCHOOL (IF NO SNOW DAYS) - Early Release - Dismissal at 12:30 PM — Coakley Middle School",
-    "start": {
-      "date": "2027-06-17",
-      "time": "08:45"
-    },
-    "end": {
-      "date": "2027-06-17",
-      "time": "12:30"
-    },
-    "venue": "Coakley Middle School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-coakley",
-    "source_url": "https://www.norwood.k12.ma.us/cms/calendar/9179664/last-day-of-school-if-no-snow-days-early-release-dismissal-at-12-30-pm",
-    "cost": null,
-    "organizer": "Coakley Middle School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Coakley Middle School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-06-17-norwood-memory-cafe-d38cdcf",
     "title": "Norwood Memory Cafe",
     "start": {
@@ -40732,7 +40127,7 @@
   },
   {
     "id": "2027-06-17-180th-school-day-early-release-for-students-o-e58989c",
-    "title": "180th School Day - Early Release for Students Only — All Norwood Public Schools",
+    "title": "Early release: Projected last day of school — All Norwood Public Schools",
     "start": {
       "date": "2027-06-17",
       "time": null
@@ -40742,63 +40137,32 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174390/180th-school-day-early-release-for-students-only-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "Projected last day if no make-up days are needed. Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2027-06-17-early-release-11-40-dismissal-6b30c70",
-    "title": "Early Release 11:40 Dismissal — Oldham Elementary School",
-    "start": {
-      "date": "2027-06-17",
-      "time": null
-    },
-    "end": {
-      "date": "2027-06-17",
-      "time": null
-    },
-    "venue": "Oldham Elementary School",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-oldham",
-    "source_url": "https://www.norwood.k12.ma.us/oldham/calendar/9339153/early-release-11-40-dismissal",
-    "cost": null,
-    "organizer": "Oldham Elementary School",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Oldham Elementary School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
     "id": "2027-06-18-no-school-holiday-juneteenth-b11ef6c",
-    "title": "No School - Holiday - Juneteenth — All Norwood Public Schools",
+    "title": "No school: Juneteenth observed — All Norwood Public Schools",
     "start": {
       "date": "2027-06-18",
       "time": null
@@ -40808,25 +40172,27 @@
       "time": null
     },
     "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
+    "category": "school",
     "source_id": "nps-district",
     "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174391/no-school-holiday-juneteenth-clone-clone-clone",
-    "cost": null,
     "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
     "public_access": "public",
-    "series": null,
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
+    "curated_default": true,
+    "verification_status": "official_schedule",
     "calendar_ids": [
       "norwood-community",
-      "norwood-family"
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -41064,152 +40430,5 @@
     "verification_status": "web_verified_2026-09-20",
     "notes": "Total lunar eclipse visible from the Boston/Norwood area. Visibility depends on weather and local sky conditions.",
     "calendar_ids": []
-  },
-  {
-    "id": "curated-fundraiser-luminary-2026",
-    "title": "Luminary Night",
-    "description": "Sponsor a $5 luminary on the Norwood Town Common in honor or memory of someone special. Proceeds support Norwood residents facing serious medical hardship. Purchase by mailing payment to Norwood Circle of Hope, P.O. Box 421, Norwood, MA 02062; at Murph’s Place Restaurant, 58 Broadway; or using the order form included with November light bills. Candles are lit beginning at 4 PM. The official 2026 flyer includes a printable order form to return with payment; advance sales are preferred.",
-    "start": {
-      "date": "2026-12-05",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2026-12-05",
-      "time": "18:00"
-    },
-    "venue": "Norwood Town Common",
-    "address": null,
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "curated-fundraiser",
-    "source_url": "https://img1.wsimg.com/blobby/go/6ae51aa5-b61b-46f7-ae77-52caccf308cc/downloads/19e76320-bc35-4b26-993d-149b7c7ff80d/26-0878EP_NCofH_Luminary_Flyer_V2.pdf?ver=1793293250863",
-    "organizer": "Norwood Circle of Hope Foundation",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "curated_fundraiser_verified_2026-11-28",
-    "notes": "Sponsor a $5 luminary on the Norwood Town Common in honor or memory of someone special. Proceeds support Norwood residents facing serious medical hardship. Purchase by mailing payment to Norwood Circle of Hope, P.O. Box 421, Norwood, MA 02062; at Murph’s Place Restaurant, 58 Broadway; or using the order form included with November light bills. Candles are lit beginning at 4 PM. The official 2026 flyer includes a printable order form to return with payment; advance sales are preferred.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-fundraisers"
-    ],
-    "curated_default": true
-  },
-  {
-    "id": "curated-fundraiser-stnick-2026",
-    "title": "Annual Benefit Luncheon",
-    "description": "Annual benefit supporting Dana-Farber Cancer Institute at the Tiffany Ballroom at the Four Points by Sheraton Norwood. The 2026 honoree is Norwood Elks Lodge No. 1124. Buy a $60 ticket or a $600 table, or make a donation through the organizer’s purchase page.",
-    "start": {
-      "date": "2026-12-11",
-      "time": "11:30"
-    },
-    "end": {
-      "date": "2026-12-11",
-      "time": "14:30"
-    },
-    "venue": "Tiffany Ballroom at the Four Points by Sheraton Norwood",
-    "address": null,
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "curated-fundraiser",
-    "source_url": "https://friendsofstnick.org/purchase-tickets/",
-    "organizer": "Friends of St. Nick · Supporting Dana-Farber Cancer Institute",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "curated_fundraiser_verified_2026-11-08",
-    "notes": "Annual benefit supporting Dana-Farber Cancer Institute at the Tiffany Ballroom at the Four Points by Sheraton Norwood. The 2026 honoree is Norwood Elks Lodge No. 1124. Buy a $60 ticket or a $600 table, or make a donation through the organizer’s purchase page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-fundraisers"
-    ],
-    "curated_default": true
-  },
-  {
-    "id": "curated-fundraiser-castle-island-pawliday-2026",
-    "title": "Pawliday Pet Photos with Santa and the Grinch",
-    "description": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
-    "start": {
-      "date": "2026-12-13",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2026-12-13",
-      "time": "16:00"
-    },
-    "venue": "Castle Island Brewing — Norwood Taproom",
-    "address": "31 Astor Avenue, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "curated-fundraiser",
-    "source_url": "https://www.castleislandbeer.com/calendar/pet-photos-with-santa-and-the-grinch",
-    "organizer": "Castle Island Brewing · benefiting Charley’s Angels Pet Initiative",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "curated_fundraiser_verified_2026-11-21",
-    "notes": "Bring your pet and family to Castle Island Brewing’s Norwood taproom, 31 Astor Avenue, for photos with Santa and the Grinch. A $10 donation buys each 4 × 6 photo; all proceeds benefit Charley’s Angels Pet Initiative. See the host’s event page for details.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-fundraisers"
-    ],
-    "curated_default": true
-  },
-  {
-    "id": "curated-fundraiser-norwood-wreaths-across-america-2026",
-    "title": "Wreaths Across America — Norwood Ceremony",
-    "description": "Honor veterans through remembrance-wreath sponsorship and volunteer wreath placement in Norwood. The ceremony begins at noon at Highland Cemetery, 320 Winter Street; wreath placement follows. All ages and backgrounds are welcome. Use the official local page’s Sponsor Wreaths or Volunteer options, and confirm current placement availability before sponsoring.",
-    "start": {
-      "date": "2026-12-19",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2026-12-19",
-      "time": null
-    },
-    "venue": "Highland Cemetery",
-    "address": "320 Winter Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "curated-fundraiser",
-    "source_url": "https://www.wreathsacrossamerica.org/pages/158150/Overview/",
-    "organizer": "Wreaths Across America · Highland & Old Parish Cemeteries",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "curated_fundraiser_verified_2026-12-04",
-    "notes": "Honor veterans through remembrance-wreath sponsorship and volunteer wreath placement in Norwood. The ceremony begins at noon at Highland Cemetery, 320 Winter Street; wreath placement follows. All ages and backgrounds are welcome. Use the official local page’s Sponsor Wreaths or Volunteer options, and confirm current placement availability before sponsoring.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-fundraisers"
-    ],
-    "curated_default": true
-  },
-  {
-    "id": "curated-fundraiser-scs-christmas-bazaar-festival-trees-2026",
-    "title": "SCS Christmas Bazaar & Festival of Trees",
-    "description": "Shop more than 35 local artists, makers and vendors in the school cafeteria and view decorated trees in the gym at Saint Catherine of Siena School, 249 Nahatan Street, Norwood. Trees will be raffled at 3 PM. The public holiday bazaar and raffle support the school community; admission and raffle-ticket prices are not stated in the announcements.",
-    "start": {
-      "date": "2026-12-06",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-06",
-      "time": "15:00"
-    },
-    "venue": "Saint Catherine of Siena School",
-    "address": "249 Nahatan Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "fundraiser",
-    "source_id": "curated-fundraiser",
-    "source_url": "https://new.flocknote.com/note/39622487",
-    "organizer": "Saint Catherine of Siena School",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "curated_fundraiser_verified_2026-12-05",
-    "notes": "Shop more than 35 local artists, makers and vendors in the school cafeteria and view decorated trees in the gym at Saint Catherine of Siena School, 249 Nahatan Street, Norwood. Trees will be raffled at 3 PM. The public holiday bazaar and raffle support the school community; admission and raffle-ticket prices are not stated in the announcements.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-fundraisers"
-    ],
-    "curated_default": true
   }
 ]

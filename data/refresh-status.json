@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-20T15:21:05.341547-05:00",
+  "generated_at": "2026-12-20T15:55:10.499141-05:00",
   "offline": false,
-  "events_published": 1197,
+  "events_published": 1172,
   "news_published": 120,
   "civic_notices": 76,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1197,
-      "generated_at": "2026-12-20T15:21:05.138904-05:00"
+      "events": 1172,
+      "generated_at": "2026-12-20T15:55:10.067446-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 78,
-      "generated_at": "2026-12-20T15:21:05.142931-05:00"
+      "events": 76,
+      "generated_at": "2026-12-20T15:55:10.071889-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 643,
-      "generated_at": "2026-12-20T15:21:05.151604-05:00"
+      "events": 621,
+      "generated_at": "2026-12-20T15:55:10.081913-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 470,
-      "generated_at": "2026-12-20T15:21:05.157768-05:00"
+      "generated_at": "2026-12-20T15:55:10.089530-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 12,
-      "generated_at": "2026-12-20T15:21:05.161345-05:00"
+      "events": 7,
+      "generated_at": "2026-12-20T15:55:10.093886-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 16,
-      "generated_at": "2026-12-20T15:21:05.165188-05:00"
+      "generated_at": "2026-12-20T15:55:10.098559-05:00"
     }
   ],
   "recreation_programs": 89,
@@ -123,10 +123,11 @@
     },
     {
       "source_id": "emerald-city-plant-shop",
-      "ok": true,
+      "ok": false,
       "method": "html_page",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://www.emeraldcityplantshop.com/: 429 Client Error: Too Many Requests for url: https://www.emeraldcityplantshop.com/",
+      "retained_events": 6
     },
     {
       "source_id": "faith-icne-sharon",
@@ -1632,7 +1633,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 94,
+      "found": 93,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1648,7 +1649,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 54,
+      "found": 55,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
