@@ -353,7 +353,8 @@ function upcomingEvents() as object
     libraryCounts = {}
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
-    lastDay = Left(eastern(now + 1209600).ToISOString(), 10)
+    ' Seven local dates, including today. Anchor at noon so DST cannot shift the date.
+    lastDay = Left(eastern(localEpoch(today, "12:00") + 6 * 86400).ToISOString(), 10)
     events = []
     for each item in rows("events")
         if item.start = invalid
