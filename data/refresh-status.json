@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T20:30:02.526220-05:00",
+  "generated_at": "2026-12-20T00:18:48.945297-05:00",
   "offline": false,
-  "events_published": 1222,
+  "events_published": 1204,
   "news_published": 120,
   "civic_notices": 76,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1222,
-      "generated_at": "2026-12-19T20:30:02.335358-05:00"
+      "events": 1204,
+      "generated_at": "2026-12-20T00:18:48.775114-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 86,
-      "generated_at": "2026-12-19T20:30:02.340869-05:00"
+      "events": 78,
+      "generated_at": "2026-12-20T00:18:48.781117-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 657,
-      "generated_at": "2026-12-19T20:30:02.352823-05:00"
+      "events": 646,
+      "generated_at": "2026-12-20T00:18:48.794209-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 474,
-      "generated_at": "2026-12-19T20:30:02.361519-05:00"
+      "events": 472,
+      "generated_at": "2026-12-20T00:18:48.803659-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 14,
-      "generated_at": "2026-12-19T20:30:02.366597-05:00"
+      "events": 12,
+      "generated_at": "2026-12-20T00:18:48.808784-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 19,
-      "generated_at": "2026-12-19T20:30:02.371960-05:00"
+      "events": 18,
+      "generated_at": "2026-12-20T00:18:48.814108-05:00"
     }
   ],
   "recreation_programs": 89,
-  "recreation_occurrences": 469,
+  "recreation_occurrences": 468,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -341,7 +341,7 @@
       "source_id": "mill-forge-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 6,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -391,7 +391,7 @@
       "source_id": "norwood-food-pantry-hours",
       "ok": true,
       "method": "recurring_service_schedule",
-      "found": 9,
+      "found": 8,
       "note": ""
     },
     {
@@ -1640,7 +1640,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 44,
+      "found": 45,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1717,10 +1717,10 @@
       "target_sources": 4,
       "source_counts": {
         "NBC Boston": 5,
-        "NewsBreak: Local News & Alerts": 3,
+        "NewsBreak: Local News & Alerts": 4,
         "Norwood Public Schools": 5,
         "The Norwood Record": 30,
-        "The Norwood Record — Latest": 16,
+        "The Norwood Record — Latest": 15,
         "Patch": 5,
         "Fiorentino Legal, P.C.": 1,
         "WCVB": 3,
