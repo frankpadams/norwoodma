@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T18:14:01.278425-05:00",
+  "generated_at": "2026-12-19T20:30:02.526220-05:00",
   "offline": false,
-  "events_published": 1223,
+  "events_published": 1222,
   "news_published": 120,
   "civic_notices": 76,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1223,
-      "generated_at": "2026-12-19T18:14:00.501198-05:00"
+      "events": 1222,
+      "generated_at": "2026-12-19T20:30:02.335358-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 87,
-      "generated_at": "2026-12-19T18:14:00.505782-05:00"
+      "events": 86,
+      "generated_at": "2026-12-19T20:30:02.340869-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 657,
-      "generated_at": "2026-12-19T18:14:00.516591-05:00"
+      "generated_at": "2026-12-19T20:30:02.352823-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 474,
-      "generated_at": "2026-12-19T18:14:00.524525-05:00"
+      "generated_at": "2026-12-19T20:30:02.361519-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 15,
-      "generated_at": "2026-12-19T18:14:00.529166-05:00"
+      "events": 14,
+      "generated_at": "2026-12-19T20:30:02.366597-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 19,
-      "generated_at": "2026-12-19T18:14:00.534123-05:00"
+      "generated_at": "2026-12-19T20:30:02.371960-05:00"
     }
   ],
   "recreation_programs": 89,
@@ -209,9 +209,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 0,
+      "found": 1,
       "note": null,
-      "outcome": "empty",
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -330,13 +330,12 @@
     },
     {
       "source_id": "masshire-norwood-events",
-      "ok": false,
+      "ok": true,
       "method": "tribe_events",
-      "found": 0,
-      "note": "403 Client Error: Forbidden for url: https://masshiremsw.com/events-calendar/category/norwood-event/",
-      "outcome": "blocked",
-      "access_limited": true,
-      "retained_events": 33
+      "found": 33,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "mill-forge-events",
@@ -1139,7 +1138,7 @@
       "source_id": "nps-pma",
       "ok": true,
       "method": "pma_calendar_hub",
-      "found": 36,
+      "found": 35,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1469,7 +1468,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1609,10 +1608,9 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": false,
-      "found": 0,
-      "method": "rss",
-      "note": "not well-formed (invalid token): line 1, column 119"
+      "ok": true,
+      "found": 3,
+      "method": "rss"
     },
     {
       "source": "Norwood Town News",
@@ -1642,7 +1640,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 45,
+      "found": 44,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1650,7 +1648,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 59,
+      "found": 58,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
