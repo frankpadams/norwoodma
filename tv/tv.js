@@ -24,14 +24,13 @@ function tvEventPages(input,today,nowTime){
     const key=e.start.date+'|'+e.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+'|'+(e.start.time||'');if(seen.has(key))continue;seen.add(key);
     if(!groups.has(e.start.date))groups.set(e.start.date,[]);groups.get(e.start.date).push(e);
   }
-  const pages=[];let batch=[],units=0,day='';
-  for(const [date,values] of groups){
+  const pages=[];let batch=[],units=0;
+  for(const values of groups.values()){
     const pinned=values.filter(common),other=values.filter(e=>!common(e)&&!library(e)),lib=values.filter(e=>!common(e)&&library(e));
     const mixed=[...pinned];while(other.length||lib.length)mixed.push(...other.splice(0,2),...lib.splice(0,1));
     for(const e of mixed){
-      const cost=e.title.length>94?2:1;
-      if(batch.length&&units+cost+(day!==date?1:0)>18){pages.push(batch);batch=[];units=0;day=''}
-      if(day!==date){units++;day=date}
+      const cost=e.title.length>86?2:1;
+      if(batch.length&&units+cost>19){pages.push(batch);batch=[];units=0}
       batch.push(e);units+=cost;
     }
   }
@@ -39,12 +38,12 @@ function tvEventPages(input,today,nowTime){
 }
 function tvEventSlide(batch){
   base('AROUND TOWN','Upcoming events');stage.className='board events-board dense-events';
-  const list=node('div','','dense-event-list');let day='';
+  const list=node('div','','dense-event-list');let day='',rows;
   for(const e of batch){
-    if(day!==e.start.date){day=e.start.date;list.append(node('h2',fmt(day+'T12:00:00Z'),'dense-event-date'))}
+    if(day!==e.start.date){day=e.start.date;const group=node('section','','dense-event-group');rows=node('div','','dense-event-rows');group.append(node('h2',fmt(day+'T12:00:00Z'),'dense-event-date'),rows);list.append(group)}
     const row=node('div','','dense-event-row');
     row.append(node('strong',e.title));const t=tvEventTime(e.start.time);
-    if(t)row.append(node('small',t));list.append(row);
+    if(t)row.append(node('small',t));rows.append(row);
   }
   stage.append(list);
   requestAnimationFrame(()=>{if(!list.isConnected)return;let scale=1;while(list.scrollHeight>list.clientHeight+2&&scale>.72){scale-=.035;list.style.setProperty('--dense-scale',scale)}});

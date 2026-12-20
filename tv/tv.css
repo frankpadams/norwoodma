@@ -53,3 +53,9 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 #screen .events-qr-caption{display:none}
 #screen:has(.dense-events) .events-qr-caption{display:block;position:absolute;right:6.4cqw;color:#e0e9f3;font-size:1.18cqw;letter-spacing:normal}
 #screen:has(.dense-events) footer strong{margin-right:9cqw}
+
+/* Put each date beside its first event, not on a separate line. */
+.dense-event-group{display:grid;grid-template-columns:11.8cqw minmax(0,1fr);column-gap:1.15cqw;align-items:start;padding:.05cqw 0}
+.dense-event-group + .dense-event-group{border-top:1px solid #ffffff36;margin-top:.12cqw}
+.dense-event-group .dense-event-date{margin:0;padding:.12cqw 0 0;border:0;line-height:1.12;font-size:calc(1.32cqw * var(--dense-scale))}
+.dense-event-rows{min-width:0}
