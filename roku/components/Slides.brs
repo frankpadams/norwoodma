@@ -139,18 +139,19 @@ sub renderEvents(items as object)
     left = m.eventsInset
     slideHeading("AROUND TOWN", "Upcoming Events", left)
     width = 1920 - 2 * left
+    dateWidth = 186
+    titleX = left + dateWidth + 16
     for each item in items
         y = item.boardY
         if item.showDate
-            block(m.body, left, y - 32, width, 29, "0xFFFFFF15")
-            label(m.body, item.date, left + 10, y - 34, width - 20, 32, 26, m.colors.gold, true)
+            label(m.body, item.date, left, y, dateWidth, 36, 25, m.colors.gold, true)
         end if
         text = item.title
         if item.time <> "" then text = item.time + "  ·  " + text
         size = 30
-        if Len(text) > 95 then size = 27
-        if Len(text) > 125 then size = 24
-        label(m.body, text, left + 10, y, width - 20, 36, size, m.colors.white, true)
+        if Len(text) > 88 then size = 27
+        if Len(text) > 118 then size = 24
+        label(m.body, text, titleX, y, width - dateWidth - 16, 36, size, m.colors.white, true)
     end for
 end sub
 
