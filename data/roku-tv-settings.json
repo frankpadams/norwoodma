@@ -1,5 +1,10 @@
 {
   "eventsLeftInset": 48,
   "transitWarmupSeconds": 15,
-  "transitRefreshSeconds": 30
+  "transitRefreshSeconds": 30,
+  "stationClockEnabled": true,
+  "stationMotionPercent": 100,
+  "eventDays": 7,
+  "eventPageSeconds": 25,
+  "eventMaxRows": 17
 }

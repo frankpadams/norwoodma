@@ -16,6 +16,11 @@ sub init()
     m.interval = {town:300, weather:300, transit:30, railschedule:300, alerts:60}
     m.backgroundIndex = Rnd(7) - 1
     m.eventsInset = 48
+    m.stationClockEnabled = true
+    m.stationMotionPercent = 100
+    m.eventDays = 7
+    m.eventPageSeconds = 25
+    m.eventMaxRows = 17
     m.transitWarmup = 15
     m.round = []
     m.triviaSeen = {}
@@ -120,6 +125,12 @@ sub feedArrived(event as object)
     if result.kind = "transit" or result.kind = "railschedule" then m.transitDirty = true
     if result.key = "tvsettings" and type(result.value) = "roAssociativeArray"
         m.eventsInset = settingNumber(result.value.eventsLeftInset, 48, 36, 120)
+        m.stationClockEnabled = true
+        if result.value.stationClockEnabled = false then m.stationClockEnabled = false
+        m.stationMotionPercent = settingNumber(result.value.stationMotionPercent, 100, 50, 150)
+        m.eventDays = settingNumber(result.value.eventDays, 7, 1, 14)
+        m.eventPageSeconds = settingNumber(result.value.eventPageSeconds, 25, 15, 45)
+        m.eventMaxRows = settingNumber(result.value.eventMaxRows, 17, 6, 17)
         m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
         m.interval.transit = settingNumber(result.value.transitRefreshSeconds, 30, 20, 120)
     end if
@@ -235,8 +246,8 @@ sub appendEventPages(groups as object, items as object)
         dateBreak = day <> item.day
         nextY = y
         if dateBreak and batch.Count() > 0 then nextY += 4
-        if nextY + 36 > 911
-            group.Push({kind:"events", seconds:25, items:batch})
+        if nextY + 36 > 911 or batch.Count() >= m.eventMaxRows
+            group.Push({kind:"events", seconds:m.eventPageSeconds, items:batch})
             batch = []
             day = ""
             y = 275
@@ -251,7 +262,7 @@ sub appendEventPages(groups as object, items as object)
         batch.Push(item)
         y += 36
     end for
-    if batch.Count() > 0 then group.Push({kind:"events", seconds:25, items:batch})
+    if batch.Count() > 0 then group.Push({kind:"events", seconds:m.eventPageSeconds, items:batch})
     groups.Push(group)
 end sub
 
@@ -264,7 +275,7 @@ sub appendPages(groups as object, kind as string, items as object, limit as inte
         for i = Int(page * items.Count() / pages) to Int((page + 1) * items.Count() / pages) - 1
             batch.Push(items[i])
         end for
-        group.Push({kind:kind, seconds:25, items:batch})
+        group.Push({kind:kind, seconds:m.eventPageSeconds, items:batch})
     end for
     groups.Push(group)
 end sub
@@ -353,8 +364,8 @@ function upcomingEvents() as object
     libraryCounts = {}
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
-    ' Seven local dates, including today. Anchor at noon so DST cannot shift the date.
-    lastDay = Left(eastern(localEpoch(today, "12:00") + 6 * 86400).ToISOString(), 10)
+    ' All windows include today. Anchor at noon so DST cannot shift the date.
+    lastDay = Left(eastern(localEpoch(today, "12:00") + (m.eventDays-1)*86400).ToISOString(), 10)
     events = []
     for each item in rows("events")
         if item.start = invalid

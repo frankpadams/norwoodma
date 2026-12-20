@@ -96,14 +96,25 @@ sub drawSlide()
     else if kind = "transit"
         renderTransit()
     else if kind = "station"
-        m.bounceLogo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
-        m.bounceQR = picture(m.body, "pkg:/images/qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
+        logo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
+        qr = picture(m.body, "pkg:/images/qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
         bottom = 1026
         if m.alertGroup.visible then bottom = 934
         edge = Rnd(4)
-        m.lv = startBounce(m.bounceLogo, 374, 106, bottom, edge, 5, 3)
-        m.qv = startBounce(m.bounceQR, m.stationQrSize, m.stationQrSize, bottom, (edge + Rnd(3) - 1) mod 4 + 1, 3, 2)
-        m.colliding = false
+        pace = m.stationMotionPercent / 100.0
+        m.bounceObjects = [
+            {node:logo, w:374, h:106, v:startBounce(logo,374,106,bottom,edge,5*pace,3*pace)}
+            {node:qr, w:m.stationQrSize, h:m.stationQrSize, v:startBounce(qr,m.stationQrSize,m.stationQrSize,bottom,(edge+1) mod 4+1,3*pace,2*pace)}
+        ]
+        m.bounceClockLabel = invalid
+        if m.stationClockEnabled
+            clockPlate = CreateObject("roSGNode", "Group")
+            m.body.AppendChild(clockPlate)
+            block(clockPlate, 0, 0, 368, 112, "0x081D32EE")
+            m.bounceClockLabel = label(clockPlate, clockText(eastern(utcNow().AsSeconds())), 0, 0, 368, 112, 74, m.colors.gold, true)
+            m.bounceClockLabel.horizAlign = "center"
+            m.bounceObjects.Push({node:clockPlate,w:368,h:112,v:startBounce(clockPlate,368,112,bottom,edge mod 4+1,4*pace,3.5*pace)})
+        end if
     end if
     layoutSafe()
 end sub
@@ -403,7 +414,7 @@ sub layoutSafe()
     m.eventQR.translation = [m.safeRight - 700, qrY + 39]
 end sub
 
-function startBounce(node as object, width as integer, height as integer, bottom as integer, edge as integer, dx as integer, dy as integer) as object
+function startBounce(node as object, width as integer, height as integer, bottom as integer, edge as integer, dx as float, dy as float) as object
     x = m.safeLeft - 1 + Rnd(m.safeWidth - width + 1)
     y = 53 + Rnd(bottom - 53 - height)
     if Rnd(2) = 1 then dx = -dx
@@ -447,21 +458,64 @@ sub renderNotices()
 end sub
 
 sub bounceTick()
-    if m.bounceLogo = invalid or m.bounceQR = invalid then return
+    if m.bounceObjects = invalid then return
     bottom = 1026
     if m.alertGroup.visible then bottom = 934
-    moveBounce(m.bounceLogo,m.lv,374,106,bottom)
-    moveBounce(m.bounceQR,m.qv,m.stationQrSize,m.stationQrSize,bottom)
-    a = m.bounceLogo.translation
-    b = m.bounceQR.translation
-    if a[0] < b[0]+m.stationQrSize and a[0]+374 > b[0] and a[1] < b[1]+m.stationQrSize and a[1]+106 > b[1]
-        if m.colliding <> true
-            m.lv = [-m.lv[0],-m.lv[1]]
-            m.qv = [-m.qv[0],-m.qv[1]]
+    if m.bounceClockLabel <> invalid and m.bounceClockLabel.text <> m.clock.text
+        m.bounceClockLabel.text = m.clock.text
+    end if
+    for each item in m.bounceObjects
+        moveBounce(item.node,item.v,item.w,item.h,bottom)
+    end for
+    for passIndex = 0 to 1
+        for first = 0 to m.bounceObjects.Count()-2
+            for second = first+1 to m.bounceObjects.Count()-1
+                bounceApart(m.bounceObjects[first],m.bounceObjects[second],bottom)
+            end for
+        end for
+    end for
+end sub
+
+sub bounceApart(a as object, b as object, bottom as integer)
+    p = a.node.translation
+    q = b.node.translation
+    if p[0] >= q[0]+b.w or p[0]+a.w <= q[0] or p[1] >= q[1]+b.h or p[1]+a.h <= q[1] then return
+    leftObject = a
+    rightObject = b
+    if p[0]+a.w/2 > q[0]+b.w/2
+        leftObject = b
+        rightObject = a
+    end if
+    topObject = a
+    bottomObject = b
+    if p[1]+a.h/2 > q[1]+b.h/2
+        topObject = b
+        bottomObject = a
+    end if
+    lp = leftObject.node.translation
+    rp = rightObject.node.translation
+    tp = topObject.node.translation
+    bp = bottomObject.node.translation
+    if lp[0]+leftObject.w-rp[0] <= tp[1]+topObject.h-bp[1]
+        midPoint = (lp[0]+leftObject.w+rp[0])/2
+        if midPoint < m.safeLeft+leftObject.w then midPoint = m.safeLeft+leftObject.w
+        if midPoint > m.safeRight-rightObject.w then midPoint = m.safeRight-rightObject.w
+        leftObject.node.translation = [midPoint-leftObject.w,lp[1]]
+        rightObject.node.translation = [midPoint,rp[1]]
+        if leftObject.v[0] > rightObject.v[0]
+            leftObject.v[0] = -Abs(leftObject.v[0])
+            rightObject.v[0] = Abs(rightObject.v[0])
         end if
-        m.colliding = true
     else
-        m.colliding = false
+        midPoint = (tp[1]+topObject.h+bp[1])/2
+        if midPoint < 54+topObject.h then midPoint = 54+topObject.h
+        if midPoint > bottom-bottomObject.h then midPoint = bottom-bottomObject.h
+        topObject.node.translation = [tp[0],midPoint-topObject.h]
+        bottomObject.node.translation = [bp[0],midPoint]
+        if topObject.v[1] > bottomObject.v[1]
+            topObject.v[1] = -Abs(topObject.v[1])
+            bottomObject.v[1] = Abs(bottomObject.v[1])
+        end if
     end if
 end sub
 
