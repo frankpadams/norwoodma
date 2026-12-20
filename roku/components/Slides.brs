@@ -56,6 +56,7 @@ sub drawSlide()
     kind = m.slide.kind
     m.header.visible = kind <> "station" and kind <> "photo"
     m.qr.visible = m.header.visible
+    m.eventQR.visible = kind = "events"
     m.progress.visible = m.header.visible
     if kind = "photo" or kind = "alerts"
         m.template.uri = ""
@@ -135,28 +136,21 @@ sub renderBoard(items as object, kind as string)
 end sub
 
 sub renderEvents(items as object)
-    x = m.eventsInset
-    slideHeading("AROUND TOWN", "Upcoming Events", x)
-    lastDate = ""
-    y = 308
-    columnWidth = 923 - m.eventsInset
-    for i = 0 to items.Count() - 1
-        if i = 6
-            lastDate = ""
-            x = m.eventsInset + 930
-            y = 308
+    left = m.eventsInset
+    slideHeading("AROUND TOWN", "Upcoming Events", left)
+    width = 1920 - 2 * left
+    for each item in items
+        y = item.boardY
+        if item.showDate
+            block(m.body, left, y - 32, width, 29, "0xFFFFFF15")
+            label(m.body, item.date, left + 10, y - 34, width - 20, 32, 26, m.colors.gold, true)
         end if
-        item = items[i]
-        if lastDate <> item.day
-            label(m.body, item.date, x, y, columnWidth, 31, 28, m.colors.gold, true)
-            y += 34
-            lastDate = item.day
-        end if
-        fontSize = 34
-        if Len(item.title) > 58 then fontSize = 28
-        label(m.body, item.title, x, y, columnWidth, 40, fontSize, m.colors.white, true)
-        label(m.body, item.detail, x, y + 37, columnWidth, 31, 25, m.colors.soft)
-        y += 73
+        text = item.title
+        if item.time <> "" then text = item.time + "  ·  " + text
+        size = 30
+        if Len(text) > 95 then size = 27
+        if Len(text) > 125 then size = 24
+        label(m.body, text, left + 10, y, width - 20, 36, size, m.colors.white, true)
     end for
 end sub
 
@@ -405,6 +399,7 @@ sub layoutSafe()
     m.body.scale = [safeScale, verticalScale]
     m.body.translation = [m.safeLeft, 35]
     m.qr.translation = [m.safeRight - m.qrSize, qrY]
+    m.eventQR.translation = [m.safeRight - 700, qrY + 39]
 end sub
 
 function startBounce(node as object, width as integer, height as integer, bottom as integer, edge as integer, dx as integer, dy as integer) as object
