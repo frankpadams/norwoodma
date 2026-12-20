@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:55:10.499141-05:00",
+  "generated_at": "2026-12-20T18:45:26.634475-05:00",
   "offline": false,
   "events_published": 1172,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1172,
-      "generated_at": "2026-12-20T15:55:10.067446-05:00"
+      "generated_at": "2026-12-20T18:45:25.905181-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 76,
-      "generated_at": "2026-12-20T15:55:10.071889-05:00"
+      "generated_at": "2026-12-20T18:45:25.911741-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 621,
-      "generated_at": "2026-12-20T15:55:10.081913-05:00"
+      "generated_at": "2026-12-20T18:45:25.926280-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 470,
-      "generated_at": "2026-12-20T15:55:10.089530-05:00"
+      "generated_at": "2026-12-20T18:45:25.937451-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 7,
-      "generated_at": "2026-12-20T15:55:10.093886-05:00"
+      "generated_at": "2026-12-20T18:45:25.943713-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 16,
-      "generated_at": "2026-12-20T15:55:10.098559-05:00"
+      "generated_at": "2026-12-20T18:45:25.950475-05:00"
     }
   ],
   "recreation_programs": 89,
@@ -123,11 +123,10 @@
     },
     {
       "source_id": "emerald-city-plant-shop",
-      "ok": false,
+      "ok": true,
       "method": "html_page",
       "found": 0,
-      "note": "all configured pages failed: https://www.emeraldcityplantshop.com/: 429 Client Error: Too Many Requests for url: https://www.emeraldcityplantshop.com/",
-      "retained_events": 6
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "faith-icne-sharon",
@@ -627,9 +626,9 @@
       "source_id": "nps-athletics-arbiter-boys-ms-cross-country",
       "ok": true,
       "method": "ical",
-      "found": 1,
+      "found": 0,
       "note": null,
-      "outcome": "events",
+      "outcome": "empty",
       "access_limited": false
     },
     {
@@ -771,7 +770,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-field-hockey",
       "ok": true,
       "method": "ical",
-      "found": 5,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -816,16 +815,16 @@
       "source_id": "nps-athletics-arbiter-girls-ms-cross-country",
       "ok": true,
       "method": "ical",
-      "found": 1,
+      "found": 0,
       "note": null,
-      "outcome": "events",
+      "outcome": "empty",
       "access_limited": false
     },
     {
       "source_id": "nps-athletics-arbiter-girls-ms-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 4,
+      "found": 3,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -852,7 +851,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-field-hockey",
       "ok": true,
       "method": "ical",
-      "found": 7,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1625,7 +1624,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 93,
+      "found": 95,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1633,7 +1632,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 93,
+      "found": 95,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1649,7 +1648,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 55,
+      "found": 54,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
