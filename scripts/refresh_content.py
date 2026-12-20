@@ -2258,6 +2258,46 @@ def confirmed_town_meeting_title(title, meeting_date):
     return title
 
 
+def apply_holiday_listing_corrections(events):
+    """Apply confirmed, date-specific corrections to fresh and retained imports."""
+    excluded = {
+        ("town-recreation-programs", "rec-occurrence-rec-bc81380d7d8f-2026-12-25"),
+        ("town-recreation-programs", "rec-occurrence-rec-bc81380d7d8f-2027-01-01"),
+        ("norwood-food-pantry-hours", "2027-01-02-norwood-food-pantry-food-assistance-7336dbe"),
+        ("food-pantry", "2027-01-02-our-mission-216a172"),
+        ("food-pantry", "2027-01-02-need-food-click-here-we-warmly-serve-only-nor-ecb72ad"),
+    }
+    demo_id = '2027-01-01-demo-event-abd93dd'
+    closure_id = '2027-01-02-norwood-food-pantry-closed'
+    events = [
+        event for event in events
+        if (event.get('source_id'), event.get('id')) not in excluded
+        and not (
+            event.get('source_id') == 'town-master-calendar'
+            and event.get('id') == demo_id
+            and not any(event.get(key) for key in ('venue', 'address', 'notes'))
+        )
+        and event.get('id') != closure_id
+    ]
+    events.append({
+        'id': closure_id,
+        'title': 'Norwood Food Pantry closed',
+        'start': {'date': '2027-01-02', 'time': None},
+        'end': {'date': '2027-01-02', 'time': None},
+        'venue': 'Norwood Food Pantry',
+        'address': '150 Chapel Street, Norwood, MA 02062',
+        'category': 'assistance',
+        'source_id': 'norwood-food-pantry-hours',
+        'source_url': 'https://www.norwoodpantry.org/',
+        'organizer': 'Norwood Food Pantry',
+        'public_access': 'public',
+        'publish_candidate': True,
+        'verification_status': 'official_schedule',
+        'notes': 'The pantry is closed Saturday, January 2, 2027.',
+    })
+    return events
+
+
 def refresh_events(offline=False):
     FAMILY_CALENDAR_CACHE.clear()
     seeds=read_json('events-seed.json',[])
@@ -2431,7 +2471,7 @@ def refresh_events(offline=False):
             and urlparse(event.get('source_url') or '').hostname in {'norwoodrecord.com', 'www.norwoodrecord.com'}
         )
     ]
-    events=current_events(dedupe_events(events))
+    events=current_events(dedupe_events(apply_holiday_listing_corrections(events)))
     write_json('events.json',events); write_js('events-data.js','NORWOOD_EVENTS',events)
     return events,status
 
