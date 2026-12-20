@@ -12,6 +12,10 @@ Train data starts loading as soon as the screensaver opens. Franklin/Foxboro dep
 
 The screensaver reloads `data/roku-tv-settings.json` from the Norwood.ma GitHub repository about every five minutes. That file controls the Events left inset (36–120 canvas pixels), initial transit warm-up (9–30 seconds), and live transit refresh (20–120 seconds). For builds with the three-object station and dated event board, the same file also controls whether the moving Eastern clock is shown (`stationClockEnabled`), the motion pace (`stationMotionPercent`, 50–150), the number of event days including today (`eventDays`, 1–14), seconds per event page (`eventPageSeconds`, 15–45), and maximum rows per page (`eventMaxRows`, 6–17). The station settings take effect on the next station slide; event settings take effect on the next rebuilt rotation. Older installs ignore the extra fields. Defaults work offline. The traffic map's bundled basemap uses a six-pixel dark-navy town outline; changes to this image require a new Roku application build and Store update.
 
+## On-device preferences
+
+From Settings → Theme → Screensavers, select Norwood.ma and open **Change screensaver settings**. Press OK on **Show Dinner Spinner** to toggle it. The default is on; an off choice stays on that Roku and removes only the Dinner Spinner from its rotation.
+
 ## Public installation
 
 The resident-facing installation guide, listing previews, Store poster and thumbnail are at [Norwood.ma/roku.html](https://www.norwood.ma/roku.html). The app is installed through the [Norwood.ma Screensaver Roku Store listing](https://channelstore.roku.com/details/5ab254801494c941af986518459bb887:c95dfb788eaa142444c98c685d986359/norwoodma-screensaver) and then activated in Settings → Theme → Screensavers. The web preview is at `/tv/`.

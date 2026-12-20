@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="NorwoodTV" extends="Scene">
     <interface>
+        <field id="showDinnerSpinner" type="boolean" value="true"/>
         <field id="memoryPressure" type="boolean" onChange="onMemoryPressure"/>
     </interface>
     <script type="text/brightscript" uri="pkg:/source/Time.brs"/>

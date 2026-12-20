@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="NorwoodSaverSettings" extends="Scene">
+  <interface>
+    <field id="showDinnerSpinner" type="boolean" value="true" onChange="updateSpinnerLabel"/>
+    <field id="saveStatus" type="string" onChange="updateSaveStatus"/>
+    <field id="closeRequested" type="boolean"/>
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/NorwoodSaverSettings.brs"/>
+  <children>
+    <Rectangle width="1920" height="1080" color="0x081D32FF"/>
+    <Label translation="[155, 135]" width="1610" height="90" text="Norwood.ma screensaver settings" color="0xFFFFFFFF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="66"/>
+    </Label>
+    <Rectangle translation="[155, 305]" width="1610" height="128" color="0xF3BE37FF"/>
+    <Label id="spinnerValue" translation="[194, 305]" width="1525" height="128" vertAlign="center" color="0x081D32FF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="57"/>
+    </Label>
+    <Label translation="[155, 476]" width="1610" height="73" text="When off, this Roku skips the restaurant suggestions slide." color="0xD5E3EFFF">
+      <Font role="font" uri="font:SystemFontFile" size="40"/>
+    </Label>
+    <Label translation="[155, 628]" width="1610" height="72" text="OK: Turn on or off     Back: Exit" color="0xFFFFFFFF">
+      <Font role="font" uri="font:SystemFontFile" size="40"/>
+    </Label>
+    <Label id="saveStatusLabel" translation="[155, 718]" width="1610" height="60" color="0xD5E3EFFF">
+      <Font role="font" uri="font:SystemFontFile" size="36"/>
+    </Label>
+  </children>
+</component>

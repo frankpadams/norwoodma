@@ -211,7 +211,7 @@ sub buildRound()
     appendPages(groups, "news", latestNews(), 8)
     appendPages(groups, "giving", activeGiving(), 8)
     groups.Push([{kind:"trivia", seconds:15, reveal:false}, {kind:"trivia", seconds:8, reveal:true}])
-    groups.Push([{kind:"dinner", seconds:12}])
+    if m.top.showDinnerSpinner then groups.Push([{kind:"dinner", seconds:12}])
     groups.Push([{kind:"station", seconds:30}])
     if m.firstRound <> true
         start = Rnd(groups.Count()) - 1
