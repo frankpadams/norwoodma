@@ -2258,6 +2258,67 @@ def confirmed_town_meeting_title(title, meeting_date):
     return title
 
 
+def consolidate_confirmed_nps_schedule(events):
+    """Publish one district notice per confirmed 2026–27 closure or early release."""
+    # School Committee calendar and the district's dated event pages. Date-scoped
+    # on purpose: school-specific notices alone never imply a districtwide change.
+    confirmed = (
+        ("2026-12-23", "2026-12-23", "Early release before winter break", "2026-12-23-early-release-all-schools-december-break-9bbc78f", "https://www.norwood.k12.ma.us/about/calendar/9174377/early-release-all-schools-december-break-clone", True),
+        ("2026-12-24", "2027-01-01", "No school: Winter break", "2026-12-24-no-school-winter-break-25da535", "https://www.norwood.k12.ma.us/about/calendar/9174378/no-school-winter-break-clone-clone", False),
+        ("2027-01-18", "2027-01-18", "No school: Martin Luther King Jr. Day", "2027-01-18-no-school-holiday-dr-martin-luther-king-jr-da-494d603", "https://www.norwood.k12.ma.us/about/calendar/9174379/no-school-holiday-dr-martin-luther-king-jr-day-clone-clone-clone", False),
+        ("2027-01-28", "2027-01-28", "Early release: Professional development", "2027-01-28-early-release-all-schools-46f7c96", "https://www.norwood.k12.ma.us/about/calendar/9174380/early-release-all-schools-clone-clone-clone-clone", True),
+        ("2027-02-15", "2027-02-19", "No school: February vacation", "2027-02-15-no-school-february-break-c23aa44", "https://www.norwood.k12.ma.us/about/calendar/9174381/no-school-february-break-clone-clone-clone", False),
+        ("2027-03-02", "2027-03-02", "Early release: Professional development", "2027-03-02-early-release-all-schools-4ad35dd", "https://www.norwood.k12.ma.us/about/calendar/9174382/early-release-all-schools-clone-clone-clone-clone-clone", True),
+        ("2027-03-25", "2027-03-25", "Early release: K–4 conferences and grades 5–12 professional development", "2027-03-25-early-release-all-schools-k-4-parent-conferen-d8aed55", "https://www.norwood.k12.ma.us/about/calendar/9174383/early-release-all-schools-parent-conferences-clone-clone-clone-clone", True),
+        ("2027-04-05", "2027-04-05", "No school: Town elections", "2027-04-05-no-school-town-elections-1e9caff", "https://www.norwood.k12.ma.us/about/calendar/9174384/school-closed-clone-clone", False),
+        ("2027-04-12", "2027-04-12", "Early release: Professional development", "2027-04-12-early-release-all-schools-00e8876", "https://www.norwood.k12.ma.us/about/calendar/9174385/early-release-all-schools-clone-clone-clone-clone-clone-clone", True),
+        ("2027-04-19", "2027-04-23", "No school: April vacation", "2027-04-19-no-school-april-break-bcf31c2", "https://www.norwood.k12.ma.us/about/calendar/9174386/no-school-april-break-clone-clone-clone", False),
+        ("2027-05-14", "2027-05-14", "Early release: Professional development", "2027-05-14-early-release-all-schools-c42a2ef", "https://www.norwood.k12.ma.us/about/calendar/9174388/early-release-all-schools-clone-clone-clone-clone-clone-clone-clone", True),
+        ("2027-05-31", "2027-05-31", "No school: Memorial Day", "2027-05-31-no-school-holiday-memorial-day-bcf46f7", "https://www.norwood.k12.ma.us/about/calendar/9174389/no-school-holiday-memorial-day-clone-clone-clone", False),
+        ("2027-06-17", "2027-06-17", "Early release: Projected last day of school", "2027-06-17-180th-school-day-early-release-for-students-o-e58989c", "https://www.norwood.k12.ma.us/about/calendar/9174390/180th-school-day-early-release-for-students-only-clone-clone-clone", True),
+        ("2027-06-18", "2027-06-18", "No school: Juneteenth observed", "2027-06-18-no-school-holiday-juneteenth-b11ef6c", "https://www.norwood.k12.ma.us/about/calendar/9174391/no-school-holiday-juneteenth-clone-clone-clone", False),
+    )
+    school_sources = {'nps-district', 'nps-district-ical', 'nps-nhs', 'nps-coakley',
+                      'nps-balch', 'nps-callahan', 'nps-cleveland', 'nps-oldham',
+                      'nps-prescott', 'nps-willett'}
+    dismissal = ('Little Mustangs Preschool: 11 a.m., no afternoon sessions. '
+                 'Elementary schools: 11:40 a.m. Norwood High School: noon. '
+                 'Coakley Middle School: 12:30 p.m.')
+    canonical_ids = {item[3] for item in confirmed}
+    def superseded(event):
+        if event.get('source_id') not in school_sources:
+            return False
+        if event.get('id') in canonical_ids:
+            return True
+        start = (event.get('start') or {}).get('date') or ''
+        end = (event.get('end') or {}).get('date') or start
+        title = (event.get('title') or '').lower()
+        if re.search(r'\bonly\b|screening|grade[s]?\s+\d+\b', title) and not title.startswith('180th school day'):
+            return False
+        for first, last, _, _, _, early in confirmed:
+            if first <= start <= end <= last:
+                pattern = r'\bearly release\b|\bhalf[- ]day\b' if early else r'\bno school\b|\bschool[s]? closed\b|\b(winter|february|april) (break|vacation)\b'
+                if re.search(pattern, title) and not re.search(r'first day back|return to school', title):
+                    return True
+        return False
+
+    result = [event for event in events if not superseded(event)]
+    for first, last, title, identifier, source, early in confirmed:
+        notes = dismissal if early else 'No classes at any Norwood Public Schools campus.'
+        if first == '2027-06-17':
+            notes = 'Projected last day if no make-up days are needed. ' + notes
+        result.append({
+            'id': identifier, 'title': title + ' — All Norwood Public Schools',
+            'start': {'date': first, 'time': None}, 'end': {'date': last, 'time': None},
+            'venue': 'All Norwood Public Schools', 'category': 'school',
+            'source_id': 'nps-district', 'source_url': source, 'organizer': 'Norwood Public Schools',
+            'notes': notes, 'public_access': 'public', 'publish_candidate': True,
+            'curated_default': True, 'verification_status': 'official_schedule',
+            'calendar_ids': sorted(school_sources - {'nps-district-ical'}),
+        })
+    return result
+
+
 def apply_holiday_listing_corrections(events):
     """Apply confirmed, date-specific corrections to fresh and retained imports."""
     excluded = {
@@ -4320,7 +4381,7 @@ def main():
         ]
         events=current_events(dedupe_events(events+curated_seeds))
     events=curated_fundraiser_calendar_events(events)
-    events=assign_calendar_ids(events)
+    events=assign_calendar_ids(current_events(consolidate_confirmed_nps_schedule(events)))
     write_json('events.json',events); write_js('events-data.js','NORWOOD_EVENTS',events); calendar_feeds=write_calendar_feeds(events)
     if guide_source and guide_source.get('ingestion',{}).get('discover_seasonal_guides'):
         try:
