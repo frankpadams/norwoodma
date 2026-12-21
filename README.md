@@ -1,10 +1,10 @@
-# Norwood.ma v2.7.0
+# Norwood.ma v2.7.1
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.7.0 — introduces a dedicated Roku screensaver landing page, installation instructions and listing previews.
+**Current release:** v2.7.1 — monochrome Hey Norwood icons, expanded browser TV event coverage, fitted headlines and persistent weather alerts.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.
@@ -70,6 +70,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 - The optional Town-owned land layer uses the [official Norwood MassGIS parcel download](https://www.mass.gov/info-details/massgis-data-property-tax-parcels#downloads). The monthly workflow joins assessor ownership to fee/tax polygons by `LOC_ID`, checks known public and private controls, and retains the last good snapshot on failure. The map displays the assessment fiscal year; boundaries and ownership labels do not establish legal title or public access.
 
 ### Civic information and alerts
+- Hey Norwood notice icons use a consistent monochrome SVG outline treatment, including dynamically added municipal notices. The browser `/tv/` feed loads the current shared events JSON plus civic and curated regional listings, paginates a 14-day public-event horizon, and labels out-of-town events. Weather and river alerts use a persistent yellow banner while active; expanded source information can also appear in the slide rotation.
 - Time-sensitive alerts are reserved for genuinely time-sensitive local information such as severe weather, major transit disruption/presence, emergency alerts, elections, major public meetings, and specially identified civic sessions.
 - Alerts and homepage civic notices are date-sensitive content and should expire or be removed when no longer useful.
 - Norwood Community Media schedules/streams are used when a government meeting has a confirmed live broadcast.
