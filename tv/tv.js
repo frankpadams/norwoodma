@@ -47,23 +47,66 @@ function tvEventPages(input,today,nowTime){
  const common=e=>/\b(?:town common|norwood common|common green)\b/i.test(e.venue||'');
  const eligible=input.filter(qualifies).map(e=>({...e,_originalStart:e.start.date,start:{...e.start,date:e.start.date<today?today:e.start.date,time:e.start.date<today?null:e.start.time}}));
  const ordering=(a,b)=>a.start.date.localeCompare(b.start.date)||Number(tvRegional(a))-Number(tvRegional(b))||Number(common(b))-Number(common(a))||Number(a.session_based===true&&!a.drop_in)-Number(b.session_based===true&&!b.drop_in)||(a.start.time||'99:99').localeCompare(b.start.time||'99:99')||a.title.localeCompare(b.title);
- const seen=new Set(),pages=[];let batch=[],units=0;
- for(const e of eligible.sort(ordering)){const key=e.start.date+'|'+e.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+'|'+(e.start.time||'');if(seen.has(key))continue;seen.add(key);const cost=Math.max(1,Math.ceil(tvEventTitle(e).length/76))+.25;if(batch.length&&units+cost>17){pages.push(batch);batch=[];units=0}batch.push(e);units+=cost}
- if(batch.length)pages.push(batch);return pages;
+ const seen=new Set(),days=[];let day='',group;
+ for(const e of eligible.sort(ordering)){
+  const key=e.start.date+'|'+e.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+'|'+(e.start.time||'');if(seen.has(key))continue;seen.add(key);
+  if(day!==e.start.date){day=e.start.date;group=[];days.push(group)}group.push(e);
+ }
+ // Measure the real agenda layout at the current TV size, rather than counting rows or characters.
+ if(!days.length)return [];
+ const probe=node('section','','board event-page-measure');
+ probe.style.width=stage.clientWidth+'px';probe.style.height=stage.clientHeight+'px';
+ const list=node('div','','dense-event-list');probe.append(node('div','AROUND TOWN','eyebrow'),node('h1','Upcoming events'),list);
+ document.querySelector('#screen').append(probe);
+ try{
+  const fits=batch=>{renderEventRows(list,batch);list.style.setProperty('--dense-scale',.82);return list.scrollHeight<=list.clientHeight+1};
+  return packEventDays(days,fits);
+ }finally{probe.remove()}
+}
+function packEventDays(days,fits){
+ const pages=[];let batch=[];const flush=()=>{if(batch.length){pages.push(batch);batch=[]}};
+ for(const group of days){
+  if(fits(batch.concat(group))){batch.push(...group);continue}
+  if(fits(group)){flush();batch.push(...group);continue}
+  // A single unusually busy date needs more than one full slide. Fill available space before continuing it.
+  for(const e of group){if(batch.length&&!fits(batch.concat(e)))flush();batch.push(e)}
+ }flush();return pages;
+}
+function eventDisplayTime(e){
+ const t=tvEventTime(e.start?.time);if(!t||e.all_day||e.allDay)return '';
+ const norm=x=>String(x||'').toLowerCase().replace(/\./g,'').replace(/:00\b/g,'').replace(/\s+/g,'');
+ if(norm(e.title).includes(norm(t)))return '';
+ return t;
+}
+function eventDisplayVenue(e){
+ const v=String(e.venue||'').trim();if(!v||/^(?:tbd|unknown|location varies|norwood(?:,? ma)?)$/i.test(v))return '';
+ const norm=x=>String(x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ return norm(tvEventTitle(e)).includes(norm(v))?'':v;
+}
+function renderEventRows(list,batch){
+ list.replaceChildren();let day='',rows;
+ for(const e of batch){
+  if(day!==e.start.date){day=e.start.date;const group=node('section','','dense-event-group');rows=node('div','','dense-event-rows');group.append(node('h2',fmt(day+'T12:00:00Z'),'dense-event-date'),rows);list.append(group)}
+  const row=node('div','','dense-event-row');row.append(node('strong',tvEventTitle(e)));const t=eventDisplayTime(e),venue=eventDisplayVenue(e);
+  if(t)row.append(node('small',t,'dense-event-time'));if(venue)row.dataset.venue=venue;rows.append(row);
+ }
 }
 function tvEventSlide(batch){
-  base('AROUND TOWN','Upcoming events');stage.className='board events-board dense-events';
-  const list=node('div','','dense-event-list');let day='',rows;
-  for(const e of batch){
-    if(day!==e.start.date){day=e.start.date;const group=node('section','','dense-event-group');rows=node('div','','dense-event-rows');group.append(node('h2',fmt(day+'T12:00:00Z'),'dense-event-date'),rows);list.append(group)}
-    const row=node('div','','dense-event-row');
-    row.append(node('strong',tvEventTitle(e)));const t=tvEventTime(e.start.time);
-    if(t)row.append(node('small',t));rows.append(row);
-  }
-  stage.append(list);
-  fitEventList(list);
+ base('AROUND TOWN','Upcoming events');stage.className='board events-board dense-events';
+ const list=node('div','','dense-event-list');renderEventRows(list,batch);stage.append(list);fitEventList(list);
 }
-function fitEventList(list){if(!list?.isConnected)return;list.style.setProperty('--dense-scale',1);let scale=1;while(list.scrollHeight>list.clientHeight+1&&scale>.48){scale-=.025;list.style.setProperty('--dense-scale',scale)}}
+function fitEventList(list){
+ if(!list?.isConnected)return;
+ list.querySelectorAll('.dense-event-venue').forEach(v=>v.remove());list.style.setProperty('--dense-scale',1);
+ let scale=1;while(list.scrollHeight>list.clientHeight+1&&scale>.48){scale-=.025;list.style.setProperty('--dense-scale',scale)}
+ // A venue is optional: add it only when both title and venue fit on the same line without increasing height.
+ for(const row of list.querySelectorAll('.dense-event-row[data-venue]')){
+  const title=row.querySelector('strong'),height=title.getBoundingClientRect().height,rowHeight=row.getBoundingClientRect().height,line=parseFloat(getComputedStyle(title).lineHeight);
+  if(height>line+1)continue;
+  const venue=node('span','· '+row.dataset.venue,'dense-event-venue');row.insertBefore(venue,row.querySelector('.dense-event-time'));
+  if(title.getBoundingClientRect().height>height+1||row.getBoundingClientRect().height>rowHeight+1||row.scrollWidth>row.clientWidth+1)venue.remove();
+ }
+}
 function cleanNewsSource(n){return String(n.source||'').replace(/\s*— Latest$/i,'').replace(/^NewsBreak(?::.*)?$/i,'NewsBreak').trim()}
 function cleanHeadline(n){let t=String(n.title||'').trim();for(const name of [String(n.source||'').replace(/\s*— Latest$/i,''),cleanNewsSource(n)].filter(Boolean))for(const sep of [' - ',' – ',' — ',' | ']){const suffix=sep+name;if(t.toLowerCase().endsWith(suffix.toLowerCase()))t=t.slice(0,-suffix.length).trim()}return t}
 function isEditorial(n){return /\b(?:editorial|opinion|op-ed|letters? to the editor)\b/i.test([n.category,n.type,n.label,n.title].filter(Boolean).join(' '))||/\/(?:opinion|editorials?|letters-to-the-editor)\//i.test(n.url||'')}

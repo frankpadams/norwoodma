@@ -102,3 +102,13 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .weather-alert-detail>p{font-size:calc(2cqw * var(--alert-detail-scale,1));line-height:1.24;overflow-wrap:anywhere;flex:none}
 .weather-alert-detail>h1,.weather-alert-detail>.eyebrow,.weather-alert-detail>.credit{flex:none}
 .alert-detail-measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;overflow:hidden}
+
+/* Match the real slide when measuring date groups, without changing the live footer. */
+#stage.dense-events,.event-page-measure{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:1.15cqw 2.6cqw;box-sizing:border-box}
+.event-page-measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;overflow:hidden}
+#stage.dense-events .eyebrow,.event-page-measure .eyebrow{font-size:1.3cqw;flex:none}
+#stage.dense-events h1,.event-page-measure h1{font-size:2.85cqw;margin:.2cqw 0 .48cqw;flex:none}
+.dense-event-row{justify-content:flex-start;gap:.65cqw}
+.dense-event-row strong{flex:0 1 auto}
+.dense-event-row .dense-event-time{margin-left:auto}
+.dense-event-venue{color:#d5e3ef;font-size:calc(1.12cqw * var(--dense-scale));white-space:nowrap;flex:none;font-weight:400}
