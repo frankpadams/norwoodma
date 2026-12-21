@@ -60,10 +60,12 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .dense-event-group .dense-event-date{margin:0;padding:.12cqw 0 0;border:0;line-height:1.12;font-size:calc(1.32cqw * var(--dense-scale))}
 .dense-event-rows{min-width:0}
 
-/* Persistent alert occupies its own row; QR stays above it and outside the text lane. */
-#screen{grid-template-rows:12% minmax(0,1fr) auto 9% .6%}
+/* Persistent alert occupies its own row directly beneath the header; the footer and QR remain separate. */
+#screen{grid-template-rows:12% auto minmax(0,1fr) 9% .6%}
+#screen>header{grid-row:1}
+#screen>#stage{grid-row:3}
 #persistentAlert[hidden]{display:none}
-#persistentAlert{grid-row:3;display:flex;align-items:center;gap:1.3cqw;height:3.3cqw;padding:0 7cqw 0 2.4cqw;min-width:0;background:#f6d443;color:#151515;overflow:hidden}
+#persistentAlert{grid-row:2;display:flex;align-items:center;gap:1.3cqw;height:3.3cqw;padding:0 2.4cqw;min-width:0;background:#f6d443;color:#151515;overflow:hidden}
 #persistentAlert>strong{font-size:1.33cqw;white-space:nowrap;flex:none}
 .alert-lane{flex:1;min-width:0;overflow:hidden}
 #alertTrack{display:flex;align-items:center;width:max-content;font-size:1.45cqw;font-weight:700;line-height:1.15}
