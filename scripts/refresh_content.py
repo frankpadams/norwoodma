@@ -2943,6 +2943,42 @@ def news_is_obituary(x):
     ]
     return any(re.search(p,text,re.I) for p in patterns)
 
+def news_is_editorial(item):
+    """Recognize publisher labels and known columns, not the subject of reporting."""
+    if any(item.get(key) is True for key in ('editorial', 'opinion', 'isEditorial', 'isOpinion')):
+        return True
+    label = r'(?:editorials?|opinion|op[- ]eds?|commentary|letters? to the editor|guest (?:columns?|essays?))'
+    tags = item.get('tags') or ()
+    tags = tags if isinstance(tags, (list, tuple)) else (tags,)
+    labels = [item.get(key) for key in ('category', 'section', 'type', 'contentType', 'label')]
+    if any(re.match(rf'^{label}(?:\s*[:|/—–]|\s*$)', str(value or '').strip(), re.I)
+           for value in [*labels, *tags]):
+        return True
+    title = str(item.get('title') or '').strip()
+    if re.match(rf'^(?:\[{label}\]|{label}\s*[:|—–])', title, re.I):
+        return True
+    link = urlparse(str(item.get('url') or ''))
+    if re.search(r'/(?:editorials?|opinions?|op-eds?|commentary|letters-to-the-editor)(?:/|$)', link.path, re.I):
+        return True
+    if (link.hostname or '').lower() in ('norwoodrecord.com', 'www.norwoodrecord.com'):
+        slug = link.path.rstrip('/').rsplit('/', 1)[-1].lower()
+        if re.search(r'(?:^|-)ask-rusty(?:-|$)', slug) or re.match(r'^(?:dear|ask) rusty\b', title, re.I):
+            return True
+        if re.match(r'^dear rusty\b', str(item.get('summary') or '').strip(), re.I):
+            return True
+        return slug in {
+            'staying-secular-during-yuletide-season',
+            'frank-v-thompson-middle-school-closing-maxwell-street-dorchester',
+            'loneliness-of-the-long-distance-runner',
+            'railroad-retirement-benefits-social-security-insolvency-issue',
+            'norwood-art-connection-gallery-hop-event-thank-you-letter',
+            'tassafaronga-survivors-share-pearl-harbor-and-battles-of-guadalcanal',
+            'thanksgiving-in-the-hurtgen-forest-roslindale-market-prices',
+            'la-honda-redwoods-tom-wolfe-ken-kesey',
+        }
+    return False
+
+
 def current_news(items):
     cutoff=now_local()-timedelta(days=120)
     latest=now_local()+timedelta(days=1)
@@ -2952,7 +2988,7 @@ def current_news(items):
         if not d:
             continue
         d=d.astimezone(TZ)
-        if cutoff <= d <= latest and meaningful_news_title(x.get('title')) and not news_is_navigation_item(x) and not news_is_obituary(x) and not news_item_blocked(x) and not news_is_routine_game_listing(x):
+        if cutoff <= d <= latest and meaningful_news_title(x.get('title')) and not news_is_navigation_item(x) and not news_is_obituary(x) and not news_is_editorial(x) and not news_item_blocked(x) and not news_is_routine_game_listing(x):
             out.append(x)
     return dedupe_news(out)[:120]
 
@@ -3727,7 +3763,7 @@ def current_news(items):
         if not d:
             continue
         d=d.astimezone(TZ)
-        if cutoff <= d <= latest and meaningful_news_title(x.get('title')) and not news_is_navigation_item(x) and not news_is_obituary(x) and not news_item_blocked(x) and not news_is_routine_game_listing(x):
+        if cutoff <= d <= latest and meaningful_news_title(x.get('title')) and not news_is_navigation_item(x) and not news_is_obituary(x) and not news_is_editorial(x) and not news_item_blocked(x) and not news_is_routine_game_listing(x):
             out.append(x)
     return dedupe_news(out)[:120]
 
