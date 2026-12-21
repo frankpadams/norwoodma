@@ -96,3 +96,9 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 #stage.tv-trivia .answer{font-size:calc(3cqw * var(--trivia-answer-scale));line-height:1.12;padding:calc(.7cqw * var(--trivia-answer-scale));min-width:0;min-height:0;align-items:center}
 #stage.tv-trivia .answer>span{display:block;width:100%;min-width:0;overflow-wrap:anywhere}
 #stage.tv-trivia>p{font-size:calc(2.4cqw * var(--trivia-detail-scale));line-height:1.15;margin:.25cqw 0 0;min-width:0;overflow-wrap:anywhere}
+
+/* Measure exactly the same alert content layout in a hidden copy of the TV stage. */
+#stage.weather-alert-detail,.alert-detail-measure{--alert-detail-scale:1;display:flex;flex-direction:column;justify-content:flex-start;padding:2.2cqw 3cqw;box-sizing:border-box}
+.weather-alert-detail>p{font-size:calc(2cqw * var(--alert-detail-scale,1));line-height:1.24;overflow-wrap:anywhere;flex:none}
+.weather-alert-detail>h1,.weather-alert-detail>.eyebrow,.weather-alert-detail>.credit{flex:none}
+.alert-detail-measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;overflow:hidden}
