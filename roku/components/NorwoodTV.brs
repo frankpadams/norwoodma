@@ -20,7 +20,7 @@ sub init()
     m.stationMotionPercent = 100
     m.eventDays = 14
     m.eventPageSeconds = 25
-    m.eventMaxRows = 17
+    m.eventMaxRows = 16
     m.transitWarmup = 15
     m.round = []
     m.triviaSeen = {}
@@ -139,7 +139,7 @@ sub feedArrived(event as object)
         m.stationMotionPercent = settingNumber(result.value.stationMotionPercent, 100, 50, 150)
         m.eventDays = settingNumber(result.value.eventDays, 14, 1, 14)
         m.eventPageSeconds = settingNumber(result.value.eventPageSeconds, 25, 15, 45)
-        m.eventMaxRows = settingNumber(result.value.eventMaxRows, 17, 6, 17)
+        m.eventMaxRows = settingNumber(result.value.eventMaxRows, 16, 6, 16)
         m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
         m.interval.transit = settingNumber(result.value.transitRefreshSeconds, 30, 20, 120)
     end if
@@ -292,6 +292,7 @@ function packEventDay(pages as object, batch as object, dayItems as object) as o
 end function
 
 function eventPageFits(items as object) as boolean
+    if items.Count() > m.eventMaxRows then return false
     y = 275
     day = ""
     for each entry in items

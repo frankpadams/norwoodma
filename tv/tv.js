@@ -64,12 +64,13 @@ function tvEventPages(input,today,nowTime){
  }finally{probe.remove()}
 }
 function packEventDays(days,fits){
+ const fitsPage=items=>items.length<=16&&fits(items);
  const pages=[];let batch=[];const flush=()=>{if(batch.length){pages.push(batch);batch=[]}};
  for(const group of days){
-  if(fits(batch.concat(group))){batch.push(...group);continue}
-  if(fits(group)){flush();batch.push(...group);continue}
+  if(fitsPage(batch.concat(group))){batch.push(...group);continue}
+  if(fitsPage(group)){flush();batch.push(...group);continue}
   // A single unusually busy date needs more than one full slide. Fill available space before continuing it.
-  for(const e of group){if(batch.length&&!fits(batch.concat(e)))flush();batch.push(e)}
+  for(const e of group){if(batch.length&&!fitsPage(batch.concat(e)))flush();batch.push(e)}
  }flush();return pages;
 }
 function eventDisplayTime(e){
