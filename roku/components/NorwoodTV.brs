@@ -18,7 +18,7 @@ sub init()
     m.eventsInset = 48
     m.stationClockEnabled = true
     m.stationMotionPercent = 100
-    m.eventDays = 7
+    m.eventDays = 14
     m.eventPageSeconds = 25
     m.eventMaxRows = 17
     m.transitWarmup = 15
@@ -46,10 +46,15 @@ sub init()
     m.eventQR.visible = false
     m.logo = picture(m.header, "pkg:/images/logo.png", m.safeLeft, 24, 374, 106)
     m.alertGroup = CreateObject("roSGNode", "Group")
-    m.alertGroup.clippingRect = [m.safeLeft, 934, m.safeWidth, 92]
     m.footer.AppendChild(m.alertGroup)
-    block(m.alertGroup, m.safeLeft, 934, m.safeWidth, 92, "0x86262CFF")
-    m.ticker = label(m.alertGroup, "", 1824, 937, 0, 84, 38, m.colors.white, true)
+    block(m.alertGroup, m.safeLeft, 135, m.safeWidth, 63, "0xF6D443FF")
+    label(m.alertGroup, "ALERT", m.safeLeft + 24, 135, 152, 63, 32, "0x151515FF", true)
+    m.alertLane = CreateObject("roSGNode", "Group")
+    m.alertLane.clippingRect = [m.safeLeft + 184, 135, m.safeWidth - 208, 63]
+    m.alertGroup.AppendChild(m.alertLane)
+    m.ticker = label(m.alertLane, "", m.safeLeft + 184, 135, 0, 63, 30, "0x151515FF", true)
+    m.tickerNext = label(m.alertLane, "", m.safeLeft + 184, 135, 0, 63, 30, "0x151515FF", true)
+    m.tickerNext.visible = false
     m.alertGroup.visible = false
     m.alertText = ""
     m.alertRows = []
@@ -76,23 +81,27 @@ sub tick()
         if now mod 60 = 0 then renderWeatherHeader()
         if m.slide.kind = "transit" and (m.transitDirty = true or now mod 15 = 0) then renderTransitBoard()
     end if
-    if m.alertRows.Count() > 0 and m.alertText <> m.shownAlert
-        m.shownAlert = m.alertText
-        m.slide = {kind:"alerts", seconds:20, items:m.alertRows}
-        drawSlide()
-        m.age.Mark()
-        age = 0
-    end if
-    if m.slide.kind = "alerts" and m.alertRows.Count() = 0 then age = m.slide.seconds
+
+    if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
     if age >= m.slide.seconds
         nextSlide()
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
     if m.alertGroup.visible
-        distance = 1920 + m.ticker.boundingRect().width + 80
-        moved = (elapsed - m.alertStart) * 155
-        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 937]
+        laneWidth = m.safeWidth - 208
+        tickerWidth = m.ticker.boundingRect().width
+        if tickerWidth <= laneWidth
+            m.ticker.translation = [m.safeLeft + 184, 135]
+            m.tickerNext.visible = false
+        else
+            distance = tickerWidth + 90
+            moved = (elapsed - m.alertStart) * 95
+            offset = moved - Int(moved / distance) * distance
+            m.ticker.translation = [m.safeLeft + 184 - offset, 135]
+            m.tickerNext.translation = [m.safeLeft + 184 - offset + distance, 135]
+            m.tickerNext.visible = true
+        end if
     end if
     if m.slide.kind = "dinner" then animateDinner(age)
     if m.slide.kind = "station" then bounceTick()
@@ -128,13 +137,13 @@ sub feedArrived(event as object)
         m.stationClockEnabled = true
         if result.value.stationClockEnabled = false then m.stationClockEnabled = false
         m.stationMotionPercent = settingNumber(result.value.stationMotionPercent, 100, 50, 150)
-        m.eventDays = settingNumber(result.value.eventDays, 7, 1, 14)
+        m.eventDays = settingNumber(result.value.eventDays, 14, 1, 14)
         m.eventPageSeconds = settingNumber(result.value.eventPageSeconds, 25, 15, 45)
         m.eventMaxRows = settingNumber(result.value.eventMaxRows, 17, 6, 17)
         m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
         m.interval.transit = settingNumber(result.value.transitRefreshSeconds, 30, 20, 120)
     end if
-    if result.kind = "alerts" then updateAlert(utcNow().AsSeconds())
+    if result.kind = "alerts" or result.key = "river" then updateAlert(utcNow().AsSeconds())
 end sub
 
 function settingNumber(value as dynamic, fallback as integer, low as integer, high as integer) as integer
@@ -166,6 +175,10 @@ end function
 sub nextSlide()
     if m.round.Count() = 0 then buildRound()
     m.slide = m.round.Shift()
+    while m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText
+        if m.round.Count() = 0 then buildRound()
+        m.slide = m.round.Shift()
+    end while
     if m.slide.kind = "transit" and m.session.TotalMilliseconds() < m.transitWarmup * 1000
         if not railReady()
             m.round.Push(m.slide)
@@ -208,7 +221,8 @@ sub buildRound()
     groups.Push([{kind:"transit", seconds:30}])
     if heyNorwood().Count() > 0 then groups.Push([{kind:"hey", seconds:18}])
     appendEventPages(groups, upcomingEvents())
-    appendPages(groups, "news", latestNews(), 8)
+    appendPages(groups, "news", latestNews(), 6)
+    if m.alertRows.Count() > 0 then groups.Push(alertDetailPages(m.alertRows))
     appendPages(groups, "giving", activeGiving(), 8)
     groups.Push([{kind:"trivia", seconds:15, reveal:false}, {kind:"trivia", seconds:8, reveal:true}])
     if m.top.showDinnerSpinner then groups.Push([{kind:"dinner", seconds:12}])
@@ -238,33 +252,55 @@ end sub
 
 sub appendEventPages(groups as object, items as object)
     if items.Count() = 0 then return
-    group = []
+    pages = []
     batch = []
+    dayItems = []
     day = ""
-    y = 275
     for each item in items
-        dateBreak = day <> item.day
-        nextY = y
-        if dateBreak and batch.Count() > 0 then nextY += 4
-        if nextY + 36 > 911 or batch.Count() >= m.eventMaxRows
-            group.Push({kind:"events", seconds:m.eventPageSeconds, items:batch})
-            batch = []
-            day = ""
-            y = 275
-            dateBreak = true
+        if day <> "" and day <> item.day
+            batch = packEventDay(pages, batch, dayItems)
+            dayItems = []
         end if
-        if dateBreak
-            day = item.day
-            if batch.Count() > 0 then y += 4
-        end if
-        item.boardY = y
-        item.showDate = dateBreak
-        batch.Push(item)
-        y += 36
+        day = item.day
+        dayItems.Push(item)
     end for
-    if batch.Count() > 0 then group.Push({kind:"events", seconds:m.eventPageSeconds, items:batch})
-    groups.Push(group)
+    batch = packEventDay(pages, batch, dayItems)
+    if batch.Count() > 0 then pages.Push({kind:"events", seconds:m.eventPageSeconds, items:batch})
+    if pages.Count() > 0 then groups.Push(pages)
 end sub
+
+function packEventDay(pages as object, batch as object, dayItems as object) as object
+    together = []
+    together.Append(batch)
+    together.Append(dayItems)
+    if eventPageFits(together) then return together
+    if eventPageFits(dayItems)
+        if batch.Count() > 0 then pages.Push({kind:"events", seconds:m.eventPageSeconds, items:batch})
+        return dayItems
+    end if
+    for each item in dayItems
+        nextBatch = []
+        nextBatch.Append(batch)
+        nextBatch.Push(item)
+        if batch.Count() > 0 and not eventPageFits(nextBatch)
+            pages.Push({kind:"events", seconds:m.eventPageSeconds, items:batch})
+            batch = []
+        end if
+        batch.Push(item)
+    end for
+    return batch
+end function
+
+function eventPageFits(items as object) as boolean
+    y = 275
+    day = ""
+    for each entry in items
+        if day <> "" and day <> entry.day then y += 4
+        y += eventRowHeight(entry, 24)
+        day = entry.day
+    end for
+    return y <= 911
+end function
 
 sub appendPages(groups as object, kind as string, items as object, limit as integer)
     if items.Count() = 0 then return
@@ -330,6 +366,10 @@ function latestNews() as object
             continue for
         end if
         source = sourceSuffix.Replace(strOr(item.source).Trim(), "")
+        for each separator in [" - ", " – ", " — ", " | "]
+            suffix = separator + source
+            if Len(source) > 0 and LCase(Right(title, Len(suffix))) = LCase(suffix) then title = Left(title, Len(title)-Len(suffix)).Trim()
+        end for
         if not publishers.IsMatch(source) or item.editorial = true or item.opinion = true or editorial.IsMatch(title) or columns.IsMatch(title)
             continue for
         end if
@@ -359,58 +399,76 @@ function latestNews() as object
 end function
 
 function upcomingEvents() as object
-    noise = CreateObject("roRegex", "^(practice|no school|early release|first day back|180th|185th)", "i")
+    noise = CreateObject("roRegex", "cancel(ed|led|lation)|postponed|executive session|^demo event$|last update was made|^zoom with a law librarian$|^closed today|^centers closed", "i")
     seen = {}
-    libraryCounts = {}
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
-    ' All windows include today. Anchor at noon so DST cannot shift the date.
     lastDay = Left(eastern(localEpoch(today, "12:00") + (m.eventDays-1)*86400).ToISOString(), 10)
     events = []
-    for each item in rows("events")
-        if item.start = invalid
-            continue for
+    inputs = []
+    inputs.Append(rows("events"))
+    for each item in rows("regional")
+        if item.start_date <> invalid and item.title <> invalid
+            inputs.Push({title:item.title, start:{date:item.start_date,time:item.start_time},end:{date:strOr(item.end_date,item.start_date)},venue:item.venue,town:item.city,out_of_town:true,public_access:"public",publish_candidate:true})
         end if
+    end for
+    civic = m.snapshot.civic
+    if type(civic) = "roAssociativeArray" then civic = civic.notices
+    if type(civic) <> "roArray" then civic = []
+    for each item in civic
+        if (item.kind = "meeting" or item.kind = "community_meeting") and item.cancelled <> true and item.status <> "cancelled" and item.date <> invalid and item.title <> invalid
+            inputs.Push({title:item.title,start:{date:item.date,time:item.start_time},end:{date:item.date,time:item.end_time},venue:item.venue,town:"Norwood",public_access:"public",publish_candidate:true})
+        end if
+    end for
+    access = CreateObject("roRegex", "^(public|ticketed_public|registration_required|public_registration_required|eligibility_applies)$", "i")
+    civicKey = CreateObject("roRegex", "\\b(meeting|hearing|session)\\b", "i")
+    for each item in inputs
+        if item.start = invalid then continue for
         day = strOr(item.start.date)
-        venue = strOr(item.venue)
+        endDay = day
+        endTime = ""
+        if item.end <> invalid
+            endDay = strOr(item.end.date,day)
+            endTime = strOr(item.end.time)
+        end if
+        if day = "" or day > lastDay or endDay < today or item.publish_candidate = false or not access.IsMatch(strOr(item.public_access,"public")) then continue for
         title = strOr(item.title)
-        if day < today or day > lastDay or item.publish_candidate <> true or item.public_access <> "public"
-            continue for
+        if title = "" or noise.IsMatch(title) or item.cancelled = true or item.category = "recovery" or item.category = "facility_reservation" then continue for
+        venue = strOr(item.venue)
+        hour = strOr(item.start.time)
+        if day < today
+            day = today
+            hour = ""
         end if
-        if strOr(item.town, "Norwood") <> "Norwood" or item.out_of_town = true or title = "" or noise.IsMatch(title) or Instr(1, LCase(title), "cancel") > 0
-            continue for
+        if day = today and endDay = today
+            checkTime = strOr(endTime,hour)
+            if checkTime <> "" and checkTime <> "00:00" and localEpoch(day,checkTime) < now then continue for
         end if
-        if item.session_based = true or item.calendar_only = true then continue for
-        key = day + "|" + LCase(title)
+        key = day + "|" + LCase(civicKey.ReplaceAll(title, "").Trim()) + "|" + hour
         if seen.DoesExist(key) then continue for
         seen[key] = true
-        hour = strOr(item.start.time)
         prettyTime = ""
         if hour <> "" and hour <> "00:00"
-            stamp = localEpoch(day, hour)
-            if day = today and stamp < now - 3600
-                continue for
-            end if
-            prettyTime = clockText(eastern(stamp))
+            prettyTime = clockText(eastern(localEpoch(day,hour)))
+            if Instr(1,LCase(title),LCase(prettyTime)) > 0 then prettyTime = ""
         end if
+        if endDay > strOr(item.start.date) then title += " (through " + dateText(localEpoch(endDay,"12:00")) + ")"
+        town = strOr(item.town)
+        regional = (item.out_of_town = true) or (town <> "" and LCase(town) <> "norwood") or Instr(1,LCase(strOr(item.notes)),"out of town") = 1
+        if Instr(1,LCase(title)," @ ") > 0 and Instr(1,strOr(item.source_id),"nps-athletics") = 1 then regional = true
+        if regional
+            title += " · Out of town"
+            if town <> "" then title += " (" + town + ")"
+        end if
+        if venue <> "" and Instr(1,LCase(title),LCase(venue)) > 0 then venue = ""
         priority = "1"
-        if Instr(1, LCase(venue), "common") > 0 then priority = "0"
-        isLibrary = Instr(1, LCase(venue), "library") > 0 or Instr(1, strOr(item.source_id), "library") > 0
-        if isLibrary then priority = "2"
-        events.Push({title:title, day:day, date:dateText(localEpoch(day, "12:00")), time:prettyTime, library:isLibrary, order:day + priority + hour})
+        if Instr(1,LCase(venue),"town common") > 0 then priority = "0"
+        if regional then priority = "2"
+        if item.session_based = true and item.drop_in <> true and priority = "1" then priority = "15"
+        events.Push({title:title,day:day,date:dateText(localEpoch(day,"12:00")),time:prettyTime,venue:venue,order:day+priority+strOr(hour,"99:99")})
     end for
     events.SortBy("order")
-    selected = []
-    for each entry in events
-        if entry.library
-            count = libraryCounts[entry.day]
-            if count = invalid then count = 0
-            if count >= 4 then continue for
-            libraryCounts[entry.day] = count + 1
-        end if
-        selected.Push(entry)
-    end for
-    return selected
+    return events
 end function
 
 function activeGiving() as object
@@ -493,7 +551,7 @@ sub updateAlert(now as double)
             end if
         end for
     end if
-    if recent("weather", 300)
+    if m.snapshot.weather <> invalid
         response = m.snapshot.weather
         if response.features <> invalid
             for each feature in response.features
@@ -502,11 +560,23 @@ sub updateAlert(now as double)
                 if p.status <> "Actual" or p.messageType = "Cancel" or epoch(strOr(p.expires)) <= now then continue for
                 title = strOr(p.event).Trim()
                 if title = "" then continue for
-                if p.severity = "Severe" or p.severity = "Extreme" or emergency.IsMatch(title)
-                    key = LCase(title)
-                    if seen.DoesExist(key) then continue for
-                    seen[key] = true
-                    alerts.Push({title:title, summary:strOr(p.headline), detail:strOr(p.senderName, "National Weather Service")})
+                key = LCase(title)
+                if seen.DoesExist(key) then continue for
+                seen[key] = true
+                detail = strOr(p.senderName, "National Weather Service") + " · Until " + dateText(epoch(strOr(p.expires))) + " " + clockText(eastern(epoch(strOr(p.expires))))
+                expanded = strOr(p.headline) + " " + strOr(p.description) + " " + strOr(p.instruction)
+                alerts.Push({title:title, summary:strOr(p.headline), expanded:expanded.Trim(), detail:detail})
+            end for
+        end if
+    end if
+    if recent("river",7200) and m.snapshot.river <> invalid
+        if m.snapshot.river.features <> invalid
+            for each feature in m.snapshot.river.features
+                p = feature.properties
+                if p <> invalid and p.parameter_code = "00065" and p.value <> invalid
+                    if p.value >= 8 and now - epoch(strOr(p.time)) < 7200
+                        alerts.Push({title:"Neponset River at action stage", summary:FormatJson(p.value) + " ft · Action stage 8 ft", detail:"USGS · Pleasant Street gauge"})
+                    end if
                 end if
             end for
         end if
@@ -524,7 +594,14 @@ sub updateAlert(now as double)
         if content = "" then m.shownAlert = ""
         m.alertGroup.visible = content <> ""
         m.ticker.text = content
+        m.tickerNext.text = content
         m.alertStart = m.session.TotalMilliseconds() / 1000
         layoutSafe()
+        if content <> "" and m.round.Count() > 0
+            details = alertDetailPages(alerts)
+            for i = details.Count()-1 to 0 step -1
+                m.round.Unshift(details[i])
+            end for
+        end if
     end if
 end sub

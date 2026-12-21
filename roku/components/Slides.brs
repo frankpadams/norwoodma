@@ -99,7 +99,7 @@ sub drawSlide()
         logo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
         qr = picture(m.body, "pkg:/images/qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
         bottom = 1026
-        if m.alertGroup.visible then bottom = 934
+
         edge = Rnd(4)
         pace = m.stationMotionPercent / 100.0
         m.bounceObjects = [
@@ -124,6 +124,76 @@ sub slideHeading(eyebrow as string, title as string, x as integer)
     if title <> "" then label(m.body, title, x, 187, 1720 - x, 92, 68, m.colors.white, true)
 end sub
 
+function tvTextWidth(value as string, size as integer, strong = true as boolean) as float
+    if m.textMeasure = invalid
+        m.measureParent = CreateObject("roSGNode", "Group")
+        m.textMeasure = label(m.measureParent, "", 0, 0, 0, 0, size, m.colors.white, strong)
+    end if
+    key = size.ToStr()
+    if strong then key += "b"
+    font = m.fonts[key]
+    if font = invalid
+        font = CreateObject("roSGNode", "Font")
+        font.uri = "font:SystemFontFile"
+        if strong then font.uri = "font:BoldSystemFontFile"
+        font.size = size
+        m.fonts[key] = font
+    end if
+    m.textMeasure.font = font
+    m.textMeasure.text = value
+    measured = m.textMeasure.boundingRect().width
+    if measured > 0 then return measured
+    return Len(value) * size * 0.57
+end function
+
+function tvWrap(value as string, width as float, size as integer, strong = true as boolean) as object
+    clean = CreateObject("roRegex", "\\s+", "").ReplaceAll(value, " ").Trim()
+    output = []
+    line = ""
+    for each word in clean.Tokenize(" ")
+        proposed = word
+        if line <> "" then proposed = line + " " + word
+        if line <> "" and tvTextWidth(proposed,size,strong) > width
+            output.Push(line)
+            line = word
+        else
+            line = proposed
+        end if
+        while tvTextWidth(line,size,strong) > width and Len(line) > 1
+            cut = Len(line)-1
+            while cut > 1 and tvTextWidth(Left(line,cut),size,strong) > width
+                cut -= 1
+            end while
+            output.Push(Left(line,cut))
+            line = Mid(line,cut+1)
+        end while
+    end for
+    if line <> "" then output.Push(line)
+    if output.Count() = 0 then output.Push("")
+    return output
+end function
+
+function fitText(value as string, width as float, height as float, preferred as integer, floorSize as integer, strong = true as boolean) as object
+    size = preferred
+    lines = tvWrap(value,width,size,strong)
+    while lines.Count()*size*1.24 > height and size > floorSize
+        size -= 2
+        lines = tvWrap(value,width,size,strong)
+    end while
+    return {size:size,lines:lines}
+end function
+
+function eventTitleWidth(item as object, size as integer) as float
+    width = 1920 - 2*m.eventsInset - 186 - 16
+    if item.time <> "" then width -= tvTextWidth(item.time,Int(size*.82),false) + 28
+    return width
+end function
+
+function eventRowHeight(item as object, size as integer) as integer
+    lines = tvWrap(item.title,eventTitleWidth(item,size),size)
+    return Int(lines.Count()*size*1.22 + 4)
+end function
+
 sub renderBoard(items as object, kind as string)
     maxHeight = 570
     height = maxHeight / Int((items.Count() + 1) / 2)
@@ -133,10 +203,8 @@ sub renderBoard(items as object, kind as string)
         if items.Count() = 1 then width = 1826
         y = 302 + Int(i / 2) * height
         item = items[i]
-        size = 47
-        if Len(item.title) > 70 then size = 40
-        if Len(item.title) > 112 then size = 35
-        label(m.body, item.title, x, y + 8, width, height - 56, size, m.colors.white, true, 2)
+        fitted = fitText(item.title,width,height-65,47,18)
+        label(m.body, fitted.lines.Join(Chr(10)), x, y + 8, width, height - 65, fitted.size, m.colors.white, true, fitted.lines.Count())
         label(m.body, item.detail, x, y + height - 50, width, 39, 29, m.colors.soft)
         block(m.body, x, y + height - 4, width, 2, m.colors.line)
     end for
@@ -152,27 +220,53 @@ sub renderEvents(items as object)
     width = 1920 - 2 * left
     dateWidth = 186
     titleX = left + dateWidth + 16
+    size = 30
+    while size > 24
+        total = 275
+        lastDay = ""
+        for each item in items
+            if lastDay <> "" and item.day <> lastDay then total += 4
+            total += eventRowHeight(item,size)
+            lastDay = item.day
+        end for
+        if total <= 911 then exit while
+        size -= 1
+    end while
+    y = 275
+    day = ""
     for each item in items
-        y = item.boardY
-        if item.showDate
-            label(m.body, item.date, left, y, dateWidth, 36, 25, m.colors.gold, true)
+        if day <> item.day
+            if day <> "" then y += 4
+            label(m.body, item.date, left, y, dateWidth, Int(size*1.22)+4, 25, m.colors.gold, true)
+            day = item.day
         end if
-        text = item.title
-        if item.time <> "" then text = item.time + "  ·  " + text
-        size = 30
-        if Len(text) > 88 then size = 27
-        if Len(text) > 118 then size = 24
-        label(m.body, text, titleX, y, width - dateWidth - 16, 36, size, m.colors.white, true)
+        titleWidth = eventTitleWidth(item,size)
+        lines = tvWrap(item.title,titleWidth,size)
+        rowHeight = eventRowHeight(item,size)
+        label(m.body, lines.Join(Chr(10)), titleX, y, titleWidth, rowHeight, size, m.colors.white, true, lines.Count())
+        if item.time <> ""
+            timeSize = Int(size*.82)
+            timeWidth = tvTextWidth(item.time,timeSize,false)+8
+            timeLabel = label(m.body,item.time,left+width-timeWidth,y,timeWidth,Int(size*1.22)+4,timeSize,m.colors.soft)
+            timeLabel.horizAlign = "right"
+        end if
+        if lines.Count() = 1 and item.venue <> ""
+            venue = " · " + item.venue
+            used = tvTextWidth(item.title,size,true)
+            venueWidth = tvTextWidth(venue,Int(size*.78),false)
+            if used+venueWidth+24 <= titleWidth
+                label(m.body,venue,titleX+used+12,y,venueWidth+12,rowHeight,Int(size*.78),m.colors.soft)
+            end if
+        end if
+        y += rowHeight
     end for
 end sub
 
 sub renderTrivia()
     q = m.question
     if q = invalid or q.a = invalid or q.a.Count() <> 4 then return
-    fontSize = 83
-    if Len(q.q) > 82 then fontSize = 69
-    if Len(q.q) > 144 then fontSize = 56
-    label(m.body, q.q, 77, 210, 1760, 214, fontSize, m.colors.white, true, 3)
+    fitted = fitText(q.q,1760,214,83,22)
+    label(m.body, fitted.lines.Join(Chr(10)), 77, 210, 1760, 214, fitted.size, m.colors.white, true, fitted.lines.Count())
     for i = 0 to 3
         x = 77 + (i mod 2) * 895
         y = 451 + Int(i / 2) * 177
@@ -184,13 +278,13 @@ sub renderTrivia()
         end if
         block(m.body, x, y, 868, 151, fill)
         answer = Mid("ABCD", i + 1, 1) + ". " + q.a[i]
-        size = 54
-        if Len(answer) > 47 then size = 42
-        label(m.body, answer, x + 29, y + 8, 809, 133, size, ink, false, 3)
+        fitted = fitText(answer,809,133,54,20,false)
+        label(m.body, fitted.lines.Join(Chr(10)), x + 29, y + 8, 809, 133, fitted.size, ink, false, fitted.lines.Count())
     end for
     note = "Answer revealed shortly."
     if m.slide.reveal then note = strOr(q.fact, q.a[q.c]) + "  •  Play more at www.Norwood.ma"
-    label(m.body, note, 77, 793, 1760, 154, 42, m.colors.soft, false, 3)
+    fitted = fitText(note,1760,154,42,18,false)
+    label(m.body, fitted.lines.Join(Chr(10)), 77, 793, 1760, 154, fitted.size, m.colors.soft, false, fitted.lines.Count())
 end sub
 
 sub renderWeatherHeader()
@@ -404,19 +498,26 @@ sub layoutSafe()
     safeScale = m.safeWidth / 1920
     verticalScale = safeScale
     qrY = 901
+    bodyY = 35
     if m.alertGroup.visible
-        verticalScale = 0.83
-        qrY = 814
+        verticalScale = 0.80
+        bodyY = 90
+        if m.slide.kind = "photo"
+            verticalScale = 0.76
+            bodyY = 202
+        end if
     end if
     m.body.scale = [safeScale, verticalScale]
-    m.body.translation = [m.safeLeft, 35]
+    m.body.translation = [m.safeLeft, bodyY]
     m.qr.translation = [m.safeRight - m.qrSize, qrY]
     m.eventQR.translation = [m.safeRight - 700, qrY + 39]
 end sub
 
 function startBounce(node as object, width as integer, height as integer, bottom as integer, edge as integer, dx as float, dy as float) as object
     x = m.safeLeft - 1 + Rnd(m.safeWidth - width + 1)
-    y = 53 + Rnd(bottom - 53 - height)
+    topEdge = 54
+    if m.alertGroup.visible then topEdge = 202
+    y = topEdge + Rnd(bottom - topEdge - height)
     if Rnd(2) = 1 then dx = -dx
     if Rnd(2) = 1 then dy = -dy
     if edge = 1
@@ -426,7 +527,7 @@ function startBounce(node as object, width as integer, height as integer, bottom
         x = m.safeRight - width
         dx = -Abs(dx)
     else if edge = 3
-        y = 54
+        y = topEdge
         dy = Abs(dy)
     else
         y = bottom - height
@@ -436,19 +537,42 @@ function startBounce(node as object, width as integer, height as integer, bottom
     return [dx, dy]
 end function
 
+function alertDetailPages(items as object) as object
+    pages = []
+    for each item in items
+        value = strOr(item.expanded,item.summary)
+        if value = "" then value = item.title
+        fitted = fitText(value,1740,520,42,32,false)
+        perPage = Int(520/(fitted.size*1.24))
+        current = []
+        for each line in fitted.lines
+            if current.Count() >= perPage
+                pages.Push({kind:"alerts",seconds:25,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
+                current = []
+            end if
+            current.Push(line)
+        end for
+        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:25,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
+    end for
+    return pages
+end function
+
 sub renderNotices()
-    heading = "Hey, Norwood!"
-    if m.slide.kind = "alerts" then heading = "Timely alerts"
-    label(m.body, heading, 64, 175, 1720, 92, 68, m.colors.gold, true)
-    items = m.slide.items
-    if items.Count() = 0 then return
     if m.slide.kind = "alerts"
-        item = items[0]
-        label(m.body, item.title, 64, 305, 1740, 174, 51, m.colors.white, true, 3)
-        label(m.body, item.summary, 64, 495, 1740, 330, 39, m.colors.soft, false, 7)
-        label(m.body, item.detail, 64, 850, 1740, 55, 28, m.colors.gold, true)
+        item = m.slide.item
+        if item = invalid then return
+        ink = "0x151515FF"
+        block(m.body, 38, 138, 1844, 860, "0xF6D443FF")
+        label(m.body,"OFFICIAL ALERT",64,150,1740,56,32,ink,true)
+        titleFit = fitText(item.title,1740,120,58,26)
+        label(m.body,titleFit.lines.Join(Chr(10)),64,210,1740,120,titleFit.size,ink,true,titleFit.lines.Count())
+        label(m.body,m.slide.lines.Join(Chr(10)),64,340,1740,520,m.slide.size,ink,false,m.slide.lines.Count())
+        label(m.body,item.detail,64,885,1740,75,29,ink,true,2)
         return
     end if
+    label(m.body, "Hey, Norwood!", 64, 175, 1720, 92, 68, m.colors.gold, true)
+    items = m.slide.items
+    if items.Count() = 0 then return
     for i = 0 to items.Count() - 1
         y = 295 + i * 150
         label(m.body, items[i].title, 64, y, 1740, 88, 40, m.colors.white, true, 2)
@@ -460,7 +584,7 @@ end sub
 sub bounceTick()
     if m.bounceObjects = invalid then return
     bottom = 1026
-    if m.alertGroup.visible then bottom = 934
+
     if m.bounceClockLabel <> invalid and m.bounceClockLabel.text <> m.clock.text
         m.bounceClockLabel.text = m.clock.text
     end if
@@ -508,7 +632,9 @@ sub bounceApart(a as object, b as object, bottom as integer)
         end if
     else
         midPoint = (tp[1]+topObject.h+bp[1])/2
-        if midPoint < 54+topObject.h then midPoint = 54+topObject.h
+        topEdge = 54
+        if m.alertGroup.visible then topEdge = 202
+        if midPoint < topEdge+topObject.h then midPoint = topEdge+topObject.h
         if midPoint > bottom-bottomObject.h then midPoint = bottom-bottomObject.h
         topObject.node.translation = [tp[0],midPoint-topObject.h]
         bottomObject.node.translation = [bp[0],midPoint]
@@ -527,13 +653,15 @@ sub moveBounce(n as object,v as object,w as integer,h as integer,bottom as integ
         v[0] = -v[0]
         x = positionXY[0]+v[0]
     end if
-    if y < 54 or y+h > bottom
+    topEdge = 54
+    if m.alertGroup.visible then topEdge = 202
+    if y < topEdge or y+h > bottom
         v[1] = -v[1]
         y = positionXY[1]+v[1]
     end if
     if x < m.safeLeft then x = m.safeLeft
     if x+w > m.safeRight then x = m.safeRight-w
-    if y < 54 then y = 54
+    if y < topEdge then y = topEdge
     if y+h > bottom then y = bottom-h
     n.translation = [x,y]
 end sub
