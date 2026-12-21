@@ -88,3 +88,11 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .weather-alert-detail .eyebrow,.weather-alert-detail .credit{color:#151515}
 .weather-alert-detail h1{font-size:3.3cqw;margin:.6cqw 0}
 .weather-alert-detail p{font-size:2cqw;line-height:1.24;overflow-wrap:anywhere}
+
+/* Every trivia question (and its reveal) is a complete, independently fitted slide. */
+#stage.tv-trivia{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.55cqw;padding:1.6cqw 3cqw;--trivia-question-scale:1;--trivia-answer-scale:1;--trivia-detail-scale:1}
+#stage.tv-trivia h1{font-size:calc(4.7cqw * var(--trivia-question-scale));line-height:1.08;margin:.3cqw 0 .6cqw;min-width:0;overflow-wrap:anywhere}
+#stage.tv-trivia .answers{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:0;max-height:none;gap:.7cqw}
+#stage.tv-trivia .answer{font-size:calc(3cqw * var(--trivia-answer-scale));line-height:1.12;padding:calc(.7cqw * var(--trivia-answer-scale));min-width:0;min-height:0;align-items:center}
+#stage.tv-trivia .answer>span{display:block;width:100%;min-width:0;overflow-wrap:anywhere}
+#stage.tv-trivia>p{font-size:calc(2.4cqw * var(--trivia-detail-scale));line-height:1.15;margin:.25cqw 0 0;min-width:0;overflow-wrap:anywhere}
