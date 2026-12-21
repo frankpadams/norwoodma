@@ -8,7 +8,13 @@ async function rotatingHero(){
     let recent=[]; try{recent=JSON.parse(localStorage.getItem('norwoodHeroRecent')||'[]')}catch(e){}
     if(window.matchMedia('(min-width: 768px)').matches) photos=photos.filter(x=>x.desktopEligible!==false);
     let preferred=photos.filter(x=>x.heroPriority==='primary'); if(preferred.length<2)preferred=photos.filter(x=>x.heroPriority!=='supporting'); if(!preferred.length)preferred=photos;
-    let eligible=preferred.filter(x=>!recent.includes(x.id)); if(!eligible.length)eligible=preferred;
+    // Holiday feature: one Christmas fire station image per three homepage visits.
+    const holidayPhoto=Date.now()<Date.parse('2026-12-26T05:00:00Z') &&
+      preferred.find(x=>x.id==='frank-fire-station-christmas');
+    const regular=holidayPhoto ? preferred.filter(x=>x.id!==holidayPhoto.id) : preferred;
+    const pool=regular.length ? regular : preferred;
+    let eligible=pool.filter(x=>!recent.includes(x.id)); if(!eligible.length)eligible=pool;
+    if(holidayPhoto && !recent.slice(0,2).includes(holidayPhoto.id)) eligible=[holidayPhoto];
     // Weighted selection lets seasonal/special images appear less often without removing them from rotation.
     const weights=eligible.map(x=>Math.max(0,Number(x.weight??1))), totalWeight=weights.reduce((a,b)=>a+b,0);
     let photo=eligible[Math.floor(Math.random()*eligible.length)];
