@@ -503,41 +503,6 @@
     ]
   },
   {
-    "id": "2026-12-23-boys-varsity-hockey-4c92b61",
-    "title": "Boys Varsity Hockey — Norwood High School",
-    "start": {
-      "date": "2026-12-23",
-      "time": "01:01"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "01:01"
-    },
-    "venue": "Unknown, Houston TX 11111",
-    "address": "Unknown, Houston TX 11111",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys Varsity Hockey",
-    "public_access": "public",
-    "series": "Norwood Boys Varsity Hockey",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Hockey Level: Boys Varsity Team: Norwood High School Site: Not Listed",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2026-12-23-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -637,6 +602,44 @@
     "calendar_ids": [
       "norwood-family",
       "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-f0ccbc37395f-2026-12-23",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2026-12-23",
+      "time": "12:00"
+    },
+    "end": {
+      "date": "2026-12-23",
+      "time": "13:00"
+    },
+    "venue": "12/23/2026 12:00 PM - 01:00 PM Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2026-12-23",
+    "session_end": "2026-12-23",
+    "days": "WTh",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-f0ccbc37395f",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
       "recreation-calendar"
     ]
   },
@@ -1594,6 +1597,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-43d13d132444-2026-12-28",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2026-12-28",
+      "time": "08:00"
+    },
+    "end": {
+      "date": "2026-12-28",
+      "time": "09:00"
+    },
+    "venue": "12/28/2026 08:00 AM - 09:00 AM Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2026-12-28",
+    "session_end": "2026-12-28",
+    "days": "M",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-43d13d132444",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-4c30a59d6ba4-2026-12-28",
     "title": "Mustang Sports - Winter Break",
     "start": {
@@ -1913,44 +1954,6 @@
     "registration_url": null
   },
   {
-    "id": "rec-occurrence-rec-43d13d132444-2026-12-28",
-    "title": "Batting Cage",
-    "start": {
-      "date": "2026-12-28",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "15:00"
-    },
-    "venue": "12/28/2026 02:00 PM - 03:00 PM Norwood Civic Center - Batting Cage",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$30.00 Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-28",
-    "session_end": "2026-12-28",
-    "days": "M",
-    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
-    "rec_program_id": "rec-43d13d132444",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
     "id": "2026-12-28-cozy-puzzle-night-ceb9b37",
     "title": "Cozy Puzzle Night",
     "start": {
@@ -2042,6 +2045,44 @@
       "norwood-community",
       "norwood-sports",
       "recovery-aa"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-425ac0309b6c-2026-12-29",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2026-12-29",
+      "time": "08:00"
+    },
+    "end": {
+      "date": "2026-12-29",
+      "time": "09:00"
+    },
+    "venue": "12/29/2026 08:00 AM - 09:00 AM Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2026-12-29",
+    "session_end": "2026-12-29",
+    "days": "Tu",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-425ac0309b6c",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
     ]
   },
   {
@@ -2516,6 +2557,44 @@
       "norwood-community",
       "norwood-sports",
       "recovery-aa"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-93f504c58ffa-2026-12-30",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2026-12-30",
+      "time": "08:00"
+    },
+    "end": {
+      "date": "2026-12-30",
+      "time": "09:00"
+    },
+    "venue": "12/30/2026 08:00 AM - 09:00 AM Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2026-12-30",
+    "session_end": "2026-12-30",
+    "days": "W",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-93f504c58ffa",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
     ]
   },
   {
@@ -4145,6 +4224,44 @@
     "calendar_ids": [
       "norwood-family",
       "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-0ca33fc6ac2b-2027-01-04",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2027-01-04",
+      "time": "14:00"
+    },
+    "end": {
+      "date": "2027-01-04",
+      "time": "15:00"
+    },
+    "venue": "01/04/2027 02:00 PM - 03:00 PM Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-04",
+    "session_end": "2027-01-04",
+    "days": "M",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-0ca33fc6ac2b",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
       "recreation-calendar"
     ]
   },
