@@ -1566,102 +1566,6 @@
     ]
   },
   {
-    "id": "2026-12-28-baby-sign-and-play-fd404d6",
-    "title": "Baby Sign and Play",
-    "start": {
-      "date": "2026-12-28",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "00:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": null,
-    "category": "fundraiser",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-sign-and-play-8/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Join us for a playful and interactive workshop with Sheryl White of Baby Kneads and discover how to use sign language to communicate with your little one!Baby Sign Language offers many benefits. It allows babies to express themselves before",
-    "discovered_by": "scheduled_jsonld",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-fundraisers"
-    ]
-  },
-  {
-    "id": "2026-12-28-cozy-puzzle-night-ceb9b37",
-    "title": "Cozy Puzzle Night",
-    "start": {
-      "date": "2026-12-28",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "00:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": null,
-    "category": "arts",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/cozy-puzzle-night-18/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Morrill Memorial Library is hosting a Cozy Puzzle Night for adults on the last Monday of every month. December's Puzzle Night will take place on&nbsp;Monday, December 28 starting at 6:30pm in the Simoni Room. Warm up, get cozy, and hang out",
-    "discovered_by": "scheduled_jsonld",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-28-monday-movie-matinee-ea8e6c6",
-    "title": "Monday Movie Matinee",
-    "start": {
-      "date": "2026-12-28",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "00:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": null,
-    "category": "sports",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/monday-movie-matinee-65/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Morrill Memorial Library is excited to continue our Monday Movie Matinee film series. The series will run from September -December, 2026. The films will be shown on the 2nd and 4th Monday of the month. &nbsp;Showtime at 1PM. If you love mov",
-    "discovered_by": "scheduled_jsonld",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-sports"
-    ]
-  },
-  {
     "id": "2026-12-28-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -1864,6 +1768,42 @@
     ]
   },
   {
+    "id": "2026-12-28-baby-sign-and-play-fd404d6",
+    "title": "Baby Sign and Play",
+    "start": {
+      "date": "2026-12-28",
+      "time": "11:00"
+    },
+    "end": {
+      "date": "2026-12-28",
+      "time": "12:00"
+    },
+    "venue": "Poirier Village Center",
+    "address": "82 Roosevelt Ave., Norwood, MA 02062",
+    "category": "fundraiser",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-sign-and-play-8/",
+    "cost": null,
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "official_website_verified_2026-12-22",
+    "notes": "A workshop with Sheryl White of Baby Kneads for caregivers and their pre-verbal babies and toddlers. This library program meets off site at Poirier Village Center.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-community",
+      "norwood-fundraisers"
+    ],
+    "town": "Norwood",
+    "organizer": "Morrill Memorial Library",
+    "description": "A workshop with Sheryl White of Baby Kneads for caregivers and their pre-verbal babies and toddlers. This library program meets off site at Poirier Village Center.",
+    "curated_default": true
+  },
+  {
     "id": "rec-occurrence-rec-7c686bdbe82c-2026-12-28",
     "title": "Band Gig School of Music and Performance - Fall/Winter Weekdays",
     "start": {
@@ -1899,6 +1839,42 @@
       "rec-all",
       "recreation-calendar"
     ]
+  },
+  {
+    "id": "2026-12-28-monday-movie-matinee-ea8e6c6",
+    "title": "Monday Movie Matinee",
+    "start": {
+      "date": "2026-12-28",
+      "time": "13:00"
+    },
+    "end": {
+      "date": "2026-12-28",
+      "time": "15:00"
+    },
+    "venue": "Morrill Memorial Library · Simoni Room",
+    "address": "33 Walpole St., Norwood, MA 02062",
+    "category": "sports",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/monday-movie-matinee-65/",
+    "cost": null,
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "official_website_verified_2026-12-22",
+    "notes": "An afternoon film screening in the library's ongoing Monday Movie Matinee series.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-community",
+      "norwood-sports"
+    ],
+    "town": "Norwood",
+    "organizer": "Morrill Memorial Library",
+    "description": "An afternoon film screening in the library's ongoing Monday Movie Matinee series.",
+    "curated_default": true
   },
   {
     "id": "2026-12-28-zoom-with-a-law-librarian-046e684",
@@ -1973,6 +1949,42 @@
       "rec-sports",
       "recreation-calendar"
     ]
+  },
+  {
+    "id": "2026-12-28-cozy-puzzle-night-ceb9b37",
+    "title": "Cozy Puzzle Night",
+    "start": {
+      "date": "2026-12-28",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2026-12-28",
+      "time": "20:30"
+    },
+    "venue": "Morrill Memorial Library · Simoni Room",
+    "address": "33 Walpole St., Norwood, MA 02062",
+    "category": "arts",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/cozy-puzzle-night-18/",
+    "cost": null,
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "official_website_verified_2026-12-22",
+    "notes": "An evening of jigsaw puzzles for adults at Morrill Memorial Library.",
+    "discovered_by": "official_organization_review",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-arts",
+      "norwood-community"
+    ],
+    "town": "Norwood",
+    "organizer": "Morrill Memorial Library",
+    "description": "An evening of jigsaw puzzles for adults at Morrill Memorial Library.",
+    "curated_default": true
   },
   {
     "id": "2026-12-28-monday-dec-a8d4f9a",
