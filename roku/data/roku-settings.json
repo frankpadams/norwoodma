@@ -1,0 +1,48 @@
+{
+  "eventsLeftInset": 48,
+  "transitWarmupSeconds": 15,
+  "transitRefreshSeconds": 30,
+  "stationClockEnabled": true,
+  "stationMotionPercent": 100,
+  "eventDays": 7,
+  "eventPageSeconds": 25,
+  "eventMaxRows": 16,
+  "slideSeconds": {
+    "weather": 20,
+    "transit": 30,
+    "hey": 18,
+    "news": 25,
+    "giving": 25,
+    "trivia": 15,
+    "triviaReveal": 8,
+    "dinner": 12,
+    "station": 30,
+    "photo": 8,
+    "alerts": 25
+  },
+  "slideEnabled": {
+    "weather": true,
+    "transit": true,
+    "hey": true,
+    "events": true,
+    "news": true,
+    "giving": true,
+    "trivia": true,
+    "dinner": true,
+    "photos": true
+  },
+  "photoEverySeconds": 60,
+  "photoEverySlides": 4,
+  "photoTitleEnabled": true,
+  "photoCreditEnabled": true,
+  "photoCreditStyle": "shadow",
+  "photoCreditPosition": "bottom",
+  "photoFraming": {
+    "frank-coakley-middle-school": {
+      "width": 1448,
+      "height": 1086,
+      "x": 50,
+      "y": 100
+    }
+  }
+}

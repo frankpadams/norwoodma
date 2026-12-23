@@ -465,7 +465,7 @@ sub onMemoryPressure()
 end sub
 
 sub preparePhoto()
-    if m.top.memoryPressure then return
+    if m.top.memoryPressure or not showSlide("photos") then return
     if m.preload <> invalid
         if m.preload.loadStatus = "ready" then return
         if m.preload.loadStatus <> "failed" and m.session.TotalMilliseconds() - m.preloadStarted < 15000 then return
@@ -481,7 +481,40 @@ sub preparePhoto()
     url = CreateObject("roRegex", " ", "").ReplaceAll(url,"%20")
     m.preloadItem = item
     m.preloadStarted = m.session.TotalMilliseconds()
-    m.preload = picture(m.canvas, "", 0,0,1920,1080, "scaleToZoom")
+    ' The default is unchanged. Per-photo overrides use the original
+    ' aspect ratio and translate the full poster within the screen.
+    m.preloadOffset = [0,0]
+    framing = m.photoFraming[strOr(item.id)]
+    if type(framing) = "roAssociativeArray"
+        originalW = settingNumber(framing.width,0,1,10000)
+        originalH = settingNumber(framing.height,0,1,10000)
+        if originalW > 0 and originalH > 0
+            ratio = originalW / originalH
+            if ratio >= 0.5 and ratio <= 4
+                w = 1920
+                h = 1920 / ratio
+                if h < 1080
+                    h = 1080
+                    w = 1080 * ratio
+                end if
+                x = (1920-w) * settingNumber(framing.x,50,0,100) / 100.0
+                y = (1080-h) * settingNumber(framing.y,50,0,100) / 100.0
+                m.preloadOffset = [x,y]
+                m.preload = picture(m.canvas, "", x,y,w,h,"scaleToFit")
+                ' Avoid allocating a larger texture than the source requires.
+                loadScale = 1.0
+                if w > originalW then loadScale = originalW/w
+                m.preload.loadWidth = Int(w*loadScale)
+                m.preload.loadHeight = Int(h*loadScale)
+            else
+                m.preload = picture(m.canvas, "", 0,0,1920,1080, "scaleToZoom")
+            end if
+        else
+            m.preload = picture(m.canvas, "", 0,0,1920,1080, "scaleToZoom")
+        end if
+    else
+        m.preload = picture(m.canvas, "", 0,0,1920,1080, "scaleToZoom")
+    end if
     m.preload.opacity = 0
     m.preload.uri = url
 end sub
@@ -492,15 +525,27 @@ sub renderPhoto(item as dynamic)
     m.canvas.RemoveChild(photo)
     m.body.AppendChild(photo)
     photo.opacity = 1
-    photo.translation = [0, 0]
+    photo.translation = m.preloadOffset
     m.preload = invalid
     ' Full-screen, aspect-preserving photo; credit is a discreet overlay.
     m.photoCredit = CreateObject("roSGNode", "Group")
     m.body.AppendChild(m.photoCredit)
-    block(m.photoCredit, 0, 0, 1250, 68, "0x081D32CC")
-    label(m.photoCredit, strOr(item.title), 18, 0, 920, 68, 30, m.colors.white, true, 2)
-    credit = label(m.photoCredit, "Photo: Frank Adams", 950, 0, 282, 68, 25, m.colors.soft, false)
-    credit.horizAlign = "right"
+    if m.photoCreditStyle = "panel" and (m.photoTitleEnabled or m.photoCreditEnabled)
+        block(m.photoCredit, 0, 0, 1250, 68, "0x081D32CC")
+    end if
+    title = strOr(item.title)
+    if m.photoTitleEnabled
+        if m.photoCreditStyle = "shadow" then label(m.photoCredit, title, 20, 2, 920, 68, 30, "0x000000DD", true, 2)
+        label(m.photoCredit, title, 18, 0, 920, 68, 30, m.colors.white, true, 2)
+    end if
+    if m.photoCreditEnabled
+        if m.photoCreditStyle = "shadow"
+            shadow = label(m.photoCredit, "Photo: Frank Adams", 952, 2, 282, 68, 25, "0x000000DD", false)
+            shadow.horizAlign = "right"
+        end if
+        credit = label(m.photoCredit, "Photo: Frank Adams", 950, 0, 282, 68, 25, m.colors.white, false)
+        credit.horizAlign = "right"
+    end if
 end sub
 
 sub layoutSafe()
@@ -511,6 +556,7 @@ sub layoutSafe()
         if m.photoCredit <> invalid
             creditY = 950
             if m.alertGroup.visible then creditY = 844
+            if m.photoCreditPosition = "top" then creditY = 54
             m.photoCredit.translation = [m.safeLeft, creditY]
         end if
         return
@@ -584,12 +630,12 @@ function alertDetailPages(items as object) as object
         current = []
         for each line in fitted.lines
             if current.Count() >= perPage
-                pages.Push({kind:"alerts",seconds:25,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
+                pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
                 current = []
             end if
             current.Push(line)
         end for
-        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:25,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
+        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
     end for
     return pages
 end function

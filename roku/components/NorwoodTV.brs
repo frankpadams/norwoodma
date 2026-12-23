@@ -21,6 +21,17 @@ sub init()
     m.eventDays = 7
     m.eventPageSeconds = 25
     m.eventMaxRows = 16
+    m.slideDurations = {weather:20,transit:30,hey:18,news:25,giving:25,trivia:15,triviaReveal:8,dinner:12,station:30,photo:8,alerts:25}
+    m.slideEnabled = {}
+    m.photoEverySeconds = 60
+    m.photoEverySlides = 4
+    m.photoCreditStyle = "shadow"
+    m.photoTitleEnabled = true
+    m.photoCreditEnabled = true
+    m.photoFraming = {}
+    m.photoCreditPosition = "bottom"
+    bundledConfig = ParseJson(ReadAsciiFile("pkg:/data/roku-settings.json"))
+    if type(bundledConfig) = "roAssociativeArray" then applyDisplaySettings(bundledConfig)
     m.transitWarmup = 15
     m.round = []
     m.triviaSeen = {}
@@ -99,9 +110,9 @@ sub tick()
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.23 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.25 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.23 entered slide: "; m.slide.kind
+        print "Norwood 2.13.25 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
@@ -155,9 +166,50 @@ sub feedArrived(event as object)
         m.eventMaxRows = settingNumber(result.value.eventMaxRows, 16, 6, 16)
         m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
         m.interval.transit = settingNumber(result.value.transitRefreshSeconds, 30, 20, 120)
+        applyDisplaySettings(result.value)
     end if
     if result.kind = "alerts" or result.key = "river" then m.alertDirty = true
 end sub
+
+' This is controlled by the site's owner, not by viewer preferences.
+sub applyDisplaySettings(config as object)
+    defaults = {weather:20,transit:30,hey:18,news:m.eventPageSeconds,giving:m.eventPageSeconds,trivia:15,triviaReveal:8,dinner:12,station:30,photo:8,alerts:25}
+    durations = config.slideSeconds
+    if type(durations) <> "roAssociativeArray" then durations = {}
+    for each kind in defaults
+        minimum = 5
+        if kind = "alerts" then minimum = 20
+        m.slideDurations[kind] = settingNumber(durations[kind], defaults[kind], minimum, 120)
+    end for
+    enabled = config.slideEnabled
+    if type(enabled) <> "roAssociativeArray" then enabled = {}
+    m.slideEnabled = {}
+    for each kind in ["weather","transit","hey","events","news","giving","trivia","dinner","photos"]
+        m.slideEnabled[kind] = settingBoolean(enabled[kind], true)
+    end for
+    m.photoEverySeconds = settingNumber(config.photoEverySeconds,60,20,300)
+    m.photoEverySlides = settingNumber(config.photoEverySlides,4,1,20)
+    m.photoTitleEnabled = settingBoolean(config.photoTitleEnabled,true)
+    m.photoCreditEnabled = settingBoolean(config.photoCreditEnabled,true)
+    style = LCase(strOr(config.photoCreditStyle,"shadow"))
+    if style <> "shadow" and style <> "panel" and style <> "plain" then style = "shadow"
+    m.photoCreditStyle = style
+    position = LCase(strOr(config.photoCreditPosition,"bottom"))
+    if position <> "top" then position = "bottom"
+    m.photoCreditPosition = position
+    framing = config.photoFraming
+    if type(framing) <> "roAssociativeArray" then framing = {}
+    m.photoFraming = framing
+end sub
+
+function settingBoolean(value as dynamic, fallback as boolean) as boolean
+    if type(value) = "roBoolean" or type(value) = "Boolean" then return value
+    return fallback
+end function
+
+function showSlide(kind as string) as boolean
+    return settingBoolean(m.slideEnabled[kind],true)
+end function
 
 function settingNumber(value as dynamic, fallback as integer, low as integer, high as integer) as integer
     if type(value) <> "roInt" and type(value) <> "Integer" then return fallback
@@ -242,16 +294,18 @@ end function
 
 sub buildRound()
     groups = []
-    groups.Push([{kind:"weather", seconds:20}])
-    groups.Push([{kind:"transit", seconds:30}])
-    if heyNorwood().Count() > 0 then groups.Push([{kind:"hey", seconds:18}])
-    appendEventPages(groups, upcomingEvents())
-    appendPages(groups, "news", latestNews(), 6)
+    if showSlide("weather") then groups.Push([{kind:"weather", seconds:m.slideDurations.weather}])
+    if showSlide("transit") then groups.Push([{kind:"transit", seconds:m.slideDurations.transit}])
+    if showSlide("hey")
+        if heyNorwood().Count() > 0 then groups.Push([{kind:"hey", seconds:m.slideDurations.hey}])
+    end if
+    if showSlide("events") then appendEventPages(groups, upcomingEvents())
+    if showSlide("news") then appendPages(groups, "news", latestNews(), 6)
     if m.alertRows.Count() > 0 then groups.Push(alertDetailPages(m.alertRows))
-    appendPages(groups, "giving", activeGiving(), 8)
-    groups.Push([{kind:"trivia", seconds:15, reveal:false}, {kind:"trivia", seconds:8, reveal:true}])
-    if m.top.showDinnerSpinner then groups.Push([{kind:"dinner", seconds:12}])
-    groups.Push([{kind:"station", seconds:30}])
+    if showSlide("giving") then appendPages(groups, "giving", activeGiving(), 8)
+    if showSlide("trivia") then groups.Push([{kind:"trivia", seconds:m.slideDurations.trivia, reveal:false}, {kind:"trivia", seconds:m.slideDurations.triviaReveal, reveal:true}])
+    if m.top.showDinnerSpinner and showSlide("dinner") then groups.Push([{kind:"dinner", seconds:m.slideDurations.dinner}])
+    groups.Push([{kind:"station", seconds:m.slideDurations.station}])
     if m.firstRound <> true
         start = Rnd(groups.Count()) - 1
         for i = 1 to start
@@ -259,7 +313,7 @@ sub buildRound()
         end for
         m.firstRound = true
     end if
-    havePhotos = photoPool().Count() > 0
+    havePhotos = showSlide("photos") and photoPool().Count() > 0
     duration = 0
     count = 0
     for g = 0 to groups.Count() - 1
@@ -268,8 +322,8 @@ sub buildRound()
             duration += slide.seconds
             count += 1
         end for
-        if (duration >= 60 or count >= 4 or g = groups.Count() - 1) and havePhotos
-            m.round.Push({kind:"photo", seconds:8})
+        if (duration >= m.photoEverySeconds or count >= m.photoEverySlides or g = groups.Count() - 1) and havePhotos
+            m.round.Push({kind:"photo", seconds:m.slideDurations.photo})
             duration = 0
             count = 0
         end if
@@ -338,7 +392,7 @@ sub appendPages(groups as object, kind as string, items as object, limit as inte
         for i = Int(page * items.Count() / pages) to Int((page + 1) * items.Count() / pages) - 1
             batch.Push(items[i])
         end for
-        group.Push({kind:kind, seconds:m.eventPageSeconds, items:batch})
+        group.Push({kind:kind, seconds:m.slideDurations[kind], items:batch})
     end for
     groups.Push(group)
 end sub
