@@ -369,7 +369,7 @@
     "discovered_by": "official_organization_review"
   },
   {
-    "id": "2026-12-22-musical-bingo-d9efa2a",
+    "id": "2026-12-22-musical-bingo-e286f4a",
     "title": "Musical Bingo",
     "start": {
       "date": "2026-12-22",
@@ -377,27 +377,25 @@
     },
     "end": {
       "date": "2026-12-22",
-      "time": "20:30"
+      "time": null
     },
-    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
-    "category": "school_theatre",
+    "venue": null,
+    "address": null,
+    "category": "community",
     "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar",
+    "source_url": "https://www.castleislandbeer.com/calendar/musical-bingo-4-d2mnz-5785z-ypd9r-r5wpf-bb43e-l8ey2-8prm2-xjgm9",
     "cost": null,
-    "organizer": "Castle Island Brewing",
     "public_access": "public",
-    "series": null,
+    "series": "Castle Island Brewing — Calendar",
     "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
+    "verification_status": "official_visible_event_page",
+    "notes": "Musical Bingo Tuesday, December 22, 2026 6:30 PM 8:30 PM Norwood Taproom (map) Google Calendar ICS Join us for a night of Musical Bingo where your favorite songs replace the numbers and every round turns into a singalong. THIS IS A FREE, NON-TICKETED EVENT View Event →",
+    "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
-      "norwood-arts",
-      "norwood-family"
+      "norwood-community"
     ]
   },
   {
@@ -436,14 +434,14 @@
     ]
   },
   {
-    "id": "2026-12-22-mass-cultural-council-publishes-updates-daily-ef7277f",
+    "id": "2026-12-23-mass-cultural-council-publishes-updates-daily-dce9dc3",
     "title": "Mass Cultural Council publishes updates daily. Last update was made on",
     "start": {
-      "date": "2026-12-22",
-      "time": "20:06"
+      "date": "2026-12-23",
+      "time": "00:06"
     },
     "end": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "time": null
     },
     "venue": null,
@@ -456,50 +454,13 @@
     "series": "Norwood Cultural Council",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 22, 2026 at 08:06 PM UTC",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 23, 2026 at 12:06 AM UTC",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-22-madrigals-elementary-school-tour-a24a79a",
-    "title": "Madrigals Elementary School Tour",
-    "start": {
-      "date": "2026-12-22",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-22",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "public",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": true,
-    "verification_status": "pma_public_website_api",
-    "notes": "Confirmed",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-02 13:28:49",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "published on PMA public Events page",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-family",
-      "pma-fine-arts"
     ]
   },
   {
