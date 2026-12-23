@@ -685,7 +685,7 @@ sub layoutSafe()
     if m.slide.kind = "photo"
         if m.photoCredit <> invalid
             creditY = 950
-            if m.alertGroup.visible then creditY = 844
+            if m.alertGroup.visible then creditY = 870
             if m.photoCreditPosition = "top" then creditY = 54
             m.photoCredit.translation = [m.safeLeft, creditY]
         end if
@@ -695,8 +695,8 @@ sub layoutSafe()
     verticalScale = safeScale
     qrY = 901
     if m.alertGroup.visible
-        verticalScale = 0.83
-        qrY = 814
+        verticalScale = 0.86
+        qrY = 840
     end if
     m.body.scale = [safeScale, verticalScale]
     m.body.translation = [m.safeLeft, 35]

@@ -72,10 +72,10 @@ sub init()
     m.logo = picture(m.header, "pkg:/images/logo.png", m.safeLeft, 24, 374, 106)
     ' Restore the deployed single-label footer ticker; only the colors change.
     m.alertGroup = CreateObject("roSGNode", "Group")
-    m.alertGroup.clippingRect = [m.safeLeft, 934, m.safeWidth, 92]
+    m.alertGroup.clippingRect = [m.safeLeft, 966, m.safeWidth, 60]
     m.footer.AppendChild(m.alertGroup)
-    block(m.alertGroup, m.safeLeft, 934, m.safeWidth, 92, "0xF6D443FF")
-    m.ticker = label(m.alertGroup, "", 1824, 937, 0, 84, 38, "0x151515FF", true)
+    block(m.alertGroup, m.safeLeft, 966, m.safeWidth, 60, "0xF6D443FF")
+    m.ticker = label(m.alertGroup, "", 1824, 966, 0, 60, 38, "0x151515FF", true)
     m.alertGroup.visible = false
     m.alertText = ""
     m.alertRows = []
@@ -134,7 +134,7 @@ sub tick()
         distance = m.tickerDistance
         moved = (elapsed - m.alertStart) * 155
         if moved < 0 then moved = 0
-        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 937]
+        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 966]
     end if
     if m.slide.kind = "dinner" then animateDinner(age)
     if m.slide.kind = "station" then bounceTick()
@@ -847,7 +847,7 @@ sub syncAlertFooter()
     if not m.alertGroup.visible or m.ticker.text <> m.alertText
         m.ticker.text = m.alertText
         m.tickerDistance = 0
-        m.ticker.translation = [1920, 937]
+        m.ticker.translation = [1920, 966]
         m.alertStart = m.session.TotalMilliseconds() / 1000
     end if
     m.alertGroup.visible = true
