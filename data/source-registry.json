@@ -676,7 +676,14 @@
       "basis": "current web review and/or existing v0.11.1 verified source"
     },
     "notes": "Live music, open mic and fundraiser shows at 61 Endicott St.",
-    "conflict_profile": "optional"
+    "conflict_profile": "optional",
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    }
   },
   {
     "id": "first-congregational-events",
@@ -1208,7 +1215,14 @@
       "basis": "current web review and/or existing v0.11.1 verified source"
     },
     "notes": "Recurring trivia/live music/open mic; collapse routine recurrence where appropriate.",
-    "conflict_profile": "optional"
+    "conflict_profile": "optional",
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": false
+    }
   },
   {
     "id": "junior-womans-club",
@@ -13116,10 +13130,10 @@
       "events"
     ],
     "active_monitor": true,
-    "monitor_priority": 2,
+    "monitor_priority": 1,
     "ingestion": {
-      "method": "html_page",
-      "automation": "possible"
+      "method": "washington_no7_utc_cards",
+      "automation": "preferred"
     },
     "filters": {
       "require_norwood_relevance": true,
@@ -13127,12 +13141,19 @@
       "dedupe_against_primary_source": true
     },
     "verification": {
-      "status": "web_checked",
-      "verified_at": "2026-09-17",
-      "basis": "current web review"
+      "status": "verified_live_current_schedule",
+      "verified_at": "2026-12-22",
+      "basis": "Official card timestamps cross-checked with venue descriptions and local listings."
     },
-    "notes": "Recurring live music and public events.",
-    "conflict_profile": "optional"
+    "notes": "Convert only verified UTC-style event-card timestamps to Eastern; retain last-known-good dated events on parser failure.",
+    "conflict_profile": "optional",
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    }
   },
   {
     "id": "wicked-local-norwood-archive",
@@ -13882,5 +13903,412 @@
       "report_stale": true,
       "empty_result_is_failure": false
     }
+  },
+  {
+    "id": "irish-brewing-live-friday",
+    "name": "Irish Brewing Boston — Friday live music",
+    "organization": "Irish Brewing Boston",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://www.irishbrewingboston.com/",
+    "domain": "irishbrewingboston.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://www.irishbrewingboston.com/",
+      "event_title": "Live music at Irish Brewing Boston",
+      "venue": "Irish Brewing Boston",
+      "address": "83 Morse St, Norwood, MA 02062",
+      "category": "live_music",
+      "recurrence": {
+        "frequency": "weekly",
+        "byweekday": "FR"
+      },
+      "rolling_days": 28,
+      "excluded_month_days": [
+        "12-25",
+        "01-01"
+      ],
+      "start_time": "19:00",
+      "validation_terms": [
+        "live music",
+        "every friday and sunday"
+      ],
+      "publish_candidate": true,
+      "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+      "series_label": "Live music at Irish Brewing Boston"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-22",
+      "basis": "Official venue website reviewed"
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "irish-brewing-live-sunday",
+    "name": "Irish Brewing Boston — Sunday live music",
+    "organization": "Irish Brewing Boston",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://www.irishbrewingboston.com/",
+    "domain": "irishbrewingboston.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://www.irishbrewingboston.com/",
+      "event_title": "Live music at Irish Brewing Boston",
+      "venue": "Irish Brewing Boston",
+      "address": "83 Morse St, Norwood, MA 02062",
+      "category": "live_music",
+      "recurrence": {
+        "frequency": "weekly",
+        "byweekday": "SU"
+      },
+      "rolling_days": 28,
+      "excluded_month_days": [
+        "12-25",
+        "01-01"
+      ],
+      "start_time": "15:00",
+      "validation_terms": [
+        "live music",
+        "every friday and sunday"
+      ],
+      "publish_candidate": true,
+      "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+      "series_label": "Live music at Irish Brewing Boston"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-22",
+      "basis": "Official venue website reviewed"
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "byblos-live-friday",
+    "name": "Byblos Restaurant — Friday entertainment",
+    "organization": "Byblos Restaurant",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://byblosrestaurant.com/entertainment/",
+    "domain": "byblosrestaurant.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://byblosrestaurant.com/entertainment/",
+      "event_title": "Live music & belly dancing at Byblos",
+      "venue": "Byblos Restaurant",
+      "address": "678 Washington St, Norwood, MA 02062",
+      "category": "live_music",
+      "recurrence": {
+        "frequency": "weekly",
+        "byweekday": "FR"
+      },
+      "rolling_days": 28,
+      "excluded_month_days": [
+        "12-25",
+        "01-01"
+      ],
+      "start_time": null,
+      "validation_terms": [
+        "every friday and saturday night",
+        "live music",
+        "belly dancing"
+      ],
+      "publish_candidate": true,
+      "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+      "series_label": "Live music & belly dancing at Byblos"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-22",
+      "basis": "Official venue website reviewed"
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "byblos-live-saturday",
+    "name": "Byblos Restaurant — Saturday entertainment",
+    "organization": "Byblos Restaurant",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://byblosrestaurant.com/entertainment/",
+    "domain": "byblosrestaurant.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://byblosrestaurant.com/entertainment/",
+      "event_title": "Live music & belly dancing at Byblos",
+      "venue": "Byblos Restaurant",
+      "address": "678 Washington St, Norwood, MA 02062",
+      "category": "live_music",
+      "recurrence": {
+        "frequency": "weekly",
+        "byweekday": "SA"
+      },
+      "rolling_days": 28,
+      "excluded_month_days": [
+        "12-25",
+        "01-01"
+      ],
+      "start_time": null,
+      "validation_terms": [
+        "every friday and saturday night",
+        "live music",
+        "belly dancing"
+      ],
+      "publish_candidate": true,
+      "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+      "series_label": "Live music & belly dancing at Byblos"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-22",
+      "basis": "Official venue website reviewed"
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "limeys-pub-events",
+    "name": "Limey's Pub — Events",
+    "organization": "Limey's Pub",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://limeyspub.com/events.html",
+    "domain": "limeyspub.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "html_page",
+      "automation": "preferred",
+      "match": [
+        "live music",
+        "concert",
+        "acoustic",
+        "band",
+        "open mic",
+        "jazz",
+        "performance"
+      ],
+      "require_concrete_date": true
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-22",
+      "basis": "Official venue website reviewed"
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": false
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "napper-tandys-norwood-events",
+    "name": "Napper Tandy's Norwood — Events",
+    "organization": "Napper Tandy's Norwood",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://nappertandyspubs.com/location/napper-tandys-norwood",
+    "domain": "nappertandyspubs.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "html_page",
+      "automation": "preferred",
+      "match": [
+        "live music",
+        "concert",
+        "acoustic",
+        "band",
+        "open mic",
+        "jazz",
+        "performance"
+      ],
+      "require_concrete_date": true
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-22",
+      "basis": "Official venue website reviewed"
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": false
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "lewis-restaurant-events",
+    "name": "Lewis' Restaurant & Grille — Events",
+    "organization": "Lewis' Restaurant & Grille",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://www.lewisbarandgrill.com/weekly-events/",
+    "domain": "lewisbarandgrill.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "html_page",
+      "automation": "preferred",
+      "match": [
+        "live music",
+        "concert",
+        "acoustic",
+        "band",
+        "open mic",
+        "jazz",
+        "performance"
+      ],
+      "require_concrete_date": true
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-22",
+      "basis": "Official venue website reviewed"
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": false
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
   }
 ]

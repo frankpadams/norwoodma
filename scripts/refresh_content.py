@@ -1278,6 +1278,74 @@ def _verified_recurrence_page_check(source):
         raise RuntimeError('authoritative page indicates cancellation or hiatus')
     return True
 
+def events_from_washington_no7(source):
+    """Toast's Washington No. 7 event cards display UTC wall times (confirmed
+    against the venue's explicit Saturday/Friday evening descriptions).
+    Only this adapter converts the card values from UTC; all other sources
+    keep their existing timezone handling."""
+    if not BeautifulSoup:
+        raise RuntimeError('BeautifulSoup unavailable')
+    html=request(source['url']).text
+    soup=BeautifulSoup(html,'html.parser')
+    for tag in soup(['script','style','noscript']):
+        tag.decompose()
+    return parse_washington_no7_cards(soup.get_text('\n',strip=True),source,now_local())
+
+
+def parse_washington_no7_cards(text, source, now):
+    section=re.split(r'Upcoming\s+Events',text,maxsplit=1,flags=re.I)
+    if len(section)!=2:
+        raise RuntimeError('Washington No. 7 Upcoming Events section missing')
+    body=re.split(r'Explore\s+Our\s+Offerings|Plan\s+Your\s+Event',section[1],maxsplit=1,flags=re.I)[0]
+    pattern=re.compile(r'(?m)^\s*(\d{1,2})\.(\d{1,2})\s*/\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*(?:\n|$)',re.I)
+    cards=list(pattern.finditer(body))
+    out=[]
+    if not cards:
+        raise RuntimeError('Washington No. 7 event dates not recognized')
+    for i,card in enumerate(cards):
+        month,day,hour,minute=map(int,card.groups()[:4])
+        hour=(hour%12)+(12 if card.group(5).upper()=='PM' else 0)
+        fragment=body[card.end():(cards[i+1].start() if i+1<len(cards) else len(body))]
+        lines=[x.strip() for x in fragment.splitlines() if x.strip()]
+        if not lines: continue
+        title=lines[0]
+        if title.lower()=='live music:' and len(lines)>1:
+            title+=' '+lines[1]
+        if not re.match(r'^(Live Music|New Year Eve Party|New Year.s Eve Party)',title,re.I):
+            continue
+        # This venue's bare MM.DD calendar rolls over at New Year.
+        candidates=[]
+        for year in (now.year-1,now.year,now.year+1):
+            try:
+                utc=datetime(year,month,day,hour,minute,tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            local=utc.astimezone(TZ)
+            if now.date()-timedelta(days=1)<=local.date()<=now.date()+timedelta(days=365):
+                candidates.append(local)
+        if not candidates: continue
+        start=min(candidates)
+        # Fail closed if the known evening calendar suddenly changes format.
+        # Do not silently shift unrelated morning or daytime events.
+        if not 17<=start.hour<=23:
+            continue
+        if re.fullmatch(r'Live Music:\s*TBA',title,re.I):
+            title='Live Music — performer TBA at Washington No. 7'
+        is_music=title.lower().startswith('live music')
+        daykey=start.date().isoformat()
+        out.append({'id':daykey+'-washington-no7-'+slug(title),'title':title,
+            'start':date_parts(start),'end':{'date':daykey,'time':None},
+            'venue':'Washington No. 7','address':'175 Railroad Ave, Norwood, MA 02062',
+            'town':'Norwood','category':'live_music' if is_music else 'community',
+            'source_id':source['id'],'source_url':source['url'],'organizer':'Washington No. 7',
+            'public_access':'public','publish_candidate':True,'cost':None,
+            'verification_status':'official_venue_dated_calendar','discovered_by':'washington_no7_utc_cards',
+            'notes':'Published on the venue calendar; times converted to Eastern. Confirm with venue before attending.'})
+    if not out:
+        raise RuntimeError('Washington No. 7 cards found but no valid evening event timestamps; calendar format may have changed')
+    return dedupe_events(out)
+
+
 def events_from_verified_recurrence(source, months=6):
     """Generate bounded occurrences only after live revalidation of the source page."""
     validation=_verified_recurrence_page_check(source)
@@ -1286,7 +1354,9 @@ def events_from_verified_recurrence(source, months=6):
     wd=weekdays.get(rec.get('byweekday')); now=now_local().date()
     allowed_months={int(x) for x in (rec.get('months') or []) if str(x).isdigit()}
     if wd is None or freq not in {'weekly','monthly'}: return out
-    end=(now+timedelta(days=31*months))
+    rolling_days=ing.get('rolling_days') or 31*months
+    end=now+timedelta(days=min(31*months,max(7,int(rolling_days))))
+    excluded_month_days=set(ing.get('excluded_month_days') or [])
     d=now-timedelta(days=7)
     while d<=end:
         if d.weekday()==wd:
@@ -1296,6 +1366,8 @@ def events_from_verified_recurrence(source, months=6):
                 occurrence=((d.day-1)//7)+1
                 include=occurrence in ords
             if include and allowed_months and d.month not in allowed_months:
+                include=False
+            if include and d.strftime('%m-%d') in excluded_month_days:
                 include=False
             if include:
                 title=ing.get('event_title') or source.get('name')
@@ -2373,7 +2445,8 @@ def refresh_events(offline=False):
         for src in [x for x in registry if x.get('active_monitor') and event_outputs.intersection(x.get('produces',[]))]:
             method=src.get('ingestion',{}).get('method'); got=[]; note=''
             try:
-                if method=='home_depot_kids_workshops': got=events_from_home_depot_kids_workshops(src)
+                if method=='washington_no7_utc_cards': got=events_from_washington_no7(src)
+                elif method=='home_depot_kids_workshops': got=events_from_home_depot_kids_workshops(src)
                 elif method=='selectmen_car_washes': got=events_from_selectmen_car_washes(src)
                 elif method=='ncm_school_broadcasts': got=events_from_ncm_school_broadcasts(src)
                 elif method=='community_submission_json': got=events_from_community_submission_feed(src)
@@ -2484,6 +2557,9 @@ def refresh_events(offline=False):
                             e['access_type']='public'
                             e['public_access_evidence']='published on PMA public Events page'
                 got=[e for e in got if source_allows_master_event(e,src)]
+                if method=='washington_no7_utc_cards' and got:
+                    # A fresh venue listing supersedes the one-time seed snapshot.
+                    events=[e for e in events if e.get('source_id')!=src['id']]
                 events.extend(got)
                 if src.get('id')=='nps-pma':
                     write_json('pma-pipeline-trace.json',{
