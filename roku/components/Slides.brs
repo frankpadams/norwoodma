@@ -779,14 +779,26 @@ sub renderNotices()
     if items.Count() = 0 then return
     maxRows = items.Count()
     if maxRows > 4 then maxRows = 4
-    rowHeight = Int(610/maxRows)
+    ' Use the actual fitted text height so the detail immediately follows
+    ' its heading even when there are only one or two notices.
+    rowLimit = Int(610/maxRows)
+    y = 285
     for i = 0 to maxRows - 1
-        y = 285 + i * rowHeight
         titleFit = fitText(items[i].title,1700,65,43,30)
-        label(m.body,titleFit.lines.Join(Chr(10)),64,y,1740,65,titleFit.size,m.colors.white,true,titleFit.lines.Count())
-        detailFit = fitText(items[i].detail,1700,rowHeight-75,32,23,false)
-        label(m.body,detailFit.lines.Join(Chr(10)),64,y+65,1740,rowHeight-75,detailFit.size,m.colors.soft,false,detailFit.lines.Count())
-        block(m.body,64,y+rowHeight-4,1740,2,m.colors.line)
+        titleHeight = Int(titleFit.lines.Count()*titleFit.size*1.24)+3
+        titleNode = label(m.body,titleFit.lines.Join(Chr(10)),64,y,1740,titleHeight,titleFit.size,m.colors.white,true,titleFit.lines.Count())
+        titleNode.vertAlign = "top"
+        detailLimit = rowLimit-titleHeight-20
+        if detailLimit < 32 then detailLimit = 32
+        detailFit = fitText(items[i].detail,1700,detailLimit,32,23,false)
+        detailHeight = Int(detailFit.lines.Count()*detailFit.size*1.24)+3
+        detailNode = label(m.body,detailFit.lines.Join(Chr(10)),64,y+titleHeight+3,1740,detailHeight,detailFit.size,m.colors.soft,false,detailFit.lines.Count())
+        detailNode.vertAlign = "top"
+        y += titleHeight+detailHeight+13
+        if i < maxRows-1
+            block(m.body,64,y,1740,2,m.colors.line)
+            y += 12
+        end if
     end for
 end sub
 
