@@ -662,8 +662,9 @@
     "active_monitor": true,
     "monitor_priority": 1,
     "ingestion": {
-      "method": "html_list",
-      "automation": "preferred"
+      "method": "fallout_ticket_calendar",
+      "automation": "preferred",
+      "ticket_calendar_url": "https://grcpac.yapsody.com/"
     },
     "filters": {
       "require_norwood_relevance": true,
@@ -675,7 +676,7 @@
       "verified_at": "2026-09-17",
       "basis": "current web review and/or existing v0.11.1 verified source"
     },
-    "notes": "Live music, open mic and fundraiser shows at 61 Endicott St.",
+    "notes": "Live music, open mic and fundraiser shows at 61 Endicott St. Use venue's own linked ticketing catalog to extract current public shows and links.",
     "conflict_profile": "optional",
     "health_policy": {
       "track_last_checked": true,
@@ -13133,7 +13134,8 @@
     "monitor_priority": 1,
     "ingestion": {
       "method": "washington_no7_utc_cards",
-      "automation": "preferred"
+      "automation": "preferred",
+      "secondary_calendar_url": "https://www.orionsmap.com/venues/ma/norwood/washington-no7"
     },
     "filters": {
       "require_norwood_relevance": true,
@@ -13145,7 +13147,7 @@
       "verified_at": "2026-12-22",
       "basis": "Official card timestamps cross-checked with venue descriptions and local listings."
     },
-    "notes": "Convert only verified UTC-style event-card timestamps to Eastern; retain last-known-good dated events on parser failure.",
+    "notes": "Convert only verified UTC-style event-card timestamps to Eastern; retain last-known-good dated events on parser failure. If primary fetch fails, supplement only with explicitly attributed exact local-time dates verified in the last seven days; retain prior confirmed dates instead of treating an incomplete secondary index as authoritative cancellation.",
     "conflict_profile": "optional",
     "health_policy": {
       "track_last_checked": true,

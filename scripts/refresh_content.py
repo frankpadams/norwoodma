@@ -1278,6 +1278,91 @@ def _verified_recurrence_page_check(source):
         raise RuntimeError('authoritative page indicates cancellation or hiatus')
     return True
 
+def events_from_fallout_ticket_calendar(source):
+    """Read the venue's own public ticketing catalog, not the Wix teaser cards."""
+    url=source.get('ingestion',{}).get('ticket_calendar_url') or 'https://grcpac.yapsody.com/'
+    if not BeautifulSoup: raise RuntimeError('BeautifulSoup unavailable')
+    soup=BeautifulSoup(request(url).text,'html.parser')
+    out=[]
+    date_pattern=re.compile(r'\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s*20\d{2},?\s+\d{1,2}:\d{2}\s*(?:AM|PM)\b',re.I)
+    for anchor in soup.find_all('a',href=True):
+        link=urljoin(url,anchor['href'])
+        if urlparse(link).hostname!='grcpac.yapsody.com' or not re.search(r'/event/index/\d+',link): continue
+        title=clean_text(anchor.get_text(' '))
+        if not title or len(title)>120 or re.search(r'^(more info|the fallout shelter|tickets?|get tickets|buy tickets|sold out)$|61 endicott',title,re.I): continue
+        card=anchor
+        for _ in range(8):
+            card=card.parent
+            if card is None: break
+            dates=list(dict.fromkeys(date_pattern.findall(card.get_text(' ',strip=True))))
+            if len(dates)>1: break
+            if not dates: continue
+            txt=clean_text(card.get_text(' '))
+            if not re.search(r'61\s+Endicott\s+Street.*Norwood',txt,re.I): continue
+            start=parse_dt(dates[0])
+            if not start or start.astimezone(TZ).date()<now_local().date(): break
+            day=date_parts(start)
+            tid=re.search(r'/event/index/(\d+)',link).group(1)
+            out.append({'id':day['date']+'-fallout-shelter-ticket-'+tid,
+                'title':title.title() if title.isupper() else title,'start':day,
+                'end':{'date':day['date'],'time':None},'venue':'The Fallout Shelter',
+                'address':'61 Endicott Street, Norwood, MA 02062','town':'Norwood',
+                'category':'live_music','source_id':source['id'],'source_url':link,
+                'ticket_url':link,'public_access':'ticketed_public','publish_candidate':True,
+                'verification_status':'official_venue_ticket_calendar','discovered_by':'fallout_ticket_calendar',
+                'notes':'Public performance listed by the venue; check ticket availability.'})
+            break
+    if not out: raise RuntimeError('Official Fallout Shelter ticket calendar has no extractable upcoming event cards')
+    by_ticket={}
+    for row in out:
+        tid=re.search(r'/event/index/(\d+)',row['source_url']).group(1)
+        by_ticket.setdefault(tid,row)
+    return list(by_ticket.values())
+
+
+def parse_washington_secondary_cards(text,source,now):
+    """Supplement only when a recent public event index attributes dated entries to the venue."""
+    parts=re.split(r'Upcoming\s+Events',text,maxsplit=1,flags=re.I)
+    if len(parts)!=2: return []
+    body=re.split(r'Recent\s+Past\s+Events|Other\s+Upcoming\s+Events',parts[1],maxsplit=1,flags=re.I)[0]
+    lines=[x.strip() for x in body.splitlines() if x.strip()]
+    out=[]
+    for i,line in enumerate(lines):
+        if not re.match(r'^(Live Music|New Year Eve Party|New Year.s Eve Party)',line,re.I): continue
+        chunk=[]
+        for line_after in lines[i+1:i+8]:
+            if re.match(r'^(Live Music|New Year Eve Party|New Year.s Eve Party)',line_after,re.I): break
+            chunk.append(line_after)
+        date_line=next((x for x in chunk if re.match(r'^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),\s+[A-Z][a-z]{2}\s+\d{1,2},\s+20\d{2}\s+\d{1,2}:\d{2}\s+(?:AM|PM)',x)),None)
+        verified=next((re.search(r'Source:\s*washingtonno7\.com\s*·\s*Last verified\s+([A-Z][a-z]{2}\s+\d{1,2},\s+20\d{2})',x,re.I) for x in chunk if 'Last verified' in x),None)
+        if not date_line or not verified: continue
+        stamp=parse_dt(verified.group(1))
+        if not stamp or not 0<=(now.date()-stamp.date()).days<=7: continue
+        local=parse_dt(date_line.replace('Share','').strip())
+        if not local or local.date()<now.date() or not 17<=local.hour<=23: continue
+        title=line
+        if re.fullmatch(r'Live Music:\s*TBA',title,re.I): title='Live Music — performer TBA at Washington No. 7'
+        day=date_parts(local)
+        out.append({'id':day['date']+'-washington-no7-'+slug(title),'title':title,'start':day,
+            'end':{'date':day['date'],'time':None},'venue':'Washington No. 7',
+            'address':'175 Railroad Ave, Norwood, MA 02062','town':'Norwood',
+            'category':'live_music' if title.lower().startswith('live music') else 'community',
+            'source_id':source['id'],'source_url':source['url'],'verification_url':source['ingestion']['secondary_calendar_url'],
+            'organizer':'Washington No. 7','public_access':'public','publish_candidate':True,
+            'verification_status':'recent_attributed_secondary_calendar','discovered_by':'washington_no7_secondary',
+            'notes':'Secondary public calendar attributes listing to venue; verify changes with venue.'})
+    return dedupe_events(out)
+
+
+def events_from_washington_secondary(source):
+    if not BeautifulSoup: raise RuntimeError('BeautifulSoup unavailable')
+    url=source['ingestion']['secondary_calendar_url']
+    soup=BeautifulSoup(request(url).text,'html.parser')
+    rows=parse_washington_secondary_cards(soup.get_text('\n',strip=True),source,now_local())
+    if not rows: raise RuntimeError('No recently verified local-time venue entries in secondary calendar')
+    return rows
+
+
 def events_from_washington_no7(source):
     """Toast's Washington No. 7 event cards display UTC wall times (confirmed
     against the venue's explicit Saturday/Friday evening descriptions).
@@ -2445,7 +2530,31 @@ def refresh_events(offline=False):
         for src in [x for x in registry if x.get('active_monitor') and event_outputs.intersection(x.get('produces',[]))]:
             method=src.get('ingestion',{}).get('method'); got=[]; note=''
             try:
-                if method=='washington_no7_utc_cards': got=events_from_washington_no7(src)
+                if method=='washington_no7_utc_cards':
+                    try:
+                        got=events_from_washington_no7(src)
+                    except Exception as primary_error:
+                        try:
+                            got=events_from_washington_secondary(src)
+                            note='Primary unavailable; using recent attributed secondary venue calendar: '+str(primary_error)[:90]
+                            # Supplemental listing cannot prove other confirmed events have been cancelled.
+                            events.extend(current_events([e for e in previous_events if e.get('source_id')==src['id']]))
+                            # A partial secondary calendar may add missing dates or name a TBA act,
+                            # but must not supplant a conflicting confirmed artist.
+                            def slot(e): return (e.get('source_id'),e.get('start',{}).get('date'),e.get('start',{}).get('time'))
+                            known={slot(e):e for e in events if e.get('source_id')==src['id']}
+                            filtered=[]
+                            for e in got:
+                                prior=known.get(slot(e))
+                                if prior and canonical_title(prior.get('title',''))!=canonical_title(e.get('title','')):
+                                    if 'tba' not in str(prior.get('title','')).lower(): continue
+                                    events=[x for x in events if slot(x)!=slot(e)]
+                                filtered.append(e)
+                            got=filtered
+                            if not got: raise RuntimeError('Secondary index contained no usable nonconflicting additions')
+                        except Exception as secondary_error:
+                            raise RuntimeError(str(primary_error)[:90]+'; fallback: '+str(secondary_error)[:70])
+                elif method=='fallout_ticket_calendar': got=events_from_fallout_ticket_calendar(src)
                 elif method=='home_depot_kids_workshops': got=events_from_home_depot_kids_workshops(src)
                 elif method=='selectmen_car_washes': got=events_from_selectmen_car_washes(src)
                 elif method=='ncm_school_broadcasts': got=events_from_ncm_school_broadcasts(src)
@@ -2557,8 +2666,13 @@ def refresh_events(offline=False):
                             e['access_type']='public'
                             e['public_access_evidence']='published on PMA public Events page'
                 got=[e for e in got if source_allows_master_event(e,src)]
-                if method=='washington_no7_utc_cards' and got:
+                if method=='washington_no7_utc_cards' and got and not note:
                     # A fresh venue listing supersedes the one-time seed snapshot.
+                    events=[e for e in events if e.get('source_id')!=src['id']]
+                if method=='fallout_ticket_calendar' and got:
+                    # Preserve editorial detail only for events still present on the ticket calendar.
+                    old={str(e.get('ticket_url') or e.get('source_url')):e for e in seeds if e.get('source_id')==src['id']}
+                    got=[{**old.get(e['source_url'],{}),**e} for e in got]
                     events=[e for e in events if e.get('source_id')!=src['id']]
                 events.extend(got)
                 if src.get('id')=='nps-pma':
@@ -4481,6 +4595,7 @@ def main():
     curated_seeds=[
         e for e in read_json('events-seed.json',[])
         if e.get('publish_candidate',True) and (e.get('curated_default') or e.get('whats_happening_default'))
+        and not (e.get('source_id')=='fallout-shelter' and any(row.get('source_id')=='fallout-shelter' and row.get('ok') and row.get('found') for row in ev_status))
     ]
     if curated_seeds:
         curated_ids={e.get('id') for e in curated_seeds if e.get('id')}
