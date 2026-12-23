@@ -1,30 +1,30 @@
 sub init()
-    m.spinnerValue = m.top.FindNode("spinnerValue")
+    m.top.backExitsScene = true
+    m.selector = m.top.FindNode("spinnerSelector")
     m.saveStatusLabel = m.top.FindNode("saveStatusLabel")
-    updateSpinnerLabel()
-    m.top.SetFocus(true)
+    updateSpinnerSelection()
+    m.selector.ObserveField("checkedItem", "spinnerSelected")
+    m.selector.SetFocus(true)
 end sub
 
-sub updateSpinnerLabel()
-    if m.spinnerValue = invalid then return
-    state = "On"
-    if not m.top.showDinnerSpinner then state = "Off"
-    m.spinnerValue.text = "Show Dinner Spinner: " + state
+sub updateSpinnerSelection()
+    if m.selector = invalid then return
+    index = 0
+    if not m.top.showDinnerSpinner then index = 1
+    m.selector.checkedItem = index
+    m.selector.jumpToItem = index
+end sub
+
+sub spinnerSelected()
+    selected = m.selector.checkedItem
+    if selected <> 0 and selected <> 1 then return
+    enabled = selected = 0
+    if m.top.showDinnerSpinner <> enabled
+        m.top.saveStatus = ""
+        m.top.showDinnerSpinner = enabled
+    end if
 end sub
 
 sub updateSaveStatus()
     if m.saveStatusLabel <> invalid then m.saveStatusLabel.text = m.top.saveStatus
 end sub
-
-function onKeyEvent(key as string, pressed as boolean) as boolean
-    if not pressed then return false
-    if key = "OK"
-        m.top.saveStatus = ""
-        m.top.showDinnerSpinner = not m.top.showDinnerSpinner
-        return true
-    else if key = "back"
-        m.top.closeRequested = true
-        return true
-    end if
-    return false
-end function
