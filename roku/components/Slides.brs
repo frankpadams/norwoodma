@@ -68,13 +68,11 @@ sub drawSlide()
     if kind = "photo" or kind = "alerts"
         m.template.uri = ""
     else
-        index = m.backgroundIndex
-        if kind = "trivia" and m.slide.reveal
-            index = (index + 6) mod 7
-        else
-            m.backgroundIndex = (index + 1) mod 7
-        end if
-        m.template.uri = "pkg:/images/background-" + index.ToStr() + ".jpg"
+        reveal = false
+        if kind = "trivia" and m.slide.reveal then reveal = true
+        index = nextBackground(reveal)
+        m.template.uri = ""
+        if index >= 0 then m.template.uri = "pkg:/images/background-" + index.ToStr() + ".jpg"
     end if
     m.canvas.translation = [0,0]
     if kind = "news" or kind = "giving"

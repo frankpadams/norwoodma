@@ -15,6 +15,10 @@ sub init()
     m.nextFetch = {town:0, weather:0, transit:0, railschedule:0, alerts:0}
     m.interval = {town:300, weather:300, transit:30, railschedule:300, alerts:60}
     m.backgroundIndex = Rnd(7) - 1
+    m.lastBackgroundIndex = -1
+    m.backgroundPhotoIds = ["frank-town-common-event","frank-norwood-sky","frank-colonial-muster","frank-rainbow-washington-st","frank-town-seal-window","frank-norwood-high-night","frank-town-common-gazebo-september"]
+    m.excludedPhotoIds = {"frank-norwood-sky":true}
+    m.excludedBackgroundPhotoIds = {"frank-norwood-sky":true}
     m.eventsInset = 48
     m.stationClockEnabled = true
     m.stationMotionPercent = 100
@@ -200,7 +204,38 @@ sub applyDisplaySettings(config as object)
     framing = config.photoFraming
     if type(framing) <> "roAssociativeArray" then framing = {}
     m.photoFraming = framing
+    m.excludedPhotoIds = exclusionSet(config.excludedPhotoIds)
+    m.excludedBackgroundPhotoIds = exclusionSet(config.excludedBackgroundPhotoIds)
 end sub
+
+function exclusionSet(value as dynamic) as object
+    result = {}
+    if type(value) <> "roArray" then return {"frank-norwood-sky":true}
+    for each id in value
+        name = LCase(strOr(id).Trim())
+        if name <> "" then result[name] = true
+    end for
+    return result
+end function
+
+function backgroundAllowed(index as integer) as boolean
+    if index < 0 or index >= m.backgroundPhotoIds.Count() then return false
+    return not m.excludedBackgroundPhotoIds.DoesExist(m.backgroundPhotoIds[index])
+end function
+
+function nextBackground(reveal as boolean) as integer
+    if reveal and backgroundAllowed(m.lastBackgroundIndex) then return m.lastBackgroundIndex
+    for attempt = 1 to m.backgroundPhotoIds.Count()
+        index = m.backgroundIndex
+        m.backgroundIndex = (index + 1) mod m.backgroundPhotoIds.Count()
+        if backgroundAllowed(index)
+            m.lastBackgroundIndex = index
+            return index
+        end if
+    end for
+    m.lastBackgroundIndex = -1
+    return -1
+end function
 
 function settingBoolean(value as dynamic, fallback as boolean) as boolean
     if type(value) = "roBoolean" or type(value) = "Boolean" then return value
@@ -420,6 +455,7 @@ function photoPool() as object
     exclude = CreateObject("roRegex", "wikimedia|wikipedia|historical.?society", "i")
     for each photo in rows("photos", "photos")
         url = strOr(photo.url)
+        if m.excludedPhotoIds.DoesExist(LCase(strOr(photo.id))) then continue for
         if url <> "" and strOr(photo.title) <> "" and author.IsMatch(strOr(photo.creator).Trim()) and not exclude.IsMatch(url + strOr(photo.source) + strOr(photo.license))
             photos.Push(photo)
         end if
