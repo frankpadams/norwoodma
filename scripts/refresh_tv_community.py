@@ -15,6 +15,7 @@ TODAY = NOW.astimezone(ET).date()
 LAT, LON = 42.1945, -71.1995
 PATH = ROOT / "data/tv-community.json"
 HOLIDAYS = ROOT / "data/tv-holidays.json"
+CURATED_NOTICES = ROOT / "data/tv-notices.json"
 def iso(t): return t.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 def local(day, hour=0): return datetime.combine(day, time(hour), ET)
 def compact(t):
@@ -22,6 +23,11 @@ def compact(t):
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent":"Norwood.ma community information (https://norwood.ma/contact.html)","Accept":"application/json,text/plain,*/*"})
     with urllib.request.urlopen(req, timeout=25) as r: return r.read().decode()
+def curated_notices():
+    if not CURATED_NOTICES.exists(): return []
+    return [n for n in json.loads(CURATED_NOTICES.read_text())["notices"]
+            if NOW < datetime.fromisoformat(n["expires"].replace("Z", "+00:00"))]
+
 def holiday_notices():
     notices = []
     for h in json.loads(HOLIDAYS.read_text())["holidays"]:
@@ -106,6 +112,6 @@ def main():
         print("Astronomy refresh failed:",e,file=sys.stderr)
         days=[x for x in previous.get("astronomy",[]) if x["date"]>=TODAY.isoformat()]
         passes=[];status="unavailable"
-    payload=dict(generated_at=iso(NOW),astronomy=days,iss_passes=passes,iss_status=status,notices=holiday_notices())
+    payload=dict(generated_at=iso(NOW),astronomy=days,iss_passes=passes,iss_status=status,notices=curated_notices()+holiday_notices())
     PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
 if __name__=="__main__": main()
