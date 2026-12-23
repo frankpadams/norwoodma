@@ -59,6 +59,9 @@ sub init()
     m.safeLeft = 120
     m.safeRight = 1920 - m.safeLeft
     m.safeWidth = m.safeRight - m.safeLeft
+    ' The header remains a solid navy band; remotely rotated photos must never
+    ' extend visually behind the logo, clock or weather.
+    block(m.header,0,0,1920,130,m.colors.navy)
     m.clock = label(m.header, "", 1420, 41, m.safeRight - 1420, 73, 58, m.colors.gold, true)
     m.clock.horizAlign = "right"
     m.clock.text = m.clockValue
