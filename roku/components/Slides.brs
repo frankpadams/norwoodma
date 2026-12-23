@@ -776,12 +776,13 @@ sub renderTransit()
             m.trafficTiles.Push(tile)
         end for
     end for
+    picture(map, "pkg:/images/transit-routes.png", 0, 0, 1060, 640, "scaleToFill")
     m.markers = CreateObject("roSGNode", "Group")
     map.AppendChild(m.markers)
     m.transitBoard = CreateObject("roSGNode", "Group")
     m.body.AppendChild(m.transitBoard)
-    label(m.body, "34E bus · arrow shows direction", left, 839, 470, 42, 28, "0xFF7EC5FF", true)
-    label(m.body, "Commuter rail train  •  Rail station", left + 487, 839, 600, 42, 28, "0xE3C4FFFF", true)
+    label(m.body, "34E bus / dashed route · arrow", left, 839, 470, 42, 26, "0xFF7EC5FF", true)
+    label(m.body, "Rail line / train · arrow · station", left + 487, 839, 600, 42, 26, "0xE3C4FFFF", true)
     m.serviceLabel = label(m.body, "", left, 884, 1791, 84, 24, m.colors.soft, false, 3)
     renderTransitBoard()
 end sub
@@ -871,8 +872,8 @@ sub renderTransitBoard()
                 badge = "bus"
                 text = "34E"
             end if
-            if isBus and p.bearing <> invalid
-                arrow = picture(m.markers, "pkg:/images/bus-arrow.png", point[0]-25, point[1]-25, 50,50)
+            if p.bearing <> invalid
+                arrow = picture(m.markers, "pkg:/images/"+badge+"-arrow.png", point[0]-25, point[1]-25, 50,50)
                 arrow.scaleRotateCenter = [25,25]
                 arrow.rotation = -p.bearing * 0.0174532925199433
             end if

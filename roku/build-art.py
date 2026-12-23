@@ -68,8 +68,9 @@ def build_map():
         for polygon in polygons:
             rings.extend([web_mercator(*point[:2]) for point in ring] for ring in polygon)
     xs, ys = zip(*(point for ring in rings for point in ring))
-    # Fit the town plus 16 map pixels of context in the 1060 × 640 viewport.
-    unit = math.ceil(max((max(xs) - min(xs) + 32) / 53, (max(ys) - min(ys) + 32) / 32))
+    # Zoom about 21% into Norwood; permit the extreme town edges to crop.
+    fit_unit = math.ceil(max((max(xs) - min(xs) + 32) / 53, (max(ys) - min(ys) + 32) / 32))
+    unit = max(1, round(fit_unit * 0.82))
     width, height = 53 * unit, 32 * unit
     left = round((min(xs) + max(xs) - width) / 2)
     top = round((min(ys) + max(ys) - height) / 2)
@@ -111,6 +112,50 @@ def build_map():
         IMAGES / "map.jpg", quality=94, subsampling=0)
     frame = {"left": left, "top": top, "width": width, "height": height}
     (ROKU / "data/map-frame.json").write_text(json.dumps(frame, indent=2) + "\n")
+    build_transit_routes(frame)
+
+def build_transit_routes(frame):
+    # Bundled official MBTA shape coordinates, so rendering is reproducible offline.
+    routes = json.loads((ROKU / "data/transit-routes.json").read_text())["routes"]
+    factor = 4
+    size = (1060, 640)
+    overlay = Image.new("RGBA", (size[0] * factor, size[1] * factor))
+    draw = ImageDraw.Draw(overlay)
+    for route in routes:
+        points = []
+        for lon, lat in route["coordinates"]:
+            x, y = web_mercator(lon, lat)
+            points.append(((x-frame["left"])*size[0]/frame["width"]*factor,
+                           (y-frame["top"])*size[1]/frame["height"]*factor))
+        if route["route"] == "CR-Franklin":
+            # White casing and dark purple rail line remain legible on the street map.
+            draw.line(points, fill="#ffffff", width=8*factor, joint="curve")
+            draw.line(points, fill="#785a91", width=5*factor, joint="curve")
+        else:
+            # Dashed bus route exposes the underlying traffic layer.
+            distance = 0.0
+            period = 18 * factor
+            dash = 9 * factor
+            for a, b in zip(points, points[1:]):
+                dx, dy = b[0]-a[0], b[1]-a[1]
+                length = math.hypot(dx, dy)
+                if not length:
+                    continue
+                position = 0.0
+                while position < length:
+                    phase = (distance + position) % period
+                    step = min(length-position, (dash-phase) if phase < dash else (period-phase))
+                    if step < 0.00001:
+                        step = min(length-position, 0.00001)
+                    if phase < dash:
+                        p = (a[0]+dx*position/length, a[1]+dy*position/length)
+                        q = (a[0]+dx*(position+step)/length, a[1]+dy*(position+step)/length)
+                        draw.line([p,q], fill="#ffffff", width=5*factor)
+                        draw.line([p,q], fill="#ed008c", width=3*factor)
+                    position += step
+                distance += length
+    overlay.resize(size, Image.Resampling.LANCZOS).save(IMAGES / "transit-routes.png", optimize=True)
+
 
 def build_wheel():
     size = 1200
@@ -166,6 +211,7 @@ def build_icons():
     build_mustang_hub()
     icon("bus", lambda d: d.ellipse((4,4,140,140), fill=pink, outline=white, width=9))
     icon("bus-arrow", lambda d: d.polygon([(42,53),(72,0),(102,53)], fill=pink, outline=navy, width=5))
+    icon("train-arrow", lambda d: d.polygon([(42,53),(72,0),(102,53)], fill="#785a91", outline=navy, width=5))
     icon("train", lambda d: d.ellipse((4,4,140,140), fill="#785a91", outline=white, width=9))
     icon("stop", lambda d: d.ellipse((4,4,140,140), fill=white, outline="#785a91", width=23))
 
@@ -190,3 +236,4 @@ if __name__ == "__main__":
         futures = [pool.submit(build_backgrounds), pool.submit(build_posters), pool.submit(build_map), pool.submit(build_wheel), pool.submit(build_fallback), pool.submit(build_icons)]
         for future in futures:
             future.result()
+
