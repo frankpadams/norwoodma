@@ -54,6 +54,11 @@ end sub
 sub drawSlide()
     clear(m.body)
     kind = m.slide.kind
+    m.photoCredit = invalid
+    if kind <> "station"
+        m.bounceObjects = invalid
+        m.bounceClockLabel = invalid
+    end if
     m.header.visible = kind <> "station" and kind <> "photo"
     m.qr.visible = m.header.visible
     m.eventQR.visible = kind = "events"
@@ -99,6 +104,7 @@ sub drawSlide()
         logo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
         qr = picture(m.body, "pkg:/images/qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
         bottom = 1026
+        if m.alertGroup.visible then bottom = 934
 
         edge = Rnd(4)
         pace = m.stationMotionPercent / 100.0
@@ -455,7 +461,7 @@ sub preparePhoto()
     url = CreateObject("roRegex", " ", "").ReplaceAll(url,"%20")
     m.preloadItem = item
     m.preloadStarted = m.session.TotalMilliseconds()
-    m.preload = picture(m.canvas, "", 64,65,1792,815, "limitSize")
+    m.preload = picture(m.canvas, "", 0,0,1920,1080, "scaleToZoom")
     m.preload.opacity = 0
     m.preload.uri = url
 end sub
@@ -463,31 +469,17 @@ end sub
 sub renderPhoto(item as dynamic)
     if m.preload = invalid then return
     photo = m.preload
-    width = photo.bitmapWidth
-    height = photo.bitmapHeight
-    if width = invalid or height = invalid or width <= 0 or height <= 0
-        width = photo.width
-        height = photo.height
-    end if
-    scale = photo.width / width
-    if photo.height / height < scale then scale = photo.height / height
-    if scale > 1 then scale = 1
-    width = width * scale
-    height = height * scale
-    left = (1920 - width) / 2
-    top = (1008 - height - 74) / 2
-    photo.width = width
-    photo.height = height
-    photo.translation = [left, top]
     m.canvas.RemoveChild(photo)
     m.body.AppendChild(photo)
     photo.opacity = 1
+    photo.translation = [0, 0]
     m.preload = invalid
-    captionY = top + height + 14
-    creditWidth = 240
-    if width < 625 then creditWidth = width * 0.4
-    label(m.body, item.title, left, captionY, width - creditWidth - 16, 64, 32, m.colors.white, true, 2)
-    credit = label(m.body, "Photo: Frank Adams", left + width - creditWidth, captionY, creditWidth, 64, 22, m.colors.soft, false, 2)
+    ' Full-screen, aspect-preserving photo; credit is a discreet overlay.
+    m.photoCredit = CreateObject("roSGNode", "Group")
+    m.body.AppendChild(m.photoCredit)
+    block(m.photoCredit, 0, 0, 1250, 68, "0x081D32CC")
+    label(m.photoCredit, strOr(item.title), 18, 0, 920, 68, 30, m.colors.white, true, 2)
+    credit = label(m.photoCredit, "Photo: Frank Adams", 950, 0, 282, 68, 25, m.colors.soft, false)
     credit.horizAlign = "right"
 end sub
 
@@ -495,20 +487,23 @@ sub layoutSafe()
     m.body.scale = [1,1]
     m.body.translation = [0,0]
     if m.slide.kind = "station" then return
+    if m.slide.kind = "photo"
+        if m.photoCredit <> invalid
+            creditY = 950
+            if m.alertGroup.visible then creditY = 844
+            m.photoCredit.translation = [m.safeLeft, creditY]
+        end if
+        return
+    end if
     safeScale = m.safeWidth / 1920
     verticalScale = safeScale
     qrY = 901
-    bodyY = 35
     if m.alertGroup.visible
-        verticalScale = 0.80
-        bodyY = 90
-        if m.slide.kind = "photo"
-            verticalScale = 0.76
-            bodyY = 202
-        end if
+        verticalScale = 0.83
+        qrY = 814
     end if
     m.body.scale = [safeScale, verticalScale]
-    m.body.translation = [m.safeLeft, bodyY]
+    m.body.translation = [m.safeLeft, 35]
     m.qr.translation = [m.safeRight - m.qrSize, qrY]
     m.eventQR.translation = [m.safeRight - 700, qrY + 39]
 end sub
@@ -516,7 +511,6 @@ end sub
 function startBounce(node as object, width as integer, height as integer, bottom as integer, edge as integer, dx as float, dy as float) as object
     x = m.safeLeft - 1 + Rnd(m.safeWidth - width + 1)
     topEdge = 54
-    if m.alertGroup.visible then topEdge = 202
     y = topEdge + Rnd(bottom - topEdge - height)
     if Rnd(2) = 1 then dx = -dx
     if Rnd(2) = 1 then dy = -dy
@@ -537,12 +531,35 @@ function startBounce(node as object, width as integer, height as integer, bottom
     return [dx, dy]
 end function
 
+function wrapAlertText(value as string, limit as integer) as object
+    clean = CreateObject("roRegex", "\s+", "").ReplaceAll(value, " ").Trim()
+    lines = []
+    line = ""
+    for each word in clean.Tokenize(" ")
+        if line <> "" and Len(line) + Len(word) + 1 > limit
+            lines.Push(line)
+            line = ""
+        end if
+        while Len(word) > limit
+            lines.Push(Left(word,limit))
+            word = Mid(word,limit+1)
+        end while
+        if line <> "" then line += " "
+        line += word
+    end for
+    if line <> "" then lines.Push(line)
+    if lines.Count() = 0 then lines.Push("")
+    return lines
+end function
+
 function alertDetailPages(items as object) as object
     pages = []
     for each item in items
         value = strOr(item.expanded,item.summary)
         if value = "" then value = item.title
-        fitted = fitText(value,1740,520,42,32,false)
+        ' Use a conservative fixed line length for long official bulletins.
+        ' No repeated SceneGraph text measurement on the animation thread.
+        fitted = {size:32,lines:wrapAlertText(value,50)}
         perPage = Int(520/(fitted.size*1.24))
         current = []
         for each line in fitted.lines
@@ -584,6 +601,7 @@ end sub
 sub bounceTick()
     if m.bounceObjects = invalid then return
     bottom = 1026
+    if m.alertGroup.visible then bottom = 934
 
     if m.bounceClockLabel <> invalid and m.bounceClockLabel.text <> m.clock.text
         m.bounceClockLabel.text = m.clock.text
@@ -633,7 +651,6 @@ sub bounceApart(a as object, b as object, bottom as integer)
     else
         midPoint = (tp[1]+topObject.h+bp[1])/2
         topEdge = 54
-        if m.alertGroup.visible then topEdge = 202
         if midPoint < topEdge+topObject.h then midPoint = topEdge+topObject.h
         if midPoint > bottom-bottomObject.h then midPoint = bottom-bottomObject.h
         topObject.node.translation = [tp[0],midPoint-topObject.h]
@@ -654,10 +671,13 @@ sub moveBounce(n as object,v as object,w as integer,h as integer,bottom as integ
         x = positionXY[0]+v[0]
     end if
     topEdge = 54
-    if m.alertGroup.visible then topEdge = 202
-    if y < topEdge or y+h > bottom
-        v[1] = -v[1]
-        y = positionXY[1]+v[1]
+    ' Clamp to the current bounds, including when the bottom alert appears.
+    if y < topEdge
+        v[1] = Abs(v[1])
+        y = topEdge
+    else if y+h > bottom
+        v[1] = -Abs(v[1])
+        y = bottom-h
     end if
     if x < m.safeLeft then x = m.safeLeft
     if x+w > m.safeRight then x = m.safeRight-w
