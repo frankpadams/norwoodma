@@ -31,7 +31,7 @@ sub refresh()
         serviceDay.FromSeconds(serviceDay.AsSeconds() + 86400)
         tomorrow = Left(serviceDay.ToISOString(), 10)
         for i = 0 to 2
-            query = "?filter%5Broute%5D=CR-Franklin&filter%5Bstop%5D=" + stops[i] + "&page%5Blimit%5D=100"
+            query = "?filter%5Broute%5D=CR-Franklin&filter%5Bstop%5D=" + stops[i] + "&page%5Blimit%5D=100&include=trip"
             if kind = "transit"
                 urls["prediction" + i.ToStr()] = mbta + "predictions" + query
             else

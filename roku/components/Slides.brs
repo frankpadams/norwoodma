@@ -1118,12 +1118,27 @@ sub renderTransitBoard()
         hasSchedule = recent(schedule, 1800) or recent(tomorrow, 1800)
         for row = 0 to 1
             direction = 1 - row
-            text = "Inbound"
-            if direction = 0 then text = "Outbound"
+            text = "Inbound → South Station"
+            tripKey = schedule
             live = departure(prediction, direction, now, 150)
             planned = departure(schedule, direction, now, 1800)
-            if planned = 0 then planned = departure(tomorrow, direction, now, 1800)
-            if planned = 0 and not hasSchedule then planned = bundledDeparture(i, direction, now)
+            if planned = 0
+                tripKey = tomorrow
+                planned = departure(tomorrow, direction, now, 1800)
+            end if
+            if planned = 0 and not hasSchedule
+                tripKey = ""
+                planned = bundledDeparture(i, direction, now)
+            end if
+            if direction = 0
+                text = "Outbound"
+                if live > 0
+                    head = departureHeadsign(prediction,live,direction)
+                else
+                    head = departureHeadsign(tripKey,planned,direction)
+                end if
+                if head <> "" then text += " → " + head
+            end if
             timeText = "No departure data"
             if live > 0
                 minutes = Int((live-now+59)/60)
@@ -1145,7 +1160,8 @@ sub renderTransitBoard()
                 timeText = "No upcoming train"
             end if
             lineY = y + 53 + row * 54
-            label(m.transitBoard, text, x, lineY, 452, 48, 27, m.colors.white, true)
+            fitted = fitText(text,432,48,27,19,true)
+            label(m.transitBoard, fitted.lines.Join(Chr(10)), x, lineY, 432, 48, fitted.size, m.colors.white, true, fitted.lines.Count())
             value = label(m.transitBoard, timeText, 1592, lineY, 275, 48, 27, m.colors.soft)
             value.horizAlign = "right"
         end for
@@ -1206,6 +1222,31 @@ sub renderTransitBoard()
     end if
     m.serviceLabel.text = trafficText + "  •  Basemap: Esri, HERE, Garmin, USGS  •  " + status
 end sub
+
+' Match the destination to the specific departure we show, not another train.
+function departureHeadsign(key as string, stamp as double, direction as integer) as string
+    if key = "" or stamp = 0 then return ""
+    feed = m.snapshot[key]
+    if feed = invalid then return ""
+    if feed.data = invalid or feed.included = invalid then return ""
+    for each item in feed.data
+        p = item.attributes
+        if p = invalid then continue for
+        if numberOrInvalid(p.direction_id) <> direction or p.schedule_relationship = "CANCELLED" then continue for
+        if epoch(strOr(p.departure_time,strOr(p.arrival_time))) <> stamp then continue for
+        if item.relationships = invalid then continue for
+        if item.relationships.trip = invalid then continue for
+        if item.relationships.trip.data = invalid then continue for
+        tripId = strOr(item.relationships.trip.data.id)
+        if tripId = "" then continue for
+        for each trip in feed.included
+            if trip.type <> "trip" or trip.id <> tripId or trip.attributes = invalid then continue for
+            return strOr(trip.attributes.headsign)
+        end for
+        return ""
+    end for
+    return ""
+end function
 
 function departure(key as string, direction as integer, now as double, maxAge as integer) as double
     if not recent(key, maxAge) or m.snapshot[key].data = invalid then return 0#
