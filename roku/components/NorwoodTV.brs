@@ -18,7 +18,7 @@ sub init()
     m.eventsInset = 48
     m.stationClockEnabled = true
     m.stationMotionPercent = 100
-    m.eventDays = 14
+    m.eventDays = 7
     m.eventPageSeconds = 25
     m.eventMaxRows = 16
     m.transitWarmup = 15
@@ -45,19 +45,17 @@ sub init()
     m.eventQR.horizAlign = "right"
     m.eventQR.visible = false
     m.logo = picture(m.header, "pkg:/images/logo.png", m.safeLeft, 24, 374, 106)
+    ' Restore the deployed single-label footer ticker; only the colors change.
     m.alertGroup = CreateObject("roSGNode", "Group")
+    m.alertGroup.clippingRect = [m.safeLeft, 934, m.safeWidth, 92]
     m.footer.AppendChild(m.alertGroup)
-    block(m.alertGroup, m.safeLeft, 135, m.safeWidth, 63, "0xF6D443FF")
-    label(m.alertGroup, "ALERT", m.safeLeft + 24, 135, 152, 63, 32, "0x151515FF", true)
-    m.alertLane = CreateObject("roSGNode", "Group")
-    m.alertLane.clippingRect = [m.safeLeft + 184, 135, m.safeWidth - 208, 63]
-    m.alertGroup.AppendChild(m.alertLane)
-    m.ticker = label(m.alertLane, "", m.safeLeft + 184, 135, 0, 63, 30, "0x151515FF", true)
-    m.tickerNext = label(m.alertLane, "", m.safeLeft + 184, 135, 0, 63, 30, "0x151515FF", true)
-    m.tickerNext.visible = false
+    block(m.alertGroup, m.safeLeft, 934, m.safeWidth, 92, "0xF6D443FF")
+    m.ticker = label(m.alertGroup, "", 1824, 937, 0, 84, 38, "0x151515FF", true)
     m.alertGroup.visible = false
     m.alertText = ""
     m.alertRows = []
+    m.alertDetailsPending = false
+    m.alertStart = 0
     m.shownAlert = ""
     m.weatherHeader = CreateObject("roSGNode", "Group")
     m.header.AppendChild(m.weatherHeader)
@@ -89,19 +87,10 @@ sub tick()
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
     if m.alertGroup.visible
-        laneWidth = m.safeWidth - 208
-        tickerWidth = m.ticker.boundingRect().width
-        if tickerWidth <= laneWidth
-            m.ticker.translation = [m.safeLeft + 184, 135]
-            m.tickerNext.visible = false
-        else
-            distance = tickerWidth + 90
-            moved = (elapsed - m.alertStart) * 95
-            offset = moved - Int(moved / distance) * distance
-            m.ticker.translation = [m.safeLeft + 184 - offset, 135]
-            m.tickerNext.translation = [m.safeLeft + 184 - offset + distance, 135]
-            m.tickerNext.visible = true
-        end if
+        distance = 1920 + m.ticker.boundingRect().width + 80
+        moved = (elapsed - m.alertStart) * 155
+        if moved < 0 then moved = 0
+        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 937]
     end if
     if m.slide.kind = "dinner" then animateDinner(age)
     if m.slide.kind = "station" then bounceTick()
@@ -137,7 +126,7 @@ sub feedArrived(event as object)
         m.stationClockEnabled = true
         if result.value.stationClockEnabled = false then m.stationClockEnabled = false
         m.stationMotionPercent = settingNumber(result.value.stationMotionPercent, 100, 50, 150)
-        m.eventDays = settingNumber(result.value.eventDays, 14, 1, 14)
+        m.eventDays = settingNumber(result.value.eventDays, 7, 1, 14)
         m.eventPageSeconds = settingNumber(result.value.eventPageSeconds, 25, 15, 45)
         m.eventMaxRows = settingNumber(result.value.eventMaxRows, 16, 6, 16)
         m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
@@ -173,7 +162,18 @@ function recent(key as string, seconds as integer) as boolean
 end function
 
 sub nextSlide()
-    if m.round.Count() = 0 then buildRound()
+    if m.round.Count() = 0
+        buildRound()
+        m.alertDetailsPending = false
+    else if m.alertDetailsPending
+        m.alertDetailsPending = false
+        details = alertDetailPages(m.alertRows)
+        for each queued in m.round
+            if queued.kind <> "alerts" then details.Push(queued)
+        end for
+        m.round = details
+        if m.round.Count() = 0 then buildRound()
+    end if
     m.slide = m.round.Shift()
     while m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText
         if m.round.Count() = 0 then buildRound()
@@ -584,8 +584,9 @@ sub updateAlert(now as double)
     end if
     messages = []
     for each alert in alerts
-        line = alert.detail + "  •  " + alert.title
-        if alert.summary <> "" then line += "  •  " + alert.summary
+        line = alert.title
+        if alert.summary <> "" and alert.summary <> alert.title then line += "  •  " + alert.summary
+        if alert.detail <> "" then line += "  •  " + alert.detail
         messages.Push(line)
     end for
     content = messages.Join("           ◆           ")
@@ -593,16 +594,13 @@ sub updateAlert(now as double)
         m.alertText = content
         m.alertRows = alerts
         if content = "" then m.shownAlert = ""
+        ' Keep the existing red-footer mechanism, with yellow coloring.
         m.alertGroup.visible = content <> ""
         m.ticker.text = content
-        m.tickerNext.text = content
+        m.ticker.translation = [1920, 937]
         m.alertStart = m.session.TotalMilliseconds() / 1000
         layoutSafe()
-        if content <> "" and m.round.Count() > 0
-            details = alertDetailPages(alerts)
-            for i = details.Count()-1 to 0 step -1
-                m.round.Unshift(details[i])
-            end for
-        end if
+        m.alertDetailsPending = true
+        print "Norwood alert changed; slide:"; m.slide.kind
     end if
 end sub
