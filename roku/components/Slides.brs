@@ -671,6 +671,16 @@ end sub
 sub layoutSafe()
     m.body.scale = [1,1]
     m.body.translation = [0,0]
+    m.qr.width = m.qrSize
+    m.qr.height = m.qrSize
+    if m.slide.kind = "alerts"
+        ' The alert stage already has overscan-safe text padding. Do not shrink
+        ' the yellow background or body a second time.
+        m.qr.width = 90
+        m.qr.height = 90
+        m.qr.translation = [m.safeRight-90,936]
+        return
+    end if
     if m.slide.kind = "station" then return
     if m.slide.kind = "photo"
         if m.photoCredit <> invalid
@@ -742,20 +752,29 @@ function alertDetailPages(items as object) as object
     pages = []
     for each item in items
         value = strOr(item.expanded,item.summary)
-        if value = "" then value = item.title
-        ' Fit against the full alert text area without measuring SceneGraph nodes.
-        ' Prefer a larger font, then reduce only enough to fit or paginate.
-        fitted = fitText(value,1660,530,38,32,false)
-        perPage = Int(530/(fitted.size*1.24))
+        if value = "" then value = "Monitor official updates."
+        ' Match the web alert's full-width yellow stage and natural vertical flow.
+        ' Reserve only the space required by the fitted title and source.
+        contentWidth = m.safeWidth
+        titleFit = fitText(item.title,contentWidth-12,150,63,36)
+        titleHeight = Int(titleFit.lines.Count()*titleFit.size*1.24)+4
+        bodyY = 221 + titleHeight + 12
+        credit = "Source: " + strOr(item.detail,"Official notification")
+        creditFit = fitText(credit,contentWidth-12,65,25,22,false)
+        creditHeight = Int(creditFit.lines.Count()*creditFit.size*1.24)+4
+        bodyLimit = 913-bodyY-creditHeight-20
+        fitted = fitText(value,contentWidth-12,bodyLimit,38,32,false)
+        perPage = Int(bodyLimit/(fitted.size*1.24))
+        if perPage < 1 then perPage = 1
         current = []
         for each line in fitted.lines
             if current.Count() >= perPage
-                pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
+                pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight})
                 current = []
             end if
             current.Push(line)
         end for
-        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size})
+        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight})
     end for
     return pages
 end function
@@ -765,13 +784,22 @@ sub renderNotices()
         item = m.slide.item
         if item = invalid then return
         ink = "0x151515FF"
-        block(m.body, 38, 138, 1844, 860, "0xF6D443FF")
-        label(m.body,"OFFICIAL ALERT",64,150,1740,56,32,ink,true)
-        titleFit = fitText(item.title,1740,120,58,26)
-        label(m.body,titleFit.lines.Join(Chr(10)),64,210,1740,120,titleFit.size,ink,true,titleFit.lines.Count())
-        alertBody = label(m.body,m.slide.lines.Join(Chr(10)),64,340,1740,530,m.slide.size,ink,false,m.slide.lines.Count())
+        ' Yellow extends edge-to-edge, with overscan-safe text padding.
+        ' Like /tv, the heading, message and attribution are one flowing column.
+        block(m.body,0,130,1920,800,"0xF6D443FF")
+        x = m.safeLeft
+        w = m.safeWidth
+        eyebrow = label(m.body,"OFFICIAL ALERT",x,170,w,42,32,ink,true)
+        eyebrow.vertAlign = "top"
+        titleFit = m.slide.titleFit
+        titleNode = label(m.body,titleFit.lines.Join(Chr(10)),x,221,w,m.slide.titleHeight,titleFit.size,ink,true,titleFit.lines.Count())
+        titleNode.vertAlign = "top"
+        bodyHeight = Int(m.slide.lines.Count()*m.slide.size*1.24)+4
+        alertBody = label(m.body,m.slide.lines.Join(Chr(10)),x,m.slide.bodyY,w,bodyHeight,m.slide.size,ink,false,m.slide.lines.Count())
         alertBody.vertAlign = "top"
-        label(m.body,item.detail,64,885,1500,75,29,ink,true,2)
+        creditFit = m.slide.creditFit
+        creditNode = label(m.body,creditFit.lines.Join(Chr(10)),x,m.slide.bodyY+bodyHeight+15,w,m.slide.creditHeight,creditFit.size,ink,false,creditFit.lines.Count())
+        creditNode.vertAlign = "top"
         return
     end if
     label(m.body, "Hey, Norwood!", 64, 175, 1720, 92, 68, m.colors.gold, true)

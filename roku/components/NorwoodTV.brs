@@ -773,7 +773,7 @@ sub updateAlert(now as double)
                 key = LCase(title)
                 if seen.DoesExist(key) then continue for
                 seen[key] = true
-                alerts.Push({title:title, summary:strOr(alert.summary), detail:strOr(alert.source, "Norwood.ma local alerts")})
+                alerts.Push({title:title, summary:strOr(alert.summary), detail:strOr(alert.source, "Norwood.ma local alerts") + " · Until " + dateText(epoch(strOr(alert.expires))) + " " + compactClockText(eastern(epoch(strOr(alert.expires))))})
             end if
         end for
     end if
@@ -790,7 +790,9 @@ sub updateAlert(now as double)
                 if seen.DoesExist(key) then continue for
                 seen[key] = true
                 detail = strOr(p.senderName, "National Weather Service") + " · Until " + dateText(epoch(strOr(p.expires))) + " " + compactClockText(eastern(epoch(strOr(p.expires))))
-                expanded = strOr(p.headline) + " " + strOr(p.description) + " " + strOr(p.instruction)
+                headline = strOr(p.headline).Trim()
+                if LCase(headline) = LCase(title) then headline = ""
+                expanded = headline + " " + strOr(p.description) + " " + strOr(p.instruction)
                 alerts.Push({title:title, summary:strOr(p.headline), expanded:expanded.Trim(), detail:detail})
             end for
         end if
