@@ -166,7 +166,7 @@ function tvTextWidth(value as string, size as integer, strong = true as boolean)
 end function
 
 function tvWrap(value as string, width as float, size as integer, strong = true as boolean) as object
-    clean = CreateObject("roRegex", "\\s+", "").ReplaceAll(value, " ").Trim()
+    clean = CreateObject("roRegex", Chr(92) + "s+", "").ReplaceAll(value, " ").Trim()
     output = []
     line = ""
     for each word in clean.Tokenize(" ")
@@ -756,54 +756,37 @@ function startBounce(node as object, width as integer, height as integer, bottom
     return {x:x,y:y,w:width,h:height,vx:dx,vy:dy}
 end function
 
-function wrapAlertText(value as string, limit as integer) as object
-    clean = CreateObject("roRegex", "\s+", "").ReplaceAll(value, " ").Trim()
-    lines = []
-    line = ""
-    for each word in clean.Tokenize(" ")
-        if line <> "" and Len(line) + Len(word) + 1 > limit
-            lines.Push(line)
-            line = ""
-        end if
-        while Len(word) > limit
-            lines.Push(Left(word,limit))
-            word = Mid(word,limit+1)
-        end while
-        if line <> "" then line += " "
-        line += word
-    end for
-    if line <> "" then lines.Push(line)
-    if lines.Count() = 0 then lines.Push("")
-    return lines
-end function
-
 function alertDetailPages(items as object) as object
     pages = []
+    opts = m.alertLayout
+    x = opts.sideInset
+    w = 1920 - 2*x
     for each item in items
         value = strOr(item.expanded,item.summary)
+        value = CreateObject("roRegex", Chr(92) + "s+", "").ReplaceAll(value," ").Trim()
         if value = "" then value = "Monitor official updates."
-        ' Match the web alert's full-width yellow stage and natural vertical flow.
-        ' Reserve only the space required by the fitted title and source.
-        contentWidth = m.safeWidth
-        titleFit = fitText(item.title,contentWidth-12,150,63,36)
+        eyebrowY = 130 + opts.topInset
+        eyebrowHeight = Int(opts.eyebrowSize*1.24)+2
+        titleY = eyebrowY+eyebrowHeight+opts.gap
+        titleFit = fitText(item.title,w-12,140,opts.titleSize,36)
         titleHeight = Int(titleFit.lines.Count()*titleFit.size*1.24)+4
-        bodyY = 221 + titleHeight + 12
+        bodyY = titleY+titleHeight+opts.gap
         credit = "Source: " + strOr(item.detail,"Official notification")
-        creditFit = fitText(credit,contentWidth-12,65,25,22,false)
+        creditFit = fitText(credit,w-12,65,opts.sourceSize,20,false)
         creditHeight = Int(creditFit.lines.Count()*creditFit.size*1.24)+4
-        bodyLimit = 913-bodyY-creditHeight-20
-        fitted = fitText(value,contentWidth-12,bodyLimit,38,32,false)
-        perPage = Int(bodyLimit/(fitted.size*1.24))
+        bodyLimit = 920-bodyY-creditHeight-opts.gap-8
+        fitted = fitText(value,w-12,bodyLimit,opts.bodySize,opts.minBodySize,false)
+        perPage = Int((bodyLimit-4)/(fitted.size*1.24))
         if perPage < 1 then perPage = 1
         current = []
         for each line in fitted.lines
             if current.Count() >= perPage
-                pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight})
+                pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight,layout:opts,eyebrowY:eyebrowY,eyebrowHeight:eyebrowHeight,titleY:titleY,x:x,w:w})
                 current = []
             end if
             current.Push(line)
         end for
-        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight})
+        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight,layout:opts,eyebrowY:eyebrowY,eyebrowHeight:eyebrowHeight,titleY:titleY,x:x,w:w})
     end for
     return pages
 end function
@@ -813,21 +796,20 @@ sub renderNotices()
         item = m.slide.item
         if item = invalid then return
         ink = "0x151515FF"
-        ' Yellow extends edge-to-edge, with overscan-safe text padding.
-        ' Like /tv, the heading, message and attribution are one flowing column.
         block(m.body,0,130,1920,800,"0xF6D443FF")
-        x = m.safeLeft
-        w = m.safeWidth
-        eyebrow = label(m.body,"OFFICIAL ALERT",x,170,w,42,32,ink,true)
+        x = m.slide.x
+        w = m.slide.w
+        opts = m.slide.layout
+        eyebrow = label(m.body,"OFFICIAL ALERT",x,m.slide.eyebrowY,w,m.slide.eyebrowHeight,opts.eyebrowSize,ink,true)
         eyebrow.vertAlign = "top"
         titleFit = m.slide.titleFit
-        titleNode = label(m.body,titleFit.lines.Join(Chr(10)),x,221,w,m.slide.titleHeight,titleFit.size,ink,true,titleFit.lines.Count())
+        titleNode = label(m.body,titleFit.lines.Join(Chr(10)),x,m.slide.titleY,w,m.slide.titleHeight,titleFit.size,ink,true,titleFit.lines.Count())
         titleNode.vertAlign = "top"
         bodyHeight = Int(m.slide.lines.Count()*m.slide.size*1.24)+4
         alertBody = label(m.body,m.slide.lines.Join(Chr(10)),x,m.slide.bodyY,w,bodyHeight,m.slide.size,ink,false,m.slide.lines.Count())
         alertBody.vertAlign = "top"
         creditFit = m.slide.creditFit
-        creditNode = label(m.body,creditFit.lines.Join(Chr(10)),x,m.slide.bodyY+bodyHeight+15,w,m.slide.creditHeight,creditFit.size,ink,false,creditFit.lines.Count())
+        creditNode = label(m.body,creditFit.lines.Join(Chr(10)),x,m.slide.bodyY+bodyHeight+opts.gap,w,m.slide.creditHeight,creditFit.size,ink,false,creditFit.lines.Count())
         creditNode.vertAlign = "top"
         return
     end if

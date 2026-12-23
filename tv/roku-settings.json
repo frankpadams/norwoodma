@@ -72,5 +72,15 @@
     "inbound": "Inbound → South Station",
     "outbound": "Outbound → {destination}",
     "outboundUnknown": "Outbound"
+  },
+  "alertLayout": {
+    "sideInset": 72,
+    "topInset": 22,
+    "gap": 6,
+    "eyebrowSize": 28,
+    "titleSize": 60,
+    "bodySize": 36,
+    "minBodySize": 28,
+    "sourceSize": 24
   }
 }

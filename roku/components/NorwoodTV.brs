@@ -39,6 +39,7 @@ sub init()
     m.photoCreditEnabled = true
     m.photoFraming = {}
     m.photoCreditPosition = "bottom"
+    m.alertLayout = {sideInset:72,topInset:22,gap:6,eyebrowSize:28,titleSize:60,bodySize:36,minBodySize:28,sourceSize:24}
     bundledConfig = ParseJson(ReadAsciiFile("pkg:/data/roku-settings.json"))
     if type(bundledConfig) = "roAssociativeArray" then applyDisplaySettings(bundledConfig)
     m.transitWarmup = 15
@@ -122,9 +123,9 @@ sub tick()
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.29 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.30 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.29 entered slide: "; m.slide.kind
+        print "Norwood 2.13.30 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
@@ -185,6 +186,16 @@ end sub
 
 ' This is controlled by the site's owner, not by viewer preferences.
 sub applyDisplaySettings(config as object)
+    alertConfig = config.alertLayout
+    if type(alertConfig) <> "roAssociativeArray" then alertConfig = {}
+    nextAlertLayout = {sideInset:settingNumber(alertConfig.sideInset,72,60,150),topInset:settingNumber(alertConfig.topInset,22,16,45),gap:settingNumber(alertConfig.gap,6,2,18),eyebrowSize:settingNumber(alertConfig.eyebrowSize,28,22,36),titleSize:settingNumber(alertConfig.titleSize,60,44,68),bodySize:settingNumber(alertConfig.bodySize,36,30,42),minBodySize:settingNumber(alertConfig.minBodySize,28,26,36),sourceSize:settingNumber(alertConfig.sourceSize,24,20,30)}
+    if nextAlertLayout.minBodySize > nextAlertLayout.bodySize then nextAlertLayout.minBodySize = nextAlertLayout.bodySize
+    if m.alertLayout = invalid
+        m.alertDetailsPending = true
+    else if FormatJson(m.alertLayout) <> FormatJson(nextAlertLayout)
+        m.alertDetailsPending = true
+    end if
+    m.alertLayout = nextAlertLayout
     defaultsLabels = {inbound:"Inbound → South Station",outbound:"Outbound → {destination}",outboundUnknown:"Outbound"}
     m.transitLabels = {}
     configuredLabels = config.transitLabels
