@@ -507,30 +507,53 @@ sub renderWeather()
     height = invalid
     flow = invalid
     stamp = 0#
-    if recent("river", 1800) and m.snapshot.river.features <> invalid
-        for each feature in m.snapshot.river.features
+    flowStamp = 0#
+    now = utcNow().AsSeconds()
+    ' Keep the last reported value for up to seven days, but never represent
+    ' it as current when the gauge has stopped reporting. Flood alert logic
+    ' elsewhere continues to require a recent observation.
+    snapshot = m.snapshot.river
+    if type(snapshot) = "roAssociativeArray" and snapshot.features <> invalid
+        for each feature in snapshot.features
             p = feature.properties
             if p = invalid then continue for
             readingValue = numberOrInvalid(p.value)
-            if readingValue = invalid or utcNow().AsSeconds() - epoch(strOr(p.time)) > 7200 then continue for
-            if p.parameter_code = "00065"
+            observed = epoch(strOr(p.time))
+            if readingValue = invalid or observed <= 0 or observed > now or now - observed > 604800 then continue for
+            if p.parameter_code = "00065" and observed > stamp
                 height = readingValue
-                stamp = epoch(strOr(p.time))
+                stamp = observed
             end if
-            if p.parameter_code = "00060" then flow = readingValue
+            if p.parameter_code = "00060" and observed > flowStamp
+                flow = readingValue
+                flowStamp = observed
+            end if
         end for
     end if
+    samples = rows("history")
+    ' If the latest-reading request failed, the most recent historical gauge
+    ' observation is an equivalent height reading, with its own timestamp.
+    for each point in samples
+        observed = epoch(strOr(point.time))
+        if observed > stamp and observed <= now and now-observed <= 604800
+            readingValue = numberOrInvalid(point.height)
+            if readingValue <> invalid
+                height = readingValue
+                stamp = observed
+            end if
+        end if
+    end for
     reading = "Height unavailable"
     if height <> invalid then reading = FormatJson(nearestInt(height*100)/100.0) + " ft"
-    if flow <> invalid then reading += "  •  " + nearestInt(flow).ToStr() + " cfs"
-    samples = []
-    if recent("history",1800) then samples = rows("history")
+    if flow <> invalid and (stamp = 0 or Abs(flowStamp-stamp) <= 7200)
+        reading += "  •  " + nearestInt(flow).ToStr() + " cfs"
+    end if
     if height <> invalid
         prev = invalid
         for each point in samples
             if epoch(point.time) <= stamp-86400 then prev = point.height
         end for
-        if prev <> invalid
+        if prev <> invalid and now-stamp <= 7200
             trend = "Steady"
             if height-prev > .05 then trend = "Rising"
             if height-prev < -.05 then trend = "Falling"
@@ -540,7 +563,13 @@ sub renderWeather()
     label(m.body, reading, 850, 720, 950, 45, 34, m.colors.white,true)
     if samples.Count() > 1 then renderRiverChart(samples)
     caption = "USGS provisional · Action stage 8 ft"
-    if stamp > 0 then caption += " · " + compactClockText(eastern(stamp))
+    if stamp > 0
+        if now-stamp > 7200
+            caption = "Last reading (stale): " + dateText(stamp) + " " + compactClockText(eastern(stamp))
+        else
+            caption += " · " + compactClockText(eastern(stamp))
+        end if
+    end if
     label(m.body, caption, 850, 867, 950, 42, 23, m.colors.soft)
 end sub
 
