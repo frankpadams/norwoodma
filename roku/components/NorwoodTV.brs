@@ -39,6 +39,7 @@ sub init()
     m.photoCreditEnabled = true
     m.photoFraming = {}
     m.photoCreditPosition = "bottom"
+    m.alertCrawlSpeed = 80
     m.alertLayout = {sideInset:72,topInset:22,gap:6,eyebrowSize:28,titleSize:60,bodySize:36,minBodySize:28,sourceSize:24}
     bundledConfig = ParseJson(ReadAsciiFile("pkg:/data/roku-settings.json"))
     if type(bundledConfig) = "roAssociativeArray" then applyDisplaySettings(bundledConfig)
@@ -136,7 +137,7 @@ sub tick()
             m.tickerDistance = 1920 + measured + 80
         end if
         distance = m.tickerDistance
-        moved = (elapsed - m.alertStart) * 155
+        moved = (elapsed - m.alertStart) * m.alertCrawlSpeed
         if moved < 0 then moved = 0
         m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 966]
     end if
@@ -186,6 +187,13 @@ end sub
 
 ' This is controlled by the site's owner, not by viewer preferences.
 sub applyDisplaySettings(config as object)
+    nextCrawlSpeed = settingNumber(config.alertCrawlPixelsPerSecond,80,40,160)
+    ' Keep the current crawl position if the owner edits the speed mid-scroll.
+    if nextCrawlSpeed <> m.alertCrawlSpeed and m.session <> invalid and m.alertStart <> invalid
+        elapsed = m.session.TotalMilliseconds() / 1000
+        m.alertStart = elapsed - (elapsed-m.alertStart)*m.alertCrawlSpeed/nextCrawlSpeed
+    end if
+    m.alertCrawlSpeed = nextCrawlSpeed
     alertConfig = config.alertLayout
     if type(alertConfig) <> "roAssociativeArray" then alertConfig = {}
     nextAlertLayout = {sideInset:settingNumber(alertConfig.sideInset,72,60,150),topInset:settingNumber(alertConfig.topInset,22,16,45),gap:settingNumber(alertConfig.gap,6,2,18),eyebrowSize:settingNumber(alertConfig.eyebrowSize,28,22,36),titleSize:settingNumber(alertConfig.titleSize,60,44,68),bodySize:settingNumber(alertConfig.bodySize,36,30,42),minBodySize:settingNumber(alertConfig.minBodySize,28,26,36),sourceSize:settingNumber(alertConfig.sourceSize,24,20,30)}

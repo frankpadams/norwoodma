@@ -22,6 +22,8 @@ The `transitLabels` object controls inbound, outbound and unknown-destination wo
 {"inbound":"Inbound → South Station","outbound":"Outbound → {destination}","outboundUnknown":"Outbound"}
 ```
 
+`alertCrawlPixelsPerSecond` sets the Roku bottom alert crawl speed (40–160, default 80); changing it remotely preserves its scroll position.
+
 The `alertLayout` object controls the official alert screen margins, gaps, title, body, minimum body, eyebrow, and source font sizes within bounded ranges. The app first normalizes whitespace and tries to fit the complete message before adding continuation pages.
 
 The outbound template substitutes the selected train's actual MBTA headsign for `{destination}`; use plain `Outbound` to omit the destination. Both clients refresh the configuration about every five minutes while running, or retain defaults/last valid settings if unavailable. No executable code is downloaded.
