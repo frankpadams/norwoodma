@@ -9,11 +9,11 @@ sub refresh()
     m.port = CreateObject("roMessagePort")
     urls = {}
     if kind = "town"
-        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", homepage:site, tvsettings:"https://raw.githubusercontent.com/frankpadams/norwoodma/main/tv/roku-settings.json", events:site+"data/events.json", regional:site+"data/regional-events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
+        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", community:site+"data/tv-community.json", homepage:site, tvsettings:site+"tv/roku-settings.json", events:site+"data/events.json", regional:site+"data/regional-events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
     else if kind = "alerts"
         urls = {local:site+"data/alerts.json", weather:nws+"alerts/active?point=42.1945,-71.1995"}
     else if kind = "weather"
-        urls = {points:nws+"points/42.1945,-71.1995", current:nws+"stations/KOWD/observations/latest", river:"https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01105000&parameter_code=00060,00065&limit=10", backup:"https://api.open-meteo.com/v1/forecast?latitude=42.1945&longitude=-71.1995&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=5"}
+        urls = {points:nws+"points/42.1945,-71.1995", current:nws+"stations/KOWD/observations/latest", river:"https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01105000&parameter_code=00060,00065&limit=10", backup:"https://api.open-meteo.com/v1/forecast?latitude=42.1945&longitude=-71.1995&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=5"}
         now = utcNow()
         endIso = now.ToISOString()
         now.FromSeconds(now.AsSeconds() - 604800)

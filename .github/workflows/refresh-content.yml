@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/refresh-content.yml'
       - 'scripts/refresh_content.py'
+      - 'scripts/refresh_tv_community.py'
+      - 'data/tv-holidays.json'
       - 'data/source-registry.json'
       - 'data/calendar-sources.json'
       - 'data/calendar-sources-data.js'
@@ -102,6 +104,12 @@ jobs:
         env:
           BAND_PMA_ICAL_URL: ${{ secrets.BAND_PMA_ICAL_URL }}
         run: python scripts/refresh_content.py
+
+      - name: Refresh astronomy and community notices
+        if: steps.freshness.outputs.run_refresh == 'true'
+        run: |
+          pip install skyfield skyfield-data || true
+          python scripts/refresh_tv_community.py
 
       - uses: actions/setup-node@v4
         if: steps.freshness.outputs.run_refresh == 'true'

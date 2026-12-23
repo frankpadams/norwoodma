@@ -16,6 +16,8 @@ sub init()
     m.interval = {town:300, weather:300, transit:30, railschedule:300, alerts:60}
     m.backgroundIndex = Rnd(7) - 1
     m.lastBackgroundIndex = -1
+    m.backgroundSeen = {}
+    m.lastBackgroundPhoto = invalid
     m.backgroundPhotoIds = ["frank-town-common-event","frank-norwood-sky","frank-colonial-muster","frank-rainbow-washington-st","frank-town-seal-window","frank-norwood-high-night","frank-town-common-gazebo-september"]
     m.excludedPhotoIds = {"frank-norwood-sky":true}
     m.excludedBackgroundPhotoIds = {"frank-norwood-sky":true}
@@ -27,6 +29,9 @@ sub init()
     m.eventMaxRows = 16
     m.slideDurations = {weather:20,transit:30,hey:18,news:25,giving:25,trivia:15,triviaReveal:8,dinner:12,station:30,photo:8,alerts:25}
     m.slideEnabled = {}
+    m.customSlides = []
+    m.slideOrder = []
+    m.backgroundRotation = "all"
     m.photoEverySeconds = 60
     m.photoEverySlides = 4
     m.photoCreditStyle = "shadow"
@@ -114,9 +119,9 @@ sub tick()
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.25 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.27 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.25 entered slide: "; m.slide.kind
+        print "Norwood 2.13.27 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
@@ -158,7 +163,7 @@ sub feedArrived(event as object)
     result = event.GetData()
     m.snapshot[result.key] = result.value
     m.updated[result.key] = utcNow().AsSeconds()
-    if result.key = "current" or result.key = "backup" then m.weatherDirty = true
+    if result.key = "current" or result.key = "backup" or result.key = "community" then m.weatherDirty = true
     if result.kind = "transit" or result.kind = "railschedule" then m.transitDirty = true
     if result.key = "tvsettings" and type(result.value) = "roAssociativeArray"
         m.eventsInset = settingNumber(result.value.eventsLeftInset, 48, 36, 120)
@@ -188,7 +193,7 @@ sub applyDisplaySettings(config as object)
     enabled = config.slideEnabled
     if type(enabled) <> "roAssociativeArray" then enabled = {}
     m.slideEnabled = {}
-    for each kind in ["weather","transit","hey","events","news","giving","trivia","dinner","photos"]
+    for each kind in ["weather","transit","hey","events","news","giving","trivia","dinner","photos","station"]
         m.slideEnabled[kind] = settingBoolean(enabled[kind], true)
     end for
     m.photoEverySeconds = settingNumber(config.photoEverySeconds,60,20,300)
@@ -204,6 +209,11 @@ sub applyDisplaySettings(config as object)
     framing = config.photoFraming
     if type(framing) <> "roAssociativeArray" then framing = {}
     m.photoFraming = framing
+    m.slideOrder = []
+    if type(config.slideOrder) = "roArray" then m.slideOrder = config.slideOrder
+    m.customSlides = []
+    if type(config.customSlides) = "roArray" then m.customSlides = config.customSlides
+    m.backgroundRotation = strOr(config.backgroundRotation,"all")
     m.excludedPhotoIds = exclusionSet(config.excludedPhotoIds)
     m.excludedBackgroundPhotoIds = exclusionSet(config.excludedBackgroundPhotoIds)
 end sub
@@ -310,6 +320,7 @@ sub nextSlide()
             m.slide.item = m.preloadItem
         end if
     end if
+    if m.slide.kind = "custom" and not customActive(m.slide.item) then m.slide = {kind:"station",seconds:8}
     if m.slide.kind = "trivia" and not m.slide.reveal
         m.question = selectUnique(rows("trivia", "trivia"), m.triviaSeen, "q")
     end if
@@ -340,7 +351,17 @@ sub buildRound()
     if showSlide("giving") then appendPages(groups, "giving", activeGiving(), 8)
     if showSlide("trivia") then groups.Push([{kind:"trivia", seconds:m.slideDurations.trivia, reveal:false}, {kind:"trivia", seconds:m.slideDurations.triviaReveal, reveal:true}])
     if m.top.showDinnerSpinner and showSlide("dinner") then groups.Push([{kind:"dinner", seconds:m.slideDurations.dinner}])
-    groups.Push([{kind:"station", seconds:m.slideDurations.station}])
+    if showSlide("station") then groups.Push([{kind:"station", seconds:m.slideDurations.station}])
+    for each item in m.customSlides
+        if customActive(item)
+            template = strOr(item.template,"announcement")
+            if template = "announcement" or template = "information" or template = "image" or template = "list" or template = "statistics"
+                groups.Push([{kind:"custom",item:item,seconds:settingNumber(item.seconds,20,8,120)}])
+            end if
+        end if
+    end for
+    if groups.Count() = 0 then groups.Push([{kind:"station",seconds:15}])
+    groups = orderGroups(groups)
     if m.firstRound <> true
         start = Rnd(groups.Count()) - 1
         for i = 1 to start
@@ -449,18 +470,104 @@ function selectUnique(pool as object, seen as object, key as string) as dynamic
     return pick
 end function
 
-function photoPool() as object
+function photoPool(background = false as boolean) as object
     photos = []
     author = CreateObject("roRegex", "^Frank\s+(P\.?\s+)?Adams$", "i")
     exclude = CreateObject("roRegex", "wikimedia|wikipedia|historical.?society", "i")
     for each photo in rows("photos", "photos")
         url = strOr(photo.url)
-        if m.excludedPhotoIds.DoesExist(LCase(strOr(photo.id))) then continue for
+        id = LCase(strOr(photo.id))
+        if background
+            if m.excludedBackgroundPhotoIds.DoesExist(id) then continue for
+        else
+            if m.excludedPhotoIds.DoesExist(id) then continue for
+        end if
         if url <> "" and strOr(photo.title) <> "" and author.IsMatch(strOr(photo.creator).Trim()) and not exclude.IsMatch(url + strOr(photo.source) + strOr(photo.license))
             photos.Push(photo)
         end if
     end for
     return photos
+end function
+
+function nextRemoteBackground(reveal as boolean) as dynamic
+    if m.backgroundRotation <> "all" then return invalid
+    if reveal and m.lastBackgroundPhoto <> invalid
+        if not m.excludedBackgroundPhotoIds.DoesExist(LCase(strOr(m.lastBackgroundPhoto.id))) then return m.lastBackgroundPhoto
+    end if
+    m.lastBackgroundPhoto = selectUnique(photoPool(true),m.backgroundSeen,"id")
+    return m.lastBackgroundPhoto
+end function
+
+function safeImageUrl(value as dynamic) as string
+    url = strOr(value)
+    if Left(url,8) = "https://" then return url
+    if Left(url,1) = "/" then url = Mid(url,2)
+    if url <> "" and Instr(1,url,":") = 0 and Left(url,1) <> "/" then return "https://norwood.ma/" + url
+    return ""
+end function
+
+function customActive(item as dynamic) as boolean
+    if type(item) <> "roAssociativeArray" then return false
+    if item.enabled = false or strOr(item.id) = "" or strOr(item.title) = "" then return false
+    if item.platform = "web" then return false
+    today = Left(eastern(utcNow().AsSeconds()).ToISOString(),10)
+    if strOr(item.startDate) <> "" and today < item.startDate then return false
+    if strOr(item.endDate) <> "" and today > item.endDate then return false
+    return true
+end function
+
+function groupKey(group as object) as string
+    if group.Count() = 0 then return ""
+    if group[0].kind = "custom" then return "custom:" + strOr(group[0].item.id)
+    return group[0].kind
+end function
+
+function orderGroups(groups as object) as object
+    if m.slideOrder.Count() = 0 then return groups
+    ordered = []
+    seen = {}
+    for each key in m.slideOrder
+        if type(key) <> "roString" and type(key) <> "String" then continue for
+        if seen.DoesExist(key) then continue for
+        for each group in groups
+            if groupKey(group) = key then ordered.Push(group)
+        end for
+        seen[key] = true
+    end for
+    for each group in groups
+        if not seen.DoesExist(groupKey(group)) then ordered.Push(group)
+    end for
+    return ordered
+end function
+
+function communityNotices() as object
+    notices = []
+    data = m.snapshot.community
+    if type(data) <> "roAssociativeArray" then return notices
+    now = utcNow().AsSeconds()
+    if type(data.notices) = "roArray"
+        for each item in data.notices
+            if epoch(strOr(item.starts)) <= now and epoch(strOr(item.expires)) > now
+                if strOr(item.title) <> "" then notices.Push({title:item.title, detail:strOr(item.detail)})
+            end if
+        end for
+    end if
+    if type(data.iss_passes) <> "roArray" or now - epoch(strOr(data.generated_at)) > 43200 then return notices
+    today = Left(eastern(now).ToISOString(),10)
+    for each period in ["morning","night"]
+        passText = []
+        for each pass in data.iss_passes
+            if pass.date = today and pass.period = period and epoch(strOr(pass.end)) > now
+                passText.Push(strOr(pass.time)+" ("+strOr(pass.direction)+")")
+            end if
+        end for
+        if passText.Count() > 0
+            title = "International Space Station visible over Norwood tonight!"
+            if period = "morning" then title = "International Space Station visible over Norwood this morning!"
+            notices.Push({title:title,detail:passText.Join("  •  ")+" · Look for a bright dot moving rapidly across the sky, weather permitting."})
+        end if
+    end for
+    return notices
 end function
 
 function latestNews() as object
@@ -550,7 +657,7 @@ function upcomingEvents() as object
         end if
         if day = "" or day > lastDay or endDay < today or item.publish_candidate = false or not access.IsMatch(strOr(item.public_access,"public")) then continue for
         title = strOr(item.title)
-        if title = "" or noise.IsMatch(title) or item.cancelled = true or item.category = "recovery" or item.category = "facility_reservation" then continue for
+        if title = "" or noise.IsMatch(title) or noise.IsMatch(strOr(item.status)) or item.cancelled = true or item.category = "recovery" or item.category = "facility_reservation" then continue for
         venue = strOr(item.venue)
         hour = strOr(item.start.time)
         if day < today
@@ -565,13 +672,15 @@ function upcomingEvents() as object
         if seen.DoesExist(key) then continue for
         seen[key] = true
         prettyTime = ""
-        if hour <> "" and hour <> "00:00"
+        if hour <> "" and hour <> "00:00" and item.all_day <> true and item.allDay <> true
             prettyTime = compactClockText(eastern(localEpoch(day,hour)))
-            if Instr(1,LCase(title),LCase(prettyTime)) > 0 then prettyTime = ""
+            normalizeTime = CreateObject("roRegex", "[:.]00|[.\s]", "i")
+            if Instr(1,normalizeTime.ReplaceAll(LCase(title),""),normalizeTime.ReplaceAll(LCase(prettyTime),"")) > 0 then prettyTime = ""
         end if
         if endDay > strOr(item.start.date) then title += " (through " + dateText(localEpoch(endDay,"12:00")) + ")"
         town = strOr(item.town)
-        regional = (item.out_of_town = true) or (town <> "" and LCase(town) <> "norwood") or Instr(1,LCase(strOr(item.notes)),"out of town") = 1
+        localTown = CreateObject("roRegex", "^(norwood|online|virtual|various|location varies|unknown|tbd|massachusetts|ma)\b", "i")
+        regional = (item.out_of_town = true) or (town <> "" and not localTown.IsMatch(town)) or Instr(1,LCase(strOr(item.notes)),"out of town") = 1
         if Instr(1,LCase(title)," @ ") > 0 and Instr(1,strOr(item.source_id),"nps-athletics") = 1 then regional = true
         if regional
             title += " · Out of town"
@@ -579,7 +688,7 @@ function upcomingEvents() as object
         end if
         if venue <> "" and Instr(1,LCase(title),LCase(venue)) > 0 then venue = ""
         priority = "1"
-        if Instr(1,LCase(venue),"town common") > 0 then priority = "0"
+        if Instr(1,LCase(venue),"town common") > 0 or Instr(1,LCase(venue),"norwood common") > 0 then priority = "0"
         if regional then priority = "2"
         if item.session_based = true and item.drop_in <> true and priority = "1" then priority = "15"
         events.Push({title:title,day:day,date:dateText(localEpoch(day,"12:00")),time:prettyTime,venue:venue,order:day+priority+strOr(hour,"99:99")})
@@ -612,7 +721,7 @@ end function
 function heyNorwood() as object
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
-    notices = []
+    notices = communityNotices()
     parking = strOr(m.snapshot.homepage)
     deadline = CreateObject("roRegex", "until April 1, ([0-9]{4})$", "i").Match(parking)
     if deadline.Count() > 1 and today <= deadline[1] + "-04-01"
@@ -632,7 +741,7 @@ function heyNorwood() as object
         if notice.kind <> "meeting" and notice.kind <> "community_meeting" then continue for
         if notice.date <> today or notice.cancelled = true or notice.status = "cancelled" then continue for
         title = strOr(notice.title).Trim()
-        if title = "" then continue for
+        if title = "" or Instr(1,LCase(title),"executive session") > 0 then continue for
         if notice.kind <> "community_meeting" and notice.highlight <> true and not highlights.IsMatch(title) then continue for
         timeMatch = timePattern.Match(strOr(notice.start_time))
         if timeMatch.Count() <> 3 then continue for

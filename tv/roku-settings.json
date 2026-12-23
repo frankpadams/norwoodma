@@ -29,7 +29,8 @@
     "giving": true,
     "trivia": true,
     "dinner": true,
-    "photos": true
+    "photos": true,
+    "station": true
   },
   "photoEverySeconds": 60,
   "photoEverySlides": 4,
@@ -50,5 +51,21 @@
   ],
   "excludedBackgroundPhotoIds": [
     "frank-norwood-sky"
-  ]
+  ],
+  "slideOrder": [
+    "weather",
+    "transit",
+    "hey",
+    "events",
+    "news",
+    "giving",
+    "trivia",
+    "dinner",
+    "station"
+  ],
+  "web": {
+    "eventDays": 14
+  },
+  "customSlides": [],
+  "backgroundRotation": "all"
 }

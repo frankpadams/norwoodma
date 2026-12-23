@@ -70,9 +70,20 @@ sub drawSlide()
     else
         reveal = false
         if kind = "trivia" and m.slide.reveal then reveal = true
-        index = nextBackground(reveal)
-        m.template.uri = ""
-        if index >= 0 then m.template.uri = "pkg:/images/background-" + index.ToStr() + ".jpg"
+        photo = nextRemoteBackground(reveal)
+        url = ""
+        if photo <> invalid then url = safeImageUrl(photo.url)
+        if url <> ""
+            m.template.opacity = 0.24
+            m.template.loadWidth = 960
+            m.template.loadHeight = 540
+            m.template.loadDisplayMode = "scaleToZoom"
+            if m.template.uri <> url then m.template.uri = url
+        else
+            index = nextBackground(reveal)
+            m.template.opacity = 1
+            if index >= 0 then m.template.uri = "pkg:/images/background-" + index.ToStr() + ".jpg"
+        end if
     end if
     m.canvas.translation = [0,0]
     if kind = "news" or kind = "giving"
@@ -100,9 +111,11 @@ sub drawSlide()
         renderPhoto(m.slide.item)
     else if kind = "transit"
         renderTransit()
+    else if kind = "custom"
+        renderCustom()
     else if kind = "station"
-        logo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
-        qr = picture(m.body, "pkg:/images/qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
+        logo = picture(m.body, "pkg:/images/bounce-logo.png", 200, 200, 374, 106)
+        qr = picture(m.body, "pkg:/images/bounce-qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
         edge = Rnd(4)
         pace = m.stationMotionPercent / 100.0
         m.bounceNodes = [logo, qr]
@@ -114,7 +127,7 @@ sub drawSlide()
         if m.stationClockEnabled
             clockPlate = CreateObject("roSGNode", "Group")
             m.body.AppendChild(clockPlate)
-            block(clockPlate, 0, 0, 368, 112, "0x081D32EE")
+            picture(clockPlate, "pkg:/images/bounce-clock.png", 0,0,368,112)
             m.bounceClockLabel = label(clockPlate, clockText(eastern(utcNow().AsSeconds())), 0, 0, 368, 112, 74, m.colors.gold, true)
             m.bounceClockLabel.horizAlign = "center"
             m.bounceNodes.Push(clockPlate)
@@ -321,7 +334,8 @@ sub renderWeatherHeader()
         end if
     end if
     if temperature <> ""
-        picture(m.weatherHeader, "pkg:/images/" + weatherIcon(conditions) + ".png", 652, 40, 73, 73)
+        night = not localDaylight(now)
+        picture(m.weatherHeader, "pkg:/images/" + weatherIcon(conditions,night) + ".png", 652, 40, 73, 73)
         label(m.weatherHeader, temperature, 743, 36, 175, 81, 58, m.colors.gold, true)
         label(m.weatherHeader, conditions, 915, 41, 469, 71, 34, m.colors.white, false, 2)
     else
@@ -330,11 +344,62 @@ sub renderWeatherHeader()
     end if
 end sub
 
-function weatherIcon(description as string) as string
+function solarToday() as dynamic
+    today = Left(eastern(utcNow().AsSeconds()).ToISOString(),10)
+    data = m.snapshot.community
+    if type(data) = "roAssociativeArray"
+        if type(data.astronomy) = "roArray"
+            for each item in data.astronomy
+                if item.date = today then return item
+            end for
+        end if
+    end if
+    backup = m.snapshot.backup
+    if type(backup) = "roAssociativeArray" and backup.daily <> invalid
+        d = backup.daily
+        if d.time <> invalid and d.sunrise <> invalid and d.sunset <> invalid
+            for i = 0 to d.time.Count()-1
+                if i >= d.sunrise.Count() or i >= d.sunset.Count() then exit for
+                if d.time[i] = today
+                    rise = utcNow()
+                    rise.FromSeconds(localEpoch(today,Mid(d.sunrise[i],12,5)))
+                    setTime = utcNow()
+                    setTime.FromSeconds(localEpoch(today,Mid(d.sunset[i],12,5)))
+                    return {sunrise:rise.ToISOString(),sunset:setTime.ToISOString(),moon_phase:""}
+                end if
+            end for
+        end if
+    end if
+    return invalid
+end function
+
+function localDaylight(now as double) as boolean
+    sun = solarToday()
+    if sun <> invalid then return now >= epoch(sun.sunrise) and now < epoch(sun.sunset)
+    backup = m.snapshot.backup
+    if type(backup) = "roAssociativeArray" and backup.current <> invalid
+        if backup.current.is_day <> invalid then return backup.current.is_day = 1
+    end if
+    p = m.snapshot.current
+    if type(p) = "roAssociativeArray" and p.properties <> invalid
+        icon = strOr(p.properties.icon)
+        if Instr(1,icon,"/night/") > 0 then return false
+    end if
+    return true
+end function
+
+function weatherIcon(description as string, night = false as boolean) as string
     text = LCase(description)
+    if Instr(1,text,"thunder") > 0 then return "storm"
     if Instr(1,text,"snow") > 0 or Instr(1,text,"sleet") > 0 then return "snow"
-    if Instr(1,text,"rain") > 0 or Instr(1,text,"thunder") > 0 or Instr(1,text,"shower") > 0 then return "rain"
-    if Instr(1,text,"cloud") > 0 or Instr(1,text,"fog") > 0 or Instr(1,text,"overcast") > 0 then return "cloud"
+    if Instr(1,text,"rain") > 0 or Instr(1,text,"shower") > 0 or Instr(1,text,"drizzle") > 0 then return "rain"
+    if Instr(1,text,"fog") > 0 or Instr(1,text,"haze") > 0 then return "fog"
+    if Instr(1,text,"partly") > 0 or Instr(1,text,"mostly sunny") > 0 or Instr(1,text,"mostly clear") > 0
+        if night then return "partly-night"
+        return "partly-day"
+    end if
+    if Instr(1,text,"cloud") > 0 or Instr(1,text,"overcast") > 0 then return "cloud"
+    if night then return "moon"
     return "sun"
 end function
 
@@ -392,34 +457,74 @@ sub renderWeather()
     for i = 0 to periods.Count() - 1
         card = periods[i]
         x = 77 + i * 356
-        block(m.body, x, 328, 337, 423, "0x0A2744BB")
-        centerLabel(card.day, x, 361, 337, 60, 43, true)
-        picture(m.body, "pkg:/images/" + weatherIcon(card.condition) + ".png", x+112, 429, 113, 102)
-        centerLabel(card.temp, x, 529, 337, 96, 80, true)
-        centerLabel(card.condition, x, 628, 337, 58, 28, false, 2)
-        centerLabel(card.low, x, 685, 337, 45, 32, false)
+        block(m.body, x, 278, 337, 330, "0x0A2744BB")
+        centerLabel(card.day, x, 288, 337, 52, 37, true)
+        picture(m.body, "pkg:/images/" + weatherIcon(card.condition) + ".png", x+122, 340, 93, 93)
+        centerLabel(card.temp, x, 430, 337, 77, 68, true)
+        centerLabel(card.condition, x, 507, 337, 49, 26, false, 2)
+        centerLabel(card.low, x, 555, 337, 44, 29, false)
     end for
     source = "Forecast: Open-Meteo"
     if nws then source = "Forecast: National Weather Service"
     if periods.Count() = 0 then source = "Forecast temporarily unavailable"
-    label(m.body, source, 77, 761, 1750, 44, 25, m.colors.soft)
-    block(m.body, 77, 822, 1760, 126, "0x0A2744BB")
-    label(m.body, "NEPONSET RIVER  ·  PLEASANT STREET", 102, 833, 1580, 44, 30, m.colors.gold, true)
-    details = []
+    label(m.body, source, 77, 612, 1750, 35, 22, m.colors.soft)
+    block(m.body, 77, 656, 1760, 264, "0x0A2744BB")
+    block(m.body, 821, 675, 2, 221, m.colors.line)
+    label(m.body, "SUN & MOON", 102, 670, 680, 44, 30, m.colors.gold, true)
+    sun = solarToday()
+    rise = "Unavailable"
+    sets = "Unavailable"
+    phase = "Unavailable"
+    if sun <> invalid
+        rise = compactClockText(eastern(epoch(sun.sunrise)))
+        sets = compactClockText(eastern(epoch(sun.sunset)))
+        phase = strOr(sun.moon_phase,"Unavailable")
+    end if
+    label(m.body,"Sunrise",102,722,220,43,30,m.colors.soft)
+    label(m.body,rise,330,722,450,43,34,m.colors.white,true)
+    label(m.body,"Sunset",102,770,220,43,30,m.colors.soft)
+    label(m.body,sets,330,770,450,43,34,m.colors.white,true)
+    label(m.body,"Moon phase",102,818,220,43,30,m.colors.soft)
+    label(m.body,phase,330,818,450,43,32,m.colors.white,true,2)
+    label(m.body, "NEPONSET RIVER · PLEASANT STREET", 850, 670, 950, 44, 30, m.colors.gold, true)
+    height = invalid
+    flow = invalid
+    stamp = 0#
     if recent("river", 1800) and m.snapshot.river.features <> invalid
         for each feature in m.snapshot.river.features
             p = feature.properties
             if p = invalid then continue for
             readingValue = numberOrInvalid(p.value)
             if readingValue = invalid or utcNow().AsSeconds() - epoch(strOr(p.time)) > 7200 then continue for
-            if p.parameter_code = "00065" then details.Push(FormatJson(readingValue) + " ft")
-            if p.parameter_code = "00060" then details.Push(FormatJson(readingValue) + " cfs")
+            if p.parameter_code = "00065"
+                height = readingValue
+                stamp = epoch(strOr(p.time))
+            end if
+            if p.parameter_code = "00060" then flow = readingValue
         end for
     end if
-    reading = "Gauge data temporarily unavailable"
-    if details.Count() > 0 then reading = details.Join("  •  ") + "  ·  USGS provisional data  ·  Action stage 8 ft"
-    label(m.body, reading, 102, 883, 1150, 47, 31, m.colors.soft)
-    if recent("history", 1800) then renderRiverChart(rows("history"))
+    reading = "Height unavailable"
+    if height <> invalid then reading = FormatJson(nearestInt(height*100)/100.0) + " ft"
+    if flow <> invalid then reading += "  •  " + nearestInt(flow).ToStr() + " cfs"
+    samples = []
+    if recent("history",1800) then samples = rows("history")
+    if height <> invalid
+        prev = invalid
+        for each point in samples
+            if epoch(point.time) <= stamp-86400 then prev = point.height
+        end for
+        if prev <> invalid
+            trend = "Steady"
+            if height-prev > .05 then trend = "Rising"
+            if height-prev < -.05 then trend = "Falling"
+            reading += "  •  " + trend
+        end if
+    end if
+    label(m.body, reading, 850, 720, 950, 45, 34, m.colors.white,true)
+    if samples.Count() > 1 then renderRiverChart(samples)
+    caption = "USGS provisional · Action stage 8 ft"
+    if stamp > 0 then caption += " · " + compactClockText(eastern(stamp))
+    label(m.body, caption, 850, 867, 950, 42, 23, m.colors.soft)
 end sub
 
 sub renderRiverChart(samples as object)
@@ -435,12 +540,12 @@ sub renderRiverChart(samples as object)
     end for
     span = high - low
     if span < 0.01 then span = 0.01
-    label(m.body, "7-DAY RIVER HEIGHT", 1332, 827, 475, 33, 23, m.colors.soft, true)
-    lastX = 1332
-    lastY = 928 - (samples[0].height - low) / span * 61
+    label(m.body, "7-DAY RIVER HEIGHT", 850, 771, 430, 33, 23, m.colors.soft, true)
+    lastX = 1260
+    lastY = 853 - (samples[0].height - low) / span * 68
     for i = 1 to samples.Count() - 1
-        x = 1332 + (epoch(samples[i].time) - start) / duration * 470
-        y = 928 - (samples[i].height - low) / span * 61
+        x = 1260 + (epoch(samples[i].time) - start) / duration * 530
+        y = 853 - (samples[i].height - low) / span * 68
         dist = Sqr((x-lastX)^2 + (y-lastY)^2)
         node = block(m.body, lastX, lastY, dist, 3, m.colors.gold)
         if x > lastX then node.rotation = -Atn((y-lastY)/(x-lastX))
@@ -655,19 +760,58 @@ sub renderNotices()
     label(m.body, "Hey, Norwood!", 64, 175, 1720, 92, 68, m.colors.gold, true)
     items = m.slide.items
     if items.Count() = 0 then return
-    for i = 0 to items.Count() - 1
-        y = 295 + i * 150
-        label(m.body, items[i].title, 64, y, 1740, 88, 40, m.colors.white, true, 2)
-        label(m.body, items[i].detail, 64, y + 88, 1740, 42, 29, m.colors.soft)
-        block(m.body, 64, y + 138, 1740, 2, m.colors.line)
+    maxRows = items.Count()
+    if maxRows > 4 then maxRows = 4
+    rowHeight = Int(610/maxRows)
+    for i = 0 to maxRows - 1
+        y = 285 + i * rowHeight
+        titleFit = fitText(items[i].title,1700,65,43,30)
+        label(m.body,titleFit.lines.Join(Chr(10)),64,y,1740,65,titleFit.size,m.colors.white,true,titleFit.lines.Count())
+        detailFit = fitText(items[i].detail,1700,rowHeight-75,32,23,false)
+        label(m.body,detailFit.lines.Join(Chr(10)),64,y+65,1740,rowHeight-75,detailFit.size,m.colors.soft,false,detailFit.lines.Count())
+        block(m.body,64,y+rowHeight-4,1740,2,m.colors.line)
     end for
+end sub
+
+sub renderCustom()
+    item = m.slide.item
+    if not customActive(item) then return
+    template = strOr(item.template,"announcement")
+    slideHeading(strOr(item.eyebrow,"NORWOOD.MA"),item.title,64)
+    if template = "image"
+        url = safeImageUrl(item.image)
+        if url <> "" then picture(m.body,url,70,288,1760,585)
+    else if template = "list" or template = "statistics"
+        data = item.items
+        if type(data) = "roArray"
+            count = data.Count()
+            if count > 8 then count = 8
+            if count > 0
+                h = Int(585/count)
+                for i = 0 to count-1
+                    row = data[i]
+                    if type(row) <> "roAssociativeArray" then continue for
+                    y = 288 + i*h
+                    titleFit = fitText(strOr(row.title),1100,h-4,43,25)
+                    detailFit = fitText(strOr(row.detail),570,h-4,36,23,false)
+                    label(m.body,titleFit.lines.Join(Chr(10)),70,y,1120,h-4,titleFit.size,m.colors.white,true,titleFit.lines.Count())
+                    detail = label(m.body,detailFit.lines.Join(Chr(10)),1220,y,570,h-4,detailFit.size,m.colors.gold,false,detailFit.lines.Count())
+                    detail.horizAlign = "right"
+                    block(m.body,70,y+h-2,1740,2,m.colors.line)
+                end for
+            end if
+        end if
+    else
+        fitted = fitText(strOr(item.text),1670,580,50,28,false)
+        label(m.body,fitted.lines.Join(Chr(10)),70,288,1730,580,fitted.size,m.colors.white,false,fitted.lines.Count())
+    end if
+    label(m.body,strOr(item.footer),70,882,1500,55,26,m.colors.soft,false,2)
 end sub
 
 sub bounceTick()
     if m.bounceBodies = invalid then return
-    ' Keep positions and velocity in ordinary BrightScript data, never read
-    ' node.translation in the animation loop. Use the deployed pairwise
-    ' collision rule (reverse both objects once per contact).
+    ' Positions and velocities stay in BrightScript data. Exchange only
+    ' the velocity normal to the contact; keep tangential motion.
     nowMs = m.session.TotalMilliseconds()
     frameStep = (nowMs - m.bounceTime) / 50.0
     m.bounceTime = nowMs
@@ -686,10 +830,6 @@ sub bounceTick()
             overlap = a.x < b.x+b.w and a.x+a.w > b.x and a.y < b.y+b.h and a.y+a.h > b.y
             if overlap
                 if m.bouncePairs[key] <> true
-                    a.vx = -a.vx
-                    a.vy = -a.vy
-                    b.vx = -b.vx
-                    b.vy = -b.vy
                     ' Separate the rectangles by the smaller penetration.
                     if a.x+a.w/2 > b.x+b.w/2
                         leftBody = b
@@ -708,11 +848,21 @@ sub bounceTick()
                     overlapX = leftBody.x+leftBody.w-rightBody.x
                     overlapY = topBody.y+topBody.h-bottomBody.y
                     if overlapX <= overlapY
-                        leftBody.x -= overlapX/2
-                        rightBody.x += overlapX/2
+                        if leftBody.vx > rightBody.vx
+                            temp = leftBody.vx
+                            leftBody.vx = rightBody.vx
+                            rightBody.vx = temp
+                        end if
+                        leftBody.x -= overlapX/2 + .1
+                        rightBody.x += overlapX/2 + .1
                     else
-                        topBody.y -= overlapY/2
-                        bottomBody.y += overlapY/2
+                        if topBody.vy > bottomBody.vy
+                            temp = topBody.vy
+                            topBody.vy = bottomBody.vy
+                            bottomBody.vy = temp
+                        end if
+                        topBody.y -= overlapY/2 + .1
+                        bottomBody.y += overlapY/2 + .1
                     end if
                     clampBounce(a)
                     clampBounce(b)
@@ -758,7 +908,7 @@ sub renderDinner()
     day = Left(now.GetWeekday(), 3)
     for each r in rows("restaurants", "restaurants")
         town = LCase(strOr(r.municipality, strOr(r.city, strOr(r.coverage, "Norwood")))).Trim()
-        if town <> "norwood" or r.dinner_spinner = false or r.food_menu = false or strOr(r.name) = ""
+        if town <> "norwood" or r.out_of_town = true or r.dinner_spinner = false or r.food_menu = false or strOr(r.name) = ""
             continue for
         end if
         if r.hours <> invalid and restaurantDone(r.hours[day], now.GetHours() * 60 + now.GetMinutes())
@@ -882,8 +1032,8 @@ sub renderTransitBoard()
         hasSchedule = recent(schedule, 1800) or recent(tomorrow, 1800)
         for row = 0 to 1
             direction = 1 - row
-            text = "Inbound"
-            if direction = 0 then text = "Outbound"
+            text = "Toward South Station"
+            if direction = 0 then text = "From South Station"
             live = departure(prediction, direction, now, 150)
             planned = departure(schedule, direction, now, 1800)
             if planned = 0 then planned = departure(tomorrow, direction, now, 1800)
