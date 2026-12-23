@@ -621,10 +621,10 @@ function alertDetailPages(items as object) as object
     for each item in items
         value = strOr(item.expanded,item.summary)
         if value = "" then value = item.title
-        ' Use a conservative fixed line length for long official bulletins.
-        ' No repeated SceneGraph text measurement on the animation thread.
-        fitted = {size:32,lines:wrapAlertText(value,50)}
-        perPage = Int(520/(fitted.size*1.24))
+        ' Fit against the full alert text area without measuring SceneGraph nodes.
+        ' Prefer a larger font, then reduce only enough to fit or paginate.
+        fitted = fitText(value,1660,530,38,32,false)
+        perPage = Int(530/(fitted.size*1.24))
         current = []
         for each line in fitted.lines
             if current.Count() >= perPage
@@ -647,8 +647,9 @@ sub renderNotices()
         label(m.body,"OFFICIAL ALERT",64,150,1740,56,32,ink,true)
         titleFit = fitText(item.title,1740,120,58,26)
         label(m.body,titleFit.lines.Join(Chr(10)),64,210,1740,120,titleFit.size,ink,true,titleFit.lines.Count())
-        label(m.body,m.slide.lines.Join(Chr(10)),64,340,1740,520,m.slide.size,ink,false,m.slide.lines.Count())
-        label(m.body,item.detail,64,885,1740,75,29,ink,true,2)
+        alertBody = label(m.body,m.slide.lines.Join(Chr(10)),64,340,1740,530,m.slide.size,ink,false,m.slide.lines.Count())
+        alertBody.vertAlign = "top"
+        label(m.body,item.detail,64,885,1500,75,29,ink,true,2)
         return
     end if
     label(m.body, "Hey, Norwood!", 64, 175, 1720, 92, 68, m.colors.gold, true)

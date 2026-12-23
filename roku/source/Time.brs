@@ -46,6 +46,14 @@ function clockText(clock as object) as string
     return hour.ToStr() + ":" + pad2(clock.GetMinutes()) + suffix
 end function
 
+function compactClockText(clock as object) as string
+    stamp = clockText(clock)
+    if clock.GetMinutes() = 0
+        stamp = Left(stamp, Len(stamp)-6) + Right(stamp, 3)
+    end if
+    return stamp
+end function
+
 function dateText(seconds as double) as string
     clock = eastern(seconds)
     days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]

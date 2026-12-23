@@ -566,7 +566,7 @@ function upcomingEvents() as object
         seen[key] = true
         prettyTime = ""
         if hour <> "" and hour <> "00:00"
-            prettyTime = clockText(eastern(localEpoch(day,hour)))
+            prettyTime = compactClockText(eastern(localEpoch(day,hour)))
             if Instr(1,LCase(title),LCase(prettyTime)) > 0 then prettyTime = ""
         end if
         if endDay > strOr(item.start.date) then title += " (through " + dateText(localEpoch(endDay,"12:00")) + ")"
@@ -641,7 +641,7 @@ function heyNorwood() as object
         key = normalized.ReplaceAll(LCase(suffix.Replace(title, "")), " ").Trim() + "|" + startTime.ToStr()
         if seen.DoesExist(key) then continue for
         seen[key] = true
-        meetings.Push({title:title, detail:"Today  •  " + clockText(eastern(startTime)), order:startTime})
+        meetings.Push({title:title, detail:"Today  •  " + compactClockText(eastern(startTime)), order:startTime})
     end for
     meetings.SortBy("order")
     for each meeting in meetings
@@ -680,7 +680,7 @@ sub updateAlert(now as double)
                 key = LCase(title)
                 if seen.DoesExist(key) then continue for
                 seen[key] = true
-                detail = strOr(p.senderName, "National Weather Service") + " · Until " + dateText(epoch(strOr(p.expires))) + " " + clockText(eastern(epoch(strOr(p.expires))))
+                detail = strOr(p.senderName, "National Weather Service") + " · Until " + dateText(epoch(strOr(p.expires))) + " " + compactClockText(eastern(epoch(strOr(p.expires))))
                 expanded = strOr(p.headline) + " " + strOr(p.description) + " " + strOr(p.instruction)
                 alerts.Push({title:title, summary:strOr(p.headline), expanded:expanded.Trim(), detail:detail})
             end for
@@ -725,7 +725,7 @@ end sub
 ' Retain alert data while the station animation is active. Neither the
 ' ticker label nor its translation is touched until an eligible slide.
 sub syncAlertFooter()
-    if m.slide.kind = "station"
+    if m.slide.kind = "station" or m.slide.kind = "alerts"
         m.alertGroup.visible = false
         return
     end if
