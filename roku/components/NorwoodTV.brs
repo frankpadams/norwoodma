@@ -600,10 +600,14 @@ sub updateAlert(now as double)
         if m.snapshot.river.features <> invalid
             for each feature in m.snapshot.river.features
                 p = feature.properties
-                if p <> invalid and p.parameter_code = "00065" and p.value <> invalid
-                    if p.value >= 8 and now - epoch(strOr(p.time)) < 7200
-                        alerts.Push({title:"Neponset River at action stage", summary:FormatJson(p.value) + " ft · Action stage 8 ft", detail:"USGS · Pleasant Street gauge"})
-                    end if
+                if p = invalid then continue for
+                if p.parameter_code <> "00065" then continue for
+                height = numberOrInvalid(p.value)
+                if height = invalid then continue for
+                stamp = epoch(strOr(p.time))
+                if stamp <= 0 or stamp > now or now - stamp >= 7200 then continue for
+                if height >= 8
+                    alerts.Push({title:"Neponset River at action stage", summary:FormatJson(height) + " ft · Action stage 8 ft", detail:"USGS · Pleasant Street gauge"})
                 end if
             end for
         end if

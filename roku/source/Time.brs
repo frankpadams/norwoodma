@@ -67,3 +67,13 @@ end function
 function nearestInt(value as double) as integer
     return Int(value + 0.5)
 end function
+
+' Live APIs can return JSON numbers or numeric strings. Reject everything
+' else (including empty/missing readings) before any numeric comparison.
+function numberOrInvalid(value as dynamic) as dynamic
+    if value = invalid then return invalid
+    raw = strOr(value, FormatJson(value)).Trim()
+    if raw = "" then return invalid
+    if not CreateObject("roRegex", "^[+-]?[0-9]+([.][0-9]+)?([eE][+-]?[0-9]+)?$", "").IsMatch(raw) then return invalid
+    return Val(raw)
+end function

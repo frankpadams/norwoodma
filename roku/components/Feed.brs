@@ -147,9 +147,11 @@ function riverSamples(body as string) as dynamic
     samples = []
     for each feature in data.features
         p = feature.properties
-        if p <> invalid and p.value <> invalid and p.time <> invalid
-            samples.Push({height:Val(strOr(p.value, FormatJson(p.value))), time:p.time})
-        end if
+        if p = invalid then continue for
+        height = numberOrInvalid(p.value)
+        stamp = strOr(p.time)
+        if height = invalid or stamp = "" then continue for
+        samples.Push({height:height, time:stamp})
     end for
     samples.SortBy("time")
     if samples.Count() < 2 then return samples

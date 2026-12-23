@@ -273,24 +273,28 @@ end sub
 sub renderTrivia()
     q = m.question
     if q = invalid or q.a = invalid or q.a.Count() <> 4 then return
-    fitted = fitText(q.q,1760,214,83,22)
+    answerIndex = numberOrInvalid(q.c)
+    if answerIndex = invalid then return
+    if answerIndex < 0 or answerIndex > 3 or answerIndex <> Int(answerIndex) then return
+    answerIndex = Int(answerIndex)
+    fitted = fitText(strOr(q.q),1760,214,83,22)
     label(m.body, fitted.lines.Join(Chr(10)), 77, 210, 1760, 214, fitted.size, m.colors.white, true, fitted.lines.Count())
     for i = 0 to 3
         x = 77 + (i mod 2) * 895
         y = 451 + Int(i / 2) * 177
         ink = m.colors.white
         fill = "0xFFFFFF18"
-        if m.slide.reveal and i = q.c
+        if m.slide.reveal and i = answerIndex
             ink = m.colors.navy
             fill = m.colors.gold
         end if
         block(m.body, x, y, 868, 151, fill)
-        answer = Mid("ABCD", i + 1, 1) + ". " + q.a[i]
+        answer = Mid("ABCD", i + 1, 1) + ". " + strOr(q.a[i])
         fitted = fitText(answer,809,133,54,20,false)
         label(m.body, fitted.lines.Join(Chr(10)), x + 29, y + 8, 809, 133, fitted.size, ink, false, fitted.lines.Count())
     end for
     note = "Answer revealed shortly."
-    if m.slide.reveal then note = strOr(q.fact, q.a[q.c]) + "  •  Play more at www.Norwood.ma"
+    if m.slide.reveal then note = strOr(q.fact, strOr(q.a[answerIndex])) + "  •  Play more at www.Norwood.ma"
     fitted = fitText(note,1760,154,42,18,false)
     label(m.body, fitted.lines.Join(Chr(10)), 77, 793, 1760, 154, fitted.size, m.colors.soft, false, fitted.lines.Count())
 end sub
@@ -302,14 +306,20 @@ sub renderWeatherHeader()
     conditions = ""
     temperature = ""
     now = utcNow().AsSeconds()
-    if p <> invalid and p.temperature <> invalid and p.temperature.value <> invalid and now - epoch(strOr(p.timestamp)) < 7200
-        temperature = nearestInt(p.temperature.value * 9 / 5 + 32).ToStr() + "°F"
+    tempC = invalid
+    if p <> invalid and p.temperature <> invalid
+        if now - epoch(strOr(p.timestamp)) < 7200 then tempC = numberOrInvalid(p.temperature.value)
+    end if
+    if tempC <> invalid
+        temperature = nearestInt(tempC * 9 / 5 + 32).ToStr() + "°F"
         conditions = strOr(p.textDescription, "Norwood")
     else if recent("backup", 900) and m.snapshot.backup.current <> invalid
         current = m.snapshot.backup.current
-        if current.temperature_2m <> invalid and current.weather_code <> invalid
-            temperature = nearestInt(current.temperature_2m).ToStr() + "°F"
-            conditions = describeWeather(current.weather_code)
+        tempF = numberOrInvalid(current.temperature_2m)
+        code = numberOrInvalid(current.weather_code)
+        if tempF <> invalid and code <> invalid
+            temperature = nearestInt(tempF).ToStr() + "°F"
+            conditions = describeWeather(Int(code))
         end if
     end if
     if temperature <> ""
@@ -349,14 +359,19 @@ sub renderWeather()
             now = utcNow().AsSeconds()
             for i = 0 to values.Count() - 1
                 p = values[i]
-                if p.isDaytime <> true or epoch(strOr(p.endTime)) <= now or p.temperature = invalid
+                if p = invalid then continue for
+                highTemp = numberOrInvalid(p.temperature)
+                if p.isDaytime <> true or epoch(strOr(p.endTime)) <= now or highTemp = invalid
                     continue for
                 end if
                 low = ""
-                if i + 1 < values.Count() and values[i+1].isDaytime = false and values[i+1].temperature <> invalid
-                    low = "Low " + values[i+1].temperature.ToStr() + "°"
+                if i + 1 < values.Count()
+                    if values[i+1] <> invalid and values[i+1].isDaytime = false
+                        lowTemp = numberOrInvalid(values[i+1].temperature)
+                        if lowTemp <> invalid then low = "Low " + nearestInt(lowTemp).ToStr() + "°"
+                    end if
                 end if
-                periods.Push({day:strOr(p.name), temp:p.temperature.ToStr() + "°", low:low, condition:strOr(p.shortForecast)})
+                periods.Push({day:strOr(p.name), temp:nearestInt(highTemp).ToStr() + "°", low:low, condition:strOr(p.shortForecast)})
                 if periods.Count() = 5 then exit for
             end for
             nws = periods.Count() > 0
@@ -366,10 +381,13 @@ sub renderWeather()
         data = m.snapshot.backup.daily
         if data.time <> invalid and data.weather_code <> invalid and data.temperature_2m_max <> invalid and data.temperature_2m_min <> invalid
             for i = 0 to data.time.Count() - 1
-                if data.temperature_2m_max[i] = invalid or data.temperature_2m_min[i] = invalid or data.weather_code[i] = invalid
-                    continue for
-                end if
-                periods.Push({day:dateText(localEpoch(data.time[i], "12:00")), temp:nearestInt(data.temperature_2m_max[i]).ToStr()+"°", low:"Low "+nearestInt(data.temperature_2m_min[i]).ToStr()+"°", condition:describeWeather(data.weather_code[i])})
+                if i >= data.temperature_2m_max.Count() or i >= data.temperature_2m_min.Count() or i >= data.weather_code.Count() then exit for
+                highTemp = numberOrInvalid(data.temperature_2m_max[i])
+                lowTemp = numberOrInvalid(data.temperature_2m_min[i])
+                code = numberOrInvalid(data.weather_code[i])
+                day = strOr(data.time[i])
+                if highTemp = invalid or lowTemp = invalid or code = invalid or day = "" then continue for
+                periods.Push({day:dateText(localEpoch(day, "12:00")), temp:nearestInt(highTemp).ToStr()+"°", low:"Low "+nearestInt(lowTemp).ToStr()+"°", condition:describeWeather(Int(code))})
             end for
         end if
     end if
@@ -393,11 +411,11 @@ sub renderWeather()
     if recent("river", 1800) and m.snapshot.river.features <> invalid
         for each feature in m.snapshot.river.features
             p = feature.properties
-            if p = invalid or p.value = invalid or utcNow().AsSeconds() - epoch(strOr(p.time)) > 7200
-                continue for
-            end if
-            if p.parameter_code = "00065" then details.Push(strOr(p.value, FormatJson(p.value)) + " ft")
-            if p.parameter_code = "00060" then details.Push(strOr(p.value, FormatJson(p.value)) + " cfs")
+            if p = invalid then continue for
+            readingValue = numberOrInvalid(p.value)
+            if readingValue = invalid or utcNow().AsSeconds() - epoch(strOr(p.time)) > 7200 then continue for
+            if p.parameter_code = "00065" then details.Push(FormatJson(readingValue) + " ft")
+            if p.parameter_code = "00060" then details.Push(FormatJson(readingValue) + " cfs")
         end for
     end if
     reading = "Gauge data temporarily unavailable"
@@ -855,13 +873,15 @@ sub renderTransitBoard()
     if recent("vehicles", 120) and m.snapshot.vehicles.data <> invalid
         for each item in m.snapshot.vehicles.data
             p = item.attributes
-            if p = invalid or p.latitude = invalid or p.longitude = invalid
-                continue for
-            end if
+            if p = invalid then continue for
+            lat = numberOrInvalid(p.latitude)
+            lon = numberOrInvalid(p.longitude)
+            if lat = invalid or lon = invalid then continue for
+            if lat < -85 or lat > 85 or lon < -180 or lon > 180 then continue for
             if now - epoch(strOr(p.updated_at)) > 180
                 continue for
             end if
-            point = mapPoint(p.latitude, p.longitude)
+            point = mapPoint(lat, lon)
             if point[0] < 18 or point[0] > 1042 or point[1] < 18 or point[1] > 622
                 continue for
             end if
@@ -875,10 +895,11 @@ sub renderTransitBoard()
                 badge = "bus"
                 text = "34E"
             end if
-            if p.bearing <> invalid
+            bearing = numberOrInvalid(p.bearing)
+            if bearing <> invalid
                 arrow = picture(m.markers, "pkg:/images/"+badge+"-arrow.png", point[0]-25, point[1]-25, 50,50)
                 arrow.scaleRotateCenter = [25,25]
-                arrow.rotation = -p.bearing * 0.0174532925199433
+                arrow.rotation = -bearing * 0.0174532925199433
             end if
             picture(m.markers, "pkg:/images/"+badge+".png", point[0]-16, point[1]-16, 32,32)
             node = label(m.markers, text, point[0]-24, point[1]-14, 48,28, 13, m.colors.white, true)
@@ -910,9 +931,10 @@ function departure(key as string, direction as integer, now as double, maxAge as
     best = 0#
     for each item in m.snapshot[key].data
         p = item.attributes
-        if p = invalid or p.direction_id <> direction or p.schedule_relationship = "CANCELLED"
-            continue for
-        end if
+        if p = invalid then continue for
+        directionId = numberOrInvalid(p.direction_id)
+        if directionId = invalid then continue for
+        if directionId <> direction or p.schedule_relationship = "CANCELLED" then continue for
         stamp = epoch(strOr(p.departure_time, strOr(p.arrival_time)))
         if stamp >= now - 60 and (best = 0 or stamp < best) then best = stamp
     end for
