@@ -1118,12 +1118,22 @@ sub renderTransitBoard()
         hasSchedule = recent(schedule, 1800) or recent(tomorrow, 1800)
         for row = 0 to 1
             direction = 1 - row
-            text = "Toward South Station"
-            if direction = 0 then text = "From South Station"
+            tripKey = schedule
             live = departure(prediction, direction, now, 150)
             planned = departure(schedule, direction, now, 1800)
-            if planned = 0 then planned = departure(tomorrow, direction, now, 1800)
-            if planned = 0 and not hasSchedule then planned = bundledDeparture(i, direction, now)
+            if planned = 0
+                tripKey = tomorrow
+                planned = departure(tomorrow, direction, now, 1800)
+            end if
+            if planned = 0 and not hasSchedule
+                tripKey = ""
+                planned = bundledDeparture(i, direction, now)
+            end if
+            if live > 0
+                text = railTripLabel(prediction, live, direction)
+            else
+                text = railTripLabel(tripKey, planned, direction)
+            end if
             timeText = "No departure data"
             if live > 0
                 minutes = Int((live-now+59)/60)
@@ -1145,7 +1155,8 @@ sub renderTransitBoard()
                 timeText = "No upcoming train"
             end if
             lineY = y + 53 + row * 54
-            label(m.transitBoard, text, x, lineY, 452, 48, 27, m.colors.white, true)
+            fitted = fitText(text,432,48,27,19,true)
+            label(m.transitBoard, fitted.lines.Join(Chr(10)), x, lineY, 432, 48, fitted.size, m.colors.white, true, fitted.lines.Count())
             value = label(m.transitBoard, timeText, 1592, lineY, 275, 48, 27, m.colors.soft)
             value.horizAlign = "right"
         end for
@@ -1206,6 +1217,56 @@ sub renderTransitBoard()
     end if
     m.serviceLabel.text = trafficText + "  •  Basemap: Esri, HERE, Garmin, USGS  •  " + status
 end sub
+
+' Use the metadata belonging to the departure actually displayed.
+function railTripLabel(key as string, stamp as double, direction as integer) as string
+    fallback = "Inbound · South Station"
+    if direction = 0 then fallback = "Outbound · Franklin/Foxboro"
+    if key = "" or stamp = 0 then return fallback
+    feed = m.snapshot[key]
+    if feed = invalid then return fallback
+    if feed.data = invalid or feed.included = invalid then return fallback
+    tripId = ""
+    for each item in feed.data
+        p = item.attributes
+        if p = invalid then continue for
+        if numberOrInvalid(p.direction_id) <> direction or p.schedule_relationship = "CANCELLED" then continue for
+        if epoch(strOr(p.departure_time, strOr(p.arrival_time))) <> stamp then continue for
+        if item.relationships = invalid then continue for
+        if item.relationships.trip = invalid then continue for
+        if item.relationships.trip.data = invalid then continue for
+        tripId = strOr(item.relationships.trip.data.id)
+        exit for
+    end for
+    if tripId = "" then return fallback
+    for each trip in feed.included
+        if trip.type <> "trip" or trip.id <> tripId then continue for
+        head = ""
+        if trip.attributes <> invalid then head = strOr(trip.attributes.headsign)
+        if direction = 0 and head <> "" then return "South Station → " + head
+        if direction = 1 and head <> "" then fallback = "Inbound · " + head
+        if trip.relationships = invalid then return fallback
+        if trip.relationships.route_pattern = invalid then return fallback
+        if trip.relationships.route_pattern.data = invalid then return fallback
+        patternId = strOr(trip.relationships.route_pattern.data.id)
+        patterns = m.snapshot.railpatterns
+        if patterns = invalid then return fallback
+        if patterns.data = invalid then return fallback
+        for each pattern in patterns.data
+            if pattern.id <> patternId or pattern.attributes = invalid then continue for
+            patternName = strOr(pattern.attributes.name)
+            if direction = 1
+                match = CreateObject("roRegex", "^(.+?) (?:-|–|—|to) (South Station)(?:$| via )", "i").Match(patternName)
+                if match.Count() > 2 then return match[1] + " → " + match[2]
+            else
+                match = CreateObject("roRegex", "^(South Station) (?:-|–|—|to) (.+)$", "i").Match(patternName)
+                if match.Count() > 2 then return match[1] + " → " + match[2]
+            end if
+        end for
+        return fallback
+    end for
+    return fallback
+end function
 
 function departure(key as string, direction as integer, now as double, maxAge as integer) as double
     if not recent(key, maxAge) or m.snapshot[key].data = invalid then return 0#

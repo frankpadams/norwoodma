@@ -24,6 +24,7 @@ sub refresh()
         if kind = "transit"
             urls = {vehicles:mbta+"vehicles?filter%5Broute%5D=34E,CR-Franklin", service:mbta+"alerts?filter%5Broute%5D=34E,CR-Franklin"}
         end if
+        if kind = "railschedule" then urls.railpatterns = mbta + "route_patterns?filter%5Broute%5D=CR-Franklin"
         stops = ["place-FB-0143", "place-FB-0148", "place-FB-0166"]
         serviceDay = eastern(utcNow().AsSeconds())
         today = Left(serviceDay.ToISOString(), 10)
@@ -31,7 +32,7 @@ sub refresh()
         serviceDay.FromSeconds(serviceDay.AsSeconds() + 86400)
         tomorrow = Left(serviceDay.ToISOString(), 10)
         for i = 0 to 2
-            query = "?filter%5Broute%5D=CR-Franklin&filter%5Bstop%5D=" + stops[i] + "&page%5Blimit%5D=100"
+            query = "?filter%5Broute%5D=CR-Franklin&filter%5Bstop%5D=" + stops[i] + "&page%5Blimit%5D=100&include=trip"
             if kind = "transit"
                 urls["prediction" + i.ToStr()] = mbta + "predictions" + query
             else
