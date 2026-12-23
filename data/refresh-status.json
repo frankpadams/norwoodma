@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:13:39.138912-05:00",
+  "generated_at": "2026-12-22T23:20:04.911652-05:00",
   "offline": false,
   "events_published": 1171,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1171,
-      "generated_at": "2026-12-22T23:13:38.550881-05:00"
+      "generated_at": "2026-12-22T23:20:04.406153-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 93,
-      "generated_at": "2026-12-22T23:13:38.555923-05:00"
+      "generated_at": "2026-12-22T23:20:04.412410-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 604,
-      "generated_at": "2026-12-22T23:13:38.566624-05:00"
+      "generated_at": "2026-12-22T23:20:04.426282-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 464,
-      "generated_at": "2026-12-22T23:13:38.575494-05:00"
+      "generated_at": "2026-12-22T23:20:04.436892-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 6,
-      "generated_at": "2026-12-22T23:13:38.580197-05:00"
+      "generated_at": "2026-12-22T23:20:04.442753-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 15,
-      "generated_at": "2026-12-22T23:13:38.585258-05:00"
+      "generated_at": "2026-12-22T23:20:04.449132-05:00"
     }
   ],
   "recreation_programs": 98,
@@ -400,10 +400,11 @@
     },
     {
       "source_id": "norwood-girl-scouts-public-events",
-      "ok": true,
+      "ok": false,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
+      "retained_events": 0
     },
     {
       "source_id": "norwood-junior-womans-club",
@@ -531,10 +532,11 @@
     },
     {
       "source_id": "norwood-town-news",
-      "ok": true,
+      "ok": false,
       "method": "html_list",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
+      "retained_events": 0
     },
     {
       "source_id": "norwood-town-news-calendar",
@@ -1454,10 +1456,11 @@
     },
     {
       "source_id": "vfw-discovery",
-      "ok": true,
+      "ok": false,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
+      "retained_events": 0
     },
     {
       "source_id": "washington-no7-events",
@@ -1519,12 +1522,13 @@
     },
     {
       "source_id": "womens-business-network-norwood",
-      "ok": true,
+      "ok": false,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
-      "access_limited": false
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 0
     },
     {
       "source_id": "womens-community-committee",
@@ -1538,12 +1542,13 @@
     },
     {
       "source_id": "norwood-art-association-events",
-      "ok": true,
+      "ok": false,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
-      "access_limited": false
+      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 0
     },
     {
       "source_id": "together-yes-events",
@@ -1693,7 +1698,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 92,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1701,7 +1706,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 92,
+      "found": 93,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1766,9 +1771,10 @@
     {
       "source": "Norwood Town News",
       "url": "https://www.norwoodtownnews.com/",
-      "ok": true,
-      "found": 10,
-      "method": "jsonld+semantic_html+visible_dates"
+      "ok": false,
+      "found": 0,
+      "method": "page_parsers",
+      "note": "403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/"
     },
     {
       "source": "queue_health",
