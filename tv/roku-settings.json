@@ -67,5 +67,10 @@
     "eventDays": 14
   },
   "customSlides": [],
-  "backgroundRotation": "all"
+  "backgroundRotation": "all",
+  "transitLabels": {
+    "inbound": "Inbound → South Station",
+    "outbound": "Outbound → {destination}",
+    "outboundUnknown": "Outbound"
+  }
 }

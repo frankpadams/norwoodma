@@ -122,9 +122,9 @@ sub tick()
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.28 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.29 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.28 entered slide: "; m.slide.kind
+        print "Norwood 2.13.29 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
@@ -185,6 +185,16 @@ end sub
 
 ' This is controlled by the site's owner, not by viewer preferences.
 sub applyDisplaySettings(config as object)
+    defaultsLabels = {inbound:"Inbound → South Station",outbound:"Outbound → {destination}",outboundUnknown:"Outbound"}
+    m.transitLabels = {}
+    configuredLabels = config.transitLabels
+    if type(configuredLabels) <> "roAssociativeArray" then configuredLabels = {}
+    for each key in defaultsLabels
+        value = strOr(configuredLabels[key],defaultsLabels[key]).Trim()
+        if value = "" or Len(value) > 100 then value = defaultsLabels[key]
+        m.transitLabels[key] = value
+    end for
+    m.transitDirty = true
     defaults = {weather:20,transit:30,hey:18,news:m.eventPageSeconds,giving:m.eventPageSeconds,trivia:15,triviaReveal:8,dinner:12,station:30,photo:8,alerts:25}
     durations = config.slideSeconds
     if type(durations) <> "roAssociativeArray" then durations = {}

@@ -1118,7 +1118,7 @@ sub renderTransitBoard()
         hasSchedule = recent(schedule, 1800) or recent(tomorrow, 1800)
         for row = 0 to 1
             direction = 1 - row
-            text = "Inbound → South Station"
+            text = m.transitLabels.inbound
             tripKey = schedule
             live = departure(prediction, direction, now, 150)
             planned = departure(schedule, direction, now, 1800)
@@ -1131,13 +1131,13 @@ sub renderTransitBoard()
                 planned = bundledDeparture(i, direction, now)
             end if
             if direction = 0
-                text = "Outbound"
+                text = m.transitLabels.outboundUnknown
                 if live > 0
                     head = departureHeadsign(prediction,live,direction)
                 else
                     head = departureHeadsign(tripKey,planned,direction)
                 end if
-                if head <> "" then text += " → " + head
+                if head <> "" then text = CreateObject("roRegex", Chr(92) + "{destination" + Chr(92) + "}", "").ReplaceAll(m.transitLabels.outbound, head)
             end if
             timeText = "No departure data"
             if live > 0
