@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-23T03:41:08.761100-05:00",
+  "updated_at": "2026-12-23T11:24:37.969937-05:00",
   "date": "2026-12-23",
   "timezone": "America/New_York",
   "channels": {
     "community": {
       "status": "scheduled",
-      "title": "LEAD Update December 2026",
+      "title": "2005 Search for Santa",
       "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
       "slots": [
         {
@@ -105,7 +105,7 @@
     },
     "government": {
       "status": "scheduled",
-      "title": "School Committee 12.16.26",
+      "title": "Finance Commission 12.10.26",
       "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
       "slots": [
         {
@@ -179,6 +179,10 @@
         {
           "minute": 1200,
           "title": "Finance Commission 12.10.26"
+        },
+        {
+          "minute": 1320,
+          "title": "School Committee 12.16.26"
         }
       ],
       "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-23"
@@ -250,11 +254,7 @@
         },
         {
           "minute": 780,
-          "title": "Norwood News 12.11.26"
-        },
-        {
-          "minute": 840,
-          "title": "2010 Coakley Middle School 6th Grade Holiday Concert"
+          "title": "NCM Top Stories of 2026"
         },
         {
           "minute": 900,
@@ -290,7 +290,7 @@
         },
         {
           "minute": 1320,
-          "title": "Norwood News 12.11.26"
+          "title": "NCM Top Stories of 2026"
         }
       ],
       "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=2&currentDay=2026-12-23"
@@ -298,13 +298,13 @@
   },
   "days": {
     "2026-12-23": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-23",
       "timezone": "America/New_York",
       "channels": {
         "community": {
           "status": "scheduled",
-          "title": "LEAD Update December 2026",
+          "title": "2005 Search for Santa",
           "url": "https://norwoodcommunitymedia.org/programs/site/community-1/broadcast/",
           "slots": [
             {
@@ -404,7 +404,7 @@
         },
         "government": {
           "status": "scheduled",
-          "title": "School Committee 12.16.26",
+          "title": "Finance Commission 12.10.26",
           "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
           "slots": [
             {
@@ -478,6 +478,10 @@
             {
               "minute": 1200,
               "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 1320,
+              "title": "School Committee 12.16.26"
             }
           ],
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-23"
@@ -549,11 +553,7 @@
             },
             {
               "minute": 780,
-              "title": "Norwood News 12.11.26"
-            },
-            {
-              "minute": 840,
-              "title": "2010 Coakley Middle School 6th Grade Holiday Concert"
+              "title": "NCM Top Stories of 2026"
             },
             {
               "minute": 900,
@@ -589,7 +589,7 @@
             },
             {
               "minute": 1320,
-              "title": "Norwood News 12.11.26"
+              "title": "NCM Top Stories of 2026"
             }
           ],
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=2&currentDay=2026-12-23"
@@ -597,7 +597,7 @@
       }
     },
     "2026-12-24": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-24",
       "timezone": "America/New_York",
       "channels": {
@@ -912,7 +912,7 @@
       }
     },
     "2026-12-25": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-25",
       "timezone": "America/New_York",
       "channels": {
@@ -1175,7 +1175,7 @@
       }
     },
     "2026-12-26": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-26",
       "timezone": "America/New_York",
       "channels": {
@@ -1430,7 +1430,7 @@
             },
             {
               "minute": 1200,
-              "title": "Norwood News 12.11.26"
+              "title": "Norwood Schools: Top Stories of 2026"
             },
             {
               "minute": 1260,
@@ -1446,7 +1446,7 @@
       }
     },
     "2026-12-27": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-27",
       "timezone": "America/New_York",
       "channels": {
@@ -1523,10 +1523,84 @@
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-27"
         },
         "government": {
-          "status": "unavailable",
+          "status": "scheduled",
           "title": null,
           "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
-          "slots": []
+          "slots": [
+            {
+              "minute": 0,
+              "title": "Planning Board 12.14.26"
+            },
+            {
+              "minute": 60,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 180,
+              "title": "Conservation Commission 12.9.26"
+            },
+            {
+              "minute": 210,
+              "title": "Board of Health 12.14.26"
+            },
+            {
+              "minute": 270,
+              "title": "Planning Board 12.14.26"
+            },
+            {
+              "minute": 330,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 450,
+              "title": "Conservation Commission 12.9.26"
+            },
+            {
+              "minute": 480,
+              "title": "Board of Health 12.14.26"
+            },
+            {
+              "minute": 510,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 600,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 660,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 720,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 840,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 960,
+              "title": "Planning Board 12.14.26"
+            },
+            {
+              "minute": 1020,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 1140,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 1260,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 1350,
+              "title": "Norwood Celebrates the Holidays 2026"
+            }
+          ],
+          "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-27"
         },
         "schools": {
           "status": "scheduled",
@@ -1655,7 +1729,7 @@
       }
     },
     "2026-12-28": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-28",
       "timezone": "America/New_York",
       "channels": {
@@ -1748,10 +1822,76 @@
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-28"
         },
         "government": {
-          "status": "unavailable",
+          "status": "scheduled",
           "title": null,
           "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
-          "slots": []
+          "slots": [
+            {
+              "minute": 0,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 90,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 150,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 210,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 330,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 450,
+              "title": "Planning Board 12.14.26"
+            },
+            {
+              "minute": 510,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 630,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 750,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 840,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 900,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 990,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 1050,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 1110,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 1230,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 1350,
+              "title": "Planning Board 12.14.26"
+            }
+          ],
+          "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-28"
         },
         "schools": {
           "status": "scheduled",
@@ -1864,7 +2004,7 @@
       }
     },
     "2026-12-29": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-29",
       "timezone": "America/New_York",
       "channels": {
@@ -1965,10 +2105,76 @@
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-29"
         },
         "government": {
-          "status": "unavailable",
+          "status": "scheduled",
           "title": null,
           "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
-          "slots": []
+          "slots": [
+            {
+              "minute": 0,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 60,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 120,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 240,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 360,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 420,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 480,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 600,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 720,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 780,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 900,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 1020,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 1080,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 1170,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 1230,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 1350,
+              "title": "Norwood Celebrates the Holidays 2026"
+            }
+          ],
+          "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-29"
         },
         "schools": {
           "status": "scheduled",
@@ -2057,7 +2263,7 @@
       }
     },
     "2026-12-30": {
-      "updated_at": "2026-12-23T03:41:08.761100-05:00",
+      "updated_at": "2026-12-23T11:24:37.969937-05:00",
       "date": "2026-12-30",
       "timezone": "America/New_York",
       "channels": {
@@ -2162,10 +2368,76 @@
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=1&currentDay=2026-12-30"
         },
         "government": {
-          "status": "unavailable",
+          "status": "scheduled",
           "title": null,
           "url": "https://norwoodcommunitymedia.org/programs/site/government-3/broadcast/",
-          "slots": []
+          "slots": [
+            {
+              "minute": 0,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 90,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 150,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 210,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 330,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 450,
+              "title": "Planning Board 12.14.26"
+            },
+            {
+              "minute": 510,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 630,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 750,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 840,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 900,
+              "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 990,
+              "title": "Norwood Schools: Top Stories of 2026"
+            },
+            {
+              "minute": 1050,
+              "title": "Norwood Celebrates the Holidays 2026"
+            },
+            {
+              "minute": 1110,
+              "title": "Finance Commission 12.10.26"
+            },
+            {
+              "minute": 1230,
+              "title": "School Committee 12.16.26"
+            },
+            {
+              "minute": 1350,
+              "title": "Planning Board 12.14.26"
+            }
+          ],
+          "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=3&currentDay=2026-12-30"
         },
         "schools": {
           "status": "scheduled",
@@ -2229,8 +2501,40 @@
               "title": "NHS Update - November 2026"
             },
             {
-              "minute": 1320,
+              "minute": 990,
+              "title": "LEAD Update December 2026"
+            },
+            {
+              "minute": 1020,
+              "title": "2026 Callahan School Winter Concert"
+            },
+            {
+              "minute": 1050,
+              "title": "2026 Cleveland School Winter Concert"
+            },
+            {
+              "minute": 1080,
+              "title": "2026 Oldham School Winter Concert"
+            },
+            {
+              "minute": 1110,
+              "title": "Living Locally in 2026"
+            },
+            {
+              "minute": 1140,
+              "title": "Exploring the Winsmith Mill Marketplace 2026"
+            },
+            {
+              "minute": 1200,
+              "title": "LEAD Update December 2026"
+            },
+            {
+              "minute": 1230,
               "title": "NCM Top Stories of 2026"
+            },
+            {
+              "minute": 1320,
+              "title": "Norwood Schools: Top Stories of 2026"
             }
           ],
           "source": "https://reflect-npa.cablecast.tv/internetchannel/?channel=1&site=2&currentDay=2026-12-30"
