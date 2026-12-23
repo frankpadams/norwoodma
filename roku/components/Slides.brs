@@ -54,9 +54,11 @@ end sub
 sub drawSlide()
     clear(m.body)
     kind = m.slide.kind
+    syncAlertFooter()
     m.photoCredit = invalid
     if kind <> "station"
-        m.bounceObjects = invalid
+        m.bounceBodies = invalid
+        m.bounceNodes = invalid
         m.bounceClockLabel = invalid
     end if
     m.header.visible = kind <> "station" and kind <> "photo"
@@ -103,14 +105,12 @@ sub drawSlide()
     else if kind = "station"
         logo = picture(m.body, "pkg:/images/logo.png", 200, 200, 374, 106)
         qr = picture(m.body, "pkg:/images/qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
-        bottom = 1026
-        if m.alertGroup.visible then bottom = 934
-
         edge = Rnd(4)
         pace = m.stationMotionPercent / 100.0
-        m.bounceObjects = [
-            {node:logo, w:374, h:106, v:startBounce(logo,374,106,bottom,edge,5*pace,3*pace)}
-            {node:qr, w:m.stationQrSize, h:m.stationQrSize, v:startBounce(qr,m.stationQrSize,m.stationQrSize,bottom,(edge+1) mod 4+1,3*pace,2*pace)}
+        m.bounceNodes = [logo, qr]
+        m.bounceBodies = [
+            startBounce(logo,374,106,1026,edge,5*pace,3*pace)
+            startBounce(qr,m.stationQrSize,m.stationQrSize,1026,(edge+1) mod 4+1,3*pace,2*pace)
         ]
         m.bounceClockLabel = invalid
         if m.stationClockEnabled
@@ -119,8 +119,12 @@ sub drawSlide()
             block(clockPlate, 0, 0, 368, 112, "0x081D32EE")
             m.bounceClockLabel = label(clockPlate, clockText(eastern(utcNow().AsSeconds())), 0, 0, 368, 112, 74, m.colors.gold, true)
             m.bounceClockLabel.horizAlign = "center"
-            m.bounceObjects.Push({node:clockPlate,w:368,h:112,v:startBounce(clockPlate,368,112,bottom,edge mod 4+1,4*pace,3.5*pace)})
+            m.bounceNodes.Push(clockPlate)
+            m.bounceBodies.Push(startBounce(clockPlate,368,112,1026,edge mod 4+1,4*pace,3.5*pace))
         end if
+        m.bouncePairs = {}
+        m.bounceTime = m.session.TotalMilliseconds()
+        m.bounceClockText = ""
     end if
     layoutSafe()
 end sub
@@ -131,25 +135,23 @@ sub slideHeading(eyebrow as string, title as string, x as integer)
 end sub
 
 function tvTextWidth(value as string, size as integer, strong = true as boolean) as float
-    if m.textMeasure = invalid
-        m.measureParent = CreateObject("roSGNode", "Group")
-        m.textMeasure = label(m.measureParent, "", 0, 0, 0, 0, size, m.colors.white, strong)
-    end if
-    key = size.ToStr()
-    if strong then key += "b"
-    font = m.fonts[key]
-    if font = invalid
-        font = CreateObject("roSGNode", "Font")
-        font.uri = "font:SystemFontFile"
-        if strong then font.uri = "font:BoldSystemFontFile"
-        font.size = size
-        m.fonts[key] = font
-    end if
-    m.textMeasure.font = font
-    m.textMeasure.text = value
-    measured = m.textMeasure.boundingRect().width
-    if measured > 0 then return measured
-    return Len(value) * size * 0.57
+    ' Estimate layout without asking SceneGraph to synchronously measure the font.
+    ' This is conservative for all caps and wide letters; label wrapping remains enabled.
+    units = 0.0
+    for i = 1 to Len(value)
+        ch = Mid(value,i,1)
+        if Instr(1," .,:;!ilI|'’",ch) > 0
+            units += 0.34
+        else if Instr(1,"MW@%&QO",ch) > 0
+            units += 0.90
+        else if ch = UCase(ch) and ch <> LCase(ch)
+            units += 0.72
+        else
+            units += 0.60
+        end if
+    end for
+    if strong then units *= 1.06
+    return units * size
 end function
 
 function tvWrap(value as string, width as float, size as integer, strong = true as boolean) as object
@@ -528,7 +530,7 @@ function startBounce(node as object, width as integer, height as integer, bottom
         dy = -Abs(dy)
     end if
     node.translation = [x, y]
-    return [dx, dy]
+    return {x:x,y:y,w:width,h:height,vx:dx,vy:dy}
 end function
 
 function wrapAlertText(value as string, limit as integer) as object
@@ -599,91 +601,92 @@ sub renderNotices()
 end sub
 
 sub bounceTick()
-    if m.bounceObjects = invalid then return
-    bottom = 1026
-    if m.alertGroup.visible then bottom = 934
-
-    if m.bounceClockLabel <> invalid and m.bounceClockLabel.text <> m.clock.text
-        m.bounceClockLabel.text = m.clock.text
-    end if
-    for each item in m.bounceObjects
-        moveBounce(item.node,item.v,item.w,item.h,bottom)
+    if m.bounceBodies = invalid then return
+    ' Keep positions and velocity in ordinary BrightScript data, never read
+    ' node.translation in the animation loop. Use the deployed pairwise
+    ' collision rule (reverse both objects once per contact).
+    nowMs = m.session.TotalMilliseconds()
+    frameStep = (nowMs - m.bounceTime) / 50.0
+    m.bounceTime = nowMs
+    if frameStep < 0 then frameStep = 0
+    if frameStep > 2 then frameStep = 2
+    for each body in m.bounceBodies
+        body.x += body.vx * frameStep
+        body.y += body.vy * frameStep
+        clampBounce(body)
     end for
-    for passIndex = 0 to 1
-        for first = 0 to m.bounceObjects.Count()-2
-            for second = first+1 to m.bounceObjects.Count()-1
-                bounceApart(m.bounceObjects[first],m.bounceObjects[second],bottom)
-            end for
+    for i = 0 to m.bounceBodies.Count()-2
+        for j = i+1 to m.bounceBodies.Count()-1
+            a = m.bounceBodies[i]
+            b = m.bounceBodies[j]
+            key = i.ToStr() + ":" + j.ToStr()
+            overlap = a.x < b.x+b.w and a.x+a.w > b.x and a.y < b.y+b.h and a.y+a.h > b.y
+            if overlap
+                if m.bouncePairs[key] <> true
+                    a.vx = -a.vx
+                    a.vy = -a.vy
+                    b.vx = -b.vx
+                    b.vy = -b.vy
+                    ' Separate the rectangles by the smaller penetration.
+                    if a.x+a.w/2 > b.x+b.w/2
+                        leftBody = b
+                        rightBody = a
+                    else
+                        leftBody = a
+                        rightBody = b
+                    end if
+                    if a.y+a.h/2 > b.y+b.h/2
+                        topBody = b
+                        bottomBody = a
+                    else
+                        topBody = a
+                        bottomBody = b
+                    end if
+                    overlapX = leftBody.x+leftBody.w-rightBody.x
+                    overlapY = topBody.y+topBody.h-bottomBody.y
+                    if overlapX <= overlapY
+                        leftBody.x -= overlapX/2
+                        rightBody.x += overlapX/2
+                    else
+                        topBody.y -= overlapY/2
+                        bottomBody.y += overlapY/2
+                    end if
+                    clampBounce(a)
+                    clampBounce(b)
+                end if
+                m.bouncePairs[key] = true
+            else
+                m.bouncePairs[key] = false
+            end if
         end for
     end for
-end sub
-
-sub bounceApart(a as object, b as object, bottom as integer)
-    p = a.node.translation
-    q = b.node.translation
-    if p[0] >= q[0]+b.w or p[0]+a.w <= q[0] or p[1] >= q[1]+b.h or p[1]+a.h <= q[1] then return
-    leftObject = a
-    rightObject = b
-    if p[0]+a.w/2 > q[0]+b.w/2
-        leftObject = b
-        rightObject = a
-    end if
-    topObject = a
-    bottomObject = b
-    if p[1]+a.h/2 > q[1]+b.h/2
-        topObject = b
-        bottomObject = a
-    end if
-    lp = leftObject.node.translation
-    rp = rightObject.node.translation
-    tp = topObject.node.translation
-    bp = bottomObject.node.translation
-    if lp[0]+leftObject.w-rp[0] <= tp[1]+topObject.h-bp[1]
-        midPoint = (lp[0]+leftObject.w+rp[0])/2
-        if midPoint < m.safeLeft+leftObject.w then midPoint = m.safeLeft+leftObject.w
-        if midPoint > m.safeRight-rightObject.w then midPoint = m.safeRight-rightObject.w
-        leftObject.node.translation = [midPoint-leftObject.w,lp[1]]
-        rightObject.node.translation = [midPoint,rp[1]]
-        if leftObject.v[0] > rightObject.v[0]
-            leftObject.v[0] = -Abs(leftObject.v[0])
-            rightObject.v[0] = Abs(rightObject.v[0])
-        end if
-    else
-        midPoint = (tp[1]+topObject.h+bp[1])/2
-        topEdge = 54
-        if midPoint < topEdge+topObject.h then midPoint = topEdge+topObject.h
-        if midPoint > bottom-bottomObject.h then midPoint = bottom-bottomObject.h
-        topObject.node.translation = [tp[0],midPoint-topObject.h]
-        bottomObject.node.translation = [bp[0],midPoint]
-        if topObject.v[1] > bottomObject.v[1]
-            topObject.v[1] = -Abs(topObject.v[1])
-            bottomObject.v[1] = Abs(bottomObject.v[1])
+    for i = 0 to m.bounceBodies.Count()-1
+        body = m.bounceBodies[i]
+        m.bounceNodes[i].translation = [body.x,body.y]
+    end for
+    if m.bounceClockLabel <> invalid
+        if m.bounceClockText <> m.clockValue
+            m.bounceClockText = m.clockValue
+            m.bounceClockLabel.text = m.clockValue
         end if
     end if
 end sub
 
-sub moveBounce(n as object,v as object,w as integer,h as integer,bottom as integer)
-    positionXY = n.translation
-    x = positionXY[0]+v[0]
-    y = positionXY[1]+v[1]
-    if x < m.safeLeft or x+w > m.safeRight
-        v[0] = -v[0]
-        x = positionXY[0]+v[0]
+sub clampBounce(body as object)
+    if body.x < m.safeLeft
+        body.x = m.safeLeft
+        body.vx = Abs(body.vx)
+    else if body.x+body.w > m.safeRight
+        body.x = m.safeRight-body.w
+        body.vx = -Abs(body.vx)
     end if
-    topEdge = 54
-    ' Clamp to the current bounds, including when the bottom alert appears.
-    if y < topEdge
-        v[1] = Abs(v[1])
-        y = topEdge
-    else if y+h > bottom
-        v[1] = -Abs(v[1])
-        y = bottom-h
+    if body.y < 54
+        body.y = 54
+        body.vy = Abs(body.vy)
+    else if body.y+body.h > 1026
+        body.y = 1026-body.h
+        body.vy = -Abs(body.vy)
     end if
-    if x < m.safeLeft then x = m.safeLeft
-    if x+w > m.safeRight then x = m.safeRight-w
-    if y < topEdge then y = topEdge
-    if y+h > bottom then y = bottom-h
-    n.translation = [x,y]
 end sub
 
 sub renderDinner()

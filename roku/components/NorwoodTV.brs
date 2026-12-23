@@ -29,6 +29,10 @@ sub init()
     m.fonts = {}
     m.expiry = 0
     m.lastSecond = -1
+    m.clockValue = clockText(eastern(utcNow().AsSeconds()))
+    m.alertDirty = true
+    m.weatherDirty = true
+    m.tickerDistance = 0
     m.slide = {kind:"station", seconds:9}
     m.age = CreateObject("roTimespan")
     m.session = CreateObject("roTimespan")
@@ -37,6 +41,7 @@ sub init()
     m.safeWidth = m.safeRight - m.safeLeft
     m.clock = label(m.header, "", 1420, 41, m.safeRight - 1420, 73, 58, m.colors.gold, true)
     m.clock.horizAlign = "right"
+    m.clock.text = m.clockValue
     m.progress = block(m.footer, m.safeLeft, 1020, m.safeWidth, 4, m.colors.gold)
     m.qrSize = 111
     m.stationQrSize = 148
@@ -73,21 +78,40 @@ sub tick()
     age = m.age.TotalMilliseconds() / 1000
     if now <> m.lastSecond
         m.lastSecond = now
-        m.clock.text = clockText(eastern(now))
-        refreshFeeds(elapsed)
-        updateAlert(now)
-        if now mod 60 = 0 then renderWeatherHeader()
-        if m.slide.kind = "transit" and (m.transitDirty = true or now mod 15 = 0) then renderTransitBoard()
+        nextClock = clockText(eastern(now))
+        if nextClock <> m.clockValue
+            m.clockValue = nextClock
+            m.clock.text = nextClock
+        end if
+        if m.slide.kind <> "station"
+            refreshFeeds(elapsed)
+            if m.alertDirty or now mod 15 = 0
+                m.alertDirty = false
+                updateAlert(now)
+            end if
+            if m.weatherDirty or now mod 60 = 0
+                m.weatherDirty = false
+                renderWeatherHeader()
+            end if
+            if m.slide.kind = "transit" and (m.transitDirty = true or now mod 15 = 0) then renderTransitBoard()
+        end if
     end if
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
     if age >= m.slide.seconds
+        print "Norwood 2.13.23 leaving slide: "; m.slide.kind
         nextSlide()
+        print "Norwood 2.13.23 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
-    if m.alertGroup.visible
-        distance = 1920 + m.ticker.boundingRect().width + 80
+    if m.slide.kind <> "station" and m.alertGroup.visible
+        if m.tickerDistance <= 0
+            measured = m.ticker.boundingRect().width
+            if measured <= 0 then measured = tvTextWidth(m.alertText,38,true)
+            m.tickerDistance = 1920 + measured + 80
+        end if
+        distance = m.tickerDistance
         moved = (elapsed - m.alertStart) * 155
         if moved < 0 then moved = 0
         m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 937]
@@ -119,7 +143,7 @@ sub feedArrived(event as object)
     result = event.GetData()
     m.snapshot[result.key] = result.value
     m.updated[result.key] = utcNow().AsSeconds()
-    if result.key = "current" or result.key = "backup" then renderWeatherHeader()
+    if result.key = "current" or result.key = "backup" then m.weatherDirty = true
     if result.kind = "transit" or result.kind = "railschedule" then m.transitDirty = true
     if result.key = "tvsettings" and type(result.value) = "roAssociativeArray"
         m.eventsInset = settingNumber(result.value.eventsLeftInset, 48, 36, 120)
@@ -132,7 +156,7 @@ sub feedArrived(event as object)
         m.transitWarmup = settingNumber(result.value.transitWarmupSeconds, 15, 9, 30)
         m.interval.transit = settingNumber(result.value.transitRefreshSeconds, 30, 20, 120)
     end if
-    if result.kind = "alerts" or result.key = "river" then updateAlert(utcNow().AsSeconds())
+    if result.kind = "alerts" or result.key = "river" then m.alertDirty = true
 end sub
 
 function settingNumber(value as dynamic, fallback as integer, low as integer, high as integer) as integer
@@ -203,6 +227,7 @@ sub nextSlide()
         m.question = selectUnique(rows("trivia", "trivia"), m.triviaSeen, "q")
     end if
     drawSlide()
+    m.lastSecond = -1
     m.age.Mark()
     if m.slide.kind <> "photo" then preparePhoto()
 end sub
@@ -234,6 +259,7 @@ sub buildRound()
         end for
         m.firstRound = true
     end if
+    havePhotos = photoPool().Count() > 0
     duration = 0
     count = 0
     for g = 0 to groups.Count() - 1
@@ -242,7 +268,7 @@ sub buildRound()
             duration += slide.seconds
             count += 1
         end for
-        if (duration >= 60 or count >= 4 or g = groups.Count() - 1) and photoPool().Count() > 0
+        if (duration >= 60 or count >= 4 or g = groups.Count() - 1) and havePhotos
             m.round.Push({kind:"photo", seconds:8})
             duration = 0
             count = 0
@@ -594,13 +620,30 @@ sub updateAlert(now as double)
         m.alertText = content
         m.alertRows = alerts
         if content = "" then m.shownAlert = ""
-        ' Keep the existing red-footer mechanism, with yellow coloring.
-        m.alertGroup.visible = content <> ""
-        m.ticker.text = content
-        m.ticker.translation = [1920, 937]
-        m.alertStart = m.session.TotalMilliseconds() / 1000
-        layoutSafe()
+        syncAlertFooter()
+        if m.slide.kind <> "station" then layoutSafe()
         m.alertDetailsPending = true
         print "Norwood alert changed; slide:"; m.slide.kind
     end if
+end sub
+
+
+' Retain alert data while the station animation is active. Neither the
+' ticker label nor its translation is touched until an eligible slide.
+sub syncAlertFooter()
+    if m.slide.kind = "station"
+        m.alertGroup.visible = false
+        return
+    end if
+    if m.alertText = ""
+        m.alertGroup.visible = false
+        return
+    end if
+    if not m.alertGroup.visible or m.ticker.text <> m.alertText
+        m.ticker.text = m.alertText
+        m.tickerDistance = 0
+        m.ticker.translation = [1920, 937]
+        m.alertStart = m.session.TotalMilliseconds() / 1000
+    end if
+    m.alertGroup.visible = true
 end sub
