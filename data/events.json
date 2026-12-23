@@ -278,7 +278,7 @@
     "title": "Mass Cultural Council publishes updates daily. Last update was made on",
     "start": {
       "date": "2026-12-23",
-      "time": "16:06"
+      "time": "20:06"
     },
     "end": {
       "date": "2026-12-23",
@@ -294,7 +294,7 @@
     "series": "Norwood Cultural Council",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 23, 2026 at 04:06 PM UTC",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 23, 2026 at 08:06 PM UTC",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -6682,6 +6682,34 @@
     ]
   },
   {
+    "id": "2027-01-09-first-baptist-winter-coat-clothing-giveaway",
+    "title": "Free Winter Coat & Clothing Giveaway",
+    "description": "First Baptist Church of Norwood is hosting a free winter clothing giveaway to help individuals and families stay warm and ease the financial burden of purchasing everyday necessities. Available items include 72 adult winter coats, 50 winter hats, 96 sets of baby and toddler pajamas, 100 pairs of socks, 100 pairs of underwear and 100 T-shirts. All items are free while supplies last. Sizes and quantities are limited. Please share this opportunity with anyone who might benefit.",
+    "start": {
+      "date": "2027-01-09",
+      "time": "10:00"
+    },
+    "end": {
+      "date": "2027-01-09",
+      "time": "12:00"
+    },
+    "venue": "First Baptist Church of Norwood",
+    "address": "71 Bond Street, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "community",
+    "source_id": "user-submitted",
+    "source_url": null,
+    "organizer": "First Baptist Church of Norwood",
+    "cost": "Free",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "owner_supplied_event_details_2026-12-23",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-09-morrill-human-library",
     "title": "Human Library® at Morrill Memorial Library",
     "description": "Borrow a conversation with a person sharing lived experience of prejudice, stereotypes or marginalization. Drop in at the Simoni Room lending desk to choose a conversation; no registration required.",
@@ -10321,6 +10349,37 @@
     "public_access_evidence": "public attendance/registration signal"
   },
   {
+    "id": "2027-01-16-elvis-rockin-birthday-bash-6de7f0a",
+    "title": "Elvis Rockin’ Birthday Bash",
+    "start": {
+      "date": "2027-01-16",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-16",
+      "time": null
+    },
+    "venue": "Norwood Theatre",
+    "address": null,
+    "category": "arts",
+    "source_id": "norwood-theatre-season",
+    "source_url": "https://norwoodstage.com/chris-macdonalds-memories-of-elvis",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Theatre — Shows & Events",
+    "publish_candidate": true,
+    "verification_status": "official_dated_event_page",
+    "notes": "Dated event from the official venue site.",
+    "discovered_by": "official_event_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-16-live-music-belly-dancing-at-byblos-5fb172a",
     "title": "Live music & belly dancing at Byblos",
     "start": {
@@ -13728,6 +13787,37 @@
       "norwood-community",
       "norwood-family",
       "norwood-fundraisers"
+    ]
+  },
+  {
+    "id": "2027-01-23-countrylive-2345a41",
+    "title": "CountryLIVE!",
+    "start": {
+      "date": "2027-01-23",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "venue": "Norwood Theatre",
+    "address": null,
+    "category": "arts",
+    "source_id": "norwood-theatre-season",
+    "source_url": "https://norwoodstage.com/country-live",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Theatre — Shows & Events",
+    "publish_candidate": true,
+    "verification_status": "official_dated_event_page",
+    "notes": "Dated event from the official venue site.",
+    "discovered_by": "official_event_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
     ]
   },
   {
@@ -17226,6 +17316,37 @@
     "public_access_evidence": "public attendance/registration signal"
   },
   {
+    "id": "2027-01-30-changes-in-latitudes-b5aaed8",
+    "title": "Changes In Latitudes",
+    "start": {
+      "date": "2027-01-30",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-30",
+      "time": null
+    },
+    "venue": "Norwood Theatre",
+    "address": null,
+    "category": "arts",
+    "source_id": "norwood-theatre-season",
+    "source_url": "https://norwoodstage.com/changes-in-latitudes",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Theatre — Shows & Events",
+    "publish_candidate": true,
+    "verification_status": "official_dated_event_page",
+    "notes": "Dated event from the official venue site.",
+    "discovered_by": "official_event_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-31-jv-girl-s-basketball-bridgewater-raynham-regi-205d549",
     "title": "JV Girl's Basketball @ Bridgewater-Raynham Regional High School — Norwood High School",
     "start": {
@@ -19385,6 +19506,37 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-02-05-electric-avenue-the-80s-mtv-experience-7cc5e21",
+    "title": "Electric Avenue, The 80s MTV Experience",
+    "start": {
+      "date": "2027-02-05",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-02-05",
+      "time": null
+    },
+    "venue": "Norwood Theatre",
+    "address": null,
+    "category": "arts",
+    "source_id": "norwood-theatre-season",
+    "source_url": "https://norwoodstage.com/electric-avenue",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Theatre — Shows & Events",
+    "publish_candidate": true,
+    "verification_status": "official_dated_event_page",
+    "notes": "Dated event from the official venue site.",
+    "discovered_by": "official_event_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
     ]
   },
   {

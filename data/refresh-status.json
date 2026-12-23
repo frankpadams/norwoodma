@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T14:11:02.300197-05:00",
+  "generated_at": "2026-12-23T18:11:27.124262-05:00",
   "offline": false,
-  "events_published": 1164,
+  "events_published": 1169,
   "news_published": 120,
   "civic_notices": 86,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1164,
-      "generated_at": "2026-12-23T14:11:01.621011-05:00"
+      "events": 1169,
+      "generated_at": "2026-12-23T18:11:26.517960-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 88,
-      "generated_at": "2026-12-23T14:11:01.627423-05:00"
+      "events": 92,
+      "generated_at": "2026-12-23T18:11:26.524505-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 596,
-      "generated_at": "2026-12-23T14:11:01.642300-05:00"
+      "generated_at": "2026-12-23T18:11:26.538346-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 458,
-      "generated_at": "2026-12-23T14:11:01.653251-05:00"
+      "generated_at": "2026-12-23T18:11:26.548869-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 6,
-      "generated_at": "2026-12-23T14:11:01.659460-05:00"
+      "generated_at": "2026-12-23T18:11:26.554679-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 15,
-      "generated_at": "2026-12-23T14:11:01.665962-05:00"
+      "generated_at": "2026-12-23T18:11:26.561080-05:00"
     }
   ],
   "recreation_programs": 97,
@@ -516,7 +516,7 @@
       "source_id": "norwood-theatre-season",
       "ok": true,
       "method": "dated_event_pages",
-      "found": 20,
+      "found": 24,
       "note": ""
     },
     {
@@ -774,7 +774,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-field-hockey",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -792,7 +792,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-soccer",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -855,7 +855,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-field-hockey",
       "ok": true,
       "method": "ical",
-      "found": 5,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -900,7 +900,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -972,7 +972,7 @@
       "source_id": "nps-athletics-arbiter-varsity-football",
       "ok": true,
       "method": "ical",
-      "found": 5,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1072,7 +1072,7 @@
       "source_id": "nps-district",
       "ok": true,
       "method": "ical",
-      "found": 46,
+      "found": 45,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1717,7 +1717,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 55,
+      "found": 56,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
