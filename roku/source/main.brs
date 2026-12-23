@@ -49,17 +49,15 @@ sub RunScreenSaverSettings()
     preferences = CreateObject("roRegistrySection", "NorwoodSaverPreferences")
     if preferences <> invalid then scene.showDinnerSpinner = preferences.Read("showDinnerSpinner") <> "off"
     scene.ObserveField("showDinnerSpinner", port)
-    scene.ObserveField("closeRequested", port)
     screen.Show()
+    selector = scene.FindNode("spinnerSelector")
+    if selector <> invalid then selector.SetFocus(true)
     while true
         message = Wait(0, port)
         if type(message) = "roSGScreenEvent"
             if message.IsScreenClosed() then return
         else if type(message) = "roSGNodeEvent"
-            if message.GetField() = "closeRequested"
-                screen.Close()
-                return
-            else if message.GetField() = "showDinnerSpinner"
+            if message.GetField() = "showDinnerSpinner"
                 if preferences = invalid
                     scene.saveStatus = "Could not save this setting."
                 else
