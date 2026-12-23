@@ -333,13 +333,30 @@ sub renderWeatherHeader()
             conditions = describeWeather(Int(code))
         end if
     end if
+    ' Center the complete weather group in the space between the actual logo
+    ' and the right-aligned clock text, rather than using fixed columns.
+    leftEdge = m.safeLeft + 374 + 30
+    rightEdge = m.safeRight - tvTextWidth(m.clockValue,58,true) - 42
+    if rightEdge < 1400 then rightEdge = 1400
+    available = rightEdge - leftEdge
     if temperature <> ""
         night = not localDaylight(now)
-        picture(m.weatherHeader, "pkg:/images/" + weatherIcon(conditions,night) + ".png", 652, 40, 73, 73)
-        label(m.weatherHeader, temperature, 743, 36, 175, 81, 58, m.colors.gold, true)
-        label(m.weatherHeader, conditions, 915, 41, 469, 71, 34, m.colors.white, false, 2)
+        iconWidth = 73
+        gap = 18
+        tempWidth = Int(tvTextWidth(temperature,58,true)) + 10
+        maxCondition = available - iconWidth - tempWidth - gap*2
+        conditionWidth = Int(tvTextWidth(conditions,34,false)) + 12
+        if conditionWidth > maxCondition then conditionWidth = Int(maxCondition)
+        fitted = fitText(conditions,conditionWidth-8,80,34,22,false)
+        groupWidth = iconWidth + tempWidth + conditionWidth + gap*2
+        x = leftEdge + (available - groupWidth)/2
+        picture(m.weatherHeader, "pkg:/images/" + weatherIcon(conditions,night) + ".png", x, 40, iconWidth, 73)
+        x += iconWidth + gap
+        label(m.weatherHeader, temperature, x, 36, tempWidth, 81, 58, m.colors.gold, true)
+        x += tempWidth + gap
+        label(m.weatherHeader, fitted.lines.Join(Chr(10)), x, 36, conditionWidth, 81, fitted.size, m.colors.white, false, fitted.lines.Count())
     else
-        node = label(m.weatherHeader, "Norwood weather unavailable", 620, 41, 680, 71, 30, m.colors.soft)
+        node = label(m.weatherHeader, "Norwood weather unavailable", leftEdge, 36, available, 81, 30, m.colors.soft)
         node.horizAlign = "center"
     end if
 end sub
