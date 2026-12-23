@@ -1,28 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="NorwoodSaverSettings" extends="Scene">
   <interface>
-    <field id="showDinnerSpinner" type="boolean" value="true" onChange="updateSpinnerLabel"/>
+    <field id="showDinnerSpinner" type="boolean" value="true" onChange="updateSpinnerSelection"/>
     <field id="saveStatus" type="string" onChange="updateSaveStatus"/>
-    <field id="closeRequested" type="boolean"/>
   </interface>
   <script type="text/brightscript" uri="pkg:/components/NorwoodSaverSettings.brs"/>
   <children>
     <Rectangle width="1920" height="1080" color="0x081D32FF"/>
-    <Label translation="[155, 135]" width="1610" height="90" text="Norwood.ma screensaver settings" color="0xFFFFFFFF">
+    <Poster translation="[1390, 116]" width="374" height="106" uri="pkg:/images/logo.png" loadDisplayMode="scaleToFit"/>
+    <Label translation="[155, 125]" width="1170" height="100" text="Screensaver settings" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="66"/>
     </Label>
-    <Rectangle translation="[155, 305]" width="1610" height="128" color="0xF3BE37FF"/>
-    <Label id="spinnerValue" translation="[194, 305]" width="1525" height="128" vertAlign="center" color="0x081D32FF">
-      <Font role="font" uri="font:BoldSystemFontFile" size="57"/>
+    <Rectangle translation="[155, 260]" width="1610" height="3" color="0xF3BE37FF"/>
+    <Label translation="[155, 322]" width="1500" height="78" text="Show Dinner Spinner" color="0xFFFFFFFF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="52"/>
     </Label>
-    <Label translation="[155, 476]" width="1610" height="73" text="When off, this Roku skips the restaurant suggestions slide." color="0xD5E3EFFF">
-      <Font role="font" uri="font:SystemFontFile" size="40"/>
+    <Label translation="[155, 410]" width="1580" height="74" text="Include restaurant suggestions in this Roku’s screensaver rotation." color="0xD5E3EFFF" wrap="true">
+      <Font role="font" uri="font:SystemFontFile" size="38"/>
     </Label>
-    <Label translation="[155, 628]" width="1610" height="72" text="OK: Turn on or off     Back: Exit" color="0xFFFFFFFF">
-      <Font role="font" uri="font:SystemFontFile" size="40"/>
-    </Label>
-    <Label id="saveStatusLabel" translation="[155, 718]" width="1610" height="60" color="0xD5E3EFFF">
+    <RadioButtonList id="spinnerSelector" translation="[155, 518]" itemSize="[700, 105]" itemSpacing="[0, 15]" numRows="2" checkedItem="0" checkOnSelect="true" color="0xFFFFFFFF" focusedColor="0x081D32FF" focusBitmapBlendColor="0xF3BE37FF">
+      <Font role="font" uri="font:SystemFontFile" size="46"/>
+      <Font role="focusedFont" uri="font:BoldSystemFontFile" size="46"/>
+      <ContentNode role="content">
+        <ContentNode title="On"/>
+        <ContentNode title="Off"/>
+      </ContentNode>
+    </RadioButtonList>
+    <Label id="saveStatusLabel" translation="[155, 790]" width="1610" height="60" color="0xD5E3EFFF">
       <Font role="font" uri="font:SystemFontFile" size="36"/>
+    </Label>
+    <Rectangle translation="[155, 895]" width="1610" height="2" color="0xFFFFFF45"/>
+    <Label translation="[155, 922]" width="1610" height="65" text="Up/Down: Choose     OK: Select     Back: Return" color="0xD5E3EFFF">
+      <Font role="font" uri="font:SystemFontFile" size="35"/>
     </Label>
   </children>
 </component>
