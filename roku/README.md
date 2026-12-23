@@ -36,6 +36,14 @@ From Settings → Theme → Screensavers, select Norwood.ma and open **Change sc
 
 The resident-facing installation guide, listing previews, Store poster and thumbnail are at [Norwood.ma/roku.html](https://www.norwood.ma/roku.html). The app is installed through the [Norwood.ma Screensaver Roku Store listing](https://channelstore.roku.com/details/5ab254801494c941af986518459bb887:c95dfb788eaa142444c98c685d986359/norwoodma-screensaver) and then activated in Settings → Theme → Screensavers. The web preview is at `/tv/`.
 
+## Store release artwork and packaging
+
+The three packaged icon sizes and splash images are derived from the website's `assets/norwood-social-preview.png` without cropping its text. Use `roku/images/screensaver-poster-fhd.png` (540 × 405) for the Store listing as well. The full-size splash is letterboxed on navy, with no artificially imposed minimum display time. Roku controls whether splash artwork is shown for a standalone screensaver.
+
+The app remains a standalone screensaver and does not add a prohibited normal app entry point or system-settings redirect. Store description and installation instructions should direct viewers to Settings → Theme → Screensavers → Norwood.ma → Set as screensaver.
+
+For an update, sideload the ZIP, use the existing developer signing key in the device's Packager, enter the original packaging password, download the signed .pkg, and upload it to the existing Store listing. Only rekey from the previously published package if the stored Dev ID differs; do not generate a new key for an existing listing.
+
 ## Developer-mode install
 
 1. Open the Roku Development Application Installer at the IP shown on your developer-enabled Roku.
