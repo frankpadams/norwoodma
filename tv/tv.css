@@ -176,3 +176,9 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .custom-row strong{font-size:2cqw;line-height:1.15}
 .custom-row span{font-size:1.65cqw;color:#f3be37;text-align:right;line-height:1.15}
 .tv-legend-icon.bus{background:#3c89c9!important}
+
+/* Alert pages use the entire stage and the same geometry for measuring and rendering. */
+#stage.weather-alert-detail,.alert-detail-measure{padding:1.35cqw 3.2cqw;align-items:stretch;text-align:left;gap:.45cqw}
+.weather-alert-detail>h1{font-size:3.4cqw;line-height:1.1;margin:.15cqw 0 .25cqw;width:100%}
+.weather-alert-detail>p{font-size:calc(2.18cqw * var(--alert-detail-scale,1));line-height:1.27;margin:0;width:100%;max-width:none;white-space:normal;overflow-wrap:anywhere}
+.weather-alert-detail>.credit{margin-top:auto;padding-top:.45cqw;border-top:1px solid #15151555;font-size:1.4cqw;width:100%}
