@@ -9,7 +9,10 @@ sub refresh()
     m.port = CreateObject("roMessagePort")
     urls = {}
     if kind = "town"
-        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", community:site+"data/tv-community.json", homepage:site, tvsettings:site+"tv/roku-settings.json", events:site+"data/events.json", regional:site+"data/regional-events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
+        urls = {news:site+"data/news-data.js", civic:site+"data/civic-notices.json", homepage:site, tvsettings:site+"tv/roku-settings.json", events:site+"data/events.json", regional:site+"data/regional-events.json", photos:site+"data/hero-photos-data.js", giving:site+"fundraising.html", restaurants:site+"data/restaurants.json", trivia:site+"data/trivia-questions.js"}
+    else if kind = "community"
+        ' Dedicated request: large town feeds cannot starve time-sensitive notices.
+        urls = {community:site+"data/tv-community.json"}
     else if kind = "alerts"
         urls = {local:site+"data/alerts.json", weather:nws+"alerts/active?point=42.1945,-71.1995"}
     else if kind = "weather"

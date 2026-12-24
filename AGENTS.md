@@ -22,6 +22,14 @@ Read this before editing the website. This repository is the source of truth; do
 - Resource directory: inspect resources.js and existing categorization conventions. Prefer relevant local resources, but relevance beats geography.
 - Deployment: consult .github/workflows/, VERSIONING.md, and README.md; check workflow success before claiming live status.
 
+## Roku release workflow (mandatory)
+- Canonical native source is `roku/` on main; do not build from an earlier ZIP, scratch directory, remembered code, or a separate chat. Read `docs/roku-release-ledger.md` and `roku/README.md` before editing. Run `python roku/build-release.py` before any edits; if it fails, repair/resolve the baseline first.
+- For every new build, compare the repository manifest, last candidate ledger, all outstanding packages, and Roku Developer Dashboard when accessible; the next build must exceed every allocated number. Never reuse an existing number for different bytes.
+- Preserve exact prior routines and assets unless the owner requested the change. Add only the intended paths/routines to the guarded build command; never allow all changes just to pass. In particular do not replace the collision, weather, alert, Hey, transit, photo or settings implementation as collateral damage.
+- Use `python roku/build-release.py --next --allow-file ... --allow-routine ... --output ...`; never manually ZIP source for distribution. Review the exact diff and current live settings, check the candidate ZIP, then update the canonical source, new baseline lock and ledger together before sharing. Record physical-device testing separately; never claim it from static checks.
+- Prefer remotely configurable site data and settings. Do not create a new native release just to change an existing remote setting; confirm actual production deployment.
+- Rollback requires a new higher release version and explicit owner approval for any intentional loss of behavior.
+
 ## Communication
 - When asked to do a task, execute it rather than stopping after planning.
 - Distinguish verified facts, unverified leads, committed changes, and live changes.

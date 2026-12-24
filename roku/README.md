@@ -22,7 +22,7 @@ The `transitLabels` object controls inbound, outbound and unknown-destination wo
 {"inbound":"Inbound → South Station","outbound":"Outbound → {destination}","outboundUnknown":"Outbound"}
 ```
 
-`alertCrawlPixelsPerSecond` sets the Roku bottom alert crawl speed (40–160, default 80); changing it remotely preserves its scroll position.
+`alertCrawlPixelsPerSecond` sets the Roku bottom alert crawl speed (40–160, packaged 39 fallback 80, current remote target 50); changing it remotely preserves its scroll position.
 
 The `alertLayout` object controls the official alert screen margins, gaps, title, body, minimum body, eyebrow, and source font sizes within bounded ranges. The app first normalizes whitespace and tries to fit the complete message before adding continuation pages.
 
@@ -55,11 +55,21 @@ For an update, sideload the ZIP, use the existing developer signing key in the d
 
 The art is checked in. The Dinner Spinner hub uses the galloping horse silhouette from the cover of the Norwood High School Athletics 2024–2025 handbook, recolored gold for readability. To regenerate it after a photo or map change, run `python roku/build-art.py` from the repo root with Python with Pillow and CairoSVG, Node.js, and access to Esri’s map tiles. Set `CHROMIUM` to the browser executable if needed.
 
-To build the installable ZIP from the repo root:
+### Mandatory guarded release process
+
+The canonical native source is the checked-in `roku/` tree. Read `docs/roku-release-ledger.md` before changing anything. The exact 2.13.39 candidate is synchronized here. Check it with:
 
 ```sh
-cd roku
-zip -r ../norwood-tv-screensaver.zip manifest source components images data
+python roku/build-release.py
+python roku/build-release.py --check-zip /path/to/recorded-candidate.zip
 ```
 
-The archive’s root must contain `manifest`, `source/`, and `components/`. The existing `export-layout.js` remains an independent browser layout experiment.
+Start from a passing, current checkout. Verify highest allocated version (ledger, package archives and Roku dashboard). Edit only the requested feature, increment the manifest, and synchronize any intentionally changed offline settings with current owner settings. Use the guard, with an explicit list of changed package paths and modified BrightScript routines (not wildcards). Example for an intended change in one routine:
+
+```sh
+python roku/build-release.py --next --allow-file components/Slides.brs --allow-routine components/Slides.brs:renderweather --output /path/to/new-candidate.zip
+```
+
+The example routine and output must be replaced with the actual requested changes. The manifest change is implicit; new/removed files and routines must also be explicit. The guard checks the precise file/routine diff and required baseline behavior. Inspect the diff and run the regression checklist in the ledger; perform a physical Roku test before store submission. For the accepted candidate, regenerate the lock from the exact source and verified ZIP (using the builder's `source_files`, `functions`, `version`, `digest` helpers) and commit it with source and updated ledger before providing the download. Record the ZIP SHA-256. Never overwrite a numbered ZIP with different bytes or retry with broad allowances to bypass a failure. Keep previous ZIPs available for recovery. A new higher version is needed for a deliberate rollback.
+
+The archive root contains `manifest`, `source/`, `components/`, `images/`, and `data/`. The existing `export-layout.js` remains an independent browser layout experiment.

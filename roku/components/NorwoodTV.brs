@@ -12,8 +12,8 @@ sub init()
     m.bundledSchedules = ParseJson(ReadAsciiFile("pkg:/data/rail-schedules.json"))
     m.updated = {}
     m.tasks = {}
-    m.nextFetch = {town:0, weather:0, transit:0, railschedule:0, alerts:0}
-    m.interval = {town:300, weather:300, transit:30, railschedule:300, alerts:60}
+    m.nextFetch = {town:0, community:0, weather:0, transit:0, railschedule:0, alerts:0}
+    m.interval = {town:300, community:120, weather:300, transit:30, railschedule:300, alerts:60}
     m.backgroundIndex = Rnd(7) - 1
     m.lastBackgroundIndex = -1
     m.backgroundSeen = {}
@@ -27,6 +27,9 @@ sub init()
     m.eventDays = 7
     m.eventPageSeconds = 25
     m.eventMaxRows = 16
+    m.heyMaxRows = 4
+    m.heyDirty = false
+    m.heySignature = ""
     m.slideDurations = {weather:20,transit:30,hey:18,news:25,giving:25,trivia:15,triviaReveal:8,dinner:12,station:30,photo:8,alerts:25}
     m.slideEnabled = {}
     m.customSlides = []
@@ -39,8 +42,12 @@ sub init()
     m.photoCreditEnabled = true
     m.photoFraming = {}
     m.photoCreditPosition = "bottom"
+    m.photoCreditAlign = "right"
     m.alertCrawlSpeed = 80
-    m.alertLayout = {sideInset:72,topInset:22,gap:6,eyebrowSize:28,titleSize:60,bodySize:36,minBodySize:28,sourceSize:24}
+    m.alertCrawlHeight = 48
+    m.alertCrawlFontSize = 32
+    m.alertLayout = {sideInset:72,topInset:22,gap:10,eyebrowSize:28,titleSize:64,bodySize:42,minBodySize:36,sourceSize:27}
+    m.branding = {qrImageUrl:"",logoImageUrl:""}
     bundledConfig = ParseJson(ReadAsciiFile("pkg:/data/roku-settings.json"))
     if type(bundledConfig) = "roAssociativeArray" then applyDisplaySettings(bundledConfig)
     m.transitWarmup = 15
@@ -54,6 +61,8 @@ sub init()
     m.clockValue = clockText(eastern(utcNow().AsSeconds()))
     m.alertDirty = true
     m.weatherDirty = true
+    m.weatherSlideDirty = true
+    m.weatherSlideDay = ""
     m.tickerDistance = 0
     m.slide = {kind:"station", seconds:9}
     m.age = CreateObject("roTimespan")
@@ -70,19 +79,23 @@ sub init()
     m.progress = block(m.footer, m.safeLeft, 1020, m.safeWidth, 4, m.colors.gold)
     m.qrSize = 111
     m.stationQrSize = 148
-    m.qr = picture(m.footer, "pkg:/images/qr.png", m.safeRight - m.qrSize, 901, m.qrSize, m.qrSize)
+    m.qr = brandPicture(m.footer, "pkg:/images/qr.png", m.branding.qrImageUrl, m.safeRight - m.qrSize, 901, m.qrSize, m.qrSize)
     m.eventQR = label(m.footer, "Scan for more information", m.safeRight - 700, 940, 562, 45, 30, m.colors.gold, true)
     m.eventQR.horizAlign = "right"
     m.eventQR.visible = false
-    m.logo = picture(m.header, "pkg:/images/logo.png", m.safeLeft, 24, 374, 106)
+    m.logo = brandPicture(m.header, "pkg:/images/logo.png", m.branding.logoImageUrl, m.safeLeft, 24, 374, 106)
     ' Restore the deployed single-label footer ticker; only the colors change.
     m.alertGroup = CreateObject("roSGNode", "Group")
-    m.alertGroup.clippingRect = [m.safeLeft, 966, m.safeWidth, 60]
+    m.alertCrawlY = 1026-m.alertCrawlHeight
+    m.alertGroup.clippingRect = [m.safeLeft,m.alertCrawlY,m.safeWidth,m.alertCrawlHeight]
     m.footer.AppendChild(m.alertGroup)
-    block(m.alertGroup, m.safeLeft, 966, m.safeWidth, 60, "0xF6D443FF")
-    m.ticker = label(m.alertGroup, "", 1824, 966, 0, 60, 38, "0x151515FF", true)
+    m.alertBar = block(m.alertGroup,m.safeLeft,m.alertCrawlY,m.safeWidth,m.alertCrawlHeight,"0xF6D443FF")
+    m.ticker = label(m.alertGroup,"",1824,m.alertCrawlY,0,m.alertCrawlHeight,m.alertCrawlFontSize,"0x151515FF",true)
+    m.appliedCrawlHeight = m.alertCrawlHeight
+    m.appliedCrawlFontSize = m.alertCrawlFontSize
     m.alertGroup.visible = false
     m.alertText = ""
+    m.alertKey = ""
     m.alertRows = []
     m.alertDetailsPending = false
     m.alertStart = 0
@@ -103,6 +116,7 @@ sub tick()
     age = m.age.TotalMilliseconds() / 1000
     if now <> m.lastSecond
         m.lastSecond = now
+        syncBranding()
         nextClock = clockText(eastern(now))
         if nextClock <> m.clockValue
             m.clockValue = nextClock
@@ -110,6 +124,10 @@ sub tick()
         end if
         if m.slide.kind <> "station"
             refreshFeeds(elapsed)
+            if m.heyDirty
+                m.heyDirty = false
+                refreshHeyQueue()
+            end if
             if m.alertDirty or now mod 15 = 0
                 m.alertDirty = false
                 updateAlert(now)
@@ -118,28 +136,38 @@ sub tick()
                 m.weatherDirty = false
                 renderWeatherHeader()
             end if
+            if m.slide.kind = "weather"
+                today = Left(eastern(now).ToISOString(),10)
+                if m.weatherSlideDirty or today <> m.weatherSlideDay
+                    ' Populate delayed weather/astronomy results without resetting
+                    ' the slide timer, changing backgrounds, or touching the bounce page.
+                    clear(m.body)
+                    renderWeatherSlide()
+                    layoutSafe()
+                end if
+            end if
             if m.slide.kind = "transit" and (m.transitDirty = true or now mod 15 = 0) then renderTransitBoard()
         end if
     end if
 
-    if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
+    if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertKey then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.33 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.39 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.33 entered slide: "; m.slide.kind
+        print "Norwood 2.13.39 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
     if m.slide.kind <> "station" and m.alertGroup.visible
         if m.tickerDistance <= 0
             measured = m.ticker.boundingRect().width
-            if measured <= 0 then measured = tvTextWidth(m.alertText,38,true)
+            if measured <= 0 then measured = tvTextWidth(m.alertText,m.appliedCrawlFontSize,true)
             m.tickerDistance = 1920 + measured + 80
         end if
         distance = m.tickerDistance
         moved = (elapsed - m.alertStart) * m.alertCrawlSpeed
         if moved < 0 then moved = 0
-        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), 966]
+        m.ticker.translation = [1920 - (moved - Int(moved / distance) * distance), m.alertCrawlY]
     end if
     if m.slide.kind = "dinner" then animateDinner(age)
     if m.slide.kind = "station" then bounceTick()
@@ -168,7 +196,9 @@ sub feedArrived(event as object)
     result = event.GetData()
     m.snapshot[result.key] = result.value
     m.updated[result.key] = utcNow().AsSeconds()
-    if result.key = "current" or result.key = "backup" or result.key = "community" then m.weatherDirty = true
+    if result.key = "current" or result.key = "backup" or result.key = "community" or result.key = "forecast" then m.weatherDirty = true
+    if result.key = "backup" or result.key = "community" or result.key = "forecast" or result.key = "river" or result.key = "history" then m.weatherSlideDirty = true
+    if result.key = "community" or result.key = "civic" or result.key = "homepage" then m.heyDirty = true
     if result.kind = "transit" or result.kind = "railschedule" then m.transitDirty = true
     if result.key = "tvsettings" and type(result.value) = "roAssociativeArray"
         m.eventsInset = settingNumber(result.value.eventsLeftInset, 48, 36, 120)
@@ -194,9 +224,14 @@ sub applyDisplaySettings(config as object)
         m.alertStart = elapsed - (elapsed-m.alertStart)*m.alertCrawlSpeed/nextCrawlSpeed
     end if
     m.alertCrawlSpeed = nextCrawlSpeed
+    m.alertCrawlHeight = settingNumber(config.alertCrawlHeight,48,42,60)
+    m.alertCrawlFontSize = settingNumber(config.alertCrawlFontSize,32,26,38)
+    if m.alertCrawlFontSize > m.alertCrawlHeight-10 then m.alertCrawlFontSize = m.alertCrawlHeight-10
+    m.heyMaxRows = settingNumber(config.heyMaxRows,4,1,6)
+    m.interval.community = settingNumber(config.communityRefreshSeconds,120,60,300)
     alertConfig = config.alertLayout
     if type(alertConfig) <> "roAssociativeArray" then alertConfig = {}
-    nextAlertLayout = {sideInset:settingNumber(alertConfig.sideInset,72,60,150),topInset:settingNumber(alertConfig.topInset,22,16,45),gap:settingNumber(alertConfig.gap,6,2,18),eyebrowSize:settingNumber(alertConfig.eyebrowSize,28,22,36),titleSize:settingNumber(alertConfig.titleSize,60,44,68),bodySize:settingNumber(alertConfig.bodySize,36,30,42),minBodySize:settingNumber(alertConfig.minBodySize,28,26,36),sourceSize:settingNumber(alertConfig.sourceSize,24,20,30)}
+    nextAlertLayout = {sideInset:settingNumber(alertConfig.sideInset,72,60,150),topInset:settingNumber(alertConfig.topInset,22,16,45),gap:settingNumber(alertConfig.gap,10,2,18),eyebrowSize:settingNumber(alertConfig.eyebrowSize,28,22,36),titleSize:settingNumber(alertConfig.titleSize,64,44,68),bodySize:settingNumber(alertConfig.bodySize,42,30,48),minBodySize:settingNumber(alertConfig.minBodySize,36,30,40),sourceSize:settingNumber(alertConfig.sourceSize,27,20,30)}
     if nextAlertLayout.minBodySize > nextAlertLayout.bodySize then nextAlertLayout.minBodySize = nextAlertLayout.bodySize
     if m.alertLayout = invalid
         m.alertDetailsPending = true
@@ -238,6 +273,9 @@ sub applyDisplaySettings(config as object)
     position = LCase(strOr(config.photoCreditPosition,"bottom"))
     if position <> "top" then position = "bottom"
     m.photoCreditPosition = position
+    align = LCase(strOr(config.photoCreditAlign,"right"))
+    if align <> "below" then align = "right"
+    m.photoCreditAlign = align
     framing = config.photoFraming
     if type(framing) <> "roAssociativeArray" then framing = {}
     m.photoFraming = framing
@@ -248,6 +286,32 @@ sub applyDisplaySettings(config as object)
     m.backgroundRotation = strOr(config.backgroundRotation,"all")
     m.excludedPhotoIds = exclusionSet(config.excludedPhotoIds)
     m.excludedBackgroundPhotoIds = exclusionSet(config.excludedBackgroundPhotoIds)
+    brand = config.branding
+    if type(brand) <> "roAssociativeArray" then brand = {}
+    m.branding = {qrImageUrl:brandAssetUrl(brand.qrImageUrl),logoImageUrl:brandAssetUrl(brand.logoImageUrl)}
+    syncBranding()
+end sub
+
+' Only owner-hosted HTTPS branding assets are accepted.
+function brandAssetUrl(value as dynamic) as string
+    url = strOr(value,"")
+    if Left(url, Len("https://norwood.ma/")) = "https://norwood.ma/" then return url
+    if Left(url, Len("https://www.norwood.ma/")) = "https://www.norwood.ma/" then return url
+    return ""
+end function
+
+' Leave packaged fallback visible until the remote asset has loaded.
+sub syncBranding()
+    if m.qr <> invalid then refreshBrandPicture(m.qr,m.branding.qrImageUrl)
+    if m.logo <> invalid then refreshBrandPicture(m.logo,m.branding.logoImageUrl)
+    if m.bounceNodes <> invalid
+        if m.slide.kind = "station"
+            if m.bounceNodes.Count() >= 2
+                refreshBrandPicture(m.bounceNodes[0],m.branding.logoImageUrl)
+                refreshBrandPicture(m.bounceNodes[1],m.branding.qrImageUrl)
+            end if
+        end if
+    end if
 end sub
 
 function exclusionSet(value as dynamic) as object
@@ -328,7 +392,7 @@ sub nextSlide()
         if m.round.Count() = 0 then buildRound()
     end if
     m.slide = m.round.Shift()
-    while m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText
+    while m.slide.kind = "alerts" and m.slide.alertKey <> m.alertKey
         if m.round.Count() = 0 then buildRound()
         m.slide = m.round.Shift()
     end while
@@ -338,10 +402,22 @@ sub nextSlide()
             m.slide = m.round.Shift()
         end if
     end if
-    while m.slide.kind = "hey"
-        m.slide.items = heyNorwood()
-        if m.slide.items.Count() > 0 then exit while
-        if m.round.Count() = 0 then buildRound()
+    ' A placeholder is resolved just before display, after asynchronous feeds
+    ' have arrived. Queue every page, never replace later pages with page one.
+    while m.slide.kind = "hey" and m.slide.items = invalid
+        currentNotices = heyNorwood()
+        m.heySignature = FormatJson(currentNotices)
+        pages = heyNoticePages(currentNotices)
+        if pages.Count() > 0
+            m.slide = pages.Shift()
+            pages.Append(m.round)
+            m.round = pages
+            exit while
+        end if
+        if m.round.Count() = 0
+            m.slide = {kind:"station",seconds:8}
+            exit while
+        end if
         m.slide = m.round.Shift()
     end while
     if m.slide.kind = "photo"
@@ -374,9 +450,7 @@ sub buildRound()
     groups = []
     if showSlide("weather") then groups.Push([{kind:"weather", seconds:m.slideDurations.weather}])
     if showSlide("transit") then groups.Push([{kind:"transit", seconds:m.slideDurations.transit}])
-    if showSlide("hey")
-        if heyNorwood().Count() > 0 then groups.Push([{kind:"hey", seconds:m.slideDurations.hey}])
-    end if
+    if showSlide("hey") then groups.Push([{kind:"hey", seconds:m.slideDurations.hey}])
     if showSlide("events") then appendEventPages(groups, upcomingEvents())
     if showSlide("news") then appendPages(groups, "news", latestNews(), 6)
     if m.alertRows.Count() > 0 then groups.Push(alertDetailPages(m.alertRows))
@@ -578,9 +652,16 @@ function communityNotices() as object
     if type(data) <> "roAssociativeArray" then return notices
     now = utcNow().AsSeconds()
     if type(data.notices) = "roArray"
+        seen = {}
+        normalize = CreateObject("roRegex","[^a-z0-9]+","i")
         for each item in data.notices
+            if type(item) <> "roAssociativeArray" then continue for
+            title = strOr(item.title).Trim()
+            key = normalize.ReplaceAll(LCase(title)," ").Trim()
+            if key = "" or seen.DoesExist(key) then continue for
             if epoch(strOr(item.starts)) <= now and epoch(strOr(item.expires)) > now
-                if strOr(item.title) <> "" then notices.Push({title:item.title, detail:strOr(item.detail)})
+                seen[key] = true
+                notices.Push({title:title, detail:strOr(item.detail)})
             end if
         end for
     end if
@@ -750,6 +831,35 @@ function activeGiving() as object
     return giving
 end function
 
+ ' When a live feed arrives after the scheduled Hey placeholder was skipped,
+' queue one fresh placeholder. Replace stale queued pages rather than append
+' duplicates. Do not touch the current slide or the bounce page.
+sub refreshHeyQueue()
+    if not showSlide("hey") then return
+    notices = heyNorwood()
+    signature = FormatJson(notices)
+    if signature = m.heySignature then return
+    m.heySignature = signature
+    pending = []
+    hadPlaceholder = false
+    for each queued in m.round
+        if queued.kind = "hey"
+            if queued.items = invalid and not hadPlaceholder
+                pending.Push(queued)
+                hadPlaceholder = true
+            end if
+        else
+            pending.Push(queued)
+        end if
+    end for
+    if notices.Count() > 0 and not hadPlaceholder
+        fresh = [{kind:"hey",seconds:m.slideDurations.hey}]
+        fresh.Append(pending)
+        pending = fresh
+    end if
+    m.round = pending
+end sub
+
 function heyNorwood() as object
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
@@ -757,7 +867,11 @@ function heyNorwood() as object
     parking = strOr(m.snapshot.homepage)
     deadline = CreateObject("roRegex", "until April 1, ([0-9]{4})$", "i").Match(parking)
     if deadline.Count() > 1 and today <= deadline[1] + "-04-01"
-        notices.Push({title:parking, detail:"Town parking rules and exemption details at Norwood.ma"})
+        alreadyParking = false
+        for each existingNotice in notices
+            if LCase(strOr(existingNotice.title).Trim()) = LCase(parking.Trim()) then alreadyParking = true
+        end for
+        if not alreadyParking then notices.Push({title:parking, detail:"Town parking rules and exemption details at Norwood.ma"})
     end if
     civic = m.snapshot.civic
     if civic = invalid then return notices
@@ -768,6 +882,10 @@ function heyNorwood() as object
     normalized = CreateObject("roRegex", "[^a-z0-9]+", "i")
     timePattern = CreateObject("roRegex", "^([0-9]{1,2}):([0-9]{2})", "")
     seen = {}
+    for each existing in notices
+        key = normalized.ReplaceAll(LCase(suffix.Replace(strOr(existing.title), "")), " ").Trim()
+        if key <> "" then seen[key] = true
+    end for
     meetings = []
     for each notice in civic
         if notice.kind <> "meeting" and notice.kind <> "community_meeting" then continue for
@@ -779,14 +897,14 @@ function heyNorwood() as object
         if timeMatch.Count() <> 3 then continue for
         startTime = localEpoch(today, Right("0" + timeMatch[1], 2) + ":" + timeMatch[2])
         if now >= startTime + 3600 then continue for
-        key = normalized.ReplaceAll(LCase(suffix.Replace(title, "")), " ").Trim() + "|" + startTime.ToStr()
-        if seen.DoesExist(key) then continue for
+        titleKey = normalized.ReplaceAll(LCase(suffix.Replace(title, "")), " ").Trim()
+        key = titleKey + "|" + startTime.ToStr()
+        if seen.DoesExist(key) or seen.DoesExist(titleKey) then continue for
         seen[key] = true
         meetings.Push({title:title, detail:"Today  •  " + compactClockText(eastern(startTime)), order:startTime})
     end for
     meetings.SortBy("order")
     for each meeting in meetings
-        if notices.Count() >= 4 then exit for
         notices.Push(meeting)
     end for
     return notices
@@ -805,7 +923,7 @@ sub updateAlert(now as double)
                 key = LCase(title)
                 if seen.DoesExist(key) then continue for
                 seen[key] = true
-                alerts.Push({title:title, summary:strOr(alert.summary), detail:strOr(alert.source, "Norwood.ma local alerts") + " · Until " + dateText(epoch(strOr(alert.expires))) + " " + compactClockText(eastern(epoch(strOr(alert.expires))))})
+                alerts.Push({title:title, summary:strOr(alert.summary), detail:strOr(alert.source, "Norwood.ma local alerts") + " | Until " + dateText(epoch(strOr(alert.expires))) + " " + compactClockText(eastern(epoch(strOr(alert.expires))))})
             end if
         end for
     end if
@@ -816,12 +934,20 @@ sub updateAlert(now as double)
                 p = feature.properties
                 if p = invalid then continue for
                 if p.status <> "Actual" or p.messageType = "Cancel" or epoch(strOr(p.expires)) <= now then continue for
+                ' CAP expires is the message expiry (often the next update), not
+                ' necessarily the end of the weather hazard. Never display it as
+                ' the hazard end when the official ends timestamp is provided.
+                ending = epoch(strOr(p.ends))
+                if ending <= 0 then ending = epoch(strOr(p.expires))
+                if ending <= now then continue for
+                effective = epoch(strOr(p.effective))
+                if effective > now then continue for
                 title = strOr(p.event).Trim()
                 if title = "" then continue for
                 key = LCase(title)
                 if seen.DoesExist(key) then continue for
                 seen[key] = true
-                detail = strOr(p.senderName, "National Weather Service") + " · Until " + dateText(epoch(strOr(p.expires))) + " " + compactClockText(eastern(epoch(strOr(p.expires))))
+                detail = strOr(p.senderName, "National Weather Service") + " | Until " + dateText(ending) + " " + compactClockText(eastern(ending))
                 headline = strOr(p.headline).Trim()
                 if LCase(headline) = LCase(title) then headline = ""
                 expanded = headline + " " + strOr(p.description) + " " + strOr(p.instruction)
@@ -848,12 +974,15 @@ sub updateAlert(now as double)
     messages = []
     for each alert in alerts
         line = alert.title
-        if alert.summary <> "" and alert.summary <> alert.title then line += "  •  " + alert.summary
-        if alert.detail <> "" then line += "  •  " + alert.detail
-        messages.Push(line)
+        ' Keep the crawl brief and avoid unsupported glyphs on older Rokus.
+        ' Detailed official wording remains on the separate alert pages.
+        if alert.detail <> "" then line += " | " + alert.detail
+        messages.Push(alertAscii(line))
     end for
-    content = messages.Join("           ◆           ")
-    if content <> m.alertText
+    content = messages.Join("          |          ")
+    signature = FormatJson(alerts)
+    if signature <> m.alertKey
+        m.alertKey = signature
         m.alertText = content
         m.alertRows = alerts
         if content = "" then m.shownAlert = ""
@@ -864,6 +993,22 @@ sub updateAlert(now as double)
     end if
 end sub
 
+
+function alertAscii(value as string) as string
+    for each glyph in ["·","•","◆"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value," | ")
+    end for
+    for each glyph in ["–","—"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value,"-")
+    end for
+    for each glyph in ["‘","’"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value,"'")
+    end for
+    for each glyph in ["“","”"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value,Chr(34))
+    end for
+    return value
+end function
 
 ' Retain alert data while the station animation is active. Neither the
 ' ticker label nor its translation is touched until an eligible slide.
@@ -876,11 +1021,35 @@ sub syncAlertFooter()
         m.alertGroup.visible = false
         return
     end if
+    applyAlertCrawlLayout()
     if not m.alertGroup.visible or m.ticker.text <> m.alertText
         m.ticker.text = m.alertText
         m.tickerDistance = 0
-        m.ticker.translation = [1920, 966]
+        m.ticker.translation = [1920,m.alertCrawlY]
         m.alertStart = m.session.TotalMilliseconds() / 1000
     end if
     m.alertGroup.visible = true
+end sub
+
+' Apply dimensions on an eligible slide only; the station/bounce page never
+' touches these nodes. Keep the same bottom edge and scroll speed.
+sub applyAlertCrawlLayout()
+    if m.appliedCrawlHeight = m.alertCrawlHeight and m.appliedCrawlFontSize = m.alertCrawlFontSize then return
+    m.alertCrawlY = 1026-m.alertCrawlHeight
+    m.alertGroup.clippingRect = [m.safeLeft,m.alertCrawlY,m.safeWidth,m.alertCrawlHeight]
+    m.alertBar.translation = [m.safeLeft,m.alertCrawlY]
+    m.alertBar.height = m.alertCrawlHeight
+    m.ticker.height = m.alertCrawlHeight
+    key = m.alertCrawlFontSize.ToStr()+"b"
+    font = m.fonts[key]
+    if font = invalid
+        font = CreateObject("roSGNode","Font")
+        font.uri = "font:BoldSystemFontFile"
+        font.size = m.alertCrawlFontSize
+        m.fonts[key] = font
+    end if
+    m.ticker.font = font
+    m.tickerDistance = 0
+    m.appliedCrawlHeight = m.alertCrawlHeight
+    m.appliedCrawlFontSize = m.alertCrawlFontSize
 end sub
