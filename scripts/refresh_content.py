@@ -129,6 +129,7 @@ def meaningful_event_title(title):
     # Calendar widgets sometimes expose a day/month/year as the event title.
     # Those are navigation labels, not event names.
     date_only_patterns = [
+      r'(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*(?:\s+\d{1,2}(?:st|nd|rd|th)?)?(?:\s+\d{4})?',
       r'(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(?:day)?\\s+\\d{1,2}(?:st|nd|rd|th)?',
       r'(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\s+\\d{1,2}(?:st|nd|rd|th)?(?:\\s+\\d{4})?',
       r'\\d{1,2}(?:st|nd|rd|th)?\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:\\s+\\d{4})?',
@@ -317,6 +318,7 @@ def normalize_jsonld_event(obj, source):
     if not source_allows_event(source,title,desc): return None
     startp=date_parts(start); endp=date_parts(end) if end else {'date':startp['date'],'time':None}
     url=obj.get('url') or source.get('url')
+    if is_library_room_booking(source.get('id'),url): return None
     offers=obj.get('offers'); cost=None
     if isinstance(offers,dict):
         price=offers.get('price'); currency=offers.get('priceCurrency')
@@ -556,9 +558,54 @@ def canonical_title(s):
     s=re.sub(r'\b20\d{2}\b',' ',s)
     return re.sub(r'[^a-z0-9]+',' ',s).strip()
 
+def is_library_room_booking(source_id, url):
+    return str(source_id or '').startswith('library-') and '/meeting-and-study-rooms/' in urlparse(url or '').path.lower()
+
+
+def is_band_gig_private_lesson(url):
+    return urlparse(url or '').hostname == 'norwoodma.myrec.com' and bool(
+        re.search(r'(?:^|&)ProgramID=30911(?:&|$)', urlparse(url or '').query, re.I))
+
+
+def recreation_venue(value):
+    """MyRec combines the date range, hours and actual location in one cell."""
+    value=clean_text(value)
+    value=re.sub(r'^\d{1,2}/\d{1,2}/\d{4}(?:\s*-\s*\d{1,2}/\d{1,2}/\d{4})?\s*', '', value)
+    value=re.sub(r'^\d{1,2}:\d{2}\s*[AP]M\s*-\s*\d{1,2}:\d{2}\s*[AP]M\s*', '', value, flags=re.I)
+    return value or None
+
+
+def repair_calendar_record(e):
+    """Apply source-specific corrections to both new and retained records."""
+    e=dict(e or {})
+    sid=e.get('source_id')
+    url=e.get('source_url') or ''
+    if is_library_room_booking(sid,url):
+        return None
+    if sid=='town-recreation-programs':
+        if is_band_gig_private_lesson(url) or is_band_gig_private_lesson(e.get('registration_url')):
+            return None
+        if e.get('venue'):
+            e['venue']=recreation_venue(e['venue'])
+    if sid=='faith-temple-beth-david-westwood':
+        closures={
+            ('/event/shalom-corner-closed19.html','2026-12-24'):('2026-12-25','2026-12-24-thursday-dec-17a3621'),
+            ('/event/shalom-corner-closed20.html','2026-12-28'):('2027-01-01','2026-12-28-monday-dec-a8d4f9a'),
+        }
+        match=closures.get((urlparse(url).path,(e.get('start') or {}).get('date')))
+        if match:
+            end,stable_id=match
+            e.update(id=stable_id,title='Shalom Corner Closed',start={'date':e['start']['date'],'time':None},
+                     end={'date':end,'time':None},venue='Temple Beth David',address='7 Clapboardtree Street, Westwood, MA 02090',
+                     town='Westwood',organizer='Temple Beth David',notes='Shalom Corner Early Learning Center is closed for the dates listed.',
+                     verification_status='web_verified_2026-12-23')
+    return e
+
+
 def normalize_published_event_title(e):
     """Repair common scraper title artifacts; reject rows that still do not identify an event."""
-    e=dict(e or {})
+    e=repair_calendar_record(e)
+    if not e: return None
     title=clean_text(e.get('title'))
     sid=str(e.get('source_id') or '')
     # School-specific calendar feeds must identify their school in generic event titles.
@@ -597,7 +644,7 @@ def normalize_published_event_title(e):
         if len(notes)<5 or re.fullmatch(r'(?:educational|sports|community|religious|faith)',notes,re.I):
             return None
         title=notes
-    if month_only.match(title) or junk_only.match(title):
+    if month_only.match(title) or junk_only.match(title) or not meaningful_event_title(title):
         return None
     if re.search(r'\b(?:wedding|baptism|church hall in use|knights of columbus meeting|parish ministry council meeting|finance council meeting)\b',title,re.I):
         return None
@@ -1760,8 +1807,8 @@ def events_from_visible_dated_page(url, source, category='community', series=Non
         # Avoid wrappers containing several different dates; child cards will be parsed separately.
         dates=set(re.findall(r'\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}\b',text,re.I))
         if len(dates)>1: continue
-        h=node.find(['h1','h2','h3','h4','h5','strong'])
-        title=clean_text(h.get_text(' ')) if h else ''
+        headings=[clean_text(h.get_text(' ')) for h in node.find_all(['h1','h2','h3','h4','h5','strong'])]
+        title=next((h for h in headings if meaningful_event_title(h) and h.lower() not in {'more info','read more','learn more','more information'}), '')
         if not title:
             # Use text before the date when it is a compact event-card label.
             dm=re.search(r'\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?[,]?\s*(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+\d{1,2}',text,re.I)
@@ -2202,10 +2249,9 @@ def recreation_programs_from_myrec(source):
                 if not days: days=next((x for x in cells if re.fullmatch(r'(?:M|Tu|W|Th|F|Sa|Su)(?:\s*[,/&]\s*(?:M|Tu|W|Th|F|Sa|Su))*',x,re.I)),None)
                 if not ages: ages=next((x for x in cells if re.search(r'\d+y|and up|months?',x,re.I)),None)
                 if not fees: fees=next((x for x in cells if '$' in x),None)
-                venue=next((x for x in cells if re.search(r'Civic Center|Park|Pool|Court|Field|School|Center|Street|Ave|Road|Pond',x,re.I) and '$' not in x),None)
-                if venue:
-                    venue=re.sub(r'^.*?\\b(?:AM|PM)\\s+','',venue,flags=re.I).strip()
-                    venue=re.sub(r'^\\d{1,2}/\\d{1,2}/\\d{4}\\s+','',venue).strip()
+                date_cell=next((x for x in cells if re.search(r'\d{2}/\d{2}/20\d{2}',x)), '')
+                venue=recreation_venue(date_cell)
+                if venue==date_cell: venue=None
                 session_based=bool(end and start and end>start)
                 drop_in=bool(re.search(r'\bdrop[ -]?in\b',program+' '+activity+' '+desc,re.I))
                 rows.append({'id':'rec-'+hashlib.sha1((url+'|'+activity+'|'+str(start)).encode()).hexdigest()[:12],
@@ -2223,6 +2269,7 @@ def recreation_program_events(programs):
     daymap={'m':0,'mo':0,'tu':1,'tue':1,'w':2,'we':2,'th':3,'thu':3,'f':4,'fr':4,'sa':5,'sat':5,'su':6,'sun':6}
     out=[]
     for r in programs or []:
+        if is_band_gig_private_lesson(r.get('registration_url')): continue
         start=r.get('start_date'); end=r.get('end_date') or start
         if not start: continue
         try: a=date.fromisoformat(start); b=date.fromisoformat(end)
@@ -2248,7 +2295,7 @@ def recreation_program_events(programs):
             ds=d.isoformat()
             out.append({'id':'rec-occurrence-'+str(r.get('id') or slug(r.get('name')))+'-'+ds,'title':r.get('name') or r.get('program'),
               'start':{'date':ds,'time':r.get('start_time')},'end':{'date':ds,'time':r.get('end_time')},
-              'venue':r.get('venue'),'category':r.get('subcategory') or 'programs','source_id':'town-recreation-programs',
+              'venue':recreation_venue(r.get('venue')),'category':r.get('subcategory') or 'programs','source_id':'town-recreation-programs',
               'source_url':r.get('registration_url'),'registration_url':r.get('registration_url'),'guide_url':r.get('guide_url'),
               'organizer':'Norwood Recreation Department','cost':r.get('fees'),'public_access':'registration_required',
               'publish_candidate':True,'curated_default':False,'session_based':bool(r.get('session_based')),'drop_in':bool(r.get('drop_in')),

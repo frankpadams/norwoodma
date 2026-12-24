@@ -18,7 +18,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 ### Events and calendars
 - Current and upcoming fundraisers are rendered daily by `.github/workflows/refresh-fundraisers.yml` from the shared calendar and `data/fundraisers-curated.json`. See `FUNDRAISERS.md` for the hybrid discovery and publication workflow.
 - `data/events.json` / `data/events-data.js` are the shared generated event dataset used by What's Happening and related event experiences.
-- Event ingestion is source-driven, normalized, deduplicated, and expiration-aware.
+- Event ingestion is source-driven, normalized, deduplicated, and expiration-aware. Date-only calendar headings and private library room bookings are rejected; individually scheduled private music lessons remain in the recreation program guide rather than being expanded into public daily events. MyRec date/time cells are stripped of their schedule prefix before displaying a venue.
 - Event suggestions arrive through the Contact page and are reviewed, verified, and added to the shared event pipeline as documented in `EVENT-SUBMISSION-SYSTEM.md`.
 - The default combined calendar includes curated public community events and scheduled occurrences for multi-session Norwood Recreation programs. Recreation sessions are grouped into one expandable listing per date; one-time events remain separate. Calendar selection and subscriptions remain available for visitors who want a narrower or personalized view.
 - Selectable calendars include official/community sources and topic-specific feeds where dependable ingestion is available.

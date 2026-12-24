@@ -27,6 +27,28 @@ class CalendarSourcesTest(unittest.TestCase):
         self.assertIn('Norwood High School',event['title'])
         self.assertEqual(event['venue'],'Four Points, Norwood')
 
+    def test_date_only_heading_and_verified_closure(self):
+        for title in ('Thursday , Dec', 'Wednesday, December 23, 2026', 'Monday , Dec'):
+            self.assertFalse(refresh.meaningful_event_title(title))
+            self.assertIsNone(refresh.normalize_published_event_title({'title':title}))
+        event=refresh.normalize_published_event_title({'title':'Thursday , Dec','source_id':'faith-temple-beth-david-westwood','source_url':'https://www.templebethdavid.net/event/shalom-corner-closed19.html','start':{'date':'2026-12-24'}})
+        self.assertEqual(event['title'],'Shalom Corner Closed')
+        self.assertEqual(event['end'],{'date':'2026-12-25','time':None})
+        self.assertEqual(event['town'],'Westwood')
+        self.assertEqual(refresh.normalize_published_event_title(event),event)
+
+    def test_library_room_booking_is_not_public_event(self):
+        self.assertIsNone(refresh.normalize_published_event_title({'title':'Cole','source_id':'library-assabet-calendar','source_url':'https://norwoodlibrary.assabetinteractive.com/meeting-and-study-rooms/cole/'}))
+        self.assertIsNotNone(refresh.normalize_published_event_title({'title':'Concert','source_id':'library-assabet-calendar','source_url':'https://norwoodlibrary.assabetinteractive.com/calendar/concert/'}))
+
+    def test_private_lesson_windows_not_daily_occurrences(self):
+        url='https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911'
+        self.assertEqual(refresh.recreation_program_events([{'name':'Band Gig','registration_url':url,'start_date':'2026-12-24','end_date':'2026-12-25','days':'ThF'}]),[])
+        self.assertIsNone(refresh.normalize_published_event_title({'title':'Band Gig','source_id':'town-recreation-programs','source_url':url}))
+        venue='10/01/2026 - 05/06/2027 07:00 PM - 08:30 PM Norwood Civic Center - Gymnasium'
+        self.assertEqual(refresh.recreation_venue(venue),'Norwood Civic Center - Gymnasium')
+        self.assertEqual(refresh.recreation_venue('Norwood Civic Center - Gymnasium'),'Norwood Civic Center - Gymnasium')
+
     def health(self, source=None, **row):
         source = source or {'health_policy': {'empty_result_is_failure': False}}
         status = {'source_id': 'test', 'ok': True, 'found': 0, **row}
