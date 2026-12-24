@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:31:01.119096Z",
+  "generated_at": "2026-12-24T16:34:47.032036Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
@@ -38,7 +38,7 @@
     },
     "CITGO": {
       "address": "960 Boston Providence Hwy",
-      "checked": "2026-12-23T16:41:29.569155Z",
+      "checked": "2026-12-24T16:34:39.318839Z",
       "city": "Norwood",
       "diesel": 5.4,
       "display_name": "CITGO",
@@ -46,7 +46,7 @@
         "diesel": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
           "source": "Google Places API (New)",
-          "updated": "2026-12-23T05:25:37Z"
+          "updated": "2026-12-24T05:47:05Z"
         },
         "midgrade": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
@@ -77,18 +77,18 @@
     },
     "Costco Gas — Dedham": {
       "address": "200 Legacy Blvd, Dedham",
-      "checked": "2026-12-24T01:30:59.138217Z",
+      "checked": "2026-12-24T16:34:44.517694Z",
       "city": "Dedham",
       "display_name": "Costco Gas — Dedham",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-24T01:30:59.124100Z",
+          "observed_at": "2026-12-24T16:34:44.500893Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
         },
         "regular": {
-          "observed_at": "2026-12-24T01:30:59.124100Z",
+          "observed_at": "2026-12-24T16:34:44.500893Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
@@ -99,7 +99,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Dedham+200+Legacy+Blvd%2C+Dedham+Dedham+MA",
       "name": "Costco Gas — Dedham",
       "nearby": true,
-      "observed_at": "2026-12-24T01:30:59.124100Z",
+      "observed_at": "2026-12-24T16:34:44.500893Z",
       "phone": "781-251-9975",
       "premium": 3.829,
       "regular": 2.899,
@@ -107,18 +107,18 @@
     },
     "Costco Gas — Sharon": {
       "address": "160 Old Post Rd, Sharon",
-      "checked": "2026-12-24T01:30:59.583847Z",
+      "checked": "2026-12-24T16:34:46.270332Z",
       "city": "Sharon",
       "display_name": "Costco Gas — Sharon",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-24T01:30:59.570619Z",
+          "observed_at": "2026-12-24T16:34:46.255039Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
         },
         "regular": {
-          "observed_at": "2026-12-24T01:30:59.570619Z",
+          "observed_at": "2026-12-24T16:34:46.255039Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
@@ -129,7 +129,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Sharon+160+Old+Post+Rd%2C+Sharon+Sharon+MA",
       "name": "Costco Gas — Sharon",
       "nearby": true,
-      "observed_at": "2026-12-24T01:30:59.570619Z",
+      "observed_at": "2026-12-24T16:34:46.255039Z",
       "phone": "781-253-7640",
       "premium": 3.829,
       "regular": 2.929,
@@ -163,7 +163,7 @@
     },
     "Irving Oil / Rojo": {
       "address": "69 Providence Hwy",
-      "checked": "2026-12-24T01:30:54.147046Z",
+      "checked": "2026-12-24T16:34:38.574406Z",
       "city": "Norwood",
       "diesel": 5.1,
       "display_name": "Marathon / Rojo",
@@ -171,22 +171,22 @@
         "diesel": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-23T15:41:01Z"
+          "updated": "2026-12-24T05:49:29Z"
         },
         "midgrade": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-23T14:04:22Z"
+          "updated": "2026-12-23T17:13:12Z"
         },
         "premium": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-23T09:13:28Z"
+          "updated": "2026-12-23T18:27:26Z"
         },
         "regular": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-23T13:28:44Z"
+          "updated": "2026-12-24T07:55:08Z"
         }
       },
       "map_address": "69 Providence Highway, Norwood, MA 02062",
@@ -198,7 +198,7 @@
       "premium": 4.2,
       "regular": 3.2,
       "source": "Google Places API (New)",
-      "updated": "2026-12-23T13:28:44Z"
+      "updated": "2026-12-24T07:55:08Z"
     },
     "Mobil / On the Run — Norwood Center": {
       "address": "499 Washington St",
@@ -235,7 +235,7 @@
     },
     "Mobil — Route 1": {
       "address": "971 Providence Hwy",
-      "checked": "2026-12-24T01:30:53.508940Z",
+      "checked": "2026-12-24T16:34:37.826920Z",
       "city": "Norwood",
       "diesel": 5.6,
       "display_name": "Mobil — Route 1",
@@ -248,7 +248,7 @@
         "midgrade": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
           "source": "Google Places API (New)",
-          "updated": "2026-12-23T11:02:05Z"
+          "updated": "2026-12-24T08:29:44Z"
         },
         "premium": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",

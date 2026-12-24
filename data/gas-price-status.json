@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:30:56.999418Z",
+  "generated_at": "2026-12-24T16:34:41.600251Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -13,10 +13,7 @@
         "source_url": "https://gasdip.com/station/bj-s-gas-station-norwood-ma-fg2v4v44"
       },
       "google": {
-        "accepted_grades": [
-          "diesel",
-          "premium"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "1412-1420 Boston-Providence Turnpike, Norwood, MA 02062, USA",
@@ -32,9 +29,9 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
-              "service",
               "store",
+              "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -54,7 +51,9 @@
         "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "diesel"
+        ],
         "candidates": [
           {
             "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
@@ -70,8 +69,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -110,8 +109,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -313,7 +312,6 @@
       },
       "google": {
         "accepted_grades": [
-          "premium",
           "midgrade"
         ],
         "candidates": [
@@ -331,8 +329,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -370,8 +368,8 @@
               "store",
               "convenience_store",
               "food_store",
-              "point_of_interest",
               "food",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -390,27 +388,8 @@
             "types": [
               "barbecue_restaurant",
               "restaurant",
-              "point_of_interest",
               "food",
-              "establishment"
-            ]
-          },
-          {
-            "address": "499 Washington St, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Mobil",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "499 Washington St",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJWSd8Fdp_5IkRo64mO9N2rhU",
-            "station_verified": true,
-            "types": [
-              "gas_station",
               "point_of_interest",
-              "service",
               "establishment"
             ]
           },
@@ -429,9 +408,28 @@
             "types": [
               "convenience_store",
               "food_store",
+              "food",
               "store",
               "point_of_interest",
-              "food",
+              "establishment"
+            ]
+          },
+          {
+            "address": "499 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Mobil",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "499 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJWSd8Fdp_5IkRo64mO9N2rhU",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -450,9 +448,9 @@
             "types": [
               "convenience_store",
               "food_store",
+              "food",
               "store",
               "point_of_interest",
-              "food",
               "establishment"
             ]
           }
@@ -472,10 +470,7 @@
         "source_url": "https://gasdip.com/station/norwood-gulf-norwood-ma-4a5ee8jk"
       },
       "google": {
-        "accepted_grades": [
-          "diesel",
-          "midgrade"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "707 Neponset St, Norwood, MA 02062, USA",
@@ -492,8 +487,8 @@
             "types": [
               "gas_station",
               "car_repair",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -524,9 +519,9 @@
             "station_verified": true,
             "types": [
               "car_repair",
+              "service",
               "store",
               "point_of_interest",
-              "service",
               "establishment"
             ]
           },
@@ -546,9 +541,9 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "store",
-              "point_of_interest",
               "food",
+              "point_of_interest",
+              "store",
               "service",
               "establishment"
             ]
@@ -573,6 +568,27 @@
             ]
           },
           {
+            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
+            "address_verified": true,
+            "name": "Norwood Bottled Gas",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "305 Boston-Providence Turnpike",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
+            "station_verified": false,
+            "types": [
+              "supplier",
+              "manufacturer",
+              "point_of_interest",
+              "store",
+              "service",
+              "establishment"
+            ]
+          },
+          {
             "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
             "address_verified": false,
             "name": "Citgo",
@@ -586,27 +602,6 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
-              "service",
-              "establishment"
-            ]
-          },
-          {
-            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Norwood Bottled Gas",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "305 Boston-Providence Turnpike",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
-            "station_verified": false,
-            "types": [
-              "store",
-              "supplier",
-              "manufacturer",
               "point_of_interest",
               "service",
               "establishment"
@@ -647,11 +642,7 @@
         "source_url": "https://gasdip.com/station/shell-norwood-ma-7pemzp0e"
       },
       "google": {
-        "accepted_grades": [
-          "diesel",
-          "premium",
-          "midgrade"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "238 Pleasant St, Norwood, MA 02062, USA",
@@ -724,9 +715,7 @@
         "source_url": "https://gasdip.com/station/sunoco-norwood-ma-s295jxg4"
       },
       "google": {
-        "accepted_grades": [
-          "premium"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "515 Providence Hwy, Norwood, MA 02062, USA",
@@ -744,10 +733,10 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "store",
-              "service",
               "food",
               "point_of_interest",
+              "store",
+              "service",
               "establishment"
             ]
           }
