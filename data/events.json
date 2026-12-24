@@ -25,253 +25,6 @@
     ]
   },
   {
-    "id": "2026-12-23-sunnyside-up-aa",
-    "title": "Sunnyside Up AA",
-    "start": {
-      "date": "2026-12-23",
-      "time": "07:00"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "08:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "category": "recovery",
-    "source_id": "recovery-aa",
-    "source_url": "https://www.gracenor.org/groups",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Sunnyside Up AA",
-    "publish_candidate": true,
-    "verification_status": "official_recurring_schedule_verified_2026-09-26",
-    "notes": "Open Alcoholics Anonymous meeting. Weekdays, 7:00–8:00 AM. Verify current schedule with the linked local host page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-sports",
-      "recovery-aa"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-fc76a8ba20b7-2026-12-23",
-    "title": "Pre-School Prep Session 15",
-    "start": {
-      "date": "2026-12-23",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "12:00"
-    },
-    "venue": "Norwood Civic Center - Kennedy Room",
-    "category": "camps_vacation",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30922",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30922",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$90.00 Res, $100.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-21",
-    "session_end": "2026-12-23",
-    "days": "MTuW",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-fc76a8ba20b7",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-family",
-      "rec-all",
-      "rec-camps",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-f0ccbc37395f-2026-12-23",
-    "title": "Batting Cage",
-    "start": {
-      "date": "2026-12-23",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "13:00"
-    },
-    "venue": "Norwood Civic Center - Batting Cage",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$30.00 Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-23",
-    "session_end": "2026-12-23",
-    "days": "WTh",
-    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
-    "rec_program_id": "rec-f0ccbc37395f",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-17f2c976da07-2026-12-23",
-    "title": "Winter Wonderland Workshop with Lego Materials",
-    "start": {
-      "date": "2026-12-23",
-      "time": "12:30"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "15:30"
-    },
-    "venue": "Norwood Civic Center - Willett Room",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30895",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30895",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$50.00 Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-23",
-    "session_end": "2026-12-23",
-    "days": "W",
-    "notes": "In this workshop, we will apply engineering, architecture, creativity, and fun to create a magical Winter Wonderland! Build motorized contraptions like snowmobiles, gondolas, or a hilltop village, slopes for LEGO skiers and sledders.",
-    "rec_program_id": "rec-17f2c976da07",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-23-zoom-with-a-law-librarian-4a858f7",
-    "title": "Zoom with a Law Librarian",
-    "start": {
-      "date": "2026-12-23",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "14:00"
-    },
-    "venue": "Online via Zoom",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://www.mass.gov/info-details/zoom-video-chat-with-a-law-librarian",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-22",
-    "notes": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "town": null,
-    "organizer": "Massachusetts Trial Court Law Libraries",
-    "description": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "curated_default": true,
-    "registration_url": null
-  },
-  {
-    "id": "rec-occurrence-rec-a3c823d8fe36-2026-12-23",
-    "title": "Hitting Lessons",
-    "start": {
-      "date": "2026-12-23",
-      "time": "15:00"
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": "15:30"
-    },
-    "venue": "Norwood Civic Center - Batting Cage",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$55.00 Res, $65.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-23",
-    "session_end": "2026-12-23",
-    "days": "W",
-    "notes": "Individual hitting lessons with Baseball Coach Bill Andruskevich. 4 year player at Holy Cross Current Head Coach for GBG & Norwood Little League, winning multiple district championships Lessons focus on swing mechanics, confidence at the plate, offer targeted feedback. Registration Required! 30 minute lessons $55.00/half hour Wednesdays 3pm-7pm",
-    "rec_program_id": "rec-a3c823d8fe36",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-23-early-release-all-schools-december-break-9bbc78f",
-    "title": "Early release before winter break — All Norwood Public Schools",
-    "start": {
-      "date": "2026-12-23",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-23",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174377/early-release-all-schools-december-break-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "2026-12-24-centers-closed-virtual-services-only-7319a87",
     "title": "CENTERS CLOSED – VIRTUAL SERVICES ONLY",
     "start": {
@@ -333,36 +86,6 @@
     ]
   },
   {
-    "id": "2026-12-24-mass-cultural-council-publishes-updates-daily-fadc86c",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-24",
-      "time": "00:06"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 24, 2026 at 12:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-24-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -388,6 +111,36 @@
       "norwood-community",
       "norwood-sports",
       "recovery-aa"
+    ]
+  },
+  {
+    "id": "2026-12-24-mass-cultural-council-publishes-updates-daily-fadc86c",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-24",
+      "time": "08:06"
+    },
+    "end": {
+      "date": "2026-12-24",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 24, 2026 at 08:06 AM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {

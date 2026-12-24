@@ -1,13 +1,6 @@
 {
-  "generated_at": "2026-12-24T01:51:41Z",
+  "generated_at": "2026-12-24T09:02:07Z",
   "astronomy": [
-    {
-      "date": "2026-12-23",
-      "sunrise": "2026-12-23T12:11:05Z",
-      "sunset": "2026-12-23T21:16:50Z",
-      "moon_phase": "Full moon",
-      "illumination": 100
-    },
     {
       "date": "2026-12-24",
       "sunrise": "2026-12-24T12:11:30Z",
@@ -28,20 +21,30 @@
       "sunset": "2026-12-26T21:18:42Z",
       "moon_phase": "Waning gibbous",
       "illumination": 90
+    },
+    {
+      "date": "2026-12-27",
+      "sunrise": "2026-12-27T12:12:32Z",
+      "sunset": "2026-12-27T21:19:23Z",
+      "moon_phase": "Waning gibbous",
+      "illumination": 82
     }
   ],
-  "iss_passes": [],
+  "iss_passes": [
+    {
+      "start": "2026-12-27T11:06:30Z",
+      "end": "2026-12-27T11:11:30Z",
+      "date": "2026-12-27",
+      "period": "morning",
+      "time": "6:06 AM",
+      "minutes": 5,
+      "max_elevation": 56,
+      "direction": "NW → E",
+      "cloud_cover": 51.0
+    }
+  ],
   "iss_status": "ok",
   "notices": [
-    {
-      "id": "nps-early-release-2026-12-23",
-      "title": "Norwood Public Schools: Half day today",
-      "detail": "Wednesday, Dec. 23 — early release for all schools.",
-      "starts": "2026-12-23T05:00:00Z",
-      "expires": "2026-12-24T05:00:00Z",
-      "url": "https://www.norwood.k12.ma.us/about/calendar/9174377/early-release-all-schools-december-break-clone",
-      "kind": "school"
-    },
     {
       "id": "nps-winter-break-2026",
       "title": "Norwood Public Schools: Winter break",
