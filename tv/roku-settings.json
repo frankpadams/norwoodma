@@ -76,16 +76,18 @@
   "alertLayout": {
     "sideInset": 72,
     "topInset": 22,
-    "gap": 6,
+    "gap": 10,
     "eyebrowSize": 28,
-    "titleSize": 60,
-    "bodySize": 36,
-    "minBodySize": 28,
-    "sourceSize": 24
+    "titleSize": 64,
+    "bodySize": 42,
+    "minBodySize": 36,
+    "sourceSize": 27
   },
   "alertCrawlPixelsPerSecond": 80,
   "branding": {
     "qrImageUrl": "https://norwood.ma/tv/assets/bounce-qr.png?v=20261223-branded",
     "logoImageUrl": "https://norwood.ma/tv/assets/bounce-logo.png"
-  }
+  },
+  "heyMaxRows": 4,
+  "communityRefreshSeconds": 120
 }
