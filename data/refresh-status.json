@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:48:41.758454-05:00",
+  "generated_at": "2026-12-24T12:22:59.284328-05:00",
   "offline": false,
   "events_published": 1077,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1077,
-      "generated_at": "2026-12-24T08:48:41.046744-05:00"
+      "generated_at": "2026-12-24T12:22:59.051553-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 92,
-      "generated_at": "2026-12-24T08:48:41.050316-05:00"
+      "generated_at": "2026-12-24T12:22:59.056819-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 510,
-      "generated_at": "2026-12-24T08:48:41.060730-05:00"
+      "generated_at": "2026-12-24T12:22:59.067020-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 456,
-      "generated_at": "2026-12-24T08:48:41.066767-05:00"
+      "generated_at": "2026-12-24T12:22:59.075387-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-24T08:48:41.070288-05:00"
+      "generated_at": "2026-12-24T12:22:59.079968-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 15,
-      "generated_at": "2026-12-24T08:48:41.073975-05:00"
+      "generated_at": "2026-12-24T12:22:59.084823-05:00"
     }
   ],
   "recreation_programs": 85,
@@ -729,9 +729,9 @@
       "source_id": "nps-athletics-arbiter-freshman-football",
       "ok": true,
       "method": "ical",
-      "found": 1,
+      "found": 0,
       "note": null,
-      "outcome": "events",
+      "outcome": "empty",
       "access_limited": false
     },
     {
@@ -1063,7 +1063,7 @@
       "source_id": "nps-coakley",
       "ok": true,
       "method": "ical",
-      "found": 44,
+      "found": 43,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1709,7 +1709,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 45,
+      "found": 44,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
