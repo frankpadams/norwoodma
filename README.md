@@ -13,6 +13,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 
 ### Roku screensaver
 - `roku.html` introduces the published Norwood.ma Screensaver with two-stage installation and activation instructions, the direct Roku Store listing, listing artwork, the installed screensaver thumbnail, and five clearly labeled listing previews. It is linked from Discover, site search, the sitemap and the homepage's Hey, Norwood! notices. The browser experience remains at `/tv/`; privacy and terms remain at `/tv/privacy-and-terms.html`.
+- Native releases are built only from the canonical `roku/` source using `roku/build-release.py`, the file/routine hash lock and `docs/roku-release-ledger.md`. The Roku regression-guard workflow checks the canonical baseline on relevant changes; existing owner-controlled presentation settings are changed remotely in `tv/roku-settings.json`, not by creating a new native release.
 
 ### Events and calendars
 - Current and upcoming fundraisers are rendered daily by `.github/workflows/refresh-fundraisers.yml` from the shared calendar and `data/fundraisers-curated.json`. See `FUNDRAISERS.md` for the hybrid discovery and publication workflow.
