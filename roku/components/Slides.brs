@@ -556,22 +556,23 @@ sub renderWeather()
     for i = 0 to periods.Count() - 1
         card = periods[i]
         x = 77 + i * 356
-        block(m.body,x,282,337,250,"0x0A2744BB")
-        centerLabel(card.day,x,286,337,42,34,true)
-        picture(m.body,"pkg:/images/"+weatherIcon(card.condition)+".png",x+136,330,65,65)
-        centerLabel(card.temp,x,396,337,55,54,true)
-        conditionFit = fitText(card.condition,310,40,25,17,false)
-        centerLabel(conditionFit.lines.Join(Chr(10)),x,452,337,40,conditionFit.size,false,conditionFit.lines.Count())
-        centerLabel(card.low,x,493,337,35,26,false)
+        block(m.body, x, 278, 337, 330, "0x0A2744BB")
+        centerLabel(card.day, x, 288, 337, 52, 37, true)
+        picture(m.body, "pkg:/images/" + weatherIcon(card.condition) + ".png", x+122, 340, 93, 93)
+        centerLabel(card.temp, x, 430, 337, 77, 68, true)
+        conditionFit = fitText(card.condition,310,49,26,17,false)
+        centerLabel(conditionFit.lines.Join(Chr(10)),x,507,337,49,conditionFit.size,false,conditionFit.lines.Count())
+        centerLabel(card.low, x, 555, 337, 44, 29, false)
     end for
     source = "Forecast: Open-Meteo"
     if nws then source = "Forecast: National Weather Service"
     if periods.Count() = 0 then source = "Forecast temporarily unavailable"
-    label(m.body,source,77,535,1760,30,22,m.colors.soft)
-    ' One weather slide in the agreed order: forecast, compact astronomy
-    ' strip, then river conditions and chart. The strip does not steal time.
-    block(m.body,77,575,1760,70,"0x0A2744BB")
-    label(m.body,"SUN & MOON",100,584,260,52,28,m.colors.gold,true)
+    label(m.body, source, 77, 612, 1750, 35, 22, m.colors.soft)
+    ' Owner-approved layout: one combined lower panel, with astronomy on the
+    ' left and river conditions on the right, divided vertically.
+    block(m.body, 77, 656, 1760, 264, "0x0A2744BB")
+    block(m.body, 821, 675, 2, 221, m.colors.line)
+    label(m.body, "SUN & MOON", 102, 670, 680, 44, 30, m.colors.gold, true)
     sun = solarToday()
     rise = "Unavailable"
     sets = "Unavailable"
@@ -581,21 +582,16 @@ sub renderWeather()
         sets = compactClockText(eastern(epoch(sun.sunset)))
         phase = strOr(sun.moon_phase,"Unavailable")
     end if
-    block(m.body,365,590,2,40,m.colors.line)
-    picture(m.body,"pkg:/images/sunrise.png",382,588,44,44)
-    label(m.body,"Sunrise",435,584,120,52,27,m.colors.soft)
-    label(m.body,rise,555,584,200,52,31,m.colors.white,true)
-    block(m.body,765,590,2,40,m.colors.line)
-    picture(m.body,"pkg:/images/sunset.png",782,588,44,44)
-    label(m.body,"Sunset",835,584,115,52,27,m.colors.soft)
-    label(m.body,sets,950,584,195,52,31,m.colors.white,true)
-    block(m.body,1155,590,2,40,m.colors.line)
-    label(m.body,"Moon phase",1180,584,185,52,27,m.colors.soft)
-    phaseFit = fitText(phase,435,52,30,22,true)
-    label(m.body,phaseFit.lines.Join(Chr(10)),1365,584,435,52,phaseFit.size,m.colors.white,true,phaseFit.lines.Count())
-    block(m.body,77,657,1760,263,"0x0A2744BB")
-    label(m.body,"NEPONSET RIVER · PLEASANT STREET",102,670,1700,44,30,m.colors.gold,true)
-    block(m.body,875,722,2,145,m.colors.line)
+    picture(m.body,"pkg:/images/sunrise.png",102,722,43,43)
+    label(m.body,"Sunrise",156,722,174,43,30,m.colors.soft)
+    label(m.body,rise,330,722,450,43,34,m.colors.white,true)
+    picture(m.body,"pkg:/images/sunset.png",102,770,43,43)
+    label(m.body,"Sunset",156,770,174,43,30,m.colors.soft)
+    label(m.body,sets,330,770,450,43,34,m.colors.white,true)
+    label(m.body,"Moon phase",156,818,174,43,30,m.colors.soft)
+    phaseFit = fitText(phase,450,55,32,22,true)
+    label(m.body,phaseFit.lines.Join(Chr(10)),330,818,450,55,phaseFit.size,m.colors.white,true,phaseFit.lines.Count())
+    label(m.body, "NEPONSET RIVER · PLEASANT STREET", 850, 670, 950, 44, 30, m.colors.gold, true)
     height = invalid
     flow = invalid
     stamp = 0#
@@ -652,8 +648,8 @@ sub renderWeather()
             reading += "  •  " + trend
         end if
     end if
-    readingFit = fitText(reading,740,100,38,26,true)
-    label(m.body,readingFit.lines.Join(Chr(10)),102,721,740,100,readingFit.size,m.colors.white,true,readingFit.lines.Count())
+    readingFit = fitText(reading,950,45,34,23,true)
+    label(m.body,readingFit.lines.Join(Chr(10)),850,720,950,45,readingFit.size,m.colors.white,true,readingFit.lines.Count())
     if samples.Count() > 1 then renderRiverChart(samples)
     caption = "USGS provisional · Action stage 8 ft"
     if stamp > 0
@@ -663,7 +659,7 @@ sub renderWeather()
             caption += " · " + compactClockText(eastern(stamp))
         end if
     end if
-    label(m.body,caption,102,870,1700,42,23,m.colors.soft)
+    label(m.body,caption,850,867,950,42,23,m.colors.soft)
 end sub
 
 sub renderRiverChart(samples as object)
@@ -679,12 +675,12 @@ sub renderRiverChart(samples as object)
     end for
     span = high - low
     if span < 0.01 then span = 0.01
-    label(m.body,"7-DAY RIVER HEIGHT",910,721,880,35,23,m.colors.soft,true)
-    lastX = 915
-    lastY = 858 - (samples[0].height - low) / span * 88
+    label(m.body, "7-DAY RIVER HEIGHT", 850, 771, 430, 33, 23, m.colors.soft, true)
+    lastX = 1260
+    lastY = 853 - (samples[0].height - low) / span * 68
     for i = 1 to samples.Count() - 1
-        x = 915 + (epoch(samples[i].time) - start) / duration * 875
-        y = 858 - (samples[i].height - low) / span * 88
+        x = 1260 + (epoch(samples[i].time) - start) / duration * 530
+        y = 853 - (samples[i].height - low) / span * 68
         dist = Sqr((x-lastX)^2 + (y-lastY)^2)
         node = block(m.body, lastX, lastY, dist, 3, m.colors.gold)
         if x > lastX then node.rotation = -Atn((y-lastY)/(x-lastX))

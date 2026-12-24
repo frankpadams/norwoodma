@@ -77,6 +77,22 @@ def validate(files, lock, allow_files=(), allow_routines=(), next_release=False)
     slides = files["components/Slides.brs"].decode()
     if "leftBody.vx = rightBody.vx" not in slides or "topBody.vy = bottomBody.vy" not in slides or "a.vx = -a.vx" in slides:
         raise ValueError("Bounce contact must exchange normal velocity, not retrace both axes")
+    # Owner's explicit weather-layout decision: astronomy and river share
+    # one horizontal panel with a vertical dividing line, not stacked rows.
+    weather = re.search(r"(?ms)^sub renderWeather\(.*?^end sub", slides)
+    if not weather:
+        raise ValueError("Missing weather renderer")
+    body = weather.group(0)
+    solar = re.search(r'label\(m\.body,\s*"SUN & MOON",\s*(\d+),\s*(\d+)', body)
+    river = re.search(r'label\(m\.body,\s*"NEPONSET RIVER[^"]*",\s*(\d+),\s*(\d+)', body)
+    if not solar or not river or solar[2] != river[2] or int(solar[1]) >= int(river[1]):
+        raise ValueError("Weather requires same-row astronomy and river headings")
+    if not any(int(solar[1]) < int(x) < int(river[1]) and int(h) > int(w)
+               for x, y, w, h in re.findall(r"block\(m\.body,\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*m\.colors\.line", body)):
+        raise ValueError("Weather requires a vertical divider between sections")
+    for icon in ("sunrise", "sunset"):
+        if "pkg:/images/" + icon + ".png" not in body:
+            raise ValueError("Weather missing " + icon + " icon")
     cfg = json.loads(files["data/roku-settings.json"])
     if not (cfg["eventDays"] == 7 and cfg["eventMaxRows"] == 16 and cfg["heyMaxRows"] >= 1):
         raise ValueError("Calendar/Hey pagination defaults changed; review contract")
@@ -114,3 +130,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

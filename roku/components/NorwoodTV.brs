@@ -152,9 +152,9 @@ sub tick()
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertKey then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.40 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.41 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.40 entered slide: "; m.slide.kind
+        print "Norwood 2.13.41 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)

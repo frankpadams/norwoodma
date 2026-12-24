@@ -1,6 +1,12 @@
 # Norwood.ma TV – Roku release ledger
 
-## Current candidate: 2.13.00040 (2026-12-23 Eastern)
+## Current candidate: 2.13.00041 (2026-12-23 Eastern)
+- File: `norwood-roku-v2.13.41-weather-layout.zip`
+- SHA-256: `2b9e0b48341c9cd7aa8de7859773a54002b53c9e2bdda51bfe23565df0e0d1ca`
+- Parent: 2.13.00040. Owner explicitly corrected the weather interpretation: restore 33's large forecast tiles and single divided horizontal lower panel with Sun & Moon on the left and river readings/chart on the right. Retain sunrise and sunset icons, header unchanged, real data/stale labeling and same slide duration. The 38 stacked interpretation was an assistant error, not an owner change. Only weather rendering/chart geometry, diagnostic version strings, manifest and bundled 65 px/s crawl default changed.
+- Guard passed all 57 package files and 111 routines; separate same-row/divider/icon guard rejected simulated 40 layout even with changed hashes. Native playback/Store signing still pending.
+
+## Previous candidate: 2.13.00040 (2026-12-23 Eastern)
 - File: `norwood-roku-v2.13.40-audited-release.zip`
 - SHA-256: `757709b6c11137d9f4854d12504e388d9a33969b435eefbe49c67d7aec153a0b`
 - Parent: 2.13.00039. Only changes: build number, two diagnostic log version strings, bundled alert crawl speed 80 → 50 px/s to match live owner settings. No other routines/assets changed; 57 package files, 111 BrightScript routines. Guarded build, ZIP CRC, exact source/ZIP and new baseline checks passed.
@@ -40,8 +46,8 @@
 Verify the active `tv/roku-settings.json` against packaged defaults, not just the defaults.
 - QR/logo remote URLs and bundled offline fallback; verify scanning both footer and station QR.
 - Official alert: full-width yellow background, safe text margins, continuation pages, official hazard end time, "Scan for more info:" beside QR.
-- Compact bottom crawl: 48 px default, 32 px font, 65 px/s live owner target (raised from 50 on Dec 23 after viewing feedback); packaged 40 fallback is 50 (39 fallback was 80); absent on station and official alert detail slide; no animation freeze.
-- Weather: centered header with actual sunrise/sunset-based day/night icon; five-day forecast with compact astronomy strip followed by river status/chart; use real-feed dates and leave unavailable values labeled; one normal 20-second weather slide.
+- Compact bottom crawl: 48 px default, 32 px font, 65 px/s live owner target (raised from 50 on Dec 23 after viewing feedback); packaged 41 fallback 65 (40 fallback 50; 39 fallback 80); absent on station and official alert detail slide; no animation freeze.
+- Weather: centered header with actual sunrise/sunset-based day/night icon; five-day forecast over ONE divided horizontal lower panel (Sun & Moon on left, Neponset River readings/chart on right), with distinct sunrise/sunset icons; use real-feed dates and leave unavailable values labeled; one normal 20-second weather slide.
 - Hey: every active deduplicated community notice, school and trash notice, overnight parking, eligible meetings until one hour after start, grouped ISS passes; paginate all and verify delayed-feed updates.
 - Events: seven-day Roku horizon, 16 per page maximum, preserve date groups where possible; distinguish regional events.
 - Transit: closer map, all three stations, route lines and directional arrows, prewarmed predictions/schedules, outbound destination labels, numeric-safe missing values.
