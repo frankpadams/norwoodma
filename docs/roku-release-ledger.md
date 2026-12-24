@@ -7,6 +7,7 @@
 - Status: archive and source checks passed; physical Roku sideload and Store review not yet confirmed.
 
 ## Release controls (established 2026-12-23)
+- Read the [timestamp-ordered user-request reconciliation](screensaver-request-audit-2026-12-23.md) before changing screensaver behavior; platform-specific later requests supersede prior ones only within that scope. The automatic GitHub Actions baseline check passed.
 - Root cause: native source in `roku/` remained at 2.13.00033 while separately exported candidate ZIPs advanced to 39. The earlier QR-only export started from 25 and reused 26, thereby discarding intervening changes. The canonical packaged files now match 39 byte-for-byte; do not substitute an older package.
 - `roku/release-baseline.json` records every packaged file and BrightScript routine SHA-256; `roku/build-release.py` rejects a different version, omitted assets, stale/replaced files or unapproved changed routines. The guarded builder is required for all future release ZIPs.
 - Bounce: wall reflection reverses only the velocity normal to the wall; object impacts exchange only the normal velocity while preserving tangential motion. The 39 routines match 33 exactly, including the 27 collision improvement. Older 23–26 had the full reversal. No change to bounce physics was made in 39.
