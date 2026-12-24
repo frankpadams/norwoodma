@@ -37,7 +37,7 @@ This records the user's intended behavior, not a newly redesigned interface. The
 
 ## Other-platform follow-ups (do not silently reinterpret a Roku request)
 - /tv currently has the earlier divided lower weather layout; the later strip/icons were specifically added to Roku. Browser Mac/Windows wrappers load /tv. A decision to apply the native layout to the web should be explicit rather than change the web the owner said was easy to read.
-- /tv's official alert code still displays CAP message expiry rather than preferring the actual hazard end as Roku does. This should be reconciled for time consistency without changing the web scroll/look.
+- /tv's CAP message expiry vs. actual hazard end discrepancy was corrected in the repository on Dec 23 (commits 9a4707a and 55a7550), with fixture and JS syntax checks passed. Web scroll/look unchanged; production deployment to be checked.
 - Mac/Windows beta downloads are not yet password-gated; page explicitly restricts access to approved testers and provides prominent warnings. Real Windows testing, macOS multi-display/security behavior and any signing/notarization remain separate work. No secret should be committed to the public repo.
 - NCM/promo slide is explicitly deferred, not an omitted approved feature.
 
