@@ -46,3 +46,7 @@ Continue using the timestamped requirements here and the release ledger. Later e
 ## Later clarification — Dec 23, approximately 8:38 PM Eastern
 - Owner: “i wanted sunrie, sunset, and moon phase on same horizontal section as the neponset river. seperated but in the same space generally. you had already solved this. why are we reverting”
 - This explicitly supersedes the assistant's erroneous stacked-row interpretation in 38–40. The 33 layout was already correct. 41 restores its geometry; the sunrise/sunset icons and modern fitted text and live-refresh logic stay intact. The automated guard now rejects a stacked arrangement. Do not alter the panel without a further explicit request.
+
+## Later Dec 23 refinement
+- Owner requested subtle daily time hashes on the river chart, asked whether it was at Prospect Street (USGS 01105000 is approximately 200 ft upstream from Pleasant Street Bridge), requested the 8-ft alert height and Steady/Rising/Falling trend, then centered dots instead of vertical lines on the alert crawl. Official USGS stages: 8 ft action, 9 ft minor flood. See https://waterdata.usgs.gov/ma/nwis/uv/?site_no=01105000 and https://pubs.usgs.gov/wdr/wdr-ma-ri-03-1/pdf/part2.pdf#page=89.
+- 43 implements these refinements only; no change to the confirmed side-by-side weather panel or 65 px/s crawl speed. Stale or insufficient observations do not imply a current trend. The 42 local intermediate was not delivered; its version must not be reused.

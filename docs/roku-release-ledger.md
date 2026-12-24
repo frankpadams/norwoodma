@@ -1,6 +1,13 @@
 # Norwood.ma TV – Roku release ledger
 
-## Current candidate: 2.13.00041 (2026-12-23 Eastern)
+## Current candidate: 2.13.00043 (2026-12-23 Eastern)
+- File: `norwood-roku-v2.13.43-river-alerts.zip`
+- SHA-256: `b02a0af74460724a0bb8da59303571a129e7475865a4c1cb10601b887c997a60`
+- Parent: canonical 2.13.00041. Intermediate 42 was built locally (river graph only) but not delivered; 43 adds the owner's immediately subsequent centered-dot alert crawl separators. Do not reuse 42.
+- Changes only: correct 8-ft USGS action-stage reference line on the graph's actual height scale, daily local-midnight time ticks, explicit Steady/Rising/Falling trend or unavailable when data is stale/insufficient; centered dot separators in Roku crawl; version metadata. Weather panel division and all assets untouched. USGS 01105000 is near Pleasant Street Bridge; action stage 8 ft, minor flood stage 9 ft.
+- Guard, CRC, source/ZIP checks passed (57 files, 111 routines). Chart geometry checked below/above/crossing action stage and DST daily tick positioning. Physical Roku font/rendering, signing and Store approval not confirmed.
+
+## Previous candidate: 2.13.00041 (2026-12-23 Eastern)
 - File: `norwood-roku-v2.13.41-weather-layout.zip`
 - SHA-256: `2b9e0b48341c9cd7aa8de7859773a54002b53c9e2bdda51bfe23565df0e0d1ca`
 - Parent: 2.13.00040. Owner explicitly corrected the weather interpretation: restore 33's large forecast tiles and single divided horizontal lower panel with Sun & Moon on the left and river readings/chart on the right. Retain sunrise and sunset icons, header unchanged, real data/stale labeling and same slide duration. The 38 stacked interpretation was an assistant error, not an owner change. Only weather rendering/chart geometry, diagnostic version strings, manifest and bundled 65 px/s crawl default changed.

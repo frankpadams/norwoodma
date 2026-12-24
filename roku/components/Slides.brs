@@ -636,6 +636,7 @@ sub renderWeather()
     if flow <> invalid and (stamp = 0 or Abs(flowStamp-stamp) <= 7200)
         reading += "  •  " + nearestInt(flow).ToStr() + " cfs"
     end if
+    trend = "Trend unavailable"
     if height <> invalid
         prev = invalid
         for each point in samples
@@ -645,9 +646,9 @@ sub renderWeather()
             trend = "Steady"
             if height-prev > .05 then trend = "Rising"
             if height-prev < -.05 then trend = "Falling"
-            reading += "  •  " + trend
         end if
     end if
+    reading += "  •  " + trend
     readingFit = fitText(reading,950,45,34,23,true)
     label(m.body,readingFit.lines.Join(Chr(10)),850,720,950,45,readingFit.size,m.colors.white,true,readingFit.lines.Count())
     if samples.Count() > 1 then renderRiverChart(samples)
@@ -673,9 +674,36 @@ sub renderRiverChart(samples as object)
         if point.height < low then low = point.height
         if point.height > high then high = point.height
     end for
+    ' The official USGS action stage for 01105000 is 8 ft (minor flood 9 ft).
+    ' Include the threshold in the SAME vertical scale as the observations.
+    actionStage = 8.0
+    if low > actionStage then low = actionStage
+    if high < actionStage then high = actionStage
+    padding = (high-low)*.05
+    if padding < .04 then padding = .04
+    low -= padding
+    high += padding
     span = high - low
-    if span < 0.01 then span = 0.01
-    label(m.body, "7-DAY RIVER HEIGHT", 850, 771, 430, 33, 23, m.colors.soft, true)
+    label(m.body, "7-DAY RIVER HEIGHT", 850, 771, 400, 33, 23, m.colors.soft, true)
+    actionColor = "0xFF927AFF"
+    label(m.body, "8 ft · Action stage", 850, 808, 400, 32, 23, actionColor)
+    actionY = 853 - (actionStage-low)/span*68
+    for dashX = 1260 to 1780 step 20
+        block(m.body,dashX,actionY,10,2,actionColor)
+    end for
+    ' Calendar-day hashes, positioned by real elapsed time, including DST.
+    block(m.body,1260,855,530,1,m.colors.soft)
+    dayStart = Left(eastern(start).ToISOString(),10)
+    noon = epoch(dayStart+"T12:00:00Z")
+    dayClock = utcNow()
+    for dayOffset = 0 to 8
+        dayClock.FromSeconds(noon+dayOffset*86400)
+        boundary = localEpoch(Left(dayClock.ToISOString(),10),"00:00")
+        if boundary >= start and boundary <= start+duration
+            tickX = 1260 + (boundary-start)/duration*530
+            block(m.body,tickX,855,2,8,m.colors.soft)
+        end if
+    end for
     lastX = 1260
     lastY = 853 - (samples[0].height - low) / span * 68
     for i = 1 to samples.Count() - 1

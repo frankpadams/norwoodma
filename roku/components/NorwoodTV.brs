@@ -152,9 +152,9 @@ sub tick()
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertKey then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.41 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.43 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.41 entered slide: "; m.slide.kind
+        print "Norwood 2.13.43 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
@@ -977,9 +977,12 @@ sub updateAlert(now as double)
         ' Keep the crawl brief and avoid unsupported glyphs on older Rokus.
         ' Detailed official wording remains on the separate alert pages.
         if alert.detail <> "" then line += " | " + alert.detail
-        messages.Push(alertAscii(line))
+        ' Use a Latin-1 centered dot in the crawl after normalizing other
+        ' alert typography; keep the detail page's sanitization unchanged.
+        crawlLine = CreateObject("roRegex", " [|] ", "").ReplaceAll(alertAscii(line)," · ")
+        messages.Push(crawlLine)
     end for
-    content = messages.Join("          |          ")
+    content = messages.Join("          ·          ")
     signature = FormatJson(alerts)
     if signature <> m.alertKey
         m.alertKey = signature

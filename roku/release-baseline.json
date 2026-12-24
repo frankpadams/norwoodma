@@ -1,14 +1,14 @@
 {
-  "archive_sha256": "2b9e0b48341c9cd7aa8de7859773a54002b53c9e2bdda51bfe23565df0e0d1ca",
-  "candidate": "norwood-roku-v2.13.41-weather-layout.zip",
+  "archive_sha256": "b02a0af74460724a0bb8da59303571a129e7475865a4c1cb10601b887c997a60",
+  "candidate": "norwood-roku-v2.13.43-river-alerts.zip",
   "files": {
     "components/Feed.brs": "cd56ed358aedebc612b93cd967d6ee35188e01c4a4bd908d4e74ac3561061d80",
     "components/Feed.xml": "d78b9cb72daf09a9e183fddccc6218a42f37b3594425fd6e2aea3c451fdfd32a",
     "components/NorwoodSaverSettings.brs": "445a2350556239c9425773d3e14d1d0c6d331c1b2874dada3abb39577ca618d7",
     "components/NorwoodSaverSettings.xml": "d300e792d8e064e582de4aa852232d8aaa866d69d3f5c22dd68fef2cc5ad3e20",
-    "components/NorwoodTV.brs": "e15fdc255163ea91ef5654a11096463ee3d7878e770dfa6d7585fdb86568265b",
+    "components/NorwoodTV.brs": "2cf7d833fece34df143b06aaf94660dd05635f9a18a624ee6dc6e9617210f4d5",
     "components/NorwoodTV.xml": "470b0eef8a9fc1e3eb58dd674b0484f85c7f530a795cce673bfbf522537b6213",
-    "components/Slides.brs": "f75adc2c49ff87c69b6daa237600f6e7b7fb7b28cb928a94cf87b93beef02b40",
+    "components/Slides.brs": "5b17365ae25a59026d5cb13e1469ead93f39047994abbc45bd3054842cd9f7d8",
     "data/map-frame.json": "b634355b08cdcef1f8739a4aeae89acfe27154befa5065e5fd14bd7cf646e6ce",
     "data/photos.json": "ab5f7179e64e67f285f89d77b881644777bb5b0f0e56bf656839795c90bcc573",
     "data/rail-schedules.json": "f6ddd663154ea4400403e7a06b88a6c5c3f73f2f05df87ee33b3781befda61c9",
@@ -56,7 +56,7 @@
     "images/train.png": "452998ecbcad25efc741f218161b559ce86c7a7d83b6175ee92d0a4a536c6460",
     "images/transit-routes.png": "b63934fdc4017def5784ab146da9466d39761bf9a93e0158a59b1741f259cef2",
     "images/wheel.png": "1c3c7a38f44769f994744d1adba3e3a304f07eb5ab2e17bc3806d34641e72155",
-    "manifest": "59258dbc232f6fd3cd1c8bf07980cd4d6861d44748d7b82c7658552d2ab95233",
+    "manifest": "e9fc9f3377d89c77e3adcb11cb5602d692fa78ebceeff43e0ebdf48bf98ebe73",
     "source/Time.brs": "5d36ee9c4cef002d208c7db008ffae3e9914c57c4c90a856a3acf6f556260c12",
     "source/main.brs": "19317cc7c2002c6079805380a2d7ce9bd139762dbbccc28e2cac534976125528"
   },
@@ -108,9 +108,9 @@
     "components/NorwoodTV.brs:showslide": "e7e78ca2c29c1d26c01a49d5248fa4aba2f4b72ce4c91640ea750e113bf2b372",
     "components/NorwoodTV.brs:syncalertfooter": "2fa3b20654970f6ed8d11ced8dd623f9643d350103e1925d468b7f8f7708eb2b",
     "components/NorwoodTV.brs:syncbranding": "0c16b763d13a952ebc5af4569f4da2c434041d010dc4e532607f4d9cece0809c",
-    "components/NorwoodTV.brs:tick": "a20c694e58593da442f439333cd73d8a01ae6dcce94700c7b26f4c8f9f599a7a",
+    "components/NorwoodTV.brs:tick": "4363db813ad6a47eb49b8d4addf877a03f33874dd67c332d284f9f022a8f3fd8",
     "components/NorwoodTV.brs:upcomingevents": "b2ee6221736379ec6623dce968fc750bc48c7a3c39ac693b1f206cfc3f5f21d8",
-    "components/NorwoodTV.brs:updatealert": "ee478faa39ce5ab49cdb3c9efe693a1168fd2021f9c7bdf5651a4a2f6e77f965",
+    "components/NorwoodTV.brs:updatealert": "909a99e6ce3715bfc0d630e3d1c0e6ff74a4469a42709ac13d873e946e2d8081",
     "components/Slides.brs:alertdetailpages": "28ff1cf616426047182737442cf6932325056dee840c7f2693b14ca195b962e0",
     "components/Slides.brs:alertlines": "708e456817379c40c2486a54dc4c0324f0e35a6d9271ef8774c69fe8ffee9c25",
     "components/Slides.brs:animatedinner": "8780cc4b295044b688d46c510a8558b1f5aa19a1ae4072b97e13f9e3a9bca353",
@@ -143,11 +143,11 @@
     "components/Slides.brs:renderevents": "83659d722665db9f5cbf470f593656b67b29983c03d1061842a27c3bae8af1f1",
     "components/Slides.brs:rendernotices": "59641931968ffbfdfcebcee268a27d8e6eee288a93bf92649a90bb97229e7bf5",
     "components/Slides.brs:renderphoto": "9edab273328585bcc3f30fbd83a1eefd9771c7989dea45d28b8e1bbbb54b0551",
-    "components/Slides.brs:renderriverchart": "0b53469b6442cac3b86b8fed0b66179cc018ed4107b9d9cbbd639c2ae63e5bd8",
+    "components/Slides.brs:renderriverchart": "fa4c5dd1aa5583d56dc981fa2372c7fc9bab2cb9cdf9e4456fac156995b4dfdb",
     "components/Slides.brs:rendertransit": "51389f4c6219a676f1d0e8237053b675149cf8d64067c85504a7e9d35afcb6e1",
     "components/Slides.brs:rendertransitboard": "2ef69862a979509c3eaaf3f947661c8cfa69324d4476e65be440dc90f648c3fa",
     "components/Slides.brs:rendertrivia": "db397a5332a0d479ef1d3cdb69c23416f5807fadf4f049f0ec05d9fd8cc1abf5",
-    "components/Slides.brs:renderweather": "c1db92cf59f06c06d95a1662143eb2421515efd77fd348d37e6631a7b4c123fd",
+    "components/Slides.brs:renderweather": "2db253f6c4c0c8b7f85b2441ee43362f8c1ccc4a0d7ba784a1ed1f2f43333e30",
     "components/Slides.brs:renderweatherheader": "13c5ba7251982f3905cad9ce39f37abedf2dd99d44458ce0d1a1e6e31dfd7514",
     "components/Slides.brs:renderweatherslide": "116a87c2ae95b4d890855cfdf87af95f39e575eab176a414ec3b72533aa27c17",
     "components/Slides.brs:resizebrandpicture": "a637c9ad1632afa120ca2de0bb6e69afb6340213cb22e2bdbf80f0e07ec9ed70",
@@ -176,6 +176,6 @@
   "version": [
     2,
     13,
-    41
+    43
   ]
 }
