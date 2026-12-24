@@ -1,6 +1,12 @@
 # Norwood.ma TV – Roku release ledger
 
-## Current candidate: 2.13.00038 (2026-12-23 Eastern)
+## Current candidate: 2.13.00039 (2026-12-23 Eastern)
+- File: `norwood-roku-v2.13.39-weather-icons.zip`
+- SHA-256: `e992509e143f4eddc95e1034f283e1fe7941ac86d73d940886375eeae2d0ef36`
+- Parent: 2.13.00038 audited. Only sunrise/sunset icons and their weather-slide placement added; header unchanged (current conditions and time only). All 55 existing package files retained.
+- Status: archive and source checks passed; physical Roku sideload and Store review not yet confirmed.
+
+## Previous candidate: 2.13.00038 (2026-12-23 Eastern)
 - File: `norwood-roku-v2.13.38-audited.zip`
 - SHA-256: `7ea266ec49c400fe5119e51bcd3722a117fa7ed422eb2c741e64efbf7aef6a3d`
 - Parent: 2.13.00037 consolidated; the store-ready baseline was 2.13.00033.
