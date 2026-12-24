@@ -150,36 +150,6 @@
     "registration_url": null
   },
   {
-    "id": "2026-12-24-mass-cultural-council-publishes-updates-daily-fadc86c",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-24",
-      "time": "16:06"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 24, 2026 at 04:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-82871eb43ea9-2026-12-24",
     "title": "Drop-In Volleyball",
     "start": {
@@ -214,6 +184,36 @@
       "rec-all",
       "rec-drop-in",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2026-12-24-mass-cultural-council-publishes-updates-daily-fadc86c",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-24",
+      "time": "20:06"
+    },
+    "end": {
+      "date": "2026-12-24",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 24, 2026 at 08:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -1618,7 +1618,7 @@
     "discovered_by": "official_organization_review"
   },
   {
-    "id": "2026-12-29-musical-bingo-044f2b0",
+    "id": "2026-12-29-musical-bingo-2a2315d",
     "title": "Musical Bingo",
     "start": {
       "date": "2026-12-29",
@@ -1626,25 +1626,27 @@
     },
     "end": {
       "date": "2026-12-29",
-      "time": null
+      "time": "20:30"
     },
-    "venue": null,
-    "address": null,
-    "category": "community",
+    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
+    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
+    "category": "school_theatre",
     "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar/musical-bingo-4-d2mnz-5785z-ypd9r-r5wpf-bb43e-l8ey2-8prm2-xjgm9-gy8ar",
+    "source_url": "https://www.castleislandbeer.com/calendar",
     "cost": null,
+    "organizer": "Castle Island Brewing",
     "public_access": "public",
-    "series": "Castle Island Brewing — Calendar",
+    "series": null,
     "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Musical Bingo Tuesday, December 29, 2026 6:30 PM 8:30 PM Norwood Taproom (map) Google Calendar ICS Join us for a night of Musical Bingo where your favorite songs replace the numbers and every round turns into a singalong. THIS IS A FREE, NON-TICKETED EVENT View Event →",
-    "discovered_by": "visible_dated_page",
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
-      "norwood-community"
+      "norwood-arts",
+      "norwood-family"
     ]
   },
   {
