@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T18:11:27.124262-05:00",
+  "generated_at": "2026-12-23T19:31:40.592044-05:00",
   "offline": false,
-  "events_published": 1169,
+  "events_published": 1170,
   "news_published": 120,
   "civic_notices": 86,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1169,
-      "generated_at": "2026-12-23T18:11:26.517960-05:00"
+      "events": 1170,
+      "generated_at": "2026-12-23T19:31:40.403594-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 92,
-      "generated_at": "2026-12-23T18:11:26.524505-05:00"
+      "generated_at": "2026-12-23T19:31:40.408655-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 596,
-      "generated_at": "2026-12-23T18:11:26.538346-05:00"
+      "generated_at": "2026-12-23T19:31:40.419803-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 458,
-      "generated_at": "2026-12-23T18:11:26.548869-05:00"
+      "generated_at": "2026-12-23T19:31:40.428059-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 6,
-      "generated_at": "2026-12-23T18:11:26.554679-05:00"
+      "generated_at": "2026-12-23T19:31:40.432792-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 15,
-      "generated_at": "2026-12-23T18:11:26.561080-05:00"
+      "generated_at": "2026-12-23T19:31:40.437797-05:00"
     }
   ],
   "recreation_programs": 97,
@@ -285,7 +285,7 @@
       "source_id": "library-assabet-calendar",
       "ok": true,
       "method": "assabet_calendar",
-      "found": 85,
+      "found": 86,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -294,7 +294,7 @@
       "source_id": "library-cfce",
       "ok": true,
       "method": "assabet_filtered_calendar",
-      "found": 85,
+      "found": 86,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -410,7 +410,7 @@
       "ok": false,
       "method": "verified_recurring_schedule",
       "found": 0,
-      "note": "authoritative page no longer confirms configured start time",
+      "note": "authoritative page no longer confirms configured weekday",
       "outcome": "failed",
       "access_limited": false
     },
