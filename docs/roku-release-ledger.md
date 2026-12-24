@@ -1,6 +1,12 @@
 # Norwood.ma TV – Roku release ledger
 
-## Current candidate: 2.13.00039 (2026-12-23 Eastern)
+## Current candidate: 2.13.00040 (2026-12-23 Eastern)
+- File: `norwood-roku-v2.13.40-audited-release.zip`
+- SHA-256: `757709b6c11137d9f4854d12504e388d9a33969b435eefbe49c67d7aec153a0b`
+- Parent: 2.13.00039. Only changes: build number, two diagnostic log version strings, bundled alert crawl speed 80 → 50 px/s to match live owner settings. No other routines/assets changed; 57 package files, 111 BrightScript routines. Guarded build, ZIP CRC, exact source/ZIP and new baseline checks passed.
+- Highest candidate in repository and saved package inventory was 39; dashboard not independently checked. Physical Roku sideload, signing and Store review not yet confirmed.
+
+## Previous candidate: 2.13.00039 (2026-12-23 Eastern)
 - File: `norwood-roku-v2.13.39-weather-icons.zip`
 - SHA-256: `e992509e143f4eddc95e1034f283e1fe7941ac86d73d940886375eeae2d0ef36`
 - Parent: 2.13.00038 audited. Only sunrise/sunset icons and their weather-slide placement added; header unchanged (current conditions and time only). All 55 existing package files retained.
@@ -11,7 +17,7 @@
 - Root cause: native source in `roku/` remained at 2.13.00033 while separately exported candidate ZIPs advanced to 39. The earlier QR-only export started from 25 and reused 26, thereby discarding intervening changes. The canonical packaged files now match 39 byte-for-byte; do not substitute an older package.
 - `roku/release-baseline.json` records every packaged file and BrightScript routine SHA-256; `roku/build-release.py` rejects a different version, omitted assets, stale/replaced files or unapproved changed routines. The guarded builder is required for all future release ZIPs.
 - Bounce: wall reflection reverses only the velocity normal to the wall; object impacts exchange only the normal velocity while preserving tangential motion. The 39 routines match 33 exactly, including the 27 collision improvement. Older 23–26 had the full reversal. No change to bounce physics was made in 39.
-- Remote configuration is independent from the archived binary: current site target is 50 px/s; the exact 39 archive has 80 px/s fallback. Synchronize the next release's bundled defaults intentionally, not by rewriting 39.
+- Remote configuration is independent from the archived binary: current site target is 50 px/s; the exact 39 archive has 80 px/s fallback. Version 40 now matches the live setting (50 px/s) without rewriting 39.
 
 ## Previous candidate: 2.13.00038 (2026-12-23 Eastern)
 - File: `norwood-roku-v2.13.38-audited.zip`
@@ -34,7 +40,7 @@
 Verify the active `tv/roku-settings.json` against packaged defaults, not just the defaults.
 - QR/logo remote URLs and bundled offline fallback; verify scanning both footer and station QR.
 - Official alert: full-width yellow background, safe text margins, continuation pages, official hazard end time, "Scan for more info:" beside QR.
-- Compact bottom crawl: 48 px default, 32 px font, 50 px/s live owner setting (changed from 80 on Dec 23 for readability; packaged fallback remains 80); absent on station and official alert detail slide; no animation freeze.
+- Compact bottom crawl: 48 px default, 32 px font, 50 px/s live owner setting and packaged 40 default (39 fallback was 80); absent on station and official alert detail slide; no animation freeze.
 - Weather: centered header with actual sunrise/sunset-based day/night icon; five-day forecast with compact astronomy strip followed by river status/chart; use real-feed dates and leave unavailable values labeled; one normal 20-second weather slide.
 - Hey: every active deduplicated community notice, school and trash notice, overnight parking, eligible meetings until one hour after start, grouped ISS passes; paginate all and verify delayed-feed updates.
 - Events: seven-day Roku horizon, 16 per page maximum, preserve date groups where possible; distinguish regional events.

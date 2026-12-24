@@ -22,7 +22,7 @@ The `transitLabels` object controls inbound, outbound and unknown-destination wo
 {"inbound":"Inbound → South Station","outbound":"Outbound → {destination}","outboundUnknown":"Outbound"}
 ```
 
-`alertCrawlPixelsPerSecond` sets the Roku bottom alert crawl speed (40–160, packaged 39 fallback 80, current remote target 50); changing it remotely preserves its scroll position.
+`alertCrawlPixelsPerSecond` sets the Roku bottom alert crawl speed (40–160, packaged 40 fallback 50, current remote target 50); changing it remotely preserves its scroll position.
 
 The `alertLayout` object controls the official alert screen margins, gaps, title, body, minimum body, eyebrow, and source font sizes within bounded ranges. The app first normalizes whitespace and tries to fit the complete message before adding continuation pages.
 
@@ -57,7 +57,7 @@ The art is checked in. The Dinner Spinner hub uses the galloping horse silhouett
 
 ### Mandatory guarded release process
 
-The canonical native source is the checked-in `roku/` tree. Read `docs/roku-release-ledger.md` before changing anything. The exact 2.13.39 candidate is synchronized here. Check it with:
+The canonical native source is the checked-in `roku/` tree. Read `docs/roku-release-ledger.md` before changing anything. The exact current candidate is synchronized here; see the release ledger. Check it with:
 
 ```sh
 python roku/build-release.py

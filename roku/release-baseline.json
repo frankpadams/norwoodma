@@ -1,19 +1,19 @@
 {
-  "archive_sha256": "e992509e143f4eddc95e1034f283e1fe7941ac86d73d940886375eeae2d0ef36",
-  "candidate": "norwood-roku-v2.13.39-weather-icons.zip",
+  "archive_sha256": "757709b6c11137d9f4854d12504e388d9a33969b435eefbe49c67d7aec153a0b",
+  "candidate": "norwood-roku-v2.13.40-audited-release.zip",
   "files": {
     "components/Feed.brs": "cd56ed358aedebc612b93cd967d6ee35188e01c4a4bd908d4e74ac3561061d80",
     "components/Feed.xml": "d78b9cb72daf09a9e183fddccc6218a42f37b3594425fd6e2aea3c451fdfd32a",
     "components/NorwoodSaverSettings.brs": "445a2350556239c9425773d3e14d1d0c6d331c1b2874dada3abb39577ca618d7",
     "components/NorwoodSaverSettings.xml": "d300e792d8e064e582de4aa852232d8aaa866d69d3f5c22dd68fef2cc5ad3e20",
-    "components/NorwoodTV.brs": "e9e4057bd6b14a6ba597b883360fa45e9bb37366fad917244ef31f2e85fa3a7c",
+    "components/NorwoodTV.brs": "c846f8641f3c6b42f59915fe39afdd42f889e5e1ea89f15b5f69d923eab0e2b5",
     "components/NorwoodTV.xml": "470b0eef8a9fc1e3eb58dd674b0484f85c7f530a795cce673bfbf522537b6213",
     "components/Slides.brs": "78379917174650618eee2f7ca5375f172de8bed91e37a6f41fcb19fb1875dd0e",
     "data/map-frame.json": "b634355b08cdcef1f8739a4aeae89acfe27154befa5065e5fd14bd7cf646e6ce",
     "data/photos.json": "ab5f7179e64e67f285f89d77b881644777bb5b0f0e56bf656839795c90bcc573",
     "data/rail-schedules.json": "f6ddd663154ea4400403e7a06b88a6c5c3f73f2f05df87ee33b3781befda61c9",
     "data/restaurants.json": "4f229aba649b5e98819a9569d7498b36742801a986aa12347b4758d16468d1ba",
-    "data/roku-settings.json": "b251da5e7e7bccb84c04bcda0375cec185b1d29a4179fa19f0a66ea0b6838ecc",
+    "data/roku-settings.json": "851ae4a70bec165cfa0b50ada1686b05d217e0efac2dc1678d8bebde421a9d49",
     "data/transit-routes.json": "02b9e43327b2bdfbfdb89f55ce404b0ea18f141d988102a34e1dc9b74e918a9f",
     "data/trivia.json": "df24adefa6a8eb0b8a9771a1a1b9dfdf3513ad2111e5da8e253f540079bfe4b4",
     "images/background-0.jpg": "2b48b900c67eb84cec933595024fdb00afbc5ed8ef5efbb5e3e190357603862e",
@@ -56,7 +56,7 @@
     "images/train.png": "452998ecbcad25efc741f218161b559ce86c7a7d83b6175ee92d0a4a536c6460",
     "images/transit-routes.png": "b63934fdc4017def5784ab146da9466d39761bf9a93e0158a59b1741f259cef2",
     "images/wheel.png": "1c3c7a38f44769f994744d1adba3e3a304f07eb5ab2e17bc3806d34641e72155",
-    "manifest": "08413288549d0312442286a8463721295c912f6960ac88e2d26174b30d4db9b4",
+    "manifest": "8fe6721ca3b65faf519269d1802c2188bb3622e4a677665561f3a0613e21118f",
     "source/Time.brs": "5d36ee9c4cef002d208c7db008ffae3e9914c57c4c90a856a3acf6f556260c12",
     "source/main.brs": "19317cc7c2002c6079805380a2d7ce9bd139762dbbccc28e2cac534976125528"
   },
@@ -108,7 +108,7 @@
     "components/NorwoodTV.brs:showslide": "e7e78ca2c29c1d26c01a49d5248fa4aba2f4b72ce4c91640ea750e113bf2b372",
     "components/NorwoodTV.brs:syncalertfooter": "2fa3b20654970f6ed8d11ced8dd623f9643d350103e1925d468b7f8f7708eb2b",
     "components/NorwoodTV.brs:syncbranding": "0c16b763d13a952ebc5af4569f4da2c434041d010dc4e532607f4d9cece0809c",
-    "components/NorwoodTV.brs:tick": "1489bc91da7d23303a4c628c513192ca814f9007132e08ed46cb5f798f14570d",
+    "components/NorwoodTV.brs:tick": "9631ac7f995b1fa47b3b65c01147e2db2a072fed8ca6ed05fa5f199e3cbb9fc7",
     "components/NorwoodTV.brs:upcomingevents": "b2ee6221736379ec6623dce968fc750bc48c7a3c39ac693b1f206cfc3f5f21d8",
     "components/NorwoodTV.brs:updatealert": "ee478faa39ce5ab49cdb3c9efe693a1168fd2021f9c7bdf5651a4a2f6e77f965",
     "components/Slides.brs:alertdetailpages": "28ff1cf616426047182737442cf6932325056dee840c7f2693b14ca195b962e0",
@@ -176,6 +176,6 @@
   "version": [
     2,
     13,
-    39
+    40
   ]
 }

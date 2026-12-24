@@ -1,6 +1,6 @@
 # Screensaver request reconciliation — December 20–23, 2026 (Eastern)
  
-This records the user's intended behavior, not a newly redesigned interface. The dates below are America/New_York (UTC−5 in December), converted from retrieved conversation timestamps. The context search supplies relevant extracts, not a complete raw chat export. The audited candidate is 2.13.00039; the exact source is on main. The guard validates 57 package files and 111 BrightScript routines. Physical Roku/desktop testing and Store review are separate.
+This records the user's intended behavior, not a newly redesigned interface. The dates below are America/New_York (UTC−5 in December), converted from retrieved conversation timestamps. The context search supplies relevant extracts, not a complete raw chat export. The audited candidate was 2.13.00039; 2.13.00040 is its guarded successor with the bundled crawl default synchronized to 50 px/s. The exact current source is on main. The guard validates 57 package files and 111 BrightScript routines. Physical Roku/desktop testing and Store review are separate.
 
 | Eastern time (approximate minute) | User request / later decision | Current implementation or status |
 |---|---|---|
@@ -25,14 +25,14 @@ This records the user's intended behavior, not a newly redesigned interface. The
 | Dec 23, 12:32 AM onward | Social-preview store art; separate Home tile unnecessary; retain screensaver settings route. | Signed retail package not created here; icons/splash and hidden=1 retained. |
 | Dec 23, 7:20 PM onward | Static directly encoded, branded rounded QR replacing paid third-party service; /tv and Roku; keep in repo and maximize remote configurability. | Branded QR on site and Roku remote URLs plus fallback; current live site verified earlier. |
 | Dec 23, 7:39–7:54 PM | Do not lose prior fixes; official full-width yellow box, all Hey notices, smaller crawl, credits under title or far right, compact sunrise/sunset/moon strip then river; scan caption next to alert QR; no sunrise/sunset in header, distinct icons on weather page. | Candidate 39 retains all these native changes; far-right credits default, below option; official detail caption “Scan for more info:”; source/header checks passed. |
-| Dec 23, ~7:59 PM | /tv text easy to read; Roku bottom crawl slower. | Remote site value 50 px/s verified live; 39 archived offline fallback remains 80. |
+| Dec 23, ~7:59 PM | /tv text easy to read; Roku bottom crawl slower. | Remote site value 50 px/s verified live; 39 archived offline fallback remains 80; 40 uses 50. |
 | Dec 23, ~8:03 PM | Reaffirm angled bounces, not reversed paths. | Exact 39 collision routines match 33; revised behavior originally introduced in 27. Head-on contacts may naturally reverse. |
  
 ## Native candidate vs actual acceptance
 - Checked source and exact archived candidate, with no new native release allocated during this reconciliation. The regression guard rejects old ZIPs and unintended routine/file change; the repository workflow has completed successfully.
 - Live settings now serve 50 px/s, 48px bar, 32px font, 7-day Roku and 14-day web horizon. Installed Roku versions earlier than 31 do not support the adjustable crawl.
 - Native design cannot be entirely remote: supported data and layouts can be adjusted through site config; new executable rendering/physics and Store metadata need a new native build. Keep required fallback art and code rather than download executable code.
-- Real Roku playback, freeze behavior, QR scanning from the television, older model performance, and Roku's signed Store package/approval remain unverified. Do not label 39 store-approved. A signed package needs the owner's Roku developer key.
+- Real Roku playback, freeze behavior, QR scanning from the television, older model performance, and Roku's signed Store package/approval remain unverified. Do not label 39 or 40 store-approved. A signed package needs the owner's Roku developer key.
 - Feed-dependent content (at least six qualifying recent news items when available, actual ISS sightings, current NOAA/MBTA/USGS responses) cannot be guaranteed if legitimate source data is absent. Do not fabricate notices or readings.
 
 ## Other-platform follow-ups (do not silently reinterpret a Roku request)
