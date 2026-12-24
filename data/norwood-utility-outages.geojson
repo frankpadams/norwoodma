@@ -3,9 +3,91 @@
   "metadata": {
     "source": "Norwood Light / DataCapable public outage map",
     "source_url": "https://utilisocial.io/datacapable/v2/p/norwood/map/events",
-    "updated_at": "2026-12-24T16:41:19.770541+00:00",
+    "updated_at": "2026-12-24T21:35:13.975858+00:00",
     "status": "connected",
-    "event_count": 0
+    "event_count": 1
   },
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2276366",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.20363,
+          42.17859
+        ]
+      },
+      "properties": {
+        "title": "Outage",
+        "provider": "Norwood Light",
+        "service": "Electric",
+        "source_url": "https://norwood.datacapable.com/map/",
+        "customers_affected": 67,
+        "reported_at": "1798144669000",
+        "updated_at": "1798144927000",
+        "status": "Investigating",
+        "identifier": "F46E5072-6A2E-4A4C-5B60-08DF61FDC659"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2276366-area-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.2042,
+              42.1792
+            ],
+            [
+              -71.2034,
+              42.1791
+            ],
+            [
+              -71.2018,
+              42.1786
+            ],
+            [
+              -71.2017,
+              42.1783
+            ],
+            [
+              -71.2025,
+              42.178
+            ],
+            [
+              -71.2033,
+              42.178
+            ],
+            [
+              -71.2051,
+              42.1784
+            ],
+            [
+              -71.2055,
+              42.1785
+            ],
+            [
+              -71.2052,
+              42.1792
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "title": "Outage",
+        "provider": "Norwood Light",
+        "service": "Electric",
+        "source_url": "https://norwood.datacapable.com/map/",
+        "customers_affected": 67,
+        "reported_at": "1798144669000",
+        "updated_at": "1798144927000",
+        "status": "Investigating",
+        "identifier": "F46E5072-6A2E-4A4C-5B60-08DF61FDC659",
+        "area_boundary": true
+      }
+    }
+  ]
 }
