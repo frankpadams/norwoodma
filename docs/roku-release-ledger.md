@@ -40,7 +40,7 @@
 Verify the active `tv/roku-settings.json` against packaged defaults, not just the defaults.
 - QR/logo remote URLs and bundled offline fallback; verify scanning both footer and station QR.
 - Official alert: full-width yellow background, safe text margins, continuation pages, official hazard end time, "Scan for more info:" beside QR.
-- Compact bottom crawl: 48 px default, 32 px font, 50 px/s live owner setting and packaged 40 default (39 fallback was 80); absent on station and official alert detail slide; no animation freeze.
+- Compact bottom crawl: 48 px default, 32 px font, 65 px/s live owner target (raised from 50 on Dec 23 after viewing feedback); packaged 40 fallback is 50 (39 fallback was 80); absent on station and official alert detail slide; no animation freeze.
 - Weather: centered header with actual sunrise/sunset-based day/night icon; five-day forecast with compact astronomy strip followed by river status/chart; use real-feed dates and leave unavailable values labeled; one normal 20-second weather slide.
 - Hey: every active deduplicated community notice, school and trash notice, overnight parking, eligible meetings until one hour after start, grouped ISS passes; paginate all and verify delayed-feed updates.
 - Events: seven-day Roku horizon, 16 per page maximum, preserve date groups where possible; distinguish regional events.
