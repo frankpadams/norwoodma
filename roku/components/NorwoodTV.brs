@@ -40,7 +40,8 @@ sub init()
     m.photoFraming = {}
     m.photoCreditPosition = "bottom"
     m.alertCrawlSpeed = 80
-    m.alertLayout = {sideInset:72,topInset:22,gap:6,eyebrowSize:28,titleSize:60,bodySize:36,minBodySize:28,sourceSize:24}
+    m.alertLayout = {sideInset:72,topInset:22,gap:10,eyebrowSize:28,titleSize:64,bodySize:42,minBodySize:36,sourceSize:27}
+    m.branding = {qrImageUrl:"",logoImageUrl:""}
     bundledConfig = ParseJson(ReadAsciiFile("pkg:/data/roku-settings.json"))
     if type(bundledConfig) = "roAssociativeArray" then applyDisplaySettings(bundledConfig)
     m.transitWarmup = 15
@@ -70,11 +71,11 @@ sub init()
     m.progress = block(m.footer, m.safeLeft, 1020, m.safeWidth, 4, m.colors.gold)
     m.qrSize = 111
     m.stationQrSize = 148
-    m.qr = picture(m.footer, "pkg:/images/qr.png", m.safeRight - m.qrSize, 901, m.qrSize, m.qrSize)
+    m.qr = brandPicture(m.footer, "pkg:/images/qr.png", m.branding.qrImageUrl, m.safeRight - m.qrSize, 901, m.qrSize, m.qrSize)
     m.eventQR = label(m.footer, "Scan for more information", m.safeRight - 700, 940, 562, 45, 30, m.colors.gold, true)
     m.eventQR.horizAlign = "right"
     m.eventQR.visible = false
-    m.logo = picture(m.header, "pkg:/images/logo.png", m.safeLeft, 24, 374, 106)
+    m.logo = brandPicture(m.header, "pkg:/images/logo.png", m.branding.logoImageUrl, m.safeLeft, 24, 374, 106)
     ' Restore the deployed single-label footer ticker; only the colors change.
     m.alertGroup = CreateObject("roSGNode", "Group")
     m.alertGroup.clippingRect = [m.safeLeft, 966, m.safeWidth, 60]
@@ -83,6 +84,7 @@ sub init()
     m.ticker = label(m.alertGroup, "", 1824, 966, 0, 60, 38, "0x151515FF", true)
     m.alertGroup.visible = false
     m.alertText = ""
+    m.alertKey = ""
     m.alertRows = []
     m.alertDetailsPending = false
     m.alertStart = 0
@@ -103,6 +105,7 @@ sub tick()
     age = m.age.TotalMilliseconds() / 1000
     if now <> m.lastSecond
         m.lastSecond = now
+        syncBranding()
         nextClock = clockText(eastern(now))
         if nextClock <> m.clockValue
             m.clockValue = nextClock
@@ -122,11 +125,11 @@ sub tick()
         end if
     end if
 
-    if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText then age = m.slide.seconds
+    if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertKey then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.33 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.34 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.33 entered slide: "; m.slide.kind
+        print "Norwood 2.13.34 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
@@ -168,7 +171,7 @@ sub feedArrived(event as object)
     result = event.GetData()
     m.snapshot[result.key] = result.value
     m.updated[result.key] = utcNow().AsSeconds()
-    if result.key = "current" or result.key = "backup" or result.key = "community" then m.weatherDirty = true
+    if result.key = "current" or result.key = "backup" or result.key = "community" or result.key = "forecast" then m.weatherDirty = true
     if result.kind = "transit" or result.kind = "railschedule" then m.transitDirty = true
     if result.key = "tvsettings" and type(result.value) = "roAssociativeArray"
         m.eventsInset = settingNumber(result.value.eventsLeftInset, 48, 36, 120)
@@ -196,7 +199,7 @@ sub applyDisplaySettings(config as object)
     m.alertCrawlSpeed = nextCrawlSpeed
     alertConfig = config.alertLayout
     if type(alertConfig) <> "roAssociativeArray" then alertConfig = {}
-    nextAlertLayout = {sideInset:settingNumber(alertConfig.sideInset,72,60,150),topInset:settingNumber(alertConfig.topInset,22,16,45),gap:settingNumber(alertConfig.gap,6,2,18),eyebrowSize:settingNumber(alertConfig.eyebrowSize,28,22,36),titleSize:settingNumber(alertConfig.titleSize,60,44,68),bodySize:settingNumber(alertConfig.bodySize,36,30,42),minBodySize:settingNumber(alertConfig.minBodySize,28,26,36),sourceSize:settingNumber(alertConfig.sourceSize,24,20,30)}
+    nextAlertLayout = {sideInset:settingNumber(alertConfig.sideInset,72,60,150),topInset:settingNumber(alertConfig.topInset,22,16,45),gap:settingNumber(alertConfig.gap,10,2,18),eyebrowSize:settingNumber(alertConfig.eyebrowSize,28,22,36),titleSize:settingNumber(alertConfig.titleSize,64,44,68),bodySize:settingNumber(alertConfig.bodySize,42,30,48),minBodySize:settingNumber(alertConfig.minBodySize,36,30,40),sourceSize:settingNumber(alertConfig.sourceSize,27,20,30)}
     if nextAlertLayout.minBodySize > nextAlertLayout.bodySize then nextAlertLayout.minBodySize = nextAlertLayout.bodySize
     if m.alertLayout = invalid
         m.alertDetailsPending = true
@@ -248,6 +251,32 @@ sub applyDisplaySettings(config as object)
     m.backgroundRotation = strOr(config.backgroundRotation,"all")
     m.excludedPhotoIds = exclusionSet(config.excludedPhotoIds)
     m.excludedBackgroundPhotoIds = exclusionSet(config.excludedBackgroundPhotoIds)
+    brand = config.branding
+    if type(brand) <> "roAssociativeArray" then brand = {}
+    m.branding = {qrImageUrl:brandAssetUrl(brand.qrImageUrl),logoImageUrl:brandAssetUrl(brand.logoImageUrl)}
+    syncBranding()
+end sub
+
+' Only owner-hosted HTTPS branding assets are accepted.
+function brandAssetUrl(value as dynamic) as string
+    url = strOr(value,"")
+    if Left(url, Len("https://norwood.ma/")) = "https://norwood.ma/" then return url
+    if Left(url, Len("https://www.norwood.ma/")) = "https://www.norwood.ma/" then return url
+    return ""
+end function
+
+' Leave packaged fallback visible until the remote asset has loaded.
+sub syncBranding()
+    if m.qr <> invalid then refreshBrandPicture(m.qr,m.branding.qrImageUrl)
+    if m.logo <> invalid then refreshBrandPicture(m.logo,m.branding.logoImageUrl)
+    if m.bounceNodes <> invalid
+        if m.slide.kind = "station"
+            if m.bounceNodes.Count() >= 2
+                refreshBrandPicture(m.bounceNodes[0],m.branding.logoImageUrl)
+                refreshBrandPicture(m.bounceNodes[1],m.branding.qrImageUrl)
+            end if
+        end if
+    end if
 end sub
 
 function exclusionSet(value as dynamic) as object
@@ -328,7 +357,7 @@ sub nextSlide()
         if m.round.Count() = 0 then buildRound()
     end if
     m.slide = m.round.Shift()
-    while m.slide.kind = "alerts" and m.slide.alertKey <> m.alertText
+    while m.slide.kind = "alerts" and m.slide.alertKey <> m.alertKey
         if m.round.Count() = 0 then buildRound()
         m.slide = m.round.Shift()
     end while
@@ -805,7 +834,7 @@ sub updateAlert(now as double)
                 key = LCase(title)
                 if seen.DoesExist(key) then continue for
                 seen[key] = true
-                alerts.Push({title:title, summary:strOr(alert.summary), detail:strOr(alert.source, "Norwood.ma local alerts") + " · Until " + dateText(epoch(strOr(alert.expires))) + " " + compactClockText(eastern(epoch(strOr(alert.expires))))})
+                alerts.Push({title:title, summary:strOr(alert.summary), detail:strOr(alert.source, "Norwood.ma local alerts") + " | Until " + dateText(epoch(strOr(alert.expires))) + " " + compactClockText(eastern(epoch(strOr(alert.expires))))})
             end if
         end for
     end if
@@ -816,12 +845,20 @@ sub updateAlert(now as double)
                 p = feature.properties
                 if p = invalid then continue for
                 if p.status <> "Actual" or p.messageType = "Cancel" or epoch(strOr(p.expires)) <= now then continue for
+                ' CAP expires is the message expiry (often the next update), not
+                ' necessarily the end of the weather hazard. Never display it as
+                ' the hazard end when the official ends timestamp is provided.
+                ending = epoch(strOr(p.ends))
+                if ending <= 0 then ending = epoch(strOr(p.expires))
+                if ending <= now then continue for
+                effective = epoch(strOr(p.effective))
+                if effective > now then continue for
                 title = strOr(p.event).Trim()
                 if title = "" then continue for
                 key = LCase(title)
                 if seen.DoesExist(key) then continue for
                 seen[key] = true
-                detail = strOr(p.senderName, "National Weather Service") + " · Until " + dateText(epoch(strOr(p.expires))) + " " + compactClockText(eastern(epoch(strOr(p.expires))))
+                detail = strOr(p.senderName, "National Weather Service") + " | Until " + dateText(ending) + " " + compactClockText(eastern(ending))
                 headline = strOr(p.headline).Trim()
                 if LCase(headline) = LCase(title) then headline = ""
                 expanded = headline + " " + strOr(p.description) + " " + strOr(p.instruction)
@@ -848,12 +885,15 @@ sub updateAlert(now as double)
     messages = []
     for each alert in alerts
         line = alert.title
-        if alert.summary <> "" and alert.summary <> alert.title then line += "  •  " + alert.summary
-        if alert.detail <> "" then line += "  •  " + alert.detail
-        messages.Push(line)
+        ' Keep the crawl brief and avoid unsupported glyphs on older Rokus.
+        ' Detailed official wording remains on the separate alert pages.
+        if alert.detail <> "" then line += " | " + alert.detail
+        messages.Push(alertAscii(line))
     end for
-    content = messages.Join("           ◆           ")
-    if content <> m.alertText
+    content = messages.Join("          |          ")
+    signature = FormatJson(alerts)
+    if signature <> m.alertKey
+        m.alertKey = signature
         m.alertText = content
         m.alertRows = alerts
         if content = "" then m.shownAlert = ""
@@ -864,6 +904,22 @@ sub updateAlert(now as double)
     end if
 end sub
 
+
+function alertAscii(value as string) as string
+    for each glyph in ["·","•","◆"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value," | ")
+    end for
+    for each glyph in ["–","—"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value,"-")
+    end for
+    for each glyph in ["‘","’"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value,"'")
+    end for
+    for each glyph in ["“","”"]
+        value = CreateObject("roRegex", glyph, "").ReplaceAll(value,Chr(34))
+    end for
+    return value
+end function
 
 ' Retain alert data while the station animation is active. Neither the
 ' ticker label nor its translation is touched until an eligible slide.

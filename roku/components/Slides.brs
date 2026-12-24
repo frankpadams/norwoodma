@@ -46,6 +46,44 @@ function picture(parent as object, uri as string, x as float, y as float, w as f
     return poster
 end function
 
+ ' A group keeps the local image visible while the remote Poster loads.
+function brandPicture(parent as object, fallback as string, uri as string, x as float, y as float, w as float, h as float) as object
+    group = CreateObject("roSGNode", "Group")
+    group.translation = [x,y]
+    parent.AppendChild(group)
+    localPoster = picture(group,fallback,0,0,w,h)
+    remotePoster = picture(group,uri,0,0,w,h)
+    remotePoster.visible = false
+    refreshBrandPicture(group,uri)
+    return group
+end function
+
+sub refreshBrandPicture(group as object, uri as string)
+    localPoster = group.GetChild(0)
+    remotePoster = group.GetChild(1)
+    if remotePoster.uri <> uri
+        localPoster.visible = true
+        remotePoster.visible = false
+        remotePoster.uri = uri
+    else if uri <> "" and remotePoster.loadStatus = "ready"
+        if localPoster.visible then localPoster.visible = false
+        if not remotePoster.visible then remotePoster.visible = true
+    else
+        if not localPoster.visible then localPoster.visible = true
+        if remotePoster.visible then remotePoster.visible = false
+    end if
+end sub
+
+sub resizeBrandPicture(group as object, size as integer)
+    for i = 0 to 1
+        poster = group.GetChild(i)
+        if poster.width <> size
+            poster.width = size
+            poster.height = size
+        end if
+    end for
+end sub
+
 sub clear(parent as object)
     count = parent.GetChildCount()
     if count > 0 then parent.RemoveChildrenIndex(count, 0)
@@ -114,8 +152,8 @@ sub drawSlide()
     else if kind = "custom"
         renderCustom()
     else if kind = "station"
-        logo = picture(m.body, "pkg:/images/bounce-logo.png", 200, 200, 374, 106)
-        qr = picture(m.body, "pkg:/images/bounce-qr.png", 1300, 700, m.stationQrSize, m.stationQrSize)
+        logo = brandPicture(m.body, "pkg:/images/bounce-logo.png", m.branding.logoImageUrl, 200, 200, 374, 106)
+        qr = brandPicture(m.body, "pkg:/images/bounce-qr.png", m.branding.qrImageUrl, 1300, 700, m.stationQrSize, m.stationQrSize)
         edge = Rnd(4)
         pace = m.stationMotionPercent / 100.0
         m.bounceNodes = [logo, qr]
@@ -367,7 +405,7 @@ function solarToday() as dynamic
     if type(data) = "roAssociativeArray"
         if type(data.astronomy) = "roArray"
             for each item in data.astronomy
-                if item.date = today then return item
+                if item.date = today and epoch(strOr(item.sunrise)) > 0 and epoch(strOr(item.sunset)) > epoch(strOr(item.sunrise)) then return item
             end for
         end if
     end if
@@ -392,17 +430,31 @@ end function
 
 function localDaylight(now as double) as boolean
     sun = solarToday()
-    if sun <> invalid then return now >= epoch(sun.sunrise) and now < epoch(sun.sunset)
+    if sun <> invalid
+        rise = epoch(strOr(sun.sunrise))
+        setting = epoch(strOr(sun.sunset))
+        if rise > 0 and setting > rise then return now >= rise and now < setting
+    end if
     backup = m.snapshot.backup
-    if type(backup) = "roAssociativeArray" and backup.current <> invalid
-        if backup.current.is_day <> invalid then return backup.current.is_day = 1
+    if recent("backup",900) and type(backup) = "roAssociativeArray" and backup.current <> invalid
+        dayFlag = numberOrInvalid(backup.current.is_day)
+        if dayFlag <> invalid then return dayFlag = 1
     end if
-    p = m.snapshot.current
-    if type(p) = "roAssociativeArray" and p.properties <> invalid
-        icon = strOr(p.properties.icon)
-        if Instr(1,icon,"/night/") > 0 then return false
+    forecast = m.snapshot.forecast
+    if type(forecast) = "roAssociativeArray" and forecast.properties <> invalid
+        if type(forecast.properties.periods) = "roArray"
+            for each period in forecast.properties.periods
+                if now >= epoch(strOr(period.startTime)) and now < epoch(strOr(period.endTime)) then return period.isDaytime = true
+            end for
+        end if
     end if
-    return true
+    ' A local-time fallback is used only if the live solar and forecast sources
+    ' are unavailable. It prevents nighttime clear skies from showing the sun.
+    localClock = eastern(now)
+    month = localClock.GetMonth()
+    rises = [7,7,7,6,6,5,5,6,6,7,7,7]
+    sets = [17,17,19,20,20,21,21,20,19,18,17,16]
+    return localClock.GetHours() >= rises[month-1] and localClock.GetHours() < sets[month-1]
 end function
 
 function weatherIcon(description as string, night = false as boolean) as string
@@ -700,13 +752,11 @@ end sub
 sub layoutSafe()
     m.body.scale = [1,1]
     m.body.translation = [0,0]
-    m.qr.width = m.qrSize
-    m.qr.height = m.qrSize
+    resizeBrandPicture(m.qr,m.qrSize)
     if m.slide.kind = "alerts"
         ' The alert stage already has overscan-safe text padding. Do not shrink
         ' the yellow background or body a second time.
-        m.qr.width = 90
-        m.qr.height = 90
+        resizeBrandPicture(m.qr,90)
         m.qr.translation = [m.safeRight-90,936]
         return
     end if
@@ -760,57 +810,67 @@ function alertDetailPages(items as object) as object
     pages = []
     opts = m.alertLayout
     x = opts.sideInset
+    if x < m.safeLeft then x = m.safeLeft
     w = 1920 - 2*x
     for each item in items
         value = strOr(item.expanded,item.summary)
-        value = CreateObject("roRegex", Chr(92) + "s+", "").ReplaceAll(value," ").Trim()
+        value = alertAscii(CreateObject("roRegex", Chr(92) + "s+", "").ReplaceAll(value," ").Trim())
         if value = "" then value = "Monitor official updates."
         eyebrowY = 130 + opts.topInset
-        eyebrowHeight = Int(opts.eyebrowSize*1.24)+2
+        eyebrowHeight = Int(opts.eyebrowSize*1.30)+4
         titleY = eyebrowY+eyebrowHeight+opts.gap
-        titleFit = fitText(item.title,w-12,140,opts.titleSize,36)
-        titleHeight = Int(titleFit.lines.Count()*titleFit.size*1.24)+4
+        titleFit = fitText(alertAscii(item.title),w-24,150,opts.titleSize,36)
+        titleStep = Int(titleFit.size*1.30)+4
+        titleHeight = titleFit.lines.Count()*titleStep
         bodyY = titleY+titleHeight+opts.gap
-        credit = "Source: " + strOr(item.detail,"Official notification")
-        creditFit = fitText(credit,w-12,65,opts.sourceSize,20,false)
-        creditHeight = Int(creditFit.lines.Count()*creditFit.size*1.24)+4
-        bodyLimit = 920-bodyY-creditHeight-opts.gap-8
-        fitted = fitText(value,w-12,bodyLimit,opts.bodySize,opts.minBodySize,false)
-        perPage = Int((bodyLimit-4)/(fitted.size*1.24))
+        credit = "Source: " + alertAscii(strOr(item.detail,"Official notification"))
+        creditFit = fitText(credit,w-24,90,opts.sourceSize,20,false)
+        creditStep = Int(creditFit.size*1.30)+4
+        creditHeight = creditFit.lines.Count()*creditStep
+        creditY = 910-creditHeight
+        bodyLimit = creditY-bodyY-opts.gap-12
+        ' Prefer large, readable type over cramming dense notices onto one page.
+        ' Keep every line and give each its own full-width, nonwrapping label.
+        fitted = fitText(value,w-32,bodyLimit,opts.bodySize,opts.minBodySize,false)
+        bodyStep = Int(fitted.size*1.30)+4
+        perPage = Int(bodyLimit/bodyStep)
         if perPage < 1 then perPage = 1
-        current = []
-        for each line in fitted.lines
-            if current.Count() >= perPage
-                pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight,layout:opts,eyebrowY:eyebrowY,eyebrowHeight:eyebrowHeight,titleY:titleY,x:x,w:w})
-                current = []
-            end if
-            current.Push(line)
+        pageCount = Int((fitted.lines.Count()+perPage-1)/perPage)
+        for pageIndex = 0 to pageCount-1
+            current = []
+            for lineIndex = pageIndex*perPage to (pageIndex+1)*perPage-1
+                if lineIndex >= fitted.lines.Count() then exit for
+                current.Push(fitted.lines[lineIndex])
+            end for
+            pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertKey,item:item,lines:current,size:fitted.size,bodyStep:bodyStep,titleFit:titleFit,titleStep:titleStep,bodyY:bodyY,creditFit:creditFit,creditStep:creditStep,creditY:creditY,layout:opts,eyebrowY:eyebrowY,eyebrowHeight:eyebrowHeight,titleY:titleY,x:x,w:w,pageNumber:pageIndex+1,pageCount:pageCount})
         end for
-        if current.Count() > 0 then pages.Push({kind:"alerts",seconds:m.slideDurations.alerts,alertKey:m.alertText,item:item,lines:current,size:fitted.size,titleFit:titleFit,titleHeight:titleHeight,bodyY:bodyY,creditFit:creditFit,creditHeight:creditHeight,layout:opts,eyebrowY:eyebrowY,eyebrowHeight:eyebrowHeight,titleY:titleY,x:x,w:w})
     end for
     return pages
 end function
 
+sub alertLines(lines as object, x as float, y as float, w as float, stepSize as integer, size as integer, color as string, strong = false as boolean)
+    for each line in lines
+        textNode = label(m.body,line,x,y,w,stepSize,size,color,strong)
+        textNode.vertAlign = "center"
+        y += stepSize
+    end for
+end sub
+
 sub renderNotices()
     if m.slide.kind = "alerts"
-        item = m.slide.item
-        if item = invalid then return
+        if m.slide.item = invalid then return
         ink = "0x151515FF"
         block(m.body,0,130,1920,800,"0xF6D443FF")
         x = m.slide.x
         w = m.slide.w
         opts = m.slide.layout
-        eyebrow = label(m.body,"OFFICIAL ALERT",x,m.slide.eyebrowY,w,m.slide.eyebrowHeight,opts.eyebrowSize,ink,true)
-        eyebrow.vertAlign = "top"
-        titleFit = m.slide.titleFit
-        titleNode = label(m.body,titleFit.lines.Join(Chr(10)),x,m.slide.titleY,w,m.slide.titleHeight,titleFit.size,ink,true,titleFit.lines.Count())
-        titleNode.vertAlign = "top"
-        bodyHeight = Int(m.slide.lines.Count()*m.slide.size*1.24)+4
-        alertBody = label(m.body,m.slide.lines.Join(Chr(10)),x,m.slide.bodyY,w,bodyHeight,m.slide.size,ink,false,m.slide.lines.Count())
-        alertBody.vertAlign = "top"
-        creditFit = m.slide.creditFit
-        creditNode = label(m.body,creditFit.lines.Join(Chr(10)),x,m.slide.bodyY+bodyHeight+opts.gap,w,m.slide.creditHeight,creditFit.size,ink,false,creditFit.lines.Count())
-        creditNode.vertAlign = "top"
+        pageText = "OFFICIAL ALERT"
+        if m.slide.pageCount > 1 then pageText += "  |  " + m.slide.pageNumber.ToStr() + " OF " + m.slide.pageCount.ToStr()
+        eyebrow = label(m.body,pageText,x,m.slide.eyebrowY,w,m.slide.eyebrowHeight,opts.eyebrowSize,ink,true)
+        alertLines(m.slide.titleFit.lines,x,m.slide.titleY,w,m.slide.titleStep,m.slide.titleFit.size,ink,true)
+        alertLines(m.slide.lines,x,m.slide.bodyY,w,m.slide.bodyStep,m.slide.size,ink)
+        block(m.body,x,m.slide.creditY-8,w,2,"0x15151555")
+        alertLines(m.slide.creditFit.lines,x,m.slide.creditY,w,m.slide.creditStep,m.slide.creditFit.size,ink)
         return
     end if
     label(m.body, "Hey, Norwood!", 64, 175, 1720, 92, 68, m.colors.gold, true)
