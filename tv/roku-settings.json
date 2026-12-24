@@ -83,5 +83,9 @@
     "minBodySize": 28,
     "sourceSize": 24
   },
-  "alertCrawlPixelsPerSecond": 80
+  "alertCrawlPixelsPerSecond": 80,
+  "branding": {
+    "qrImageUrl": "https://norwood.ma/tv/assets/bounce-qr.png?v=20261223-branded",
+    "logoImageUrl": "https://norwood.ma/tv/assets/bounce-logo.png"
+  }
 }
