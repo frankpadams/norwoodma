@@ -1,0 +1,33 @@
+# Norwood.ma TV – Roku release ledger
+
+## Current candidate: 2.13.00038 (2026-12-23 Eastern)
+- File: `norwood-roku-v2.13.38-audited.zip`
+- SHA-256: `7ea266ec49c400fe5119e51bcd3722a117fa7ed422eb2c741e64efbf7aef6a3d`
+- Parent: 2.13.00037 consolidated; the store-ready baseline was 2.13.00033.
+- Status: archive and source/fixture checks passed; physical Roku sideload and Store review not yet confirmed.
+- Going forward: start from the greatest manifest build_version in this ledger and verify the greatest version in the Roku Developer Dashboard and outstanding packages before allocating the next number. Never reuse a build number for different content. A rollback of source still requires a new, higher build number for an update. Retain the preceding package.
+
+## Chronology checked
+- 20–24: yellow bottom footer, closer transit map and rail direction arrows, bounce isolated from alert crawl, numeric feed safeguards.
+- 25–26 (photo exclusions): remote configuration, Coakley framing and Highland Cemetery exclusion.
+- 27–28: remote screens and background rotation, astronomy/ISS and day/night weather, consolidated screens.
+- 29–31: remote transit labels, compact full-width alert layouts, 80 px/s crawl.
+- 32–33: store artwork/splash, hidden Home icon setting. Attached 33 matches the archived ZIP byte-for-byte.
+- A separate QR-only build mistakenly reused 26 from the 25 baseline after 33; do not use either 26 as a release base.
+- 34–37: merged QR/branding with 33, corrected weather hazard end times, Hey pagination, thinner remote-configurable crawl, far-right photo credit.
+- 38: restored compact forecast → sunrise/sunset/moon strip → Neponset River order on one slide, live weather body refresh, late-arriving Hey feed queue refresh, official-alert QR caption.
+
+## Owner-controlled settings and regression checklist
+Verify the active `tv/roku-settings.json` against packaged defaults, not just the defaults.
+- QR/logo remote URLs and bundled offline fallback; verify scanning both footer and station QR.
+- Official alert: full-width yellow background, safe text margins, continuation pages, official hazard end time, "Scan for more info:" beside QR.
+- Compact bottom crawl: 48 px default, 32 px font, 80 px/s; absent on station and official alert detail slide; no animation freeze.
+- Weather: centered header with actual sunrise/sunset-based day/night icon; five-day forecast with compact astronomy strip followed by river status/chart; use real-feed dates and leave unavailable values labeled; one normal 20-second weather slide.
+- Hey: every active deduplicated community notice, school and trash notice, overnight parking, eligible meetings until one hour after start, grouped ISS passes; paginate all and verify delayed-feed updates.
+- Events: seven-day Roku horizon, 16 per page maximum, preserve date groups where possible; distinguish regional events.
+- Transit: closer map, all three stations, route lines and directional arrows, prewarmed predictions/schedules, outbound destination labels, numeric-safe missing values.
+- Photos: full-screen, Frank-only selection, excluded Highland Cemetery image, remotely configured framing, title left and photo credit right (or below), alert footer only when active.
+- Station: clock, logo and QR independently bounce, alert hidden, remote speeds/durations/visibility; photo and trivia rotation retained.
+- Dinner Spinner: clearly labeled On/Off setting default-on, Back returns; store splash/artwork and hidden Home icon retained.
+
+Run an actual Roku cold-start cycle and settings/back test, with active alert, before creating a signed Store package. Static checks are not a substitute for on-device testing.
