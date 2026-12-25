@@ -1,222 +1,5 @@
 [
   {
-    "id": "2026-11-14-bass-pro-santas-wonderland",
-    "title": "Bass Pro Shops — Santa’s Wonderland",
-    "description": "Free 4×6 Santa photo; online reservation highly recommended.",
-    "start": {
-      "date": "2026-11-14",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": null
-    },
-    "venue": "Bass Pro Shops",
-    "town": "Foxborough",
-    "category": "holiday",
-    "source_id": "owner-supplied-ashley-falanga-weekly-guide",
-    "source_url": "https://www.ashleyfalanga.com",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "owner_supplied_flyer_2026-11-13",
-    "notes": "Out of Town — Foxborough, MA. Free 4×6 Santa photo; online reservation highly recommended. Details supplied by Ashley Falanga's Nov 14–20 weekly guide; check organizer for changes.",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-24-centers-closed-virtual-services-only-7319a87",
-    "title": "CENTERS CLOSED – VIRTUAL SERVICES ONLY",
-    "start": {
-      "date": "2026-12-24",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": "23:59"
-    },
-    "venue": "MassHire Norwood Events",
-    "address": null,
-    "category": "community",
-    "source_id": "masshire-norwood-events",
-    "source_url": "https://masshiremsw.com/event/virtual-dec-24/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "The MassHire Career Centers in Framingham and Norwood will be closed for in-person services on Thursday, December 24. Virtual services will be available. Regular in-person services will resume on Monday, December 28.",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-24-library-closes-at-noon-3f8461c",
-    "title": "LIBRARY CLOSES AT NOON",
-    "start": {
-      "date": "2026-12-24",
-      "time": "00:00"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": null
-    },
-    "venue": "Morrill Memorial Library",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/library-closes-at-noon/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "LIBRARY CLOSES AT NOON",
-    "discovered_by": "scheduled_jsonld",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-24-sunnyside-up-aa",
-    "title": "Sunnyside Up AA",
-    "start": {
-      "date": "2026-12-24",
-      "time": "07:00"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": "08:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "category": "recovery",
-    "source_id": "recovery-aa",
-    "source_url": "https://www.gracenor.org/groups",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Sunnyside Up AA",
-    "publish_candidate": true,
-    "verification_status": "official_recurring_schedule_verified_2026-09-26",
-    "notes": "Open Alcoholics Anonymous meeting. Weekdays, 7:00–8:00 AM. Verify current schedule with the linked local host page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-sports",
-      "recovery-aa"
-    ]
-  },
-  {
-    "id": "2026-12-24-zoom-with-a-law-librarian-28f5631",
-    "title": "Zoom with a Law Librarian",
-    "start": {
-      "date": "2026-12-24",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": "14:00"
-    },
-    "venue": "Online via Zoom",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://www.mass.gov/info-details/zoom-video-chat-with-a-law-librarian",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-22",
-    "notes": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "town": null,
-    "organizer": "Massachusetts Trial Court Law Libraries",
-    "description": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "curated_default": true,
-    "registration_url": null
-  },
-  {
-    "id": "rec-occurrence-rec-82871eb43ea9-2026-12-24",
-    "title": "Drop-In Volleyball",
-    "start": {
-      "date": "2026-12-24",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": "20:30"
-    },
-    "venue": "Norwood Civic Center - Gymnasium",
-    "category": "drop_in",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30941",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30941",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$5.00 Res, $7.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": true,
-    "session_start": "2026-10-01",
-    "session_end": "2027-05-06",
-    "days": "Th",
-    "notes": "Join the Norwood Recreation for our drop in style volleyball program. Players of all skill levels and ages are welcome to join. Schedule is subject to change, please call ahead 781-762-0466. Fee $5.00",
-    "rec_program_id": "rec-82871eb43ea9",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "rec-drop-in",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-24-mass-cultural-council-publishes-updates-daily-fadc86c",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-24",
-      "time": "20:06"
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 24, 2026 at 08:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-24-no-school-winter-break-25da535",
     "title": "No school: Winter break — All Norwood Public Schools",
     "start": {
@@ -284,34 +67,6 @@
     "organizer": "Temple Beth David"
   },
   {
-    "id": "2026-12-24-town-hall-early-closure-noon-12-00pm-aadab39",
-    "title": "Town Hall Early Closure - Noon (12:00pm)",
-    "start": {
-      "date": "2026-12-24",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-24",
-      "time": null
-    },
-    "venue": "Norwood Town Hall, 566 Washington Street Norwood, MA 02062",
-    "address": null,
-    "category": "community",
-    "source_id": "town-master-calendar",
-    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
-    "registration_url": null,
-    "cost": null,
-    "public_access": "public",
-    "series": "Town of Norwood",
-    "publish_candidate": true,
-    "verification_status": "verified_town_master_calendar",
-    "notes": null,
-    "discovered_by": "town_revize_master_calendar",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-25-closed-today-e7e9d42",
     "title": "CLOSED TODAY",
     "start": {
@@ -334,6 +89,36 @@
     "verification_status": "auto_primary_source",
     "notes": "The MassHire Career Centers in Framingham and Norwood will be closed for all services on Friday, December 25. Services will resume on Monday, December 28.",
     "discovered_by": "scheduled_tribe_api",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2026-12-25-mass-cultural-council-publishes-updates-daily-de6b705",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-25",
+      "time": "04:06"
+    },
+    "end": {
+      "date": "2026-12-25",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 25, 2026 at 04:06 AM UTC",
+    "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
@@ -11971,6 +11756,39 @@
     ]
   },
   {
+    "id": "2027-01-22-live-music-at-irish-brewing-boston-1b92168",
+    "title": "Live music at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-22",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2027-01-22",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "irish-brewing-live-friday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-22-washington-no7-live-music-alex-fradkin",
     "title": "Live Music: Alex Fradkin",
     "start": {
@@ -11994,6 +11812,39 @@
     "verification_status": "official_venue_dated_calendar",
     "discovered_by": "official_organization_review",
     "notes": "Official venue listing; UTC-style card date converted to Eastern. Confirm changes with venue.",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-22-live-music-belly-dancing-at-byblos-8087999",
+    "title": "Live music & belly dancing at Byblos",
+    "start": {
+      "date": "2027-01-22",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-22",
+      "time": null
+    },
+    "venue": "Byblos Restaurant",
+    "address": "678 Washington St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "byblos-live-friday",
+    "source_url": "https://byblosrestaurant.com/entertainment/",
+    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music & belly dancing at Byblos",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T18:07:34.879301-05:00",
+  "generated_at": "2026-12-25T01:25:58.174322-05:00",
   "offline": false,
-  "events_published": 1077,
+  "events_published": 1072,
   "news_published": 120,
   "civic_notices": 86,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1077,
-      "generated_at": "2026-12-24T18:07:34.111228-05:00"
+      "events": 1072,
+      "generated_at": "2026-12-25T01:25:57.903161-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 93,
-      "generated_at": "2026-12-24T18:07:34.115359-05:00"
+      "events": 95,
+      "generated_at": "2026-12-25T01:25:57.909263-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 511,
-      "generated_at": "2026-12-24T18:07:34.124327-05:00"
+      "generated_at": "2026-12-25T01:25:57.922081-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 456,
-      "generated_at": "2026-12-24T18:07:34.131490-05:00"
+      "events": 455,
+      "generated_at": "2026-12-25T01:25:57.932245-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-24T18:07:34.135395-05:00"
+      "generated_at": "2026-12-25T01:25:57.937654-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 15,
-      "generated_at": "2026-12-24T18:07:34.139715-05:00"
+      "generated_at": "2026-12-25T01:25:57.943734-05:00"
     }
   ],
   "recreation_programs": 85,
-  "recreation_occurrences": 374,
+  "recreation_occurrences": 373,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -80,7 +80,7 @@
       "source_id": "castle-island-calendar",
       "ok": true,
       "method": "html_calendar",
-      "found": 19,
+      "found": 18,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -211,9 +211,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 0,
+      "found": 1,
       "note": null,
-      "outcome": "empty",
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -334,13 +334,12 @@
     },
     {
       "source_id": "masshire-norwood-events",
-      "ok": false,
+      "ok": true,
       "method": "tribe_events",
-      "found": 0,
-      "note": "403 Client Error: Forbidden for url: https://masshiremsw.com/events-calendar/category/norwood-event/",
-      "outcome": "blocked",
-      "access_limited": true,
-      "retained_events": 30
+      "found": 29,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "mill-forge-events",
@@ -1073,7 +1072,7 @@
       "source_id": "nps-district",
       "ok": true,
       "method": "ical",
-      "found": 45,
+      "found": 44,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1125,7 +1124,7 @@
       "source_id": "nps-oldham",
       "ok": true,
       "method": "ical",
-      "found": 42,
+      "found": 41,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1296,11 +1295,10 @@
     },
     {
       "source_id": "resource-scouting-america-troop-42-norwood",
-      "ok": false,
+      "ok": true,
       "method": "html_page",
       "found": 0,
-      "note": "all configured pages failed: https://www.troop42norwood.com/: 502 Server Error: Bad Gateway for url: https://www.troop42norwood.com/",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "resource-scouting-america-troop-49-norwood",
@@ -1476,7 +1474,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1484,7 +1482,7 @@
       "source_id": "norwood-memory-cafe",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 7,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1587,7 +1585,7 @@
       "source_id": "irish-brewing-live-friday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 3,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1605,7 +1603,7 @@
       "source_id": "byblos-live-friday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 3,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1630,13 +1628,12 @@
     },
     {
       "source_id": "napper-tandys-norwood-events",
-      "ok": false,
+      "ok": true,
       "method": "html_page",
       "found": 0,
-      "note": "all configured pages failed: https://nappertandyspubs.com/location/napper-tandys-norwood: HTTPSConnectionPool(host='nappertandyspubs.com', port=443): Max retries exceeded with url:",
-      "outcome": "failed",
-      "access_limited": false,
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "empty",
+      "access_limited": false
     },
     {
       "source_id": "lewis-restaurant-events",
@@ -1680,10 +1677,9 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": false,
-      "found": 0,
-      "method": "rss",
-      "note": "not well-formed (invalid token): line 1, column 119"
+      "ok": true,
+      "found": 3,
+      "method": "rss"
     },
     {
       "source": "Norwood Town News",
@@ -1697,7 +1693,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 91,
+      "found": 93,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1705,7 +1701,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 92,
+      "found": 93,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1721,7 +1717,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 55,
+      "found": 56,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1789,10 +1785,10 @@
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
-        "NewsBreak: Local News & Alerts": 6,
+        "NewsBreak: Local News & Alerts": 7,
         "NBC Boston": 5,
         "Norwood Public Schools": 5,
-        "The Norwood Record": 34,
+        "The Norwood Record": 33,
         "Patch": 6,
         "Fiorentino Legal, P.C.": 1,
         "The Norwood Record — Latest": 4,
