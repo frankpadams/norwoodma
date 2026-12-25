@@ -59,7 +59,7 @@ function render(){
  if(home){
   home.hidden=!active;
   const label=home.querySelector('strong');
-  if(label)label.textContent=activeText();
+  if(label)label.textContent=feedState==='current'?'Power outage reported':'Last outage: status unknown';
  }
  updateBanner();
  if(mapReady){
