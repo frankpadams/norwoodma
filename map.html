@@ -202,8 +202,8 @@
 <details class="map-layer-more"><summary>Businesses &amp; restaurants</summary><div id="mapBusinessChoices"></div></details>
 <div id="mapCategoryGroups"></div>
 <details class="map-layer-more" id="utilityOutages"><summary>Utility outages &amp; service alerts</summary>
-<label class="map-layer-choice"><input type="checkbox" id="norwoodNativeOutagesToggle"><span>Power outage locations (map layer)</span></label>
-<p id="norwoodNativeOutagesStatus" class="map-layer-status" aria-live="polite">Enable to display automatically updated Norwood Light outage locations and affected areas.</p>
+<label class="map-layer-choice"><input type="checkbox" id="norwoodNativeOutagesToggle" checked><span>Power outage locations (map layer)</span></label>
+<p id="norwoodNativeOutagesStatus" class="map-layer-status" aria-live="polite">Checking Norwood Light outage data…</p>
 <button type="button" id="utilityOutageLinksButton" style="margin:8px 4px 10px;padding:7px 10px;border:1px solid #b7cbd9;border-radius:7px;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:.8rem">Other utility outage links &amp; reporting ↗</button>
 <dialog id="utilityOutageLinksDialog" aria-label="Other utility outage links" style="max-width:min(520px,92vw);max-height:80vh;overflow:auto;border:1px solid #b7cbd9;border-radius:12px;padding:20px;color:#20394c;background:#fff">
 <button type="button" id="utilityOutageLinksClose" style="float:right;padding:5px 10px;cursor:pointer" aria-label="Close utility links">✕</button>
@@ -287,7 +287,7 @@
   <li><a href="trails.html">Explore all Norwood trails</a></li>
 </ul>
 </nav>
-</aside><div class="map-main-column"><div class="map-shell">
+</aside><div class="map-main-column"><div id="norwoodOutageBanner" hidden style="padding:10px 14px;margin:0 0 10px;background:#fff1b8;color:#493600;border:1px solid #e2c35a;border-radius:7px" aria-live="polite"><strong>Power outage reported in Norwood</strong><span data-outage-detail></span> <a href="https://norwoodlight.com/report-an-outage/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Norwood Light ↗</a> <button type="button" hidden style="font:inherit;color:inherit;background:#fff9dd;border:1px solid #bfa443;border-radius:5px;padding:3px 8px;cursor:pointer">Show outage layer</button></div><div class="map-shell">
 <div id="prototypeMap" aria-label="Interactive map of Norwood locations"></div>
 <section id="weatherRadarLegend" aria-labelledby="weatherRadarLegendTitle" hidden>
  <div class="weather-radar-legend-heading">
@@ -754,7 +754,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 <script src="map-my-address.js?v=20261211-property-layers"></script>
 <script src="map-town-owned-land.js?v=20261211-local-snapshot"></script>
 <script src="map-street-imagery.js?v=20261211-google-fallback"></script>
-<script src="map-utility-outages.js?v=13ee71211545"></script>
+<script src="map-utility-outages.js?v=20261224-hey-outages"></script>
 <script src="map-environmental-cleanup.js?v=20261115-spatial"></script>
 <script>
 (()=>{const b=document.getElementById('utilityOutageLinksButton'),d=document.getElementById('utilityOutageLinksDialog'),c=document.getElementById('utilityOutageLinksClose');if(!b||!d)return;b.addEventListener('click',()=>typeof d.showModal==='function'?d.showModal():d.setAttribute('open',''));c?.addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
