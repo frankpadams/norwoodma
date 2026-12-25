@@ -3,19 +3,19 @@
   "metadata": {
     "source": "Norwood Light / DataCapable public outage map",
     "source_url": "https://utilisocial.io/datacapable/v2/p/norwood/map/events",
-    "updated_at": "2026-12-25T01:45:22.271077+00:00",
+    "updated_at": "2026-12-25T12:34:36.757715+00:00",
     "status": "connected",
     "event_count": 1
   },
   "features": [
     {
       "type": "Feature",
-      "id": "2276532",
+      "id": "2276644",
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -71.21949,
-          42.19233
+          -71.21449,
+          42.19279
         ]
       },
       "properties": {
@@ -23,99 +23,55 @@
         "provider": "Norwood Light",
         "service": "Electric",
         "source_url": "https://norwood.datacapable.com/map/",
-        "customers_affected": 1093,
-        "reported_at": "1798161713000",
-        "updated_at": "1798162097000",
+        "customers_affected": 46,
+        "reported_at": "1798174077000",
+        "updated_at": "1798183448000",
         "status": "Investigating",
-        "identifier": "B957F740-5DA0-4897-5B66-08DF61FDC659"
+        "identifier": "0C1D0C06-9A06-4CCE-5B6C-08DF61FDC659"
       }
     },
     {
       "type": "Feature",
-      "id": "2276532-area-0",
+      "id": "2276644-area-0",
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              -71.2277,
-              42.1838
+              -71.2045,
+              42.1859
             ],
             [
-              -71.2282,
-              42.1838
-            ],
-            [
-              -71.2333,
-              42.185
-            ],
-            [
-              -71.2337,
-              42.1853
-            ],
-            [
-              -71.2345,
+              -71.2309,
               42.186
             ],
             [
-              -71.234,
-              42.1866
+              -71.231,
+              42.1894
             ],
             [
-              -71.2333,
-              42.1873
+              -71.2253,
+              42.1948
             ],
             [
-              -71.2272,
-              42.1931
+              -71.2175,
+              42.1989
             ],
             [
-              -71.2256,
-              42.1946
-            ],
-            [
-              -71.225,
-              42.1951
-            ],
-            [
-              -71.2183,
-              42.2005
-            ],
-            [
-              -71.2181,
-              42.2006
-            ],
-            [
-              -71.2171,
+              -71.2085,
               42.2009
             ],
             [
-              -71.2074,
-              42.2013
+              -71.206,
+              42.1981
             ],
             [
-              -71.2067,
-              42.2005
-            ],
-            [
-              -71.2052,
-              42.1987
-            ],
-            [
-              -71.2047,
-              42.198
-            ],
-            [
-              -71.2018,
-              42.1931
+              -71.2032,
+              42.1933
             ],
             [
               -71.2035,
-              42.1866
-            ],
-            [
-              -71.2044,
-              42.1858
+              42.1878
             ]
           ]
         ]
@@ -125,11 +81,11 @@
         "provider": "Norwood Light",
         "service": "Electric",
         "source_url": "https://norwood.datacapable.com/map/",
-        "customers_affected": 1093,
-        "reported_at": "1798161713000",
-        "updated_at": "1798162097000",
+        "customers_affected": 46,
+        "reported_at": "1798174077000",
+        "updated_at": "1798183448000",
         "status": "Investigating",
-        "identifier": "B957F740-5DA0-4897-5B66-08DF61FDC659",
+        "identifier": "0C1D0C06-9A06-4CCE-5B6C-08DF61FDC659",
         "area_boundary": true
       }
     }
