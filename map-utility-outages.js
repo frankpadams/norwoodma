@@ -1,11 +1,18 @@
 (function(){
 'use strict';
+const home=document.getElementById('heyNorwoodOutageNotice');
+const banner=document.getElementById('norwoodOutageBanner');
 const toggle=document.getElementById('norwoodNativeOutagesToggle');
 const status=document.getElementById('norwoodNativeOutagesStatus');
 const map=window.norwoodTrailMap;
-if(!toggle||!status||!map||!window.L)return;
-const source='data/norwood-utility-outages.geojson';
-const layer=L.geoJSON(null,{
+const mapReady=Boolean(toggle&&status&&map&&window.L);
+if(!home&&!mapReady)return;
+const source='/data/norwood-utility-outages.geojson';
+const panel=document.getElementById('utilityOutages');
+const mapLink=new URLSearchParams(location.search).get('outages')==='1';
+let layer=null;
+if(mapReady){
+layer=L.geoJSON(null,{
  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:9,color:'#8d2b19',weight:2,fillColor:'#ed633f',fillOpacity:.8}),
  style:()=>({color:'#c44b2c',weight:2,fillColor:'#e97048',fillOpacity:.23}),
  onEachFeature:(feature,item)=>{
@@ -19,41 +26,75 @@ const layer=L.geoJSON(null,{
  item.bindPopup(el);
  }
 });
-let timer=null,requestId=0;
+
+ toggle.checked=true;
+ if(mapLink&&panel)panel.open=true;
+ map.addLayer(layer);
+ toggle.addEventListener('change',()=>{
+  if(toggle.checked){map.addLayer(layer);showMapStatus();refresh();}
+  else{map.removeLayer(layer);status.textContent='Outage markers off. Outage monitoring continues.';}
+  updateBanner();
+ });
+}
+const enableButton=banner?.querySelector('button');
+if(mapReady&&enableButton)enableButton.addEventListener('click',()=>{toggle.checked=true;if(panel)panel.open=true;toggle.dispatchEvent(new Event('change'));});
+let lastFeatures=[], lastUpdated=null, knownActive=false, feedState='waiting', busy=false;
+function validFeatures(features,now){
+ return features.filter(f=>f&&f.geometry&&f.properties&&(!f.properties.expires_at||Date.parse(f.properties.expires_at)>now));
+}
+function activeText(){
+ return feedState==='current'?'Power outage reported in Norwood':'Last reported power outage in Norwood — current status unconfirmed';
+}
+function updateBanner(){
+ if(!banner)return;
+ banner.hidden=!lastFeatures.length;
+ const label=banner.querySelector('strong');
+ if(label)label.textContent=activeText();
+ const detail=banner.querySelector('[data-outage-detail]');
+ if(detail)detail.textContent=feedState==='current'?(toggle?.checked?' — View affected areas on the map.':' — Enable the outage layer to view affected areas.'):' — The outage feed is unavailable or stale; check Norwood Light for current information.';
+ if(enableButton)enableButton.hidden=Boolean(toggle?.checked);
+}
+function render(){
+ const active=lastFeatures.length>0;
+ if(home){
+  home.hidden=!active;
+  const label=home.querySelector('strong');
+  if(label)label.textContent=activeText();
+ }
+ updateBanner();
+ if(mapReady){
+  if(active&&!knownActive&&toggle.checked&&panel)panel.open=true;
+  layer.clearLayers();
+  if(active)layer.addData({type:'FeatureCollection',features:lastFeatures});
+  showMapStatus();
+ }
+ knownActive=active;
+}
+function showMapStatus(){
+ if(!mapReady||!toggle.checked)return;
+ if(feedState==='waiting'){status.textContent='Checking Norwood Light outage data…';return;}
+ if(feedState!=='current'){status.textContent=lastFeatures.length?'Showing last reported outage locations; current status is unconfirmed. Check Norwood Light directly.':'Live outage data unavailable or stale. Check Norwood Light directly; outage status is unknown.';return;}
+ const time=new Date(lastUpdated).toLocaleTimeString();
+ status.textContent=lastFeatures.length?'Power outage locations shown. Updated '+time+'.':'No mapped power outages reported in the latest provider feed. Updated '+time+'.';
+}
 async function refresh(){
- const id=++requestId;
+ if(busy)return;
+ busy=true;
  try{
- const response=await fetch(source+'?t='+Date.now(),{cache:'no-store'});
- if(!response.ok)throw new Error('Outage feed unavailable');
- const data=await response.json();
- if(id!==requestId||!toggle.checked)return;
- if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw new Error('Invalid outage data');
- layer.clearLayers();
- const now=Date.now(),valid=data.features.filter(f=>f&&f.geometry&&f.properties&&(!f.properties.expires_at||Date.parse(f.properties.expires_at)>now));
- layer.addData({type:'FeatureCollection',features:valid});
- const updated=data.metadata&&data.metadata.updated_at;
- const stale=!updated||!Number.isFinite(Date.parse(updated))||now-Date.parse(updated)>30*60*1000;
- status.textContent=stale?'Live geographic outage feed not connected or is stale. Check Norwood Light directly.':valid.length?valid.length+' mapped outage area(s). Updated '+new Date(updated).toLocaleTimeString()+'.':'No mapped outages in the latest provider feed (not a guarantee of service).';
- }catch(e){if(id===requestId)status.textContent='Geographic outage data unavailable. Check Norwood Light’s official map.';}
+  const response=await fetch(source+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Error('Outage feed unavailable');
+  const data=await response.json(),now=Date.now(),meta=data.metadata||{},updated=Date.parse(meta.updated_at),age=now-updated;
+  if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('Invalid outage data');
+  const features=validFeatures(data.features,now);
+  if(meta.status==='connected'&&Number.isFinite(age)&&age>=-120000&&age<30*60000){
+   lastFeatures=features;lastUpdated=updated;feedState='current';
+  }else{
+   // Do not clear a previously reported outage merely because the feed failed.
+   if(features.length)lastFeatures=features;
+   feedState='unavailable';
+  }
+ }catch(e){feedState='unavailable';}
+ finally{busy=false;render();}
 }
-function change(){
- if(timer){clearInterval(timer);timer=null;}
- if(toggle.checked){map.addLayer(layer);refresh();timer=setInterval(refresh,60000);}
- else{requestId++;map.removeLayer(layer);layer.clearLayers();status.textContent='Outage markers off.';}
-}
-toggle.addEventListener('change',change);
-function enableOutages(){const panel=document.getElementById('utilityOutages');if(panel)panel.open=true;toggle.checked=true;change();}
-let userChanged=false;
-toggle.addEventListener('change',()=>{userChanged=true;});
-if(new URLSearchParams(location.search).get('outages')==='1'){enableOutages();}
-else{
- (async()=>{
-  try{
-   const response=await fetch(source+'?t='+Date.now(),{cache:'no-store'});
-   if(!response.ok)return;
-   const data=await response.json(),meta=data.metadata||{},now=Date.now(),age=now-Date.parse(meta.updated_at);
-   if(!userChanged&&!toggle.checked&&data.type==='FeatureCollection'&&meta.status==='connected'&&age>=0&&age<30*60000&&Array.isArray(data.features)&&data.features.some(f=>f?.geometry&&f.properties&&(!f.properties.expires_at||Date.parse(f.properties.expires_at)>now)))enableOutages();
-  }catch(e){}
- })();
-}
+showMapStatus();refresh();setInterval(refresh,60000);
 })();
