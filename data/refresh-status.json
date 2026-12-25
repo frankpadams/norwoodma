@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:25:58.174322-05:00",
+  "generated_at": "2026-12-25T10:53:13.649979-05:00",
   "offline": false,
   "events_published": 1072,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1072,
-      "generated_at": "2026-12-25T01:25:57.903161-05:00"
+      "generated_at": "2026-12-25T10:53:13.270929-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 95,
-      "generated_at": "2026-12-25T01:25:57.909263-05:00"
+      "generated_at": "2026-12-25T10:53:13.275743-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 511,
-      "generated_at": "2026-12-25T01:25:57.922081-05:00"
+      "generated_at": "2026-12-25T10:53:13.285421-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 455,
-      "generated_at": "2026-12-25T01:25:57.932245-05:00"
+      "generated_at": "2026-12-25T10:53:13.293613-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-25T01:25:57.937654-05:00"
+      "generated_at": "2026-12-25T10:53:13.297904-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 15,
-      "generated_at": "2026-12-25T01:25:57.943734-05:00"
+      "generated_at": "2026-12-25T10:53:13.302599-05:00"
     }
   ],
   "recreation_programs": 85,
@@ -53,10 +53,11 @@
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
-      "ok": true,
+      "ok": false,
       "method": "html_calendar",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://massache.org/events/list/: HTTPSConnectionPool(host='massache.org', port=443): Max retries exceeded with url: /events/list/ (Ca",
+      "retained_events": 0
     },
     {
       "source_id": "arts-luke-adams",
@@ -1709,7 +1710,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 46,
+      "found": 45,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1781,14 +1782,14 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 28,
+      "found": 27,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
-        "NewsBreak: Local News & Alerts": 7,
+        "NewsBreak: Local News & Alerts": 9,
         "NBC Boston": 5,
         "Norwood Public Schools": 5,
-        "The Norwood Record": 33,
+        "The Norwood Record": 32,
         "Patch": 6,
         "Fiorentino Legal, P.C.": 1,
         "The Norwood Record — Latest": 4,
@@ -1811,8 +1812,7 @@
         "Franklin Observer": 1,
         "Insurance Journal": 1,
         "Rhode Island Current": 1,
-        "Go Local Prov": 1,
-        "Westwood Minute": 1
+        "Go Local Prov": 1
       },
       "note": null
     }
