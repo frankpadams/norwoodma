@@ -3,91 +3,9 @@
   "metadata": {
     "source": "Norwood Light / DataCapable public outage map",
     "source_url": "https://utilisocial.io/datacapable/v2/p/norwood/map/events",
-    "updated_at": "2026-12-25T12:34:36.757715+00:00",
+    "updated_at": "2026-12-25T18:58:03.145253+00:00",
     "status": "connected",
-    "event_count": 1
+    "event_count": 0
   },
-  "features": [
-    {
-      "type": "Feature",
-      "id": "2276644",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.21449,
-          42.19279
-        ]
-      },
-      "properties": {
-        "title": "Outage",
-        "provider": "Norwood Light",
-        "service": "Electric",
-        "source_url": "https://norwood.datacapable.com/map/",
-        "customers_affected": 46,
-        "reported_at": "1798174077000",
-        "updated_at": "1798183448000",
-        "status": "Investigating",
-        "identifier": "0C1D0C06-9A06-4CCE-5B6C-08DF61FDC659"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "2276644-area-0",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -71.2045,
-              42.1859
-            ],
-            [
-              -71.2309,
-              42.186
-            ],
-            [
-              -71.231,
-              42.1894
-            ],
-            [
-              -71.2253,
-              42.1948
-            ],
-            [
-              -71.2175,
-              42.1989
-            ],
-            [
-              -71.2085,
-              42.2009
-            ],
-            [
-              -71.206,
-              42.1981
-            ],
-            [
-              -71.2032,
-              42.1933
-            ],
-            [
-              -71.2035,
-              42.1878
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "title": "Outage",
-        "provider": "Norwood Light",
-        "service": "Electric",
-        "source_url": "https://norwood.datacapable.com/map/",
-        "customers_affected": 46,
-        "reported_at": "1798174077000",
-        "updated_at": "1798183448000",
-        "status": "Investigating",
-        "identifier": "0C1D0C06-9A06-4CCE-5B6C-08DF61FDC659",
-        "area_boundary": true
-      }
-    }
-  ]
+  "features": []
 }
