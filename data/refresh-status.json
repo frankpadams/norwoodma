@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:10:05.311375-05:00",
+  "generated_at": "2026-12-26T06:07:44.482765-05:00",
   "offline": false,
   "events_published": 1070,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1070,
-      "generated_at": "2026-12-26T04:10:04.958476-05:00"
+      "generated_at": "2026-12-26T06:07:44.253527-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 96,
-      "generated_at": "2026-12-26T04:10:04.964484-05:00"
+      "generated_at": "2026-12-26T06:07:44.259711-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 511,
-      "generated_at": "2026-12-26T04:10:04.977216-05:00"
+      "generated_at": "2026-12-26T06:07:44.272236-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 454,
-      "generated_at": "2026-12-26T04:10:04.987138-05:00"
+      "generated_at": "2026-12-26T06:07:44.282248-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-26T04:10:04.992514-05:00"
+      "generated_at": "2026-12-26T06:07:44.287592-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 16,
-      "generated_at": "2026-12-26T04:10:04.998388-05:00"
+      "generated_at": "2026-12-26T06:07:44.293550-05:00"
     }
   ],
   "recreation_programs": 85,
@@ -123,10 +123,11 @@
     },
     {
       "source_id": "emerald-city-plant-shop",
-      "ok": true,
+      "ok": false,
       "method": "html_page",
       "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "note": "all configured pages failed: https://www.emeraldcityplantshop.com/: 429 Client Error: Too Many Requests for url: https://www.emeraldcityplantshop.com/",
+      "retained_events": 5
     },
     {
       "source_id": "faith-icne-sharon",
@@ -400,11 +401,10 @@
     },
     {
       "source_id": "norwood-girl-scouts-public-events",
-      "ok": false,
+      "ok": true,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "norwood-junior-womans-club",
@@ -532,11 +532,10 @@
     },
     {
       "source_id": "norwood-town-news",
-      "ok": false,
+      "ok": true,
       "method": "html_list",
       "found": 0,
-      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "norwood-town-news-calendar",
@@ -1457,11 +1456,10 @@
     },
     {
       "source_id": "vfw-discovery",
-      "ok": false,
+      "ok": true,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "washington-no7-events",
@@ -1523,13 +1521,12 @@
     },
     {
       "source_id": "womens-business-network-norwood",
-      "ok": false,
+      "ok": true,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
-      "outcome": "blocked",
-      "access_limited": true,
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "empty",
+      "access_limited": false
     },
     {
       "source_id": "womens-community-committee",
@@ -1543,13 +1540,12 @@
     },
     {
       "source_id": "norwood-art-association-events",
-      "ok": false,
+      "ok": true,
       "method": "secondary_discovery",
       "found": 0,
-      "note": "all configured pages failed: https://www.norwoodtownnews.com/: 403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/",
-      "outcome": "blocked",
-      "access_limited": true,
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "empty",
+      "access_limited": false
     },
     {
       "source_id": "together-yes-events",
@@ -1772,10 +1768,9 @@
     {
       "source": "Norwood Town News",
       "url": "https://www.norwoodtownnews.com/",
-      "ok": false,
-      "found": 0,
-      "method": "page_parsers",
-      "note": "403 Client Error: Forbidden for url: https://www.norwoodtownnews.com/"
+      "ok": true,
+      "found": 10,
+      "method": "jsonld+semantic_html+visible_dates"
     },
     {
       "source": "queue_health",
