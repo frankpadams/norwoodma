@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-26T01:15:42.086665Z",
+  "generated_at": "2026-12-26T15:44:24.696701Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
       "address": "1412–1420 Boston-Providence Turnpike",
-      "checked": "2026-12-25T01:24:22.893237Z",
+      "checked": "2026-12-26T15:44:17.281739Z",
       "city": "Norwood",
       "diesel": 4.9,
       "display_name": "BJ's Gas Station",
@@ -12,7 +12,7 @@
         "diesel": {
           "place_id": "ChIJfwQD5eh_5IkRcqiccBaQhBE",
           "source": "Google Places API (New)",
-          "updated": "2026-12-24T09:25:52Z"
+          "updated": "2026-12-26T04:29:00Z"
         },
         "premium": {
           "place_id": "ChIJfwQD5eh_5IkRcqiccBaQhBE",
@@ -77,18 +77,18 @@
     },
     "Costco Gas — Dedham": {
       "address": "200 Legacy Blvd, Dedham",
-      "checked": "2026-12-26T01:15:40.284144Z",
+      "checked": "2026-12-26T15:44:22.455315Z",
       "city": "Dedham",
       "display_name": "Costco Gas — Dedham",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-26T01:15:40.264958Z",
+          "observed_at": "2026-12-26T15:44:22.439329Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
         },
         "regular": {
-          "observed_at": "2026-12-26T01:15:40.264958Z",
+          "observed_at": "2026-12-26T15:44:22.439329Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
@@ -99,7 +99,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Dedham+200+Legacy+Blvd%2C+Dedham+Dedham+MA",
       "name": "Costco Gas — Dedham",
       "nearby": true,
-      "observed_at": "2026-12-26T01:15:40.264958Z",
+      "observed_at": "2026-12-26T15:44:22.439329Z",
       "phone": "781-251-9975",
       "premium": 3.829,
       "regular": 2.899,
@@ -107,18 +107,18 @@
     },
     "Costco Gas — Sharon": {
       "address": "160 Old Post Rd, Sharon",
-      "checked": "2026-12-26T01:15:41.149694Z",
+      "checked": "2026-12-26T15:44:23.965252Z",
       "city": "Sharon",
       "display_name": "Costco Gas — Sharon",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-26T01:15:41.131465Z",
+          "observed_at": "2026-12-26T15:44:23.950308Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
         },
         "regular": {
-          "observed_at": "2026-12-26T01:15:41.131465Z",
+          "observed_at": "2026-12-26T15:44:23.950308Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
@@ -129,10 +129,10 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Sharon+160+Old+Post+Rd%2C+Sharon+Sharon+MA",
       "name": "Costco Gas — Sharon",
       "nearby": true,
-      "observed_at": "2026-12-26T01:15:41.131465Z",
+      "observed_at": "2026-12-26T15:44:23.950308Z",
       "phone": "781-253-7640",
       "premium": 3.829,
-      "regular": 2.929,
+      "regular": 2.899,
       "source": "Costco official warehouse page"
     },
     "Gulf — Broadway": {
