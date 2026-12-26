@@ -1,13 +1,6 @@
 {
-  "generated_at": "2026-12-26T02:27:13Z",
+  "generated_at": "2026-12-26T09:10:08Z",
   "astronomy": [
-    {
-      "date": "2026-12-25",
-      "sunrise": "2026-12-25T12:11:53Z",
-      "sunset": "2026-12-25T21:18:02Z",
-      "moon_phase": "Waning gibbous",
-      "illumination": 96
-    },
     {
       "date": "2026-12-26",
       "sunrise": "2026-12-26T12:12:13Z",
@@ -28,6 +21,13 @@
       "sunset": "2026-12-28T21:20:06Z",
       "moon_phase": "Waning gibbous",
       "illumination": 72
+    },
+    {
+      "date": "2026-12-29",
+      "sunrise": "2026-12-29T12:13:02Z",
+      "sunset": "2026-12-29T21:20:51Z",
+      "moon_phase": "Last quarter",
+      "illumination": 61
     }
   ],
   "iss_passes": [
@@ -40,7 +40,18 @@
       "minutes": 5,
       "max_elevation": 56,
       "direction": "NW → E",
-      "cloud_cover": 51.0
+      "cloud_cover": 59.0
+    },
+    {
+      "start": "2026-12-29T11:06:40Z",
+      "end": "2026-12-29T11:11:20Z",
+      "date": "2026-12-29",
+      "period": "morning",
+      "time": "6:06 AM",
+      "minutes": 5,
+      "max_elevation": 54,
+      "direction": "W → SE",
+      "cloud_cover": 44.0
     }
   ],
   "iss_status": "ok",
