@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T16:38:42.034273Z",
+  "generated_at": "2026-12-26T01:15:37.720910Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -30,8 +30,8 @@
             "types": [
               "gas_station",
               "store",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -107,8 +107,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -230,8 +230,8 @@
             "types": [
               "car_wash",
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -286,8 +286,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -307,7 +307,9 @@
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-jfef9x0t"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium"
+        ],
         "candidates": [
           {
             "address": "971 Providence Hwy, Norwood, MA 02062, USA",
@@ -323,8 +325,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -474,8 +476,8 @@
             "place_id": "ChIJ5U-FinSA5IkREJZ9Xr1UwAQ",
             "station_verified": true,
             "types": [
-              "store",
               "car_repair",
+              "store",
               "service",
               "point_of_interest",
               "establishment"
@@ -497,9 +499,9 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "food",
               "store",
               "service",
+              "food",
               "point_of_interest",
               "establishment"
             ]
@@ -555,11 +557,11 @@
             "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
             "station_verified": false,
             "types": [
+              "supplier",
+              "manufacturer",
               "store",
               "service",
               "point_of_interest",
-              "supplier",
-              "manufacturer",
               "establishment"
             ]
           },
@@ -614,8 +616,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -650,8 +652,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -691,8 +693,8 @@
               "food_store",
               "food",
               "store",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
