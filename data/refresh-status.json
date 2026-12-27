@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T09:03:06.253973-05:00",
+  "generated_at": "2026-12-27T12:04:03.694475-05:00",
   "offline": false,
   "events_published": 1070,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1070,
-      "generated_at": "2026-12-27T09:03:06.008659-05:00"
+      "generated_at": "2026-12-27T12:04:02.908595-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 98,
-      "generated_at": "2026-12-27T09:03:06.014584-05:00"
+      "generated_at": "2026-12-27T12:04:02.912850-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 515,
-      "generated_at": "2026-12-27T09:03:06.026932-05:00"
+      "generated_at": "2026-12-27T12:04:02.921823-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 454,
-      "generated_at": "2026-12-27T09:03:06.036901-05:00"
+      "generated_at": "2026-12-27T12:04:02.928877-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-27T09:03:06.042247-05:00"
+      "generated_at": "2026-12-27T12:04:02.932929-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 15,
-      "generated_at": "2026-12-27T09:03:06.048176-05:00"
+      "generated_at": "2026-12-27T12:04:02.937259-05:00"
     }
   ],
   "recreation_programs": 85,
@@ -211,9 +211,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 1,
+      "found": 0,
       "note": null,
-      "outcome": "events",
+      "outcome": "empty",
       "access_limited": false
     },
     {
@@ -334,12 +334,13 @@
     },
     {
       "source_id": "masshire-norwood-events",
-      "ok": true,
+      "ok": false,
       "method": "tribe_events",
-      "found": 28,
-      "note": null,
-      "outcome": "events",
-      "access_limited": false
+      "found": 0,
+      "note": "403 Client Error: Forbidden for url: https://masshiremsw.com/events-calendar/category/norwood-event/",
+      "outcome": "blocked",
+      "access_limited": true,
+      "retained_events": 28
     },
     {
       "source_id": "mill-forge-events",
@@ -1475,7 +1476,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": "1 configured page(s) unavailable; remaining sources checked",
+      "note": null,
       "outcome": "events",
       "access_limited": false
     },
@@ -1678,9 +1679,10 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": true,
-      "found": 3,
-      "method": "rss"
+      "ok": false,
+      "found": 0,
+      "method": "rss",
+      "note": "not well-formed (invalid token): line 1, column 119"
     },
     {
       "source": "Norwood Town News",
@@ -1694,7 +1696,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 94,
+      "found": 93,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1709,11 +1711,10 @@
     {
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
-      "ok": false,
-      "found": 0,
+      "ok": true,
+      "found": 44,
       "method": "google_news_rss",
-      "query": "norwoodma",
-      "note": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en"
+      "query": "norwoodma"
     },
     {
       "source": "Google News",
