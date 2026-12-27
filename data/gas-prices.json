@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:44:24.696701Z",
+  "generated_at": "2026-12-27T00:53:33.307895Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
@@ -38,7 +38,7 @@
     },
     "CITGO": {
       "address": "960 Boston Providence Hwy",
-      "checked": "2026-12-25T01:24:23.250094Z",
+      "checked": "2026-12-27T00:53:27.204047Z",
       "city": "Norwood",
       "diesel": 5.4,
       "display_name": "CITGO",
@@ -46,7 +46,7 @@
         "diesel": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
           "source": "Google Places API (New)",
-          "updated": "2026-12-24T10:53:37Z"
+          "updated": "2026-12-26T11:01:11Z"
         },
         "midgrade": {
           "place_id": "ChIJZxedLoKA5IkRVOZiAa9AGq4",
@@ -77,18 +77,18 @@
     },
     "Costco Gas — Dedham": {
       "address": "200 Legacy Blvd, Dedham",
-      "checked": "2026-12-26T15:44:22.455315Z",
+      "checked": "2026-12-27T00:53:31.247742Z",
       "city": "Dedham",
       "display_name": "Costco Gas — Dedham",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-26T15:44:22.439329Z",
+          "observed_at": "2026-12-27T00:53:31.228699Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
         },
         "regular": {
-          "observed_at": "2026-12-26T15:44:22.439329Z",
+          "observed_at": "2026-12-27T00:53:31.228699Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-319.html"
@@ -99,7 +99,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Dedham+200+Legacy+Blvd%2C+Dedham+Dedham+MA",
       "name": "Costco Gas — Dedham",
       "nearby": true,
-      "observed_at": "2026-12-26T15:44:22.439329Z",
+      "observed_at": "2026-12-27T00:53:31.228699Z",
       "phone": "781-251-9975",
       "premium": 3.829,
       "regular": 2.899,
@@ -107,18 +107,18 @@
     },
     "Costco Gas — Sharon": {
       "address": "160 Old Post Rd, Sharon",
-      "checked": "2026-12-26T15:44:23.965252Z",
+      "checked": "2026-12-27T00:53:32.706554Z",
       "city": "Sharon",
       "display_name": "Costco Gas — Sharon",
       "fuel_reports": {
         "premium": {
-          "observed_at": "2026-12-26T15:44:23.950308Z",
+          "observed_at": "2026-12-27T00:53:32.690552Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
         },
         "regular": {
-          "observed_at": "2026-12-26T15:44:23.950308Z",
+          "observed_at": "2026-12-27T00:53:32.690552Z",
           "payment": "membership",
           "source": "Costco official warehouse page",
           "source_url": "https://www.costco.com/warehouse-locations-1704.html"
@@ -129,7 +129,7 @@
       "map_url": "https://www.google.com/maps/search/?api=1&query=Costco+Gas+%E2%80%94+Sharon+160+Old+Post+Rd%2C+Sharon+Sharon+MA",
       "name": "Costco Gas — Sharon",
       "nearby": true,
-      "observed_at": "2026-12-26T15:44:23.950308Z",
+      "observed_at": "2026-12-27T00:53:32.690552Z",
       "phone": "781-253-7640",
       "premium": 3.829,
       "regular": 2.899,
@@ -163,7 +163,7 @@
     },
     "Irving Oil / Rojo": {
       "address": "69 Providence Hwy",
-      "checked": "2026-12-26T01:15:34.784229Z",
+      "checked": "2026-12-27T00:53:26.425091Z",
       "city": "Norwood",
       "diesel": 5.1,
       "display_name": "Marathon / Rojo",
@@ -171,22 +171,22 @@
         "diesel": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-24T11:55:41Z"
+          "updated": "2026-12-26T10:42:58Z"
         },
         "midgrade": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-24T13:42:23Z"
+          "updated": "2026-12-26T12:01:04Z"
         },
         "premium": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-25T13:51:24Z"
+          "updated": "2026-12-26T14:26:44Z"
         },
         "regular": {
           "place_id": "ChIJ3WCTHg-A5IkRH-7Ak4AvKrg",
           "source": "Google Places API (New)",
-          "updated": "2026-12-25T17:19:21Z"
+          "updated": "2026-12-26T08:23:11Z"
         }
       },
       "map_address": "69 Providence Highway, Norwood, MA 02062",
@@ -195,10 +195,10 @@
       "midgrade": 3.7,
       "name": "Irving Oil / Rojo",
       "phone": "781-762-8280",
-      "premium": 4.2,
+      "premium": 4.1,
       "regular": 3.2,
       "source": "Google Places API (New)",
-      "updated": "2026-12-25T17:19:21Z"
+      "updated": "2026-12-26T08:23:11Z"
     },
     "Mobil / On the Run — Norwood Center": {
       "address": "499 Washington St",
@@ -235,7 +235,7 @@
     },
     "Mobil — Route 1": {
       "address": "971 Providence Hwy",
-      "checked": "2026-12-26T01:15:34.140324Z",
+      "checked": "2026-12-27T00:53:25.720797Z",
       "city": "Norwood",
       "diesel": 5.6,
       "display_name": "Mobil — Route 1",
@@ -253,7 +253,7 @@
         "premium": {
           "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
           "source": "Google Places API (New)",
-          "updated": "2026-12-25T16:04:41Z"
+          "updated": "2026-12-26T13:31:26Z"
         },
         "regular": {
           "reported_text": "last seen 7 hours ago",
@@ -341,7 +341,7 @@
     },
     "Shell — Pleasant Street": {
       "address": "238 Pleasant St",
-      "checked": "2026-12-24T01:30:56.058415Z",
+      "checked": "2026-12-27T00:53:28.744705Z",
       "city": "Norwood",
       "diesel": 5.0,
       "display_name": "Shell — Pleasant Street",
@@ -359,7 +359,7 @@
         "premium": {
           "place_id": "ChIJFdFdrXiA5IkR2Y8C__DrJjs",
           "source": "Google Places API (New)",
-          "updated": "2026-12-23T16:58:26Z"
+          "updated": "2026-12-26T11:45:04Z"
         },
         "regular": {
           "reported_text": "last seen 7 hours ago",
