@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:53:29.774802Z",
+  "generated_at": "2026-12-27T16:18:13.554448Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -13,7 +13,10 @@
         "source_url": "https://gasdip.com/station/bj-s-gas-station-norwood-ma-fg2v4v44"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "diesel",
+          "premium"
+        ],
         "candidates": [
           {
             "address": "1412-1420 Boston-Providence Turnpike, Norwood, MA 02062, USA",
@@ -29,9 +32,9 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "store",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -51,9 +54,7 @@
         "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
       },
       "google": {
-        "accepted_grades": [
-          "diesel"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "960 Boston Providence Hwy, Norwood, MA 02062, USA",
@@ -69,8 +70,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -213,7 +214,6 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel",
           "premium",
           "midgrade",
           "regular"
@@ -253,8 +253,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -291,11 +291,11 @@
             "types": [
               "convenience_store",
               "gas_station",
-              "service",
               "food_store",
               "store",
               "food",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -313,8 +313,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -334,9 +334,7 @@
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-jfef9x0t"
       },
       "google": {
-        "accepted_grades": [
-          "premium"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "971 Providence Hwy, Norwood, MA 02062, USA",
@@ -450,9 +448,9 @@
             "types": [
               "convenience_store",
               "food_store",
+              "store",
               "food",
               "point_of_interest",
-              "store",
               "establishment"
             ]
           },
@@ -471,9 +469,9 @@
             "types": [
               "convenience_store",
               "food_store",
+              "store",
               "food",
               "point_of_interest",
-              "store",
               "establishment"
             ]
           }
@@ -543,8 +541,8 @@
             "types": [
               "car_repair",
               "store",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -563,11 +561,11 @@
             "types": [
               "gas_station",
               "convenience_store",
-              "service",
               "food_store",
-              "store",
               "food",
+              "store",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -585,8 +583,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -604,8 +602,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -623,10 +621,10 @@
             "station_verified": false,
             "types": [
               "supplier",
-              "service",
               "manufacturer",
               "store",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -644,8 +642,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -665,9 +663,7 @@
         "source_url": "https://gasdip.com/station/shell-norwood-ma-7pemzp0e"
       },
       "google": {
-        "accepted_grades": [
-          "premium"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "238 Pleasant St, Norwood, MA 02062, USA",
@@ -719,8 +715,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -758,10 +754,10 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "food",
-              "point_of_interest",
               "service",
               "store",
+              "point_of_interest",
+              "food",
               "establishment"
             ]
           }
