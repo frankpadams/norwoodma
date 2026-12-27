@@ -35,305 +35,6 @@
     ]
   },
   {
-    "id": "2026-12-26-norwood-food-pantry-food-assistance-d094426",
-    "title": "Norwood Food Pantry — Food Assistance",
-    "start": {
-      "date": "2026-12-26",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": "11:40"
-    },
-    "venue": "Norwood Food Pantry",
-    "address": "150 Chapel Street, Norwood, MA 02062",
-    "category": "assistance",
-    "source_id": "norwood-food-pantry-hours",
-    "source_url": "https://www.norwoodpantry.org/food",
-    "cost": "Free",
-    "public_access": "eligibility_applies",
-    "series": "Norwood Food Pantry Saturday Hours",
-    "publish_candidate": true,
-    "verification_status": "official_schedule",
-    "notes": "Food assistance for eligible Norwood and Westwood residents; new clients may register during pantry hours.",
-    "discovered_by": "scheduled_recurring_service",
-    "public_access_status": "inferred_public",
-    "access_type": "paid",
-    "public_access_evidence": "public attendance/registration signal",
-    "calendar_ids": [
-      "norwood-food-markets"
-    ]
-  },
-  {
-    "id": "manual-approved-blackhole-tyranny-of-dragons-2026-12-26",
-    "title": "Dungeons & Dragons: Tyranny of Dragons",
-    "start": {
-      "date": "2026-12-26",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": "15:00"
-    },
-    "venue": "Blackhole Comics",
-    "address": "732 Washington St, Norwood, MA",
-    "town": "Norwood",
-    "category": "family",
-    "source_id": "community-event-submissions",
-    "source_url": "https://www.facebook.com/groups/1617375796568825",
-    "cost": "Free",
-    "organizer": "Blackhole Comics",
-    "recurrence": "biweekly",
-    "recurrence_details": "Every other Saturday; confirm schedule with organizer",
-    "public_access": "public",
-    "publish_candidate": true,
-    "verification_status": "moderator_approved_submission",
-    "notes": "Tyranny of Dragons tabletop roleplaying game.",
-    "discovered_by": "approved_submission_fallback",
-    "calendar_ids": [
-      "blackhole-comics",
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-26-vfw-post-2452-meat-raffle-c82e9ff",
-    "title": "VFW Post 2452 Meat Raffle",
-    "start": {
-      "date": "2026-12-26",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": "17:00"
-    },
-    "venue": "Norwood VFW Post 2452",
-    "address": "193 Dean St, Norwood, MA 02062",
-    "category": "community",
-    "source_id": "vfw-post-2452-meat-raffle",
-    "source_url": "https://www.norwoodtownnews.com/2026/04/28/570769/calendar-may-2026",
-    "cost": "$2 per drawing; $20 pre-buy",
-    "public_access": "public",
-    "series": "VFW Post 2452 Meat Raffle",
-    "publish_candidate": true,
-    "verification_status": "established_recurring_schedule",
-    "notes": "Open to the public. Established weekly Saturday raffle, 2-5 p.m., during the September-May season.",
-    "discovered_by": "scheduled_recurring_series",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-26-celebrate-shabbat-550abbc",
-    "title": "Celebrate Shabbat",
-    "start": {
-      "date": "2026-12-26",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/livestream.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Celebrate Shabbat Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am This week's Torah portion is Parashat Va-y'chi Shabbat, Dec 26 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-26-friday-night-c458905",
-    "title": "Friday Night",
-    "start": {
-      "date": "2026-12-26",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am This week's Torah portion is Parashat Va-y'chi Shabbat, Dec 26",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-26-emerald-city-full-moon-healing-circle",
-    "title": "Full Moon Healing Circle",
-    "start": {
-      "date": "2026-12-26",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": "20:00"
-    },
-    "venue": "Emerald City Plant Shop",
-    "address": "702 Washington St, Norwood, MA 02062",
-    "category": "wellness",
-    "source_id": "emerald-city-plant-shop",
-    "source_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "owner_in_store_calendar_photo_2026-11-29",
-    "notes": "Date, time, and event name transcribed from Emerald City Plant Shop's in-store calendar photo supplied to Norwood.ma. Contact the shop for event details and registration information.",
-    "registration_url": "https://www.emeraldcityplantshop.com/shop/events/ZMJSTB6CAMSPDBMEKSS7ZTVP",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-26-upcoming-shabbat-services-46b1a4c",
-    "title": "Upcoming Shabbat Services",
-    "start": {
-      "date": "2026-12-26",
-      "time": "18:00"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/livestream.html",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Upcoming Shabbat Services Friday Night Shabbat Evening Service : 6:00pm Shabbat Day Early Shabbat Service and Study : 9:00am This week's Torah portion is Parashat Va-y'chi Shabbat, Dec 26 Join Shabbat Livestream Here",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-26-washington-no7-live-music-the-acoustic-muse",
-    "title": "Live Music: The Acoustic Muse",
-    "start": {
-      "date": "2026-12-26",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "venue": "Washington No. 7",
-    "address": "175 Railroad Ave, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "live_music",
-    "source_id": "washington-no7-events",
-    "source_url": "https://washingtonno7.com/",
-    "organizer": "Washington No. 7",
-    "public_access": "public",
-    "publish_candidate": true,
-    "cost": null,
-    "verification_status": "official_venue_dated_calendar",
-    "discovered_by": "official_organization_review",
-    "notes": "Official venue listing; UTC-style card date converted to Eastern. Confirm changes with venue.",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-26-live-music-belly-dancing-at-byblos-f3a796e",
-    "title": "Live music & belly dancing at Byblos",
-    "start": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "venue": "Byblos Restaurant",
-    "address": "678 Washington St, Norwood, MA 02062",
-    "category": "live_music",
-    "source_id": "byblos-live-saturday",
-    "source_url": "https://byblosrestaurant.com/entertainment/",
-    "verification_url": "https://byblosrestaurant.com/entertainment/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Live music & belly dancing at Byblos",
-    "publish_candidate": true,
-    "verification_status": "live_revalidated_recurrence",
-    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
-    "virtual": null,
-    "discovered_by": "scheduled_verified_recurrence",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-26-shabbat-3a585d6",
-    "title": "Shabbat",
-    "start": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-26",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "faith-temple-beth-david-westwood",
-    "source_url": "https://www.templebethdavid.net/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Temple Beth David — Westwood",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Shabbat, Dec 26",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-27-south-norwood-storywalk-we-go-slow-04adae9",
     "title": "South Norwood Storywalk: We Go Slow",
     "start": {
@@ -370,7 +71,7 @@
     "title": "Mass Cultural Council publishes updates daily. Last update was made on",
     "start": {
       "date": "2026-12-27",
-      "time": "00:06"
+      "time": "04:06"
     },
     "end": {
       "date": "2026-12-27",
@@ -386,7 +87,7 @@
     "series": "Norwood Cultural Council",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 27, 2026 at 12:06 AM UTC",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 27, 2026 at 04:06 AM UTC",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -12371,6 +12072,39 @@
     ],
     "discovered_by": "official_organization_review",
     "norwood_relevance": "TLC is explicitly requested for monitoring by the site owner. Its official Walden Community Services page https://www.tlcdeaf.org/behavioral-health-clinical-care/walden-community-services identifies it as a statewide MassHealth CBHI provider and explicitly offers home-based child and family services across Massachusetts, making those services available to Norwood families. This records service-area eligibility, not a claim about any named Norwood client or a Norwood physical location. The fundraiser is physically at TLC in Framingham and benefits the national Deaf junior pickleball tournament."
+  },
+  {
+    "id": "2027-01-24-live-music-at-irish-brewing-boston-c97d026",
+    "title": "Live music at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-24",
+      "time": "15:00"
+    },
+    "end": {
+      "date": "2027-01-24",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "irish-brewing-live-sunday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
   },
   {
     "id": "2027-01-25-sunnyside-up-aa",
@@ -36815,6 +36549,35 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
+    ]
+  },
+  {
+    "id": "2027-06-30-conservation-commission-meeting-bb120e8",
+    "title": "Conservation Commission Meeting",
+    "start": {
+      "date": "2027-06-30",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-06-30",
+      "time": "21:00"
+    },
+    "venue": "Town of Norwood",
+    "address": null,
+    "category": "government",
+    "source_id": "norwood-civic-meetings",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Boards & Committees",
+    "publish_candidate": true,
+    "verification_status": "verified_civic_source",
+    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
+    "discovered_by": "civic_meeting_monitor",
+    "calendar_ids": [
+      "norwood-community",
+      "town-meetings"
     ]
   },
   {

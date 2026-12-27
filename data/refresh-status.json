@@ -1,51 +1,51 @@
 {
-  "generated_at": "2026-12-26T20:44:31.960181-05:00",
+  "generated_at": "2026-12-27T01:39:40.920333-05:00",
   "offline": false,
-  "events_published": 1078,
+  "events_published": 1070,
   "news_published": 120,
-  "civic_notices": 86,
+  "civic_notices": 87,
   "calendar_feeds": [
     {
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1078,
-      "generated_at": "2026-12-26T20:44:31.200173-05:00"
+      "events": 1070,
+      "generated_at": "2026-12-27T01:39:40.517010-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 99,
-      "generated_at": "2026-12-26T20:44:31.206107-05:00"
+      "events": 98,
+      "generated_at": "2026-12-27T01:39:40.520406-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 516,
-      "generated_at": "2026-12-26T20:44:31.218659-05:00"
+      "events": 515,
+      "generated_at": "2026-12-27T01:39:40.527534-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 454,
-      "generated_at": "2026-12-26T20:44:31.228828-05:00"
+      "generated_at": "2026-12-27T01:39:40.533016-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-26T20:44:31.234274-05:00"
+      "generated_at": "2026-12-27T01:39:40.536132-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 16,
-      "generated_at": "2026-12-26T20:44:31.241864-05:00"
+      "events": 15,
+      "generated_at": "2026-12-27T01:39:40.539518-05:00"
     }
   ],
   "recreation_programs": 85,
@@ -150,9 +150,9 @@
       "source_id": "faith-temple-beth-david-westwood",
       "ok": true,
       "method": "html_calendar",
-      "found": 4,
-      "note": null,
-      "outcome": "events",
+      "found": 0,
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "empty",
       "access_limited": false
     },
     {
@@ -395,7 +395,7 @@
       "source_id": "norwood-food-pantry-hours",
       "ok": true,
       "method": "recurring_service_schedule",
-      "found": 9,
+      "found": 8,
       "note": ""
     },
     {
@@ -1211,13 +1211,12 @@
     },
     {
       "source_id": "recovery-aa",
-      "ok": false,
+      "ok": true,
       "method": "html_calendar",
       "found": 0,
-      "note": "all configured pages failed: https://aaboston.org/meetings?tsml-region=norwood: HTTPSConnectionPool(host='aaboston.org', port=443): Read timed out. (read timeout=18)",
-      "outcome": "failed",
-      "access_limited": false,
-      "retained_events": 45
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "empty",
+      "access_limited": false
     },
     {
       "source_id": "recovery-alanon",
@@ -1469,7 +1468,7 @@
       "note": "403 Client Error: Forbidden for url: https://washingtonno7.com/; fallback: No recently verified local-time venue entries in secondary calendar",
       "outcome": "blocked",
       "access_limited": true,
-      "retained_events": 10
+      "retained_events": 9
     },
     {
       "source_id": "eventbrite-norwood-discovery",
@@ -1596,7 +1595,7 @@
       "source_id": "irish-brewing-live-sunday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 5,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1614,7 +1613,7 @@
       "source_id": "byblos-live-saturday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 6,
+      "found": 5,
       "note": null,
       "outcome": "events",
       "access_limited": false
