@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T19:14:45Z",
+  "generated_at": "2026-12-27T22:29:21Z",
   "astronomy": [
     {
       "date": "2026-12-27",
@@ -32,17 +32,6 @@
   ],
   "iss_passes": [
     {
-      "start": "2026-12-29T11:06:40Z",
-      "end": "2026-12-29T11:11:20Z",
-      "date": "2026-12-29",
-      "period": "morning",
-      "time": "6:06 AM",
-      "minutes": 5,
-      "max_elevation": 54,
-      "direction": "W → SE",
-      "cloud_cover": 78.0
-    },
-    {
       "start": "2026-12-30T10:20:20Z",
       "end": "2026-12-30T10:23:00Z",
       "date": "2026-12-30",
@@ -51,7 +40,7 @@
       "minutes": 3,
       "max_elevation": 85,
       "direction": "E → SE",
-      "cloud_cover": 61.0
+      "cloud_cover": 60.0
     }
   ],
   "iss_status": "ok",
