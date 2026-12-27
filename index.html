@@ -520,6 +520,8 @@ appearance:none;-webkit-appearance:none;background:transparent!important;border:
 #heyNorwoodNotices{--hey-row-height:2.75rem;display:grid;grid-template-rows:repeat(2,var(--hey-row-height));grid-auto-rows:var(--hey-row-height)}
 #heyNorwoodNotices .hey-norwood-slot{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden}
 #heyNorwoodNotices .hey-norwood-slot .good-to-know-item{min-height:100%;align-items:center}
+/* iOS Safari can inflate wrapped notice text in landscape but leave short notices alone. Keep the shared CSS font size and the site text-size control. */
+@media (orientation:landscape){#heyNorwoodNotices,#heyNorwoodNotices .good-to-know-item,#heyNorwoodNotices .good-to-know-item>span,#heyNorwoodNotices .good-to-know-item strong,#heyNorwoodNotices .good-to-know-item>b{-webkit-text-size-adjust:100%;text-size-adjust:100%}}
 @media (max-width:950px){#heyNorwoodNotices{--hey-row-height:4rem}}
 @media (max-width:700px){#heyNorwoodNotices{--hey-row-height:4.5rem}}
 @media (max-width:400px){#heyNorwoodNotices{--hey-row-height:5.5rem}}
