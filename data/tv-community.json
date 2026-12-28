@@ -1,13 +1,6 @@
 {
-  "generated_at": "2026-12-28T00:21:33Z",
+  "generated_at": "2026-12-28T06:57:37Z",
   "astronomy": [
-    {
-      "date": "2026-12-27",
-      "sunrise": "2026-12-27T12:12:32Z",
-      "sunset": "2026-12-27T21:19:23Z",
-      "moon_phase": "Waning gibbous",
-      "illumination": 82
-    },
     {
       "date": "2026-12-28",
       "sunrise": "2026-12-28T12:12:48Z",
@@ -28,6 +21,13 @@
       "sunset": "2026-12-30T21:21:39Z",
       "moon_phase": "Last quarter",
       "illumination": 51
+    },
+    {
+      "date": "2026-12-31",
+      "sunrise": "2026-12-31T12:13:22Z",
+      "sunset": "2026-12-31T21:22:28Z",
+      "moon_phase": "Last quarter",
+      "illumination": 41
     }
   ],
   "iss_passes": [
@@ -40,7 +40,7 @@
       "minutes": 3,
       "max_elevation": 85,
       "direction": "E → SE",
-      "cloud_cover": 60.0
+      "cloud_cover": 70.0
     }
   ],
   "iss_status": "ok",
@@ -53,6 +53,15 @@
       "expires": "2027-01-04T14:00:00Z",
       "url": "https://www.norwood.k12.ma.us/about/calendar/9174378/no-school-winter-break-clone-clone",
       "kind": "school"
+    },
+    {
+      "id": "new-year-2027",
+      "title": "New Year’s Day trash & recycling delay",
+      "detail": "Friday trash and recycling are subject to the holiday delay. Confirm the rescheduled pickup with WM.",
+      "starts": "2026-12-28T05:00:00Z",
+      "expires": "2027-01-04T05:00:00Z",
+      "url": "https://www.wm.com/us/en/location/ma/norwood/trash-pickup-norwood-ma",
+      "kind": "holiday"
     }
   ]
 }
