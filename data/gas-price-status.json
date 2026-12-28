@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:16:04.470197Z",
+  "generated_at": "2026-12-28T20:06:54.805976Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -14,7 +14,8 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel"
+          "diesel",
+          "premium"
         ],
         "candidates": [
           {
@@ -31,8 +32,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "store",
+              "service",
               "point_of_interest",
               "establishment"
             ]
@@ -69,8 +70,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -152,8 +153,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -213,6 +214,7 @@
       },
       "google": {
         "accepted_grades": [
+          "diesel",
           "premium",
           "midgrade",
           "regular"
@@ -233,8 +235,8 @@
             "types": [
               "car_wash",
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -252,8 +254,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -293,8 +295,8 @@
               "food_store",
               "food",
               "store",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -312,8 +314,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -334,7 +336,7 @@
       },
       "google": {
         "accepted_grades": [
-          "premium"
+          "midgrade"
         ],
         "candidates": [
           {
@@ -351,8 +353,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -508,8 +510,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "car_repair",
               "point_of_interest",
+              "car_repair",
               "service",
               "establishment"
             ]
@@ -540,10 +542,10 @@
             "place_id": "ChIJ5U-FinSA5IkREJZ9Xr1UwAQ",
             "station_verified": true,
             "types": [
-              "car_repair",
-              "store",
-              "service",
               "point_of_interest",
+              "store",
+              "car_repair",
+              "service",
               "establishment"
             ]
           },
@@ -564,8 +566,8 @@
               "convenience_store",
               "food_store",
               "store",
-              "service",
               "food",
+              "service",
               "point_of_interest",
               "establishment"
             ]
@@ -621,8 +623,8 @@
             "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
             "station_verified": false,
             "types": [
-              "manufacturer",
               "supplier",
+              "manufacturer",
               "store",
               "service",
               "point_of_interest",
@@ -664,7 +666,9 @@
         "source_url": "https://gasdip.com/station/shell-norwood-ma-7pemzp0e"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "diesel"
+        ],
         "candidates": [
           {
             "address": "238 Pleasant St, Norwood, MA 02062, USA",
@@ -755,10 +759,10 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "food",
               "store",
-              "point_of_interest",
               "service",
+              "food",
+              "point_of_interest",
               "establishment"
             ]
           }
