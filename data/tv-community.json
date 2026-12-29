@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:49:47Z",
+  "generated_at": "2026-12-29T21:22:53Z",
   "astronomy": [
     {
       "date": "2026-12-29",
@@ -30,8 +30,20 @@
       "illumination": 31
     }
   ],
-  "iss_passes": [],
-  "iss_status": "unavailable",
+  "iss_passes": [
+    {
+      "start": "2026-12-30T10:20:20Z",
+      "end": "2026-12-30T10:23:00Z",
+      "date": "2026-12-30",
+      "period": "morning",
+      "time": "5:20 AM",
+      "minutes": 3,
+      "max_elevation": 84,
+      "direction": "E → SE",
+      "cloud_cover": 76.0
+    }
+  ],
+  "iss_status": "ok",
   "notices": [
     {
       "id": "nps-winter-break-2026",
