@@ -383,36 +383,6 @@
     "registration_url": null
   },
   {
-    "id": "2026-12-28-mass-cultural-council-publishes-updates-daily-f7e8809",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-28",
-      "time": "16:06"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 28, 2026 at 04:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-28-cozy-puzzle-night-ceb9b37",
     "title": "Cozy Puzzle Night",
     "start": {
@@ -479,6 +449,36 @@
     ],
     "town": "Westwood",
     "organizer": "Temple Beth David"
+  },
+  {
+    "id": "2026-12-29-mass-cultural-council-publishes-updates-daily-eeaf922",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-29",
+      "time": "00:06"
+    },
+    "end": {
+      "date": "2026-12-29",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 29, 2026 at 12:06 AM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "2026-12-29-sunnyside-up-aa",
@@ -4526,6 +4526,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-4772807e0f57-2027-01-08",
+    "title": "Music with Miss Maura - Babies & Waddlers Fall 3",
+    "start": {
+      "date": "2027-01-08",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-08",
+      "time": "10:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-4772807e0f57",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "2027-01-08-morrill-sensory-friendly-art-classes-for-adults-134",
     "title": "Sensory-friendly Art Classes for Adults",
     "description": "Art with Stephanie Enloe, presented with Lifeworks for adults 18+ with different cognitive abilities. Projects may use recycled materials and natural objects. Registration required. Registration opens Friday, December 25 at 9:00 AM.",
@@ -4559,6 +4597,44 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-art-classes-for-adults-134/",
     "recurrence": "weekly",
     "series": "Sensory-friendly Art Classes for Adults"
+  },
+  {
+    "id": "rec-occurrence-rec-6b33474458e6-2027-01-08",
+    "title": "Music with Miss Maura - Toddlers Fall 3",
+    "start": {
+      "date": "2027-01-08",
+      "time": "10:30"
+    },
+    "end": {
+      "date": "2027-01-08",
+      "time": "23:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-6b33474458e6",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
   },
   {
     "id": "2027-01-08-freshman-boys-basketball-holliston-high-schoo-2138f25",
@@ -7063,6 +7139,42 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-7ff2b68491f5-2027-01-13",
+    "title": "Hitting Lessons",
+    "start": {
+      "date": "2027-01-13",
+      "time": "19:05"
+    },
+    "end": {
+      "date": "2027-01-13",
+      "time": "19:35"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$55.00 Res, $65.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-13",
+    "session_end": "2027-01-13",
+    "days": "W",
+    "notes": "Individual hitting lessons with Baseball Coach Bill Andruskevich. 4 year player at Holy Cross Current Head Coach for GBG & Norwood Little League, winning multiple district championships Lessons focus on swing mechanics, confidence at the plate, offer targeted feedback. Registration Required! 30 minute lessons $55.00/half hour Wednesdays 3pm-7pm",
+    "rec_program_id": "rec-7ff2b68491f5",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "2027-01-13-njwc-january-meeting",
     "title": "Norwood Junior Woman’s Club — January Meeting",
     "description": "Meet the Norwood Junior Woman’s Club, a local group combining social activities, community service and fundraising. Newcomers are welcome; bring a friend to learn about the club. The organizer lists monthly meetings at Conrad’s on the second Wednesday at 7:30 PM.",
@@ -7851,6 +7963,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-4772807e0f57-2027-01-15",
+    "title": "Music with Miss Maura - Babies & Waddlers Fall 3",
+    "start": {
+      "date": "2027-01-15",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-15",
+      "time": "10:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-4772807e0f57",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "2027-01-15-morrill-sensory-friendly-art-classes-for-adults-135",
     "title": "Sensory-friendly Art Classes for Adults",
     "description": "Art with Stephanie Enloe, presented with Lifeworks for adults 18+ with different cognitive abilities. Projects may use recycled materials and natural objects. Registration required. Registration opens Friday, January 1 at 9:00 AM.",
@@ -7884,6 +8034,44 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-art-classes-for-adults-135/",
     "recurrence": "weekly",
     "series": "Sensory-friendly Art Classes for Adults"
+  },
+  {
+    "id": "rec-occurrence-rec-6b33474458e6-2027-01-15",
+    "title": "Music with Miss Maura - Toddlers Fall 3",
+    "start": {
+      "date": "2027-01-15",
+      "time": "10:30"
+    },
+    "end": {
+      "date": "2027-01-15",
+      "time": "23:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-6b33474458e6",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
   },
   {
     "id": "2027-01-15-morrill-beyond-beginner-mahjong-20",
@@ -10959,6 +11147,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-4772807e0f57-2027-01-22",
+    "title": "Music with Miss Maura - Babies & Waddlers Fall 3",
+    "start": {
+      "date": "2027-01-22",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-22",
+      "time": "10:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-4772807e0f57",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "2027-01-22-morrill-sensory-friendly-art-classes-for-adults-136",
     "title": "Sensory-friendly Art Classes for Adults",
     "description": "Art with Stephanie Enloe, presented with Lifeworks for adults 18+ with different cognitive abilities. Projects may use recycled materials and natural objects. Registration required. Registration opens Friday, January 8 at 9:00 AM.",
@@ -10992,6 +11218,44 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-art-classes-for-adults-136/",
     "recurrence": "weekly",
     "series": "Sensory-friendly Art Classes for Adults"
+  },
+  {
+    "id": "rec-occurrence-rec-6b33474458e6-2027-01-22",
+    "title": "Music with Miss Maura - Toddlers Fall 3",
+    "start": {
+      "date": "2027-01-22",
+      "time": "10:30"
+    },
+    "end": {
+      "date": "2027-01-22",
+      "time": "23:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-6b33474458e6",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
   },
   {
     "id": "2027-01-22-own-your-finance-journey-c1e3393",
@@ -14392,6 +14656,44 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-4772807e0f57-2027-01-29",
+    "title": "Music with Miss Maura - Babies & Waddlers Fall 3",
+    "start": {
+      "date": "2027-01-29",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-01-29",
+      "time": "10:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-4772807e0f57",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "2027-01-29-morrill-sensory-friendly-art-classes-for-adults-137",
     "title": "Sensory-friendly Art Classes for Adults",
     "description": "Art with Stephanie Enloe, presented with Lifeworks for adults 18+ with different cognitive abilities. Projects may use recycled materials and natural objects. Registration required. Registration opens Friday, January 15 at 9:00 AM.",
@@ -14425,6 +14727,44 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-art-classes-for-adults-137/",
     "recurrence": "weekly",
     "series": "Sensory-friendly Art Classes for Adults"
+  },
+  {
+    "id": "rec-occurrence-rec-6b33474458e6-2027-01-29",
+    "title": "Music with Miss Maura - Toddlers Fall 3",
+    "start": {
+      "date": "2027-01-29",
+      "time": "10:30"
+    },
+    "end": {
+      "date": "2027-01-29",
+      "time": "23:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-6b33474458e6",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
   },
   {
     "id": "2027-01-29-morrill-beyond-beginner-mahjong-22",
@@ -17147,6 +17487,82 @@
     "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
       "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-4772807e0f57-2027-02-05",
+    "title": "Music with Miss Maura - Babies & Waddlers Fall 3",
+    "start": {
+      "date": "2027-02-05",
+      "time": "09:30"
+    },
+    "end": {
+      "date": "2027-02-05",
+      "time": "10:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-4772807e0f57",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-6b33474458e6-2027-02-05",
+    "title": "Music with Miss Maura - Toddlers Fall 3",
+    "start": {
+      "date": "2027-02-05",
+      "time": "10:30"
+    },
+    "end": {
+      "date": "2027-02-05",
+      "time": "23:15"
+    },
+    "venue": "Norwood Civic Center - Dance Room",
+    "category": "youth_programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30924",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$85.00 Res, $95.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": true,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-02-05",
+    "days": "F",
+    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
+    "rec_program_id": "rec-6b33474458e6",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-family",
+      "rec-all",
+      "rec-youth",
       "recreation-calendar"
     ]
   },

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T14:16:48.838766-05:00",
+  "generated_at": "2026-12-28T22:06:39.273222-05:00",
   "offline": false,
-  "events_published": 1072,
+  "events_published": 1083,
   "news_published": 120,
   "civic_notices": 87,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1072,
-      "generated_at": "2026-12-28T14:16:48.232897-05:00"
+      "events": 1083,
+      "generated_at": "2026-12-28T22:06:38.834969-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 101,
-      "generated_at": "2026-12-28T14:16:48.237611-05:00"
+      "generated_at": "2026-12-28T22:06:38.841269-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 516,
-      "generated_at": "2026-12-28T14:16:48.247078-05:00"
+      "events": 526,
+      "generated_at": "2026-12-28T22:06:38.853961-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 454,
-      "generated_at": "2026-12-28T14:16:48.254810-05:00"
+      "generated_at": "2026-12-28T22:06:38.865457-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-28T14:16:48.259062-05:00"
+      "generated_at": "2026-12-28T22:06:38.871054-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 14,
-      "generated_at": "2026-12-28T14:16:48.263736-05:00"
+      "generated_at": "2026-12-28T22:06:38.877290-05:00"
     }
   ],
-  "recreation_programs": 85,
-  "recreation_occurrences": 373,
+  "recreation_programs": 96,
+  "recreation_occurrences": 384,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -560,7 +560,7 @@
       "ok": false,
       "method": "verified_recurring_schedule",
       "found": 0,
-      "note": "authoritative page no longer confirms configured weekday",
+      "note": "authoritative page no longer confirms configured start time",
       "outcome": "failed",
       "access_limited": false
     },
@@ -621,7 +621,7 @@
       "source_id": "nps-athletics-arbiter-boys-jv-soccer",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -702,7 +702,7 @@
       "source_id": "nps-athletics-arbiter-boys-varsity-soccer",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -810,7 +810,7 @@
       "source_id": "nps-athletics-arbiter-girls-jv-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 1,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -936,7 +936,7 @@
       "source_id": "nps-athletics-arbiter-girls-varsity-volleyball",
       "ok": true,
       "method": "ical",
-      "found": 4,
+      "found": 3,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -963,7 +963,7 @@
       "source_id": "nps-athletics-arbiter-unified-basketball",
       "ok": true,
       "method": "ical",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1408,8 +1408,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 85,
-      "note": "427 calendar occurrences generated"
+      "found": 96,
+      "note": "450 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1694,7 +1694,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 92,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1702,7 +1702,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 92,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
