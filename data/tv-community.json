@@ -1,13 +1,6 @@
 {
-  "generated_at": "2026-12-29T03:55:51Z",
+  "generated_at": "2026-12-29T12:49:47Z",
   "astronomy": [
-    {
-      "date": "2026-12-28",
-      "sunrise": "2026-12-28T12:12:48Z",
-      "sunset": "2026-12-28T21:20:06Z",
-      "moon_phase": "Waning gibbous",
-      "illumination": 72
-    },
     {
       "date": "2026-12-29",
       "sunrise": "2026-12-29T12:13:02Z",
@@ -28,22 +21,17 @@
       "sunset": "2026-12-31T21:22:28Z",
       "moon_phase": "Last quarter",
       "illumination": 41
-    }
-  ],
-  "iss_passes": [
+    },
     {
-      "start": "2026-12-30T10:20:20Z",
-      "end": "2026-12-30T10:23:00Z",
-      "date": "2026-12-30",
-      "period": "morning",
-      "time": "5:20 AM",
-      "minutes": 3,
-      "max_elevation": 85,
-      "direction": "E → SE",
-      "cloud_cover": 77.0
+      "date": "2027-01-01",
+      "sunrise": "2027-01-01T12:13:29Z",
+      "sunset": "2027-01-01T21:23:18Z",
+      "moon_phase": "Last quarter",
+      "illumination": 31
     }
   ],
-  "iss_status": "ok",
+  "iss_passes": [],
+  "iss_status": "unavailable",
   "notices": [
     {
       "id": "nps-winter-break-2026",

@@ -35,390 +35,6 @@
     ]
   },
   {
-    "id": "2026-12-28-sunnyside-up-aa",
-    "title": "Sunnyside Up AA",
-    "start": {
-      "date": "2026-12-28",
-      "time": "07:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "08:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "category": "recovery",
-    "source_id": "recovery-aa",
-    "source_url": "https://www.gracenor.org/groups",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Sunnyside Up AA",
-    "publish_candidate": true,
-    "verification_status": "official_recurring_schedule_verified_2026-09-26",
-    "notes": "Open Alcoholics Anonymous meeting. Weekdays, 7:00–8:00 AM. Verify current schedule with the linked local host page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-sports",
-      "recovery-aa"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-43d13d132444-2026-12-28",
-    "title": "Batting Cage",
-    "start": {
-      "date": "2026-12-28",
-      "time": "08:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "09:00"
-    },
-    "venue": "Norwood Civic Center - Batting Cage",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$30.00 Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-28",
-    "session_end": "2026-12-28",
-    "days": "M",
-    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
-    "rec_program_id": "rec-43d13d132444",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-4c30a59d6ba4-2026-12-28",
-    "title": "Mustang Sports - Winter Break",
-    "start": {
-      "date": "2026-12-28",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "15:00"
-    },
-    "venue": "Norwood Civic Center - Gymnasium",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30512",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30512",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$100.00 Res, $110.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-28",
-    "session_end": "2026-12-30",
-    "days": "MTuW",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-4c30a59d6ba4",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-49295300bc77-2026-12-28",
-    "title": "Winter Wonderland Workshop with Lego Materials",
-    "start": {
-      "date": "2026-12-28",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "12:00"
-    },
-    "venue": "Norwood Civic Center - Lydon Suite",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30896",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30896",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$138.00 Res, $148.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-28",
-    "session_end": "2026-12-31",
-    "days": "MTuWTh",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-49295300bc77",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-dbad3ed0b0e4-2026-12-28",
-    "title": "All Welcome Yoga Session 3",
-    "start": {
-      "date": "2026-12-28",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "11:00"
-    },
-    "venue": "Norwood Civic Center - Dance Room",
-    "category": "adult_fitness",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30948",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30948",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$90.00 Res, $100.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-28",
-    "session_end": "2027-02-08",
-    "days": "M",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-dbad3ed0b0e4",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-adult-fitness",
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-28-career-planning-session-92cb990",
-    "title": "Career Planning Session",
-    "start": {
-      "date": "2026-12-28",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "10:00"
-    },
-    "venue": "MassHire Norwood Events",
-    "address": null,
-    "category": "arts",
-    "source_id": "masshire-norwood-events",
-    "source_url": "https://masshiremsw.com/event/career-planning-session-dec-28/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Date — Monday, December 28 Time — 10:00 am Platform — Zoom In this session, participants will learn about the eligibility process that is necessary in order to be assigned to a career advisor to explore training opportunities and to receive",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-28-networking-with-curiosity-36ad5d5",
-    "title": "Networking with Curiosity",
-    "start": {
-      "date": "2026-12-28",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "10:00"
-    },
-    "venue": "MassHire Norwood Events",
-    "address": null,
-    "category": "arts",
-    "source_id": "masshire-norwood-events",
-    "source_url": "https://masshiremsw.com/event/nwc-dec-28/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Date — Monday, December 28 Time — 10:00 am Platform — Zoom Get some tips on how to break out of your shell and make the most of your professional connections. To Register Please click here to register for this event on Zoom’s website. Parti",
-    "discovered_by": "scheduled_tribe_api",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-28-baby-sign-and-play-fd404d6",
-    "title": "Baby Sign and Play",
-    "start": {
-      "date": "2026-12-28",
-      "time": "11:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "12:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave., Norwood, MA 02062",
-    "category": "family",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-sign-and-play-8/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-22",
-    "notes": "A workshop with Sheryl White of Baby Kneads for caregivers and their pre-verbal babies and toddlers. This library program meets off site at Poirier Village Center.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-family"
-    ],
-    "town": "Norwood",
-    "organizer": "Morrill Memorial Library",
-    "description": "A workshop with Sheryl White of Baby Kneads for caregivers and their pre-verbal babies and toddlers. This library program meets off site at Poirier Village Center.",
-    "curated_default": true
-  },
-  {
-    "id": "2026-12-28-monday-movie-matinee-ea8e6c6",
-    "title": "Monday Movie Matinee",
-    "start": {
-      "date": "2026-12-28",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "15:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole St., Norwood, MA 02062",
-    "category": "sports",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/monday-movie-matinee-65/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-22",
-    "notes": "An afternoon film screening in the library's ongoing Monday Movie Matinee series.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community",
-      "norwood-sports"
-    ],
-    "town": "Norwood",
-    "organizer": "Morrill Memorial Library",
-    "description": "An afternoon film screening in the library's ongoing Monday Movie Matinee series.",
-    "curated_default": true
-  },
-  {
-    "id": "2026-12-28-zoom-with-a-law-librarian-046e684",
-    "title": "Zoom with a Law Librarian",
-    "start": {
-      "date": "2026-12-28",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "14:00"
-    },
-    "venue": "Online via Zoom",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://www.mass.gov/info-details/zoom-video-chat-with-a-law-librarian",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-22",
-    "notes": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "town": null,
-    "organizer": "Massachusetts Trial Court Law Libraries",
-    "description": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "curated_default": true,
-    "registration_url": null
-  },
-  {
-    "id": "2026-12-28-cozy-puzzle-night-ceb9b37",
-    "title": "Cozy Puzzle Night",
-    "start": {
-      "date": "2026-12-28",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2026-12-28",
-      "time": "20:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole St., Norwood, MA 02062",
-    "category": "arts",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/cozy-puzzle-night-18/",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-22",
-    "notes": "An evening of jigsaw puzzles for adults at Morrill Memorial Library.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-arts",
-      "norwood-community"
-    ],
-    "town": "Norwood",
-    "organizer": "Morrill Memorial Library",
-    "description": "An evening of jigsaw puzzles for adults at Morrill Memorial Library.",
-    "curated_default": true
-  },
-  {
     "id": "2026-12-28-monday-dec-a8d4f9a",
     "title": "Shalom Corner Closed",
     "start": {
@@ -449,36 +65,6 @@
     ],
     "town": "Westwood",
     "organizer": "Temple Beth David"
-  },
-  {
-    "id": "2026-12-29-mass-cultural-council-publishes-updates-daily-eeaf922",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-29",
-      "time": "00:06"
-    },
-    "end": {
-      "date": "2026-12-29",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 29, 2026 at 12:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
   },
   {
     "id": "2026-12-29-sunnyside-up-aa",
@@ -718,6 +304,36 @@
       "norwood-family"
     ],
     "discovered_by": "official_organization_review"
+  },
+  {
+    "id": "2026-12-29-mass-cultural-council-publishes-updates-daily-eeaf922",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-29",
+      "time": "12:06"
+    },
+    "end": {
+      "date": "2026-12-29",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 29, 2026 at 12:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "2026-12-29-zoom-with-a-law-librarian-81ea940",
