@@ -3,9 +3,79 @@
   "metadata": {
     "source": "Norwood Light / DataCapable public outage map",
     "source_url": "https://utilisocial.io/datacapable/v2/p/norwood/map/events",
-    "updated_at": "2026-12-29T07:44:15.549035+00:00",
+    "updated_at": "2026-12-29T15:58:41.221548+00:00",
     "status": "connected",
-    "event_count": 0
+    "event_count": 1
   },
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2278422",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.2062,
+          42.17192
+        ]
+      },
+      "properties": {
+        "title": "Outage",
+        "provider": "Norwood Light",
+        "service": "Electric",
+        "source_url": "https://norwood.datacapable.com/map/",
+        "customers_affected": 6,
+        "reported_at": "1798557773000",
+        "updated_at": "1798557848000",
+        "status": "Investigating",
+        "identifier": "826AAE41-7A24-4001-B432-08DF65BF9B75"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2278422-area-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.2062,
+              42.172
+            ],
+            [
+              -71.2062,
+              42.1719
+            ],
+            [
+              -71.2062,
+              42.1719
+            ],
+            [
+              -71.2062,
+              42.1719
+            ],
+            [
+              -71.2062,
+              42.1719
+            ],
+            [
+              -71.2062,
+              42.1719
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "title": "Outage",
+        "provider": "Norwood Light",
+        "service": "Electric",
+        "source_url": "https://norwood.datacapable.com/map/",
+        "customers_affected": 6,
+        "reported_at": "1798557773000",
+        "updated_at": "1798557848000",
+        "status": "Investigating",
+        "identifier": "826AAE41-7A24-4001-B432-08DF65BF9B75",
+        "area_boundary": true
+      }
+    }
+  ]
 }
