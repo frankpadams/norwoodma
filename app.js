@@ -668,7 +668,7 @@ function openTempleBethDavidDetails(id){
   return '<section class="event-popup-facts"><h3>'+esc(e.title||'Event')+'</h3>'+
    (times?'<p><strong>Time:</strong> '+esc(times)+'</p>':'')+
    (e.venue?'<p><strong>Location:</strong> '+esc(e.venue)+'</p>':'')+
-   (e.notes?'<p>'+esc(e.notes)+'</p>':'')+
+   (e.description?'<p>'+esc(e.description)+'</p>':'')+(e.notes&&e.notes!==e.description?'<p>'+esc(e.notes)+'</p>':'')+
    (links.length?'<div class="event-popup-websites">'+links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>').join('')+'</div>':'')+eventPopupSharedActions(e)+'</section>';
  }).join('');
  dlg.showModal();return true;
@@ -796,7 +796,8 @@ function eventCalendarRange(e){
 function eventCalendarDescription(e){
  const parts=[],context=eventTitleContext(e);
  if(context)parts.push(context);
- if(e.notes)parts.push(e.notes);
+ if(e.description)parts.push(e.description);
+ if(e.notes&&e.notes!==e.description)parts.push(e.notes);
  if(e.organizer)parts.push('Organizer: '+e.organizer);
  if(e.cost)parts.push('Admission: '+e.cost);
  const links=eventExternalLinks(e);
