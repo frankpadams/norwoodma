@@ -391,21 +391,28 @@ function diversifySameDayEvents(list){
      }
    }
  });
- return out;
+ return window.NorwoodEventAgenda?.intermixLibrary ? [...byDate.keys()].sort().flatMap(d=>window.NorwoodEventAgenda.intermixLibrary(out.filter(e=>(e.start?.date||'')===d),eventDisplayTier)) : out;
 }
 function diversifyAdjacentOrganizations(list){
- // Soft preference only: do not move events across calendar days.
+ // Intermix only within the same day and priority tier, retaining time order within each source type.
  const out=[];
  for(let i=0;i<list.length;){
    const day=list[i].start?.date||'';
-   let j=i;while(j<list.length&&(list[j].start?.date||'')===day)j++;
-   const pending=list.slice(i,j);
-   while(pending.length){
-     const lastKey=out.length?eventSourceKey(out[out.length-1]):'';
-     let idx=pending.findIndex(e=>eventSourceKey(e)!==lastKey);
-     if(idx<0)idx=0;
-     out.push(pending.splice(idx,1)[0]);
+   let j=i+1;while(j<list.length&&(list[j].start?.date||'')===day)j++;
+   const group=list.slice(i,j),diverse=[];
+   for(let k=0;k<group.length;){
+     const tier=eventDisplayTier(group[k]);let m=k+1;
+     while(m<group.length&&eventDisplayTier(group[m])===tier)m++;
+     const pending=group.slice(k,m);
+     while(pending.length){
+       const lastKey=eventSourceKey(diverse[diverse.length-1]||out[out.length-1]||{});
+       const idx=pending.findIndex(e=>eventSourceKey(e)!==lastKey);
+       diverse.push(pending.splice(Math.max(0,idx),1)[0]);
+     }
+     k=m;
    }
+   const intermix=window.NorwoodEventAgenda?.intermixLibrary;
+   out.push(...(intermix?intermix(diverse,eventDisplayTier):diverse));
    i=j;
  }
  return out;
