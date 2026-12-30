@@ -133,36 +133,6 @@
     ]
   },
   {
-    "id": "2026-12-30-mass-cultural-council-publishes-updates-daily-99b05bf",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-30",
-      "time": "08:06"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 30, 2026 at 08:06 AM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-743245f424eb-2026-12-30",
     "title": "Fleece Throw Workshop",
     "start": {
@@ -340,6 +310,36 @@
     "discovered_by": "official_organization_review"
   },
   {
+    "id": "2026-12-30-mass-cultural-council-publishes-updates-daily-99b05bf",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-30",
+      "time": "12:06"
+    },
+    "end": {
+      "date": "2026-12-30",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 30, 2026 at 12:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2026-12-30-zoom-with-a-law-librarian-8ca45ab",
     "title": "Zoom with a Law Librarian",
     "start": {
@@ -475,34 +475,6 @@
     ]
   },
   {
-    "id": "2026-12-31-town-hall-early-closure-noon-12-00pm-9a17fbd",
-    "title": "Town Hall Early Closure - Noon (12:00pm)",
-    "start": {
-      "date": "2026-12-31",
-      "time": null
-    },
-    "end": {
-      "date": "2026-12-31",
-      "time": null
-    },
-    "venue": "Norwood Town Hall, 566 Washington Street Norwood, MA 02062",
-    "address": null,
-    "category": "community",
-    "source_id": "town-master-calendar",
-    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
-    "registration_url": null,
-    "cost": null,
-    "public_access": "public",
-    "series": "Town of Norwood",
-    "publish_candidate": true,
-    "verification_status": "verified_town_master_calendar",
-    "notes": null,
-    "discovered_by": "town_revize_master_calendar",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-31-centers-closed-virtual-services-only-95114db",
     "title": "CENTERS CLOSED – VIRTUAL SERVICES ONLY",
     "start": {
@@ -589,6 +561,44 @@
       "norwood-community",
       "norwood-sports",
       "recovery-aa"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-55861d5f9066-2026-12-31",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2026-12-31",
+      "time": "08:00"
+    },
+    "end": {
+      "date": "2026-12-31",
+      "time": "09:00"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2026-12-31",
+    "session_end": "2026-12-31",
+    "days": "Th",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-55861d5f9066",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
     ]
   },
   {
@@ -825,14 +835,14 @@
     ]
   },
   {
-    "id": "2027-01-01-town-hall-closure-8997312",
-    "title": "Town Hall Closure",
+    "id": "2026-12-31-town-hall-early-closure-noon-12-00pm-9a17fbd",
+    "title": "Town Hall Early Closure - Noon (12:00pm)",
     "start": {
-      "date": "2027-01-01",
+      "date": "2026-12-31",
       "time": null
     },
     "end": {
-      "date": "2027-01-01",
+      "date": "2026-12-31",
       "time": null
     },
     "venue": "Norwood Town Hall, 566 Washington Street Norwood, MA 02062",
@@ -1010,63 +1020,69 @@
     ]
   },
   {
-    "id": "2027-01-02-live-music-belly-dancing-at-byblos-f383e8f",
-    "title": "Live music & belly dancing at Byblos",
+    "id": "2027-01-01-town-hall-closure-8997312",
+    "title": "Town Hall Closure",
     "start": {
-      "date": "2027-01-02",
+      "date": "2027-01-01",
       "time": null
     },
     "end": {
-      "date": "2027-01-02",
+      "date": "2027-01-01",
       "time": null
     },
-    "venue": "Byblos Restaurant",
-    "address": "678 Washington St, Norwood, MA 02062",
-    "category": "live_music",
-    "source_id": "byblos-live-saturday",
-    "source_url": "https://byblosrestaurant.com/entertainment/",
-    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "venue": "Norwood Town Hall, 566 Washington Street Norwood, MA 02062",
+    "address": null,
+    "category": "community",
+    "source_id": "town-master-calendar",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
     "cost": null,
     "public_access": "public",
-    "series": "Live music & belly dancing at Byblos",
+    "series": "Town of Norwood",
     "publish_candidate": true,
-    "verification_status": "live_revalidated_recurrence",
-    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
-    "virtual": null,
-    "discovered_by": "scheduled_verified_recurrence",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
+    "verification_status": "verified_town_master_calendar",
+    "notes": null,
+    "discovered_by": "town_revize_master_calendar",
     "calendar_ids": [
-      "norwood-arts",
       "norwood-community"
     ]
   },
   {
-    "id": "2027-01-02-norwood-food-pantry-closed",
-    "title": "Norwood Food Pantry closed",
+    "id": "rec-occurrence-rec-48ceabf1182d-2027-01-02",
+    "title": "Batting Cage",
     "start": {
       "date": "2027-01-02",
-      "time": null
+      "time": "09:00"
     },
     "end": {
       "date": "2027-01-02",
-      "time": null
+      "time": "10:00"
     },
-    "venue": "Norwood Food Pantry",
-    "address": "150 Chapel Street, Norwood, MA 02062",
-    "category": "assistance",
-    "source_id": "norwood-food-pantry-hours",
-    "source_url": "https://www.norwoodpantry.org/",
-    "organizer": "Norwood Food Pantry",
-    "public_access": "public",
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
     "publish_candidate": true,
-    "verification_status": "official_schedule",
-    "curated_default": true,
-    "notes": "The pantry is closed Saturday, January 2, 2027.",
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-02",
+    "session_end": "2027-01-02",
+    "days": "Sa",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-48ceabf1182d",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
     "calendar_ids": [
-      "norwood-community",
-      "norwood-food-markets"
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
     ]
   },
   {
@@ -1294,33 +1310,64 @@
     ]
   },
   {
-    "id": "2027-01-03-morrill-south-norwood-storywalk-we-go-slow-4",
-    "title": "South Norwood Storywalk: We Go Slow",
+    "id": "2027-01-02-live-music-belly-dancing-at-byblos-f383e8f",
+    "title": "Live music & belly dancing at Byblos",
     "start": {
-      "date": "2027-01-03",
+      "date": "2027-01-02",
       "time": null
     },
     "end": {
-      "date": "2027-01-03",
+      "date": "2027-01-02",
       "time": null
     },
-    "venue": "South Norwood",
-    "address": null,
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/south-norwood-storywalk-we-go-slow-4/",
-    "organizer": "Morrill Memorial Library",
+    "venue": "Byblos Restaurant",
+    "address": "678 Washington St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "byblos-live-saturday",
+    "source_url": "https://byblosrestaurant.com/entertainment/",
+    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music & belly dancing at Byblos",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-02-norwood-food-pantry-closed",
+    "title": "Norwood Food Pantry closed",
+    "start": {
+      "date": "2027-01-02",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-02",
+      "time": null
+    },
+    "venue": "Norwood Food Pantry",
+    "address": "150 Chapel Street, Norwood, MA 02062",
+    "category": "assistance",
+    "source_id": "norwood-food-pantry-hours",
+    "source_url": "https://www.norwoodpantry.org/",
+    "organizer": "Norwood Food Pantry",
     "public_access": "public",
     "publish_candidate": true,
+    "verification_status": "official_schedule",
     "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
+    "notes": "The pantry is closed Saturday, January 2, 2027.",
     "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Explore South Norwood while reading We Go Slow, by Mariahadessa Ekere Tallie and illustrated by Aaron Becker. The story follows a child and her grandfather through their city neighborhood."
+      "norwood-community",
+      "norwood-food-markets"
+    ]
   },
   {
     "id": "2027-01-03-varsity-gymnastics-hopkinton-holliston-millis-a3e6db1",
@@ -1548,69 +1595,6 @@
     "notes": "Public social dancing with ballroom, Latin and swing music, partner and line dances, and snacks and beverages. Newcomers welcome; no partner required. Dancing 6–9 PM. The organizer's current schedule confirms this date; check for changes.",
     "calendar_ids": [
       "norwood-community"
-    ]
-  },
-  {
-    "id": "2027-01-04-first-day-back-from-winter-break-96e4141",
-    "title": "First day back from Winter Break — All Norwood Public Schools",
-    "start": {
-      "date": "2027-01-04",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-04",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "address": null,
-    "category": "community",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174393/first-day-back-from-winter-break-clone",
-    "cost": null,
-    "organizer": "Norwood Public Schools",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "All Norwood Public Schools",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2027-01-04-squat-reset-teen-series",
-    "title": "Squat + Reset Teen Series (Free)",
-    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
-    "start": {
-      "date": "2027-01-04",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-04",
-      "time": null
-    },
-    "venue": "Squat + Reset",
-    "address": "650 Washington St, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "impact-norwood-squat-reset",
-    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "organizer": "Impact Norwood / Squat + Reset",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "user_flyer_qr_verified_2026-11-09",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
     ]
   },
   {
@@ -1989,6 +1973,97 @@
     "discovered_by": "civic_meeting_monitor",
     "calendar_ids": [
       "town-meetings"
+    ]
+  },
+  {
+    "id": "2027-01-04-first-day-back-from-winter-break-96e4141",
+    "title": "First day back from Winter Break — All Norwood Public Schools",
+    "start": {
+      "date": "2027-01-04",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-04",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "address": null,
+    "category": "community",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174393/first-day-back-from-winter-break-clone",
+    "cost": null,
+    "organizer": "Norwood Public Schools",
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "All Norwood Public Schools",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ]
+  },
+  {
+    "id": "2027-01-04-norwood-cultural-council-meeting-a6e12cd",
+    "title": "Norwood Cultural Council Meeting",
+    "start": {
+      "date": "2027-01-04",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-04",
+      "time": null
+    },
+    "venue": "566 Washington St Norwood, MA 02062",
+    "address": null,
+    "category": "community",
+    "source_id": "town-master-calendar",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": null,
+    "public_access": "public",
+    "series": "Town of Norwood",
+    "publish_candidate": true,
+    "verification_status": "verified_town_master_calendar",
+    "notes": null,
+    "discovered_by": "town_revize_master_calendar",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-04-squat-reset-teen-series",
+    "title": "Squat + Reset Teen Series (Free)",
+    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
+    "start": {
+      "date": "2027-01-04",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-04",
+      "time": null
+    },
+    "venue": "Squat + Reset",
+    "address": "650 Washington St, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "community",
+    "source_id": "impact-norwood-squat-reset",
+    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "organizer": "Impact Norwood / Squat + Reset",
+    "cost": "Free",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "user_flyer_qr_verified_2026-11-09",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
     ]
   },
   {
@@ -2601,35 +2676,6 @@
     ]
   },
   {
-    "id": "2027-01-06-morrill-drop-in-hours-with-a-student-social-worker",
-    "title": "Drop-in Hours with a Student Social Worker",
-    "start": {
-      "date": "2027-01-06",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-01-06",
-      "time": "18:30"
-    },
-    "venue": "Morrill Memorial Library · Outreach Office",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/drop-in-hours-with-a-student-social-worker/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Weekly office hours with student social worker Nora Atkeson to help patrons find information and resources, including assistance programs."
-  },
-  {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-01-06",
     "title": "Tri Valley Karate - 5-8yr Session 2 (10 week session)",
     "start": {
@@ -3213,13 +3259,7 @@
       "norwood-community"
     ],
     "discovered_by": "official_organization_review",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset/",
-    "links": [
-      {
-        "url": "https://norwoodlibrary.assabetinteractive.com/calendar/clean-your-clothes-closet-in-a-weekend-a-new-year-reset/",
-        "label": "Virtual attendance option"
-      }
-    ]
+    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset/"
   },
   {
     "id": "2027-01-06-tvl-girls-varsity-ice-hockey-dedham-ds-norton-ef2baff",
@@ -3633,75 +3673,6 @@
     ]
   },
   {
-    "id": "2027-01-08-live-music-belly-dancing-at-byblos-3983852",
-    "title": "Live music & belly dancing at Byblos",
-    "start": {
-      "date": "2027-01-08",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-08",
-      "time": null
-    },
-    "venue": "Byblos Restaurant",
-    "address": "678 Washington St, Norwood, MA 02062",
-    "category": "live_music",
-    "source_id": "byblos-live-friday",
-    "source_url": "https://byblosrestaurant.com/entertainment/",
-    "verification_url": "https://byblosrestaurant.com/entertainment/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Live music & belly dancing at Byblos",
-    "publish_candidate": true,
-    "verification_status": "live_revalidated_recurrence",
-    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
-    "virtual": null,
-    "discovered_by": "scheduled_verified_recurrence",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2027-01-08-sr-district-festival-806eb7a",
-    "title": "Sr. District Festival",
-    "start": {
-      "date": "2027-01-08",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-08",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "public",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": true,
-    "verification_status": "pma_public_website_api",
-    "notes": "Confirmed",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-15 12:35:30",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "published on PMA public Events page",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "pma-fine-arts"
-    ]
-  },
-  {
     "id": "2027-01-08-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -3945,6 +3916,44 @@
       "norwood-family",
       "rec-all",
       "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-e1384b5248c8-2027-01-08",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2027-01-08",
+      "time": "14:00"
+    },
+    "end": {
+      "date": "2027-01-08",
+      "time": "15:00"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-08",
+    "session_end": "2027-01-08",
+    "days": "F",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-e1384b5248c8",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
       "recreation-calendar"
     ]
   },
@@ -4298,20 +4307,20 @@
     ]
   },
   {
-    "id": "2027-01-09-live-music-belly-dancing-at-byblos-66906d4",
+    "id": "2027-01-08-live-music-belly-dancing-at-byblos-3983852",
     "title": "Live music & belly dancing at Byblos",
     "start": {
-      "date": "2027-01-09",
+      "date": "2027-01-08",
       "time": null
     },
     "end": {
-      "date": "2027-01-09",
+      "date": "2027-01-08",
       "time": null
     },
     "venue": "Byblos Restaurant",
     "address": "678 Washington St, Norwood, MA 02062",
     "category": "live_music",
-    "source_id": "byblos-live-saturday",
+    "source_id": "byblos-live-friday",
     "source_url": "https://byblosrestaurant.com/entertainment/",
     "verification_url": "https://byblosrestaurant.com/entertainment/",
     "cost": null,
@@ -4331,14 +4340,14 @@
     ]
   },
   {
-    "id": "2027-01-09-sr-district-festival-96e1614",
+    "id": "2027-01-08-sr-district-festival-806eb7a",
     "title": "Sr. District Festival",
     "start": {
-      "date": "2027-01-09",
+      "date": "2027-01-08",
       "time": null
     },
     "end": {
-      "date": "2027-01-09",
+      "date": "2027-01-08",
       "time": null
     },
     "venue": null,
@@ -4356,7 +4365,7 @@
     "status": "confirmed",
     "schedule_group": null,
     "report_time": null,
-    "source_updated_at": "2026-10-15 12:35:21",
+    "source_updated_at": "2026-10-15 12:35:30",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "published on PMA public Events page",
@@ -4536,9 +4545,47 @@
     ]
   },
   {
+    "id": "rec-occurrence-rec-382fcd64469e-2027-01-09",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2027-01-09",
+      "time": "10:15"
+    },
+    "end": {
+      "date": "2027-01-09",
+      "time": "11:15"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-09",
+    "session_end": "2027-01-09",
+    "days": "Sa",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-382fcd64469e",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "2027-01-09-morrill-human-library",
     "title": "Human Library® at Morrill Memorial Library",
-    "description": "Check out a person instead of a book: visitors can select a Human Book at the Simoni Room lending desk and have a conversation about lived experiences of prejudice, stereotypes or marginalization. Questions are welcome, and visitors can borrow multiple Human Books. No registration is required.",
+    "description": "Borrow a conversation with a person sharing lived experience of prejudice, stereotypes or marginalization. Drop in at the Simoni Room lending desk to choose a conversation; no registration required.",
     "start": {
       "date": "2027-01-09",
       "time": "11:00"
@@ -4832,33 +4879,73 @@
     ]
   },
   {
-    "id": "2027-01-10-morrill-south-norwood-storywalk-we-go-slow-5",
-    "title": "South Norwood Storywalk: We Go Slow",
+    "id": "2027-01-09-live-music-belly-dancing-at-byblos-66906d4",
+    "title": "Live music & belly dancing at Byblos",
     "start": {
-      "date": "2027-01-10",
+      "date": "2027-01-09",
       "time": null
     },
     "end": {
-      "date": "2027-01-10",
+      "date": "2027-01-09",
       "time": null
     },
-    "venue": "South Norwood",
-    "address": null,
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/south-norwood-storywalk-we-go-slow-5/",
-    "organizer": "Morrill Memorial Library",
+    "venue": "Byblos Restaurant",
+    "address": "678 Washington St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "byblos-live-saturday",
+    "source_url": "https://byblosrestaurant.com/entertainment/",
+    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "cost": null,
     "public_access": "public",
+    "series": "Live music & belly dancing at Byblos",
     "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
     "calendar_ids": [
-      "library-calendar",
+      "norwood-arts",
       "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Explore South Norwood while reading We Go Slow, by Mariahadessa Ekere Tallie and illustrated by Aaron Becker. The story follows a child and her grandfather through their city neighborhood."
+    ]
+  },
+  {
+    "id": "2027-01-09-sr-district-festival-96e1614",
+    "title": "Sr. District Festival",
+    "start": {
+      "date": "2027-01-09",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-09",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "performance",
+    "source_id": "nps-pma",
+    "source_url": "https://norwoodpma.org/events",
+    "cost": null,
+    "public_access": "public",
+    "series": "PMA / Fine Arts",
+    "publish_candidate": true,
+    "verification_status": "pma_public_website_api",
+    "notes": "Confirmed",
+    "discovered_by": "pma_website_calendar_api",
+    "status": "confirmed",
+    "schedule_group": null,
+    "report_time": null,
+    "source_updated_at": "2026-10-15 12:35:21",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "published on PMA public Events page",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community",
+      "pma-fine-arts"
+    ]
   },
   {
     "id": "2027-01-10-live-music-at-irish-brewing-boston-271b235",
@@ -4998,36 +5085,6 @@
     ]
   },
   {
-    "id": "2027-01-11-morrill-parachute-playtime-30",
-    "title": "Parachute Playtime",
-    "start": {
-      "date": "2027-01-11",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-11",
-      "time": "10:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/parachute-playtime-30/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Ages 2–5. A short story followed by movement, songs and games that practice listening and following directions. Children must be at least two years old. Registration required.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/parachute-playtime-30/"
-  },
-  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-01-11",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -5129,36 +5186,6 @@
     ]
   },
   {
-    "id": "2027-01-11-morrill-pvc-open-play",
-    "title": "PVC Open Play",
-    "start": {
-      "date": "2027-01-11",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-11",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/pvc-open-play/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Norwood CFCE offers unstructured play for families with young children. Caregivers are encouraged to join their children in activities. Registration appreciated.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/pvc-open-play/"
-  },
-  {
     "id": "rec-occurrence-rec-ab406dddea6e-2027-01-11",
     "title": "Tot Fitness Session 2 - Ages 2-4 years",
     "start": {
@@ -5229,6 +5256,44 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/monday-movie-matinee-66/",
     "recurrence": "twice monthly",
     "series": "Monday Movie Matinee"
+  },
+  {
+    "id": "rec-occurrence-rec-8988aa904b61-2027-01-11",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2027-01-11",
+      "time": "14:00"
+    },
+    "end": {
+      "date": "2027-01-11",
+      "time": "15:00"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-11",
+    "session_end": "2027-01-11",
+    "days": "M",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-8988aa904b61",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
+    ]
   },
   {
     "id": "rec-occurrence-rec-76594ff38754-2027-01-11",
@@ -5400,66 +5465,6 @@
       "norwood-arts",
       "norwood-community"
     ]
-  },
-  {
-    "id": "2027-01-12-morrill-tuesday-pvc-play-and-learn-29",
-    "title": "Tuesday PVC Play and Learn",
-    "start": {
-      "date": "2027-01-12",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-12",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tuesday-pvc-play-and-learn-29/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Free caregiver-and-child playgroup for Norwood families with children ages 2–5, part of the 13-week winter/spring session. See the official listing to apply.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tuesday-pvc-play-and-learn-29/",
-    "cost": "Free"
-  },
-  {
-    "id": "2027-01-12-morrill-preschool-process-art-lab",
-    "title": "Preschool Process Art Lab",
-    "start": {
-      "date": "2027-01-12",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-12",
-      "time": "11:30"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/preschool-process-art-lab/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Drop in with Miss Nicole to explore art materials including paint, markers and clay. Wear clothes that can get dirty. Projects take about 20 minutes."
   },
   {
     "id": "2027-01-12-freshman-boys-basketball-vs-hopkinton-high-sc-8cc1f2a",
@@ -5668,36 +5673,6 @@
     ]
   },
   {
-    "id": "2027-01-12-morrill-reverse-coloring-for-adults-relax-and-create-13",
-    "title": "Reverse Coloring for Adults: Relax and Create",
-    "start": {
-      "date": "2027-01-12",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2027-01-12",
-      "time": "20:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/reverse-coloring-for-adults-relax-and-create-13/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "An adult art activity in which participants draw lines on pages that already have color.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/reverse-coloring-for-adults-relax-and-create-13/"
-  },
-  {
     "id": "2027-01-12-zoning-board-of-appeals-meeting-21125d9",
     "title": "Zoning Board of Appeals Meeting",
     "start": {
@@ -5822,65 +5797,6 @@
       "norwood-arts",
       "norwood-community"
     ]
-  },
-  {
-    "id": "2027-01-13-morrill-music-with-sarah-47",
-    "title": "Music with Sarah",
-    "start": {
-      "date": "2027-01-13",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-13",
-      "time": "11:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/music-with-sarah-47/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "An interactive music class for young children and caregivers featuring songs, instruments and movement.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/music-with-sarah-47/"
-  },
-  {
-    "id": "2027-01-13-morrill-baby-bop-story-time-70",
-    "title": "Baby Bop Story Time",
-    "start": {
-      "date": "2027-01-13",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-13",
-      "time": "11:00"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-bop-story-time-70/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Stories, songs and play with Miss Dina for infants who are not yet walking and their caregivers. Stay afterward for playgroup."
   },
   {
     "id": "2027-01-13-morrill-for-griefs-sake-2",
@@ -6059,65 +5975,6 @@
       "rec-youth",
       "recreation-calendar"
     ]
-  },
-  {
-    "id": "2027-01-13-morrill-drop-in-hours-with-a-student-social-worker-2",
-    "title": "Drop-in Hours with a Student Social Worker",
-    "start": {
-      "date": "2027-01-13",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-01-13",
-      "time": "18:30"
-    },
-    "venue": "Morrill Memorial Library · Outreach Office",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/drop-in-hours-with-a-student-social-worker-2/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Weekly office hours with student social worker Nora Atkeson to help patrons find information and resources, including assistance programs."
-  },
-  {
-    "id": "2027-01-13-morrill-teen-collage-craft",
-    "title": "Teen Collage Craft",
-    "start": {
-      "date": "2027-01-13",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-01-13",
-      "time": "18:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-collage-craft/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Grades 7–12. Make a collage, vision board or scrapbook page. Include image preferences when registering; the library limits requests to ten themes or photos.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-collage-craft/"
   },
   {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-01-13",
@@ -6847,37 +6704,6 @@
     "series": "Wacky Wiggles and Giggles"
   },
   {
-    "id": "2027-01-14-morrill-thursday-pvc-play-and-learn-29",
-    "title": "Thursday PVC Play and Learn",
-    "start": {
-      "date": "2027-01-14",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-14",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/thursday-pvc-play-and-learn-29/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Free caregiver-and-child playgroup for Norwood families with children ages 2–5, part of the 13-week winter/spring session. See the official listing to apply.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/thursday-pvc-play-and-learn-29/",
-    "cost": "Free"
-  },
-  {
     "id": "2027-01-14-job-searching-with-a-large-language-model-0280234",
     "title": "Job Searching with a Large Language Model",
     "start": {
@@ -6941,36 +6767,6 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-monthly-movie-28/",
     "recurrence": "monthly",
     "series": "Sensory-friendly Monthly Movie"
-  },
-  {
-    "id": "2027-01-14-morrill-potions-class",
-    "title": "Potion Commotion: Tween Potion Making",
-    "start": {
-      "date": "2027-01-14",
-      "time": "15:30"
-    },
-    "end": {
-      "date": "2027-01-14",
-      "time": "16:30"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/potions-class/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/potions-class/",
-    "notes": "The library's listing title and activity description conflict. Check the official event page for clarification before attending."
   },
   {
     "id": "rec-occurrence-rec-d302594e3d48-2027-01-14",
@@ -7117,36 +6913,6 @@
       "norwood-sports",
       "nps-athletics"
     ]
-  },
-  {
-    "id": "2027-01-14-morrill-teen-craft-resolution-jars",
-    "title": "Teen Craft: Resolution Jars",
-    "start": {
-      "date": "2027-01-14",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-01-14",
-      "time": "17:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-craft-resolution-jars/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Grades 7–12. Decorate a jar to hold written goals and resolutions. Materials provided; registration required.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-craft-resolution-jars/"
   },
   {
     "id": "rec-occurrence-rec-495634694be0-2027-01-14",
@@ -7491,39 +7257,6 @@
     ]
   },
   {
-    "id": "2027-01-15-live-music-belly-dancing-at-byblos-49bca4a",
-    "title": "Live music & belly dancing at Byblos",
-    "start": {
-      "date": "2027-01-15",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-15",
-      "time": null
-    },
-    "venue": "Byblos Restaurant",
-    "address": "678 Washington St, Norwood, MA 02062",
-    "category": "live_music",
-    "source_id": "byblos-live-friday",
-    "source_url": "https://byblosrestaurant.com/entertainment/",
-    "verification_url": "https://byblosrestaurant.com/entertainment/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Live music & belly dancing at Byblos",
-    "publish_candidate": true,
-    "verification_status": "live_revalidated_recurrence",
-    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
-    "virtual": null,
-    "discovered_by": "scheduled_verified_recurrence",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2027-01-15-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -7734,6 +7467,44 @@
       "norwood-family",
       "rec-all",
       "rec-youth",
+      "recreation-calendar"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-e3e3cffbcfe9-2027-01-15",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2027-01-15",
+      "time": "14:00"
+    },
+    "end": {
+      "date": "2027-01-15",
+      "time": "15:00"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-15",
+    "session_end": "2027-01-15",
+    "days": "F",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-e3e3cffbcfe9",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
       "recreation-calendar"
     ]
   },
@@ -7977,20 +7748,20 @@
     ]
   },
   {
-    "id": "2027-01-16-live-music-belly-dancing-at-byblos-5fb172a",
+    "id": "2027-01-15-live-music-belly-dancing-at-byblos-49bca4a",
     "title": "Live music & belly dancing at Byblos",
     "start": {
-      "date": "2027-01-16",
+      "date": "2027-01-15",
       "time": null
     },
     "end": {
-      "date": "2027-01-16",
+      "date": "2027-01-15",
       "time": null
     },
     "venue": "Byblos Restaurant",
     "address": "678 Washington St, Norwood, MA 02062",
     "category": "live_music",
-    "source_id": "byblos-live-saturday",
+    "source_id": "byblos-live-friday",
     "source_url": "https://byblosrestaurant.com/entertainment/",
     "verification_url": "https://byblosrestaurant.com/entertainment/",
     "cost": null,
@@ -8007,36 +7778,6 @@
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
-    ]
-  },
-  {
-    "id": "2027-01-16-squat-reset-teen-series",
-    "title": "Squat + Reset Teen Series (Free)",
-    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
-    "start": {
-      "date": "2027-01-16",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-16",
-      "time": null
-    },
-    "venue": "Squat + Reset",
-    "address": "650 Washington St, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "impact-norwood-squat-reset",
-    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "organizer": "Impact Norwood / Squat + Reset",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "user_flyer_qr_verified_2026-11-09",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
     ]
   },
   {
@@ -8478,33 +8219,67 @@
     ]
   },
   {
-    "id": "2027-01-17-morrill-south-norwood-storywalk-we-go-slow-6",
-    "title": "South Norwood Storywalk: We Go Slow",
+    "id": "2027-01-16-live-music-belly-dancing-at-byblos-5fb172a",
+    "title": "Live music & belly dancing at Byblos",
     "start": {
-      "date": "2027-01-17",
+      "date": "2027-01-16",
       "time": null
     },
     "end": {
-      "date": "2027-01-17",
+      "date": "2027-01-16",
       "time": null
     },
-    "venue": "South Norwood",
-    "address": null,
+    "venue": "Byblos Restaurant",
+    "address": "678 Washington St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "byblos-live-saturday",
+    "source_url": "https://byblosrestaurant.com/entertainment/",
+    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music & belly dancing at Byblos",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-16-squat-reset-teen-series",
+    "title": "Squat + Reset Teen Series (Free)",
+    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
+    "start": {
+      "date": "2027-01-16",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-16",
+      "time": null
+    },
+    "venue": "Squat + Reset",
+    "address": "650 Washington St, Norwood, MA 02062",
     "town": "Norwood",
     "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/south-norwood-storywalk-we-go-slow-6/",
-    "organizer": "Morrill Memorial Library",
+    "source_id": "impact-norwood-squat-reset",
+    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "organizer": "Impact Norwood / Squat + Reset",
+    "cost": "Free",
     "public_access": "public",
     "publish_candidate": true,
     "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
+    "verification_status": "user_flyer_qr_verified_2026-11-09",
     "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Explore South Norwood while reading We Go Slow, by Mariahadessa Ekere Tallie and illustrated by Aaron Becker. The story follows a child and her grandfather through their city neighborhood."
+      "norwood-community",
+      "norwood-family"
+    ]
   },
   {
     "id": "manual-approved-blackhole-social-skills-2027-01-17",
@@ -8536,36 +8311,6 @@
       "blackhole-comics",
       "norwood-family"
     ]
-  },
-  {
-    "id": "2027-01-17-morrill-hello-day-grab-and-go",
-    "title": "Hello Day! Grab and Go",
-    "start": {
-      "date": "2027-01-17",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2027-01-17",
-      "time": "17:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/hello-day-grab-and-go/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "A family activity kit inspired by Hello Day by Charlie Mylie. Pickup is January 17–23; the library is closed January 18.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/hello-day-grab-and-go/"
   },
   {
     "id": "2027-01-17-live-music-at-irish-brewing-boston-458eae7",
@@ -8628,41 +8373,6 @@
     "notes": "Public social dancing with ballroom, Latin and swing music, partner and line dances, and snacks and beverages. Newcomers welcome; no partner required. Dancing 6–9 PM. The organizer's current schedule confirms this date; check for changes.",
     "calendar_ids": [
       "norwood-community"
-    ]
-  },
-  {
-    "id": "2027-01-18-no-school-holiday-dr-martin-luther-king-jr-da-494d603",
-    "title": "No school: Martin Luther King Jr. Day — All Norwood Public Schools",
-    "start": {
-      "date": "2027-01-18",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-18",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174379/no-school-holiday-dr-martin-luther-king-jr-day-clone-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "No classes at any Norwood Public Schools campus.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
     ]
   },
   {
@@ -8909,6 +8619,41 @@
     ]
   },
   {
+    "id": "2027-01-18-no-school-holiday-dr-martin-luther-king-jr-da-494d603",
+    "title": "No school: Martin Luther King Jr. Day — All Norwood Public Schools",
+    "start": {
+      "date": "2027-01-18",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-18",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174379/no-school-holiday-dr-martin-luther-king-jr-day-clone-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
+    ]
+  },
+  {
     "id": "2027-01-19-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -8973,96 +8718,6 @@
       "rec-camps",
       "recreation-calendar"
     ]
-  },
-  {
-    "id": "2027-01-19-morrill-tuesday-pvc-play-and-learn-30",
-    "title": "Tuesday PVC Play and Learn",
-    "start": {
-      "date": "2027-01-19",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-19",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tuesday-pvc-play-and-learn-30/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Free caregiver-and-child playgroup for Norwood families with children ages 2–5, part of the 13-week winter/spring session. See the official listing to apply.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tuesday-pvc-play-and-learn-30/",
-    "cost": "Free"
-  },
-  {
-    "id": "2027-01-19-morrill-preschool-process-art-lab-2",
-    "title": "Preschool Process Art Lab",
-    "start": {
-      "date": "2027-01-19",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-19",
-      "time": "11:30"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/preschool-process-art-lab-2/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Drop in with Miss Nicole to explore art materials including paint, markers and clay. Wear clothes that can get dirty. Projects take about 20 minutes."
-  },
-  {
-    "id": "2027-01-19-morrill-paint-night-for-younger-kids-2",
-    "title": "Paint Night for Younger Kids",
-    "start": {
-      "date": "2027-01-19",
-      "time": "15:00"
-    },
-    "end": {
-      "date": "2027-01-19",
-      "time": "16:00"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/paint-night-for-younger-kids-2/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Ages 5–8. Guided painting with Ms. Nicole using acrylic paints. Wear clothing that can get stained.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/paint-night-for-younger-kids-2/"
   },
   {
     "id": "2027-01-19-freshman-boys-basketball-vs-medway-high-schoo-f0980aa",
@@ -9498,94 +9153,6 @@
     ]
   },
   {
-    "id": "2027-01-20-morrill-baby-bop-story-time-71",
-    "title": "Baby Bop Story Time",
-    "start": {
-      "date": "2027-01-20",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-20",
-      "time": "11:00"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-bop-story-time-71/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Stories, songs and play with Miss Dina for infants who are not yet walking and their caregivers. Stay afterward for playgroup."
-  },
-  {
-    "id": "2027-01-20-morrill-turn-the-page-book-group-the-womens-hotel",
-    "title": "Turn the Page Book Group-The Women's Hotel",
-    "start": {
-      "date": "2027-01-20",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-20",
-      "time": "11:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/turn-the-page-book-group-the-womens-hotel/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "An informal book discussion with Patty Bailey and local readers about Daniel M. Lavery’s historical novel The Women's Hotel.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/turn-the-page-book-group-the-womens-hotel/"
-  },
-  {
-    "id": "2027-01-20-morrill-community-connections-the-library-27",
-    "title": "Community Connections @ the Library",
-    "start": {
-      "date": "2027-01-20",
-      "time": "12:00"
-    },
-    "end": {
-      "date": "2027-01-20",
-      "time": "14:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/community-connections-the-library-27/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "A monthly drop-in gathering hosted by Riverside Community Care, featuring local resources and ways to connect with support."
-  },
-  {
     "id": "rec-occurrence-rec-bf3c9c11bb06-2027-01-20",
     "title": "Just Bake It Session 2",
     "start": {
@@ -9799,35 +9366,6 @@
       "norwood-sports",
       "nps-athletics"
     ]
-  },
-  {
-    "id": "2027-01-20-morrill-drop-in-hours-with-a-student-social-worker-3",
-    "title": "Drop-in Hours with a Student Social Worker",
-    "start": {
-      "date": "2027-01-20",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-01-20",
-      "time": "18:30"
-    },
-    "venue": "Morrill Memorial Library · Outreach Office",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/drop-in-hours-with-a-student-social-worker-3/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Weekly office hours with student social worker Nora Atkeson to help patrons find information and resources, including assistance programs."
   },
   {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-01-20",
@@ -10262,66 +9800,6 @@
     ]
   },
   {
-    "id": "2027-01-20-morrill-virtual-turn-the-page-book-group-the-womens-hotel",
-    "title": "[Virtual] Turn the Page Book Group-The Women's Hotel",
-    "start": {
-      "date": "2027-01-20",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2027-01-20",
-      "time": "20:00"
-    },
-    "venue": "Online",
-    "address": null,
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/virtual-turn-the-page-book-group-the-womens-hotel/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Online book discussion with Patty Bailey about Daniel M. Lavery’s historical novel The Women's Hotel.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/virtual-turn-the-page-book-group-the-womens-hotel/"
-  },
-  {
-    "id": "2027-01-20-morrill-paint-night-for-big-kids-2",
-    "title": "Paint Night for Big Kids",
-    "start": {
-      "date": "2027-01-20",
-      "time": "18:30"
-    },
-    "end": {
-      "date": "2027-01-20",
-      "time": "19:30"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/paint-night-for-big-kids-2/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Ages 8–12. A guided acrylic-painting activity with Ms. Nicole. Wear clothing that can get stained.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/paint-night-for-big-kids-2/"
-  },
-  {
     "id": "2027-01-20-community-preservation-committee-meeting-d1f1252",
     "title": "Community Preservation Committee Meeting",
     "start": {
@@ -10486,37 +9964,6 @@
     "series": "Wacky Wiggles and Giggles"
   },
   {
-    "id": "2027-01-21-morrill-thursday-pvc-play-and-learn-30",
-    "title": "Thursday PVC Play and Learn",
-    "start": {
-      "date": "2027-01-21",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-21",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/thursday-pvc-play-and-learn-30/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Free caregiver-and-child playgroup for Norwood families with children ages 2–5, part of the 13-week winter/spring session. See the official listing to apply.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/thursday-pvc-play-and-learn-30/",
-    "cost": "Free"
-  },
-  {
     "id": "2027-01-21-sharpening-your-interviewing-skills-60e9e5c",
     "title": "Sharpening Your Interviewing Skills",
     "start": {
@@ -10648,36 +10095,6 @@
     ]
   },
   {
-    "id": "2027-01-21-morrill-tween-crafttok-3",
-    "title": "Tiny Pins: Tween Button Making",
-    "start": {
-      "date": "2027-01-21",
-      "time": "15:30"
-    },
-    "end": {
-      "date": "2027-01-21",
-      "time": "16:30"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tween-crafttok-3/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Ages 8–12. Make one- or two-inch buttons with library equipment and printed graphics. List three or four topics of interest when registering.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tween-crafttok-3/"
-  },
-  {
     "id": "rec-occurrence-rec-d302594e3d48-2027-01-21",
     "title": "Lift Pass & Bus",
     "start": {
@@ -10752,36 +10169,6 @@
       "rec-youth",
       "recreation-calendar"
     ]
-  },
-  {
-    "id": "2027-01-21-morrill-teen-craft-perler-bead-party",
-    "title": "Teen Craft: Perler Bead Party",
-    "start": {
-      "date": "2027-01-21",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-01-21",
-      "time": "18:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-craft-perler-bead-party/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Grades 7–12. Create keychains or wall art with Perler beads; supplies and example designs are provided. Share design requests when registering.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-craft-perler-bead-party/"
   },
   {
     "id": "rec-occurrence-rec-495634694be0-2027-01-21",
@@ -11092,39 +10479,6 @@
     ]
   },
   {
-    "id": "2027-01-22-live-music-belly-dancing-at-byblos-8087999",
-    "title": "Live music & belly dancing at Byblos",
-    "start": {
-      "date": "2027-01-22",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-22",
-      "time": null
-    },
-    "venue": "Byblos Restaurant",
-    "address": "678 Washington St, Norwood, MA 02062",
-    "category": "live_music",
-    "source_id": "byblos-live-friday",
-    "source_url": "https://byblosrestaurant.com/entertainment/",
-    "verification_url": "https://byblosrestaurant.com/entertainment/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Live music & belly dancing at Byblos",
-    "publish_candidate": true,
-    "verification_status": "live_revalidated_recurrence",
-    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
-    "virtual": null,
-    "discovered_by": "scheduled_verified_recurrence",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2027-01-22-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -11367,6 +10721,44 @@
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
+    ]
+  },
+  {
+    "id": "rec-occurrence-rec-2b2cc063f3b4-2027-01-22",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2027-01-22",
+      "time": "14:00"
+    },
+    "end": {
+      "date": "2027-01-22",
+      "time": "15:00"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-22",
+    "session_end": "2027-01-22",
+    "days": "F",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-2b2cc063f3b4",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
     ]
   },
   {
@@ -11678,20 +11070,20 @@
     ]
   },
   {
-    "id": "2027-01-23-live-music-belly-dancing-at-byblos-960fa51",
+    "id": "2027-01-22-live-music-belly-dancing-at-byblos-8087999",
     "title": "Live music & belly dancing at Byblos",
     "start": {
-      "date": "2027-01-23",
+      "date": "2027-01-22",
       "time": null
     },
     "end": {
-      "date": "2027-01-23",
+      "date": "2027-01-22",
       "time": null
     },
     "venue": "Byblos Restaurant",
     "address": "678 Washington St, Norwood, MA 02062",
     "category": "live_music",
-    "source_id": "byblos-live-saturday",
+    "source_id": "byblos-live-friday",
     "source_url": "https://byblosrestaurant.com/entertainment/",
     "verification_url": "https://byblosrestaurant.com/entertainment/",
     "cost": null,
@@ -11709,40 +11101,6 @@
       "norwood-arts",
       "norwood-community"
     ]
-  },
-  {
-    "id": "2027-01-23-tlc-pickleball-fundraiser",
-    "title": "TLC Adult Pickleball Tournament Fundraiser",
-    "description": "Out of Town — Framingham, MA. TLC’s third adult pickleball tournament raises funds for its March 2027 National Deaf Junior Pickleball Tournament for Deaf and hard-of-hearing high-school students. $60 per player; ages 18+, all skill levels, coed scramble with no partner required. This event is for Deaf and hard-of-hearing participants and signers; interpreters will not be present. Bring your own paddle. Playing-session times will be announced after registration closes. Snow date: January 30, 2027.",
-    "start": {
-      "date": "2027-01-23",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-23",
-      "time": null
-    },
-    "venue": "The Learning Center for the Deaf",
-    "address": "848 Central Street, Framingham, MA 01701",
-    "town": "Framingham",
-    "category": "fundraiser",
-    "source_id": "tlc-public-events",
-    "source_url": "https://www.tlcdeaf.org/tlc-pickleball-tournament",
-    "ticket_url": "https://secure.qgiv.com/for/generaltlceventdonationform/event/2027pickleballtournament/",
-    "organizer": "The Learning Center for the Deaf",
-    "cost": "$60 per player",
-    "public_access": "ticketed_public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_organizer_ticket_page_verified_2026-11-28",
-    "notes": "Out of Town — Framingham, MA. TLC’s third adult pickleball tournament raises funds for its March 2027 National Deaf Junior Pickleball Tournament for Deaf and hard-of-hearing high-school students. $60 per player; ages 18+, all skill levels, coed scramble with no partner required. This event is for Deaf and hard-of-hearing participants and signers; interpreters will not be present. Bring your own paddle. Playing-session times will be announced after registration closes. Snow date: January 30, 2027.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-fundraisers"
-    ],
-    "discovered_by": "official_organization_review",
-    "norwood_relevance": "TLC is explicitly requested for monitoring by the site owner. Its official Walden Community Services page https://www.tlcdeaf.org/behavioral-health-clinical-care/walden-community-services identifies it as a statewide MassHealth CBHI provider and explicitly offers home-based child and family services across Massachusetts, making those services available to Norwood families. This records service-area eligibility, not a claim about any named Norwood client or a Norwood physical location. The fundraiser is physically at TLC in Framingham and benefits the national Deaf junior pickleball tournament."
   },
   {
     "id": "2027-01-23-norwood-food-pantry-food-assistance-b26c452",
@@ -11914,36 +11272,6 @@
       "norwood-sports",
       "nps-athletics"
     ]
-  },
-  {
-    "id": "2027-01-23-morrill-teen-morning-makerspace-14",
-    "title": "Teen Morning Makerspace",
-    "start": {
-      "date": "2027-01-23",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-23",
-      "time": "12:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-morning-makerspace-14/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Grades 7–12. Work on a craft project or try a new one using library equipment, with assistance from teen librarian Miss Dina. Check the listing for the room.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-morning-makerspace-14/"
   },
   {
     "id": "rec-occurrence-rec-80448ec092e4-2027-01-23",
@@ -12319,6 +11647,73 @@
     ]
   },
   {
+    "id": "2027-01-23-live-music-belly-dancing-at-byblos-960fa51",
+    "title": "Live music & belly dancing at Byblos",
+    "start": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "venue": "Byblos Restaurant",
+    "address": "678 Washington St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "byblos-live-saturday",
+    "source_url": "https://byblosrestaurant.com/entertainment/",
+    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music & belly dancing at Byblos",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-23-tlc-pickleball-fundraiser",
+    "title": "TLC Adult Pickleball Tournament Fundraiser",
+    "description": "Out of Town — Framingham, MA. TLC’s third adult pickleball tournament raises funds for its March 2027 National Deaf Junior Pickleball Tournament for Deaf and hard-of-hearing high-school students. $60 per player; ages 18+, all skill levels, coed scramble with no partner required. This event is for Deaf and hard-of-hearing participants and signers; interpreters will not be present. Bring your own paddle. Playing-session times will be announced after registration closes. Snow date: January 30, 2027.",
+    "start": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "venue": "The Learning Center for the Deaf",
+    "address": "848 Central Street, Framingham, MA 01701",
+    "town": "Framingham",
+    "category": "fundraiser",
+    "source_id": "tlc-public-events",
+    "source_url": "https://www.tlcdeaf.org/tlc-pickleball-tournament",
+    "ticket_url": "https://secure.qgiv.com/for/generaltlceventdonationform/event/2027pickleballtournament/",
+    "organizer": "The Learning Center for the Deaf",
+    "cost": "$60 per player",
+    "public_access": "ticketed_public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_organizer_ticket_page_verified_2026-11-28",
+    "notes": "Out of Town — Framingham, MA. TLC’s third adult pickleball tournament raises funds for its March 2027 National Deaf Junior Pickleball Tournament for Deaf and hard-of-hearing high-school students. $60 per player; ages 18+, all skill levels, coed scramble with no partner required. This event is for Deaf and hard-of-hearing participants and signers; interpreters will not be present. Bring your own paddle. Playing-session times will be announced after registration closes. Snow date: January 30, 2027.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-fundraisers"
+    ],
+    "discovered_by": "official_organization_review",
+    "norwood_relevance": "TLC is explicitly requested for monitoring by the site owner. Its official Walden Community Services page https://www.tlcdeaf.org/behavioral-health-clinical-care/walden-community-services identifies it as a statewide MassHealth CBHI provider and explicitly offers home-based child and family services across Massachusetts, making those services available to Norwood families. This records service-area eligibility, not a claim about any named Norwood client or a Norwood physical location. The fundraiser is physically at TLC in Framingham and benefits the national Deaf junior pickleball tournament."
+  },
+  {
     "id": "2027-01-24-live-music-at-irish-brewing-boston-c97d026",
     "title": "Live music at Irish Brewing Boston",
     "start": {
@@ -12349,36 +11744,6 @@
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
-    ]
-  },
-  {
-    "id": "2027-01-25-squat-reset-teen-series",
-    "title": "Squat + Reset Teen Series (Free)",
-    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
-    "start": {
-      "date": "2027-01-25",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-25",
-      "time": null
-    },
-    "venue": "Squat + Reset",
-    "address": "650 Washington St, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "impact-norwood-squat-reset",
-    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "organizer": "Impact Norwood / Squat + Reset",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "user_flyer_qr_verified_2026-11-09",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
     ]
   },
   {
@@ -12486,36 +11851,6 @@
     ]
   },
   {
-    "id": "2027-01-25-morrill-parachute-playtime-32",
-    "title": "Parachute Playtime",
-    "start": {
-      "date": "2027-01-25",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-25",
-      "time": "10:00"
-    },
-    "venue": "Morrill Memorial Library",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/parachute-playtime-32/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Ages 2–5. A short story followed by movement, songs and games that practice listening and following directions. Children must be at least two years old. Registration required.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/parachute-playtime-32/"
-  },
-  {
     "id": "rec-occurrence-rec-dbad3ed0b0e4-2027-01-25",
     "title": "All Welcome Yoga Session 3",
     "start": {
@@ -12616,36 +11951,6 @@
     ]
   },
   {
-    "id": "2027-01-25-morrill-pvc-open-play-3",
-    "title": "PVC Open Play",
-    "start": {
-      "date": "2027-01-25",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-25",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/pvc-open-play-3/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Norwood CFCE offers unstructured play for families with young children. Caregivers are encouraged to join their children in activities. Registration appreciated.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/pvc-open-play-3/"
-  },
-  {
     "id": "rec-occurrence-rec-ab406dddea6e-2027-01-25",
     "title": "Tot Fitness Session 2 - Ages 2-4 years",
     "start": {
@@ -12716,6 +12021,44 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/monday-movie-matinee-67/",
     "recurrence": "twice monthly",
     "series": "Monday Movie Matinee"
+  },
+  {
+    "id": "rec-occurrence-rec-937825f30344-2027-01-25",
+    "title": "Batting Cage",
+    "start": {
+      "date": "2027-01-25",
+      "time": "14:00"
+    },
+    "end": {
+      "date": "2027-01-25",
+      "time": "15:00"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "sports_leagues",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$30.00 Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-25",
+    "session_end": "2027-01-25",
+    "days": "M",
+    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
+    "rec_program_id": "rec-937825f30344",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "norwood-sports",
+      "rec-all",
+      "rec-sports",
+      "recreation-calendar"
+    ]
   },
   {
     "id": "rec-occurrence-rec-76594ff38754-2027-01-25",
@@ -13066,6 +12409,36 @@
     ]
   },
   {
+    "id": "2027-01-25-squat-reset-teen-series",
+    "title": "Squat + Reset Teen Series (Free)",
+    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
+    "start": {
+      "date": "2027-01-25",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-25",
+      "time": null
+    },
+    "venue": "Squat + Reset",
+    "address": "650 Washington St, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "community",
+    "source_id": "impact-norwood-squat-reset",
+    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "organizer": "Impact Norwood / Squat + Reset",
+    "cost": "Free",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "user_flyer_qr_verified_2026-11-09",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ]
+  },
+  {
     "id": "2027-01-26-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -13161,66 +12534,6 @@
       "norwood-arts",
       "norwood-community"
     ]
-  },
-  {
-    "id": "2027-01-26-morrill-tuesday-pvc-play-and-learn-31",
-    "title": "Tuesday PVC Play and Learn",
-    "start": {
-      "date": "2027-01-26",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-26",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tuesday-pvc-play-and-learn-31/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Free caregiver-and-child playgroup for Norwood families with children ages 2–5, part of the 13-week winter/spring session. See the official listing to apply.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/tuesday-pvc-play-and-learn-31/",
-    "cost": "Free"
-  },
-  {
-    "id": "2027-01-26-morrill-preschool-process-art-lab-3",
-    "title": "Preschool Process Art Lab",
-    "start": {
-      "date": "2027-01-26",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-26",
-      "time": "11:30"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/preschool-process-art-lab-3/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Drop in with Miss Nicole to explore art materials including paint, markers and clay. Wear clothes that can get dirty. Projects take about 20 minutes."
   },
   {
     "id": "2027-01-26-freshman-boys-basketball-bellingham-high-scho-50c05e6",
@@ -13429,36 +12742,6 @@
     ]
   },
   {
-    "id": "2027-01-26-morrill-titles-on-tap-book-group-77",
-    "title": "Titles on Tap Book Group - Alchemised",
-    "start": {
-      "date": "2027-01-26",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2027-01-26",
-      "time": "21:00"
-    },
-    "venue": "Napper Tandy's, Norwood",
-    "address": null,
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/titles-on-tap-book-group-77/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Discuss Alchemised by SenLinYu in the left-hand-side bar at Napper Tandy's. Copies are available at the library reference desk.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/titles-on-tap-book-group-77/"
-  },
-  {
     "id": "2027-01-27-isu-figure-skating-european-championships-lau-258fbf1",
     "title": "ISU Figure Skating European Championships – Lausanne / SUI",
     "start": {
@@ -13585,35 +12868,6 @@
       "norwood-arts",
       "norwood-community"
     ]
-  },
-  {
-    "id": "2027-01-27-morrill-baby-bop-story-time-72",
-    "title": "Baby Bop Story Time",
-    "start": {
-      "date": "2027-01-27",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2027-01-27",
-      "time": "11:00"
-    },
-    "venue": "Morrill Memorial Library · Children's Program Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/baby-bop-story-time-72/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Stories, songs and play with Miss Dina for infants who are not yet walking and their caregivers. Stay afterward for playgroup."
   },
   {
     "id": "2027-01-27-morrill-sensory-friendly-lego-club-for-adults-69",
@@ -13794,35 +13048,6 @@
       "rec-youth",
       "recreation-calendar"
     ]
-  },
-  {
-    "id": "2027-01-27-morrill-drop-in-hours-with-a-student-social-worker-4",
-    "title": "Drop-in Hours with a Student Social Worker",
-    "start": {
-      "date": "2027-01-27",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-01-27",
-      "time": "18:30"
-    },
-    "venue": "Morrill Memorial Library · Outreach Office",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/drop-in-hours-with-a-student-social-worker-4/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Weekly office hours with student social worker Nora Atkeson to help patrons find information and resources, including assistance programs."
   },
   {
     "id": "rec-occurrence-rec-b5d649e2fc68-2027-01-27",
@@ -14387,41 +13612,6 @@
     ]
   },
   {
-    "id": "2027-01-28-early-release-all-schools-46f7c96",
-    "title": "Early release: Professional development — All Norwood Public Schools",
-    "start": {
-      "date": "2027-01-28",
-      "time": null
-    },
-    "end": {
-      "date": "2027-01-28",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174380/early-release-all-schools-clone-clone-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "2027-01-28-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -14522,37 +13712,6 @@
     "series": "Wacky Wiggles and Giggles"
   },
   {
-    "id": "2027-01-28-morrill-thursday-pvc-play-and-learn-31",
-    "title": "Thursday PVC Play and Learn",
-    "start": {
-      "date": "2027-01-28",
-      "time": "09:30"
-    },
-    "end": {
-      "date": "2027-01-28",
-      "time": "11:00"
-    },
-    "venue": "Poirier Village Center",
-    "address": "82 Roosevelt Ave, Norwood, MA",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/thursday-pvc-play-and-learn-31/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Free caregiver-and-child playgroup for Norwood families with children ages 2–5, part of the 13-week winter/spring session. See the official listing to apply.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/thursday-pvc-play-and-learn-31/",
-    "cost": "Free"
-  },
-  {
     "id": "2027-01-28-job-searching-with-a-large-language-model-f41e88a",
     "title": "Job Searching with a Large Language Model",
     "start": {
@@ -14582,36 +13741,6 @@
       "norwood-arts",
       "norwood-community"
     ]
-  },
-  {
-    "id": "2027-01-28-morrill-teen-anime-club-31",
-    "title": "Teen Anime Club",
-    "start": {
-      "date": "2027-01-28",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2027-01-28",
-      "time": "14:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-anime-club-31/",
-    "organizer": "Morrill Memorial Library",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-12-30",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "description": "Grades 7–12. Watch anime and enjoy crafts and snacks. Registration required.",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/teen-anime-club-31/"
   },
   {
     "id": "rec-occurrence-rec-6665fe1cb3cc-2027-01-28",
@@ -14897,6 +14026,41 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-28-early-release-all-schools-46f7c96",
+    "title": "Early release: Professional development — All Norwood Public Schools",
+    "start": {
+      "date": "2027-01-28",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-28",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174380/early-release-all-schools-clone-clone-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -17702,34 +16866,6 @@
     ]
   },
   {
-    "id": "2027-02-05-special-someone-dance",
-    "title": "Special Someone Dance",
-    "start": {
-      "date": "2027-02-05",
-      "time": null
-    },
-    "end": {
-      "date": "2027-02-05",
-      "time": null
-    },
-    "venue": "Norwood Recreation / Civic Center",
-    "address": "165 Nahatan St, Norwood, MA 02062",
-    "category": "family",
-    "source_id": "norwood-recreation",
-    "source_url": "https://norwoodma.myrec.com/info/activities/",
-    "cost": "$12 per child",
-    "public_access": "public",
-    "series": "Norwood Recreation annual special event",
-    "publish_candidate": true,
-    "verification_status": "web_verified_2026-09-19",
-    "notes": "Annual semi-formal dance for ages 3–10 with a special someone; snacks, photo booth and DJ. Time was not stated in the verified Fall/Winter 2026 guide excerpt, so Norwood.ma does not guess it.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "rec-all"
-    ]
-  },
-  {
     "id": "2027-02-05-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -18110,6 +17246,34 @@
     ]
   },
   {
+    "id": "2027-02-05-special-someone-dance",
+    "title": "Special Someone Dance",
+    "start": {
+      "date": "2027-02-05",
+      "time": null
+    },
+    "end": {
+      "date": "2027-02-05",
+      "time": null
+    },
+    "venue": "Norwood Recreation / Civic Center",
+    "address": "165 Nahatan St, Norwood, MA 02062",
+    "category": "family",
+    "source_id": "norwood-recreation",
+    "source_url": "https://norwoodma.myrec.com/info/activities/",
+    "cost": "$12 per child",
+    "public_access": "public",
+    "series": "Norwood Recreation annual special event",
+    "publish_candidate": true,
+    "verification_status": "web_verified_2026-09-19",
+    "notes": "Annual semi-formal dance for ages 3–10 with a special someone; snacks, photo booth and DJ. Time was not stated in the verified Fall/Winter 2026 guide excerpt, so Norwood.ma does not guess it.",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "rec-all"
+    ]
+  },
+  {
     "id": "2027-02-06-norwood-food-pantry-food-assistance-5af9a9f",
     "title": "Norwood Food Pantry — Food Assistance",
     "start": {
@@ -18450,36 +17614,6 @@
     ]
   },
   {
-    "id": "2027-02-08-squat-reset-teen-series",
-    "title": "Squat + Reset Teen Series (Free)",
-    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
-    "start": {
-      "date": "2027-02-08",
-      "time": null
-    },
-    "end": {
-      "date": "2027-02-08",
-      "time": null
-    },
-    "venue": "Squat + Reset",
-    "address": "650 Washington St, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "impact-norwood-squat-reset",
-    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
-    "organizer": "Impact Norwood / Squat + Reset",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "user_flyer_qr_verified_2026-11-09",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "2027-02-08-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -18760,6 +17894,36 @@
     ]
   },
   {
+    "id": "2027-02-08-squat-reset-teen-series",
+    "title": "Squat + Reset Teen Series (Free)",
+    "description": "Free teen wellness series presented by Impact Norwood with Squat + Reset. Strength training, somatic movement, nervous-system regulation tools, dance and reflection to help ages 12+ manage stress, navigate emotions, build resilience and develop self-trust. Advance signup recommended; space expected to fill quickly. Session time not specified on flyer.",
+    "start": {
+      "date": "2027-02-08",
+      "time": null
+    },
+    "end": {
+      "date": "2027-02-08",
+      "time": null
+    },
+    "venue": "Squat + Reset",
+    "address": "650 Washington St, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "community",
+    "source_id": "impact-norwood-squat-reset",
+    "source_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "registration_url": "https://app.arketa.co/iframe/squatandreset/schedule?serviceId=6tv8nGjx0HyO5nB1nrPO&showPrivate=true",
+    "organizer": "Impact Norwood / Squat + Reset",
+    "cost": "Free",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "user_flyer_qr_verified_2026-11-09",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ]
+  },
+  {
     "id": "2027-02-09-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -19032,42 +18196,6 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
-    ]
-  },
-  {
-    "id": "2027-02-10-paul-m-alberta-norwood-jazz-classic-34ef51f",
-    "title": "Paul M. Alberta Norwood Jazz Classic",
-    "start": {
-      "date": "2027-02-10",
-      "time": null
-    },
-    "end": {
-      "date": "2027-02-10",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "public",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": true,
-    "verification_status": "pma_public_website_api",
-    "notes": "Confirmed · Afternoon & evening at NHS",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-15 12:36:41",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "published on PMA public Events page",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "pma-fine-arts"
     ]
   },
   {
@@ -19693,6 +18821,42 @@
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-02-10-paul-m-alberta-norwood-jazz-classic-34ef51f",
+    "title": "Paul M. Alberta Norwood Jazz Classic",
+    "start": {
+      "date": "2027-02-10",
+      "time": null
+    },
+    "end": {
+      "date": "2027-02-10",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "performance",
+    "source_id": "nps-pma",
+    "source_url": "https://norwoodpma.org/events",
+    "cost": null,
+    "public_access": "public",
+    "series": "PMA / Fine Arts",
+    "publish_candidate": true,
+    "verification_status": "pma_public_website_api",
+    "notes": "Confirmed · Afternoon & evening at NHS",
+    "discovered_by": "pma_website_calendar_api",
+    "status": "confirmed",
+    "schedule_group": null,
+    "report_time": null,
+    "source_updated_at": "2026-10-15 12:36:41",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "published on PMA public Events page",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community",
+      "pma-fine-arts"
     ]
   },
   {
@@ -20551,41 +19715,6 @@
     ]
   },
   {
-    "id": "2027-02-15-no-school-february-break-c23aa44",
-    "title": "No school: February vacation — All Norwood Public Schools",
-    "start": {
-      "date": "2027-02-15",
-      "time": null
-    },
-    "end": {
-      "date": "2027-02-19",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174381/no-school-february-break-clone-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "No classes at any Norwood Public Schools campus.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "2027-02-15-closed-today-7e2f6a0",
     "title": "CLOSED TODAY",
     "start": {
@@ -20823,6 +19952,41 @@
     "calendar_ids": [
       "rec-all",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2027-02-15-no-school-february-break-c23aa44",
+    "title": "No school: February vacation — All Norwood Public Schools",
+    "start": {
+      "date": "2027-02-15",
+      "time": null
+    },
+    "end": {
+      "date": "2027-02-19",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174381/no-school-february-break-clone-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -21511,30 +20675,6 @@
     ]
   },
   {
-    "id": "2027-02-20-penumbral-lunar-eclipse",
-    "title": "Penumbral Lunar Eclipse Visible from Norwood",
-    "start": {
-      "date": "2027-02-20",
-      "time": null
-    },
-    "end": {
-      "date": "2027-02-20",
-      "time": null
-    },
-    "venue": "Visible from Norwood (weather permitting)",
-    "address": "Norwood, MA",
-    "category": "astronomy",
-    "source_id": "astronomy-eclipse-calendar",
-    "source_url": "https://www.timeanddate.com/eclipse/in/@12213178",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Eclipses visible from Norwood",
-    "publish_candidate": true,
-    "verification_status": "web_verified_2026-09-20",
-    "notes": "Penumbral lunar eclipse visible from the Boston/Norwood area. Visibility depends on weather and local sky conditions.",
-    "calendar_ids": []
-  },
-  {
     "id": "2027-02-20-norwood-food-pantry-food-assistance-f8c5f7c",
     "title": "Norwood Food Pantry — Food Assistance",
     "start": {
@@ -21805,6 +20945,30 @@
     ]
   },
   {
+    "id": "2027-02-20-penumbral-lunar-eclipse",
+    "title": "Penumbral Lunar Eclipse Visible from Norwood",
+    "start": {
+      "date": "2027-02-20",
+      "time": null
+    },
+    "end": {
+      "date": "2027-02-20",
+      "time": null
+    },
+    "venue": "Visible from Norwood (weather permitting)",
+    "address": "Norwood, MA",
+    "category": "astronomy",
+    "source_id": "astronomy-eclipse-calendar",
+    "source_url": "https://www.timeanddate.com/eclipse/in/@12213178",
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Eclipses visible from Norwood",
+    "publish_candidate": true,
+    "verification_status": "web_verified_2026-09-20",
+    "notes": "Penumbral lunar eclipse visible from the Boston/Norwood area. Visibility depends on weather and local sky conditions.",
+    "calendar_ids": []
+  },
+  {
     "id": "2027-02-22-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -22011,42 +21175,6 @@
     ]
   },
   {
-    "id": "2027-02-23-maje-jazz-festival-off-site-32fa07a",
-    "title": "MAJE Jazz Festival (Off site)",
-    "start": {
-      "date": "2027-02-23",
-      "time": null
-    },
-    "end": {
-      "date": "2027-02-23",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "public",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": true,
-    "verification_status": "pma_public_website_api",
-    "notes": "Confirmed",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-15 12:37:29",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "published on PMA public Events page",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "pma-fine-arts"
-    ]
-  },
-  {
     "id": "2027-02-23-sunnyside-up-aa",
     "title": "Sunnyside Up AA",
     "start": {
@@ -22101,6 +21229,42 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
+    ]
+  },
+  {
+    "id": "2027-02-23-maje-jazz-festival-off-site-32fa07a",
+    "title": "MAJE Jazz Festival (Off site)",
+    "start": {
+      "date": "2027-02-23",
+      "time": null
+    },
+    "end": {
+      "date": "2027-02-23",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "performance",
+    "source_id": "nps-pma",
+    "source_url": "https://norwoodpma.org/events",
+    "cost": null,
+    "public_access": "public",
+    "series": "PMA / Fine Arts",
+    "publish_candidate": true,
+    "verification_status": "pma_public_website_api",
+    "notes": "Confirmed",
+    "discovered_by": "pma_website_calendar_api",
+    "status": "confirmed",
+    "schedule_group": null,
+    "report_time": null,
+    "source_updated_at": "2026-10-15 12:37:29",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "published on PMA public Events page",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community",
+      "pma-fine-arts"
     ]
   },
   {
@@ -23139,6 +22303,35 @@
     ]
   },
   {
+    "id": "2027-03-02-zoning-board-of-appeals-meeting-4fb8239",
+    "title": "Zoning Board of Appeals Meeting",
+    "start": {
+      "date": "2027-03-02",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2027-03-02",
+      "time": "21:00"
+    },
+    "venue": "Town of Norwood",
+    "address": null,
+    "category": "government",
+    "source_id": "norwood-civic-meetings",
+    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
+    "registration_url": null,
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Boards & Committees",
+    "publish_candidate": true,
+    "verification_status": "verified_civic_source",
+    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
+    "discovered_by": "civic_meeting_monitor",
+    "calendar_ids": [
+      "norwood-community",
+      "town-meetings"
+    ]
+  },
+  {
     "id": "2027-03-02-early-release-all-schools-4ad35dd",
     "title": "Early release: Professional development — All Norwood Public Schools",
     "start": {
@@ -23207,35 +22400,6 @@
       "norwood-arts",
       "norwood-community",
       "pma-fine-arts"
-    ]
-  },
-  {
-    "id": "2027-03-02-zoning-board-of-appeals-meeting-4fb8239",
-    "title": "Zoning Board of Appeals Meeting",
-    "start": {
-      "date": "2027-03-02",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2027-03-02",
-      "time": "21:00"
-    },
-    "venue": "Town of Norwood",
-    "address": null,
-    "category": "government",
-    "source_id": "norwood-civic-meetings",
-    "source_url": "https://www.norwoodma.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php?webspace=norwoodma25&relative_revize_url=//cms5.revize.com&protocol=https:",
-    "registration_url": null,
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Norwood Boards & Committees",
-    "publish_candidate": true,
-    "verification_status": "verified_civic_source",
-    "notes": "Public board/committee meeting. At meeting time, return to Norwood.ma for a Watch Live link when Norwood Community Media confirms a live broadcast.",
-    "discovered_by": "civic_meeting_monitor",
-    "calendar_ids": [
-      "norwood-community",
-      "town-meetings"
     ]
   },
   {
@@ -23596,42 +22760,6 @@
     ]
   },
   {
-    "id": "2027-03-05-jr-district-festival-0043393",
-    "title": "Jr. District Festival",
-    "start": {
-      "date": "2027-03-05",
-      "time": null
-    },
-    "end": {
-      "date": "2027-03-05",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "public",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": true,
-    "verification_status": "pma_public_website_api",
-    "notes": "Confirmed",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-15 12:51:34",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "published on PMA public Events page",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "pma-fine-arts"
-    ]
-  },
-  {
     "id": "2027-03-05-2027-eastern-adult-sectional-final-ba96c55",
     "title": "2027 Eastern Adult Sectional Final",
     "start": {
@@ -23733,6 +22861,42 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
+    ]
+  },
+  {
+    "id": "2027-03-05-jr-district-festival-0043393",
+    "title": "Jr. District Festival",
+    "start": {
+      "date": "2027-03-05",
+      "time": null
+    },
+    "end": {
+      "date": "2027-03-05",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "performance",
+    "source_id": "nps-pma",
+    "source_url": "https://norwoodpma.org/events",
+    "cost": null,
+    "public_access": "public",
+    "series": "PMA / Fine Arts",
+    "publish_candidate": true,
+    "verification_status": "pma_public_website_api",
+    "notes": "Confirmed",
+    "discovered_by": "pma_website_calendar_api",
+    "status": "confirmed",
+    "schedule_group": null,
+    "report_time": null,
+    "source_updated_at": "2026-10-15 12:51:34",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "published on PMA public Events page",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community",
+      "pma-fine-arts"
     ]
   },
   {
@@ -25719,41 +24883,6 @@
     ]
   },
   {
-    "id": "2027-03-25-early-release-all-schools-k-4-parent-conferen-d8aed55",
-    "title": "Early release: K–4 conferences and grades 5–12 professional development — All Norwood Public Schools",
-    "start": {
-      "date": "2027-03-25",
-      "time": null
-    },
-    "end": {
-      "date": "2027-03-25",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174383/early-release-all-schools-parent-conferences-clone-clone-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "2027-03-25-varsity-central-girls-lacrosse-bellingham-hig-cb36480",
     "title": "Varsity Central Girls Lacrosse @ Bellingham High School — Norwood High School",
     "start": {
@@ -25923,6 +25052,41 @@
     "calendar_ids": [
       "norwood-community",
       "town-meetings"
+    ]
+  },
+  {
+    "id": "2027-03-25-early-release-all-schools-k-4-parent-conferen-d8aed55",
+    "title": "Early release: K–4 conferences and grades 5–12 professional development — All Norwood Public Schools",
+    "start": {
+      "date": "2027-03-25",
+      "time": null
+    },
+    "end": {
+      "date": "2027-03-25",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174383/early-release-all-schools-parent-conferences-clone-clone-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -27394,41 +26558,6 @@
     ]
   },
   {
-    "id": "2027-04-05-no-school-town-elections-1e9caff",
-    "title": "No school: Town elections — All Norwood Public Schools",
-    "start": {
-      "date": "2027-04-05",
-      "time": null
-    },
-    "end": {
-      "date": "2027-04-05",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174384/school-closed-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "No classes at any Norwood Public Schools campus.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "2027-04-05-jv-baseball-vs-norton-high-school-d3ef8ee",
     "title": "JV baseball vs Norton High School — Norwood High School",
     "start": {
@@ -27569,6 +26698,41 @@
       "rec-adult-fitness",
       "rec-all",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2027-04-05-no-school-town-elections-1e9caff",
+    "title": "No school: Town elections — All Norwood Public Schools",
+    "start": {
+      "date": "2027-04-05",
+      "time": null
+    },
+    "end": {
+      "date": "2027-04-05",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174384/school-closed-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -28295,42 +27459,6 @@
     ]
   },
   {
-    "id": "2027-04-09-micca-ensemble-festivals-tbd-7b96d41",
-    "title": "MICCA Ensemble Festivals (TBD)",
-    "start": {
-      "date": "2027-04-09",
-      "time": null
-    },
-    "end": {
-      "date": "2027-04-09",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "performance",
-    "source_id": "nps-pma",
-    "source_url": "https://norwoodpma.org/events",
-    "cost": null,
-    "public_access": "public",
-    "series": "PMA / Fine Arts",
-    "publish_candidate": true,
-    "verification_status": "pma_public_website_api",
-    "notes": "Confirmed",
-    "discovered_by": "pma_website_calendar_api",
-    "status": "confirmed",
-    "schedule_group": null,
-    "report_time": null,
-    "source_updated_at": "2026-10-28 15:37:41",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "published on PMA public Events page",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "pma-fine-arts"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-bc81380d7d8f-2027-04-09",
     "title": "Drop-In Pickleball",
     "start": {
@@ -28544,6 +27672,42 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-09-micca-ensemble-festivals-tbd-7b96d41",
+    "title": "MICCA Ensemble Festivals (TBD)",
+    "start": {
+      "date": "2027-04-09",
+      "time": null
+    },
+    "end": {
+      "date": "2027-04-09",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "performance",
+    "source_id": "nps-pma",
+    "source_url": "https://norwoodpma.org/events",
+    "cost": null,
+    "public_access": "public",
+    "series": "PMA / Fine Arts",
+    "publish_candidate": true,
+    "verification_status": "pma_public_website_api",
+    "notes": "Confirmed",
+    "discovered_by": "pma_website_calendar_api",
+    "status": "confirmed",
+    "schedule_group": null,
+    "report_time": null,
+    "source_updated_at": "2026-10-28 15:37:41",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "published on PMA public Events page",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community",
+      "pma-fine-arts"
     ]
   },
   {
@@ -28979,41 +28143,6 @@
     ]
   },
   {
-    "id": "2027-04-12-early-release-all-schools-00e8876",
-    "title": "Early release: Professional development — All Norwood Public Schools",
-    "start": {
-      "date": "2027-04-12",
-      "time": null
-    },
-    "end": {
-      "date": "2027-04-12",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174385/early-release-all-schools-clone-clone-clone-clone-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "2027-04-12-jv-baseball-vs-dedham-high-school-0f5b2c0",
     "title": "JV baseball vs Dedham High School — Norwood High School",
     "start": {
@@ -29182,6 +28311,41 @@
     "discovered_by": "civic_meeting_monitor",
     "calendar_ids": [
       "town-meetings"
+    ]
+  },
+  {
+    "id": "2027-04-12-early-release-all-schools-00e8876",
+    "title": "Early release: Professional development — All Norwood Public Schools",
+    "start": {
+      "date": "2027-04-12",
+      "time": null
+    },
+    "end": {
+      "date": "2027-04-12",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174385/early-release-all-schools-clone-clone-clone-clone-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "Little Mustangs Preschool: 11 a.m., no afternoon sessions. Elementary schools: 11:40 a.m. Norwood High School: noon. Coakley Middle School: 12:30 p.m.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -30345,41 +29509,6 @@
     ]
   },
   {
-    "id": "2027-04-19-no-school-april-break-bcf31c2",
-    "title": "No school: April vacation — All Norwood Public Schools",
-    "start": {
-      "date": "2027-04-19",
-      "time": null
-    },
-    "end": {
-      "date": "2027-04-23",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174386/no-school-april-break-clone-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "No classes at any Norwood Public Schools campus.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-6c709c8cb11b-2027-04-19",
     "title": "Zumba Session 3",
     "start": {
@@ -30415,6 +29544,41 @@
       "rec-adult-fitness",
       "rec-all",
       "recreation-calendar"
+    ]
+  },
+  {
+    "id": "2027-04-19-no-school-april-break-bcf31c2",
+    "title": "No school: April vacation — All Norwood Public Schools",
+    "start": {
+      "date": "2027-04-19",
+      "time": null
+    },
+    "end": {
+      "date": "2027-04-23",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174386/no-school-april-break-clone-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -33253,40 +32417,6 @@
     ]
   },
   {
-    "id": "2027-05-07-kindergarten-only-no-school-kindergarten-scre-60eb676",
-    "title": "KINDERGARTEN ONLY - No School - Kindergarten Screening — Willett Early Childhood Center",
-    "start": {
-      "date": "2027-05-07",
-      "time": null
-    },
-    "end": {
-      "date": "2027-05-08",
-      "time": null
-    },
-    "venue": "Willett Early Childhood Center",
-    "address": null,
-    "category": "arts",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174387/willett-kindergarten-only-no-school-kindergarten-screening-clone-clone-clone",
-    "cost": null,
-    "organizer": "Willett Early Childhood Center",
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": null,
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Willett Early Childhood Center",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
     "id": "rec-occurrence-rec-bc81380d7d8f-2027-05-07",
     "title": "Drop-In Pickleball",
     "start": {
@@ -33354,6 +32484,40 @@
     "public_access_evidence": "explicit event access field",
     "school_scope": "Oldham Elementary School",
     "calendar_ids": [
+      "norwood-community",
+      "norwood-family"
+    ]
+  },
+  {
+    "id": "2027-05-07-kindergarten-only-no-school-kindergarten-scre-60eb676",
+    "title": "KINDERGARTEN ONLY - No School - Kindergarten Screening — Willett Early Childhood Center",
+    "start": {
+      "date": "2027-05-07",
+      "time": null
+    },
+    "end": {
+      "date": "2027-05-08",
+      "time": null
+    },
+    "venue": "Willett Early Childhood Center",
+    "address": null,
+    "category": "arts",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174387/willett-kindergarten-only-no-school-kindergarten-screening-clone-clone-clone",
+    "cost": null,
+    "organizer": "Willett Early Childhood Center",
+    "public_access": "public",
+    "series": null,
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Willett Early Childhood Center",
+    "calendar_ids": [
+      "norwood-arts",
       "norwood-community",
       "norwood-family"
     ]
@@ -36147,41 +35311,6 @@
     ]
   },
   {
-    "id": "2027-05-31-no-school-holiday-memorial-day-bcf46f7",
-    "title": "No school: Memorial Day — All Norwood Public Schools",
-    "start": {
-      "date": "2027-05-31",
-      "time": null
-    },
-    "end": {
-      "date": "2027-05-31",
-      "time": null
-    },
-    "venue": "All Norwood Public Schools",
-    "category": "school",
-    "source_id": "nps-district",
-    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174389/no-school-holiday-memorial-day-clone-clone-clone",
-    "organizer": "Norwood Public Schools",
-    "notes": "No classes at any Norwood Public Schools campus.",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_schedule",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "nps-balch",
-      "nps-callahan",
-      "nps-cleveland",
-      "nps-coakley",
-      "nps-district",
-      "nps-nhs",
-      "nps-oldham",
-      "nps-prescott",
-      "nps-willett"
-    ]
-  },
-  {
     "id": "2027-05-31-closed-today-1160a44",
     "title": "CLOSED TODAY",
     "start": {
@@ -36237,6 +35366,41 @@
       "norwood-arts",
       "norwood-community",
       "pma-fine-arts"
+    ]
+  },
+  {
+    "id": "2027-05-31-no-school-holiday-memorial-day-bcf46f7",
+    "title": "No school: Memorial Day — All Norwood Public Schools",
+    "start": {
+      "date": "2027-05-31",
+      "time": null
+    },
+    "end": {
+      "date": "2027-05-31",
+      "time": null
+    },
+    "venue": "All Norwood Public Schools",
+    "category": "school",
+    "source_id": "nps-district",
+    "source_url": "https://www.norwood.k12.ma.us/about/calendar/9174389/no-school-holiday-memorial-day-clone-clone-clone",
+    "organizer": "Norwood Public Schools",
+    "notes": "No classes at any Norwood Public Schools campus.",
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "official_schedule",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "nps-balch",
+      "nps-callahan",
+      "nps-cleveland",
+      "nps-coakley",
+      "nps-district",
+      "nps-nhs",
+      "nps-oldham",
+      "nps-prescott",
+      "nps-willett"
     ]
   },
   {
@@ -37150,6 +36314,38 @@
     ]
   },
   {
+    "id": "2027-06-17-norwood-memory-cafe-d38cdcf",
+    "title": "Norwood Memory Cafe",
+    "start": {
+      "date": "2027-06-17",
+      "time": "13:30"
+    },
+    "end": {
+      "date": "2027-06-17",
+      "time": "15:00"
+    },
+    "venue": "Norwood Senior Center",
+    "address": "275 Prospect Street, Norwood, MA",
+    "category": "wellness",
+    "source_id": "norwood-memory-cafe",
+    "source_url": "https://norwoodmemorycafe.com/",
+    "verification_url": "https://norwoodmemorycafe.com/",
+    "cost": "Free",
+    "public_access": "public",
+    "series": "Norwood Memory Cafe",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Register with the Memory Cafe before attending. Caregivers should accompany guests who need personal assistance.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "paid",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-06-17-180th-school-day-early-release-for-students-o-e58989c",
     "title": "Early release: Projected last day of school — All Norwood Public Schools",
     "start": {
@@ -37182,38 +36378,6 @@
       "nps-oldham",
       "nps-prescott",
       "nps-willett"
-    ]
-  },
-  {
-    "id": "2027-06-17-norwood-memory-cafe-d38cdcf",
-    "title": "Norwood Memory Cafe",
-    "start": {
-      "date": "2027-06-17",
-      "time": "13:30"
-    },
-    "end": {
-      "date": "2027-06-17",
-      "time": "15:00"
-    },
-    "venue": "Norwood Senior Center",
-    "address": "275 Prospect Street, Norwood, MA",
-    "category": "wellness",
-    "source_id": "norwood-memory-cafe",
-    "source_url": "https://norwoodmemorycafe.com/",
-    "verification_url": "https://norwoodmemorycafe.com/",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Norwood Memory Cafe",
-    "publish_candidate": true,
-    "verification_status": "live_revalidated_recurrence",
-    "notes": "Register with the Memory Cafe before attending. Caregivers should accompany guests who need personal assistance.",
-    "virtual": null,
-    "discovered_by": "scheduled_verified_recurrence",
-    "public_access_status": "confirmed_public",
-    "access_type": "paid",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
     ]
   },
   {
@@ -37309,6 +36473,37 @@
     ]
   },
   {
+    "id": "2027-06-25-friday-june-25-2027-7-30pm-93d2718",
+    "title": "friday, June 25, 2027 | 7:30pm",
+    "start": {
+      "date": "2027-06-25",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-06-25",
+      "time": null
+    },
+    "venue": "Norwood Theatre",
+    "address": null,
+    "category": "arts",
+    "source_id": "norwood-theatre-season",
+    "source_url": "https://norwoodstage.com/rumours-atl",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Theatre — Shows & Events",
+    "publish_candidate": true,
+    "verification_status": "official_dated_event_page",
+    "notes": "Dated event from the official venue site.",
+    "discovered_by": "official_event_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-06-25-185th-school-day-additional-5-days-if-needed-6fec2b5",
     "title": "185th School Day - Additional 5 days if needed — All Norwood Public Schools",
     "start": {
@@ -37339,37 +36534,6 @@
     "calendar_ids": [
       "norwood-community",
       "norwood-family"
-    ]
-  },
-  {
-    "id": "2027-06-25-friday-june-25-2027-7-30pm-93d2718",
-    "title": "friday, June 25, 2027 | 7:30pm",
-    "start": {
-      "date": "2027-06-25",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2027-06-25",
-      "time": null
-    },
-    "venue": "Norwood Theatre",
-    "address": null,
-    "category": "arts",
-    "source_id": "norwood-theatre-season",
-    "source_url": "https://norwoodstage.com/rumours-atl",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Theatre — Shows & Events",
-    "publish_candidate": true,
-    "verification_status": "official_dated_event_page",
-    "notes": "Dated event from the official venue site.",
-    "discovered_by": "official_event_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-arts",
-      "norwood-community"
     ]
   },
   {
