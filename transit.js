@@ -13,6 +13,7 @@ let mode=new URLSearchParams(location.search).get('view')||'all';
 if(!allowed.includes(mode))mode='all';
 let gps=null, selected={bus:null,train:null}, stops={bus:[],train:[]}, routes={}, candidates={bus:[],train:[]}, markers={bus:new Map(),train:new Map()}, predictionState={}, requestVersion=0, running=false, refreshQueued=false;
 const staticCache=new Map(), scheduleCache=new Map(), arrivalRequests=new Map();
+const routeStops={bus:[],train:[]}, vehicleReports={bus:new Map(),train:new Map()};
 async function get(path){
  const url=new URL(path,base);
  if(url.origin!==new URL(base).origin)throw Error('Unexpected API origin');
@@ -48,6 +49,30 @@ const coords=s=>[s.attributes.latitude,s.attributes.longitude];
 const valid=s=>Number.isFinite(s?.attributes?.latitude)&&Number.isFinite(s?.attributes?.longitude);
 const localBus=s=>{const [a,b]=coords(s);return a>42.15&&a<42.23&&b>-71.24&&b<-71.15};
 const distanceLabel=m=>m<160?Math.round(m*3.28084)+' ft':(m/1609.344).toFixed(2)+' mi';
+function formatStopName(name){
+ const n=String(name||'').replace(/\b(?:opposite|opp\.?)(?=\s|$)/gi,'across from').replace(/\s*@\s*/g,' at ').replace(/\s+/g,' ').trim();
+ return n.replace(/^across from\b/,'Across from');
+}
+function nearestVehicleStop(kind,v){
+ if(!valid(v))return null;
+ const list=routeStops[kind].length?routeStops[kind]:stops[kind];
+ let best=null,bestDistance=400;
+ for(const stop of list){const d=distance(coords(v),coords(stop));if(d<bestDistance){best=stop;bestDistance=d}}
+ return best;
+}
+function locationForPrediction(kind,pred){
+ if(kind!=='bus')return '';
+ const vehicleId=pred.relationships?.vehicle?.data?.id,tripId=pred.relationships?.trip?.data?.id;
+ let v=vehicleId?vehicleReports.bus.get(vehicleId):null;
+ if(!vehicleId&&tripId){
+  const matches=[...vehicleReports.bus.values()].filter(x=>x.relationships?.trip?.data?.id===tripId);
+  if(matches.length===1)v=matches[0];
+ }
+ const reported=Date.parse(v?.attributes?.updated_at||'');
+ if(!v||!Number.isFinite(reported)||Date.now()-reported>180000||reported>Date.now()+30000)return '';
+ const near=nearestVehicleStop('bus',v);
+ return near?formatStopName(near.attributes.name):'';
+}
 function nearest(kind,point,limit){return stops[kind].map(s=>({stop:s,distance:distance(point,coords(s))})).sort((a,b)=>a.distance-b.distance).slice(0,limit)}
 function highlightStops(kind){
  for(const [id,m] of markers[kind]){
@@ -139,13 +164,17 @@ function etaMarkup(ms,live){
  if(mins>120)return '<span class="transit-countdown" data-arrival="'+ms+'" data-clock="'+esc((sameDay?'':day+' ')+clock)+'">Est. '+esc((sameDay?'':day+' ')+clock)+'</span>';
  return '<strong class="transit-countdown" data-arrival="'+ms+'" data-clock="'+esc(clock)+'">'+(mins<=0?'Due':mins+' min')+'</strong> <small>Live · '+esc(clock)+'</small>';
 }
+function liveArrivalMarkup(kind,pred){
+ const eta=etaMarkup(timeOf(pred),true), near=locationForPrediction(kind,pred);
+ return '<span class="transit-live-arrival">'+eta+(near?'<small class="transit-vehicle-location">Last reported near '+esc(near)+'</small>':'')+'</span>';
+}
 function arrivalRows(kind,id){
  const state=predictionState[kind];if(!state||!state.ids.includes(id))return '<span class="transit-muted">Loading arrivals…</span>';
  const fresh=Date.now()-state.at<90000;
  return directionOrder(kind).map(dir=>{
  const live=fresh&&state.predOK?times(state.pred).filter(x=>stopMatches(x,id,kind)&&Number(x.attributes.direction_id)===dir).slice(0,2):[];
  const scheduledRows=times(state.sched).filter(x=>stopMatches(x,id,kind)&&Number(x.attributes.direction_id)===dir).slice(0,2);
- const value=live.length?live.map(x=>etaMarkup(timeOf(x),true)).join(' <span aria-hidden="true">·</span> '):scheduledRows.length?scheduledRows.map(x=>etaMarkup(timeOf(x),false)).join(' <span aria-hidden="true">·</span> '):state.pending?'Checking live arrivals…':state.predOK&&fresh?'No live prediction': 'Live predictions unavailable';
+ const value=live.length?live.map(x=>liveArrivalMarkup(kind,x)).join(''):scheduledRows.length?scheduledRows.map(x=>etaMarkup(timeOf(x),false)).join(' <span aria-hidden="true">·</span> '):state.pending?'Checking live arrivals…':state.predOK&&fresh?'No live prediction': 'Live predictions unavailable';
  return '<div class="transit-arrival-row"><span>'+esc(dirName(kind,dir))+'</span><span>'+value+'</span></div>';
  }).join('');
 }
@@ -157,15 +186,15 @@ function renderNearby(){
   if(sel&&!list.some(c=>c.stop.id===sel)){const s=stops[kind].find(x=>x.id===sel);if(s)list.unshift({stop:s,distance:gps?distance(gps.point,coords(s)):null})}
   if(!list.length){section.innerHTML='<p class="transit-muted">'+(gps?'Loading nearby '+(kind==='bus'?'stops':'stations')+'…':'Use My Location or tap a '+(kind==='bus'?'bus stop':'train station')+' on the map.')+'</p>';continue}
   const previousFocus=document.activeElement?.dataset?.stopId;
-  section.innerHTML='<h3>'+(kind==='bus'?'34E bus stops':'Commuter rail stations')+'</h3><div class="transit-stop-choices">'+list.map(({stop:s,distance:m})=>'<button class="transit-stop-choice" type="button" data-stop-id="'+esc(s.id)+'" aria-pressed="'+(s.id===sel)+'"><span>'+esc(s.attributes.name)+'</span><small>'+((m===null?'':esc(distanceLabel(m))+' away · '))+'Stop '+esc(s.id)+'</small></button>').join('')+'</div>'+list.filter(({stop:s})=>s.id===sel).map(({stop:s})=>'<div class="transit-stop-arrivals is-selected"><b>'+esc(s.attributes.name)+'</b>'+arrivalRows(kind,s.id)+'</div>').join('');
+  section.innerHTML='<h3>'+(kind==='bus'?'34E bus stops':'Commuter rail stations')+'</h3><div class="transit-stop-choices">'+list.map(({stop:s,distance:m})=>'<button class="transit-stop-choice" type="button" data-stop-id="'+esc(s.id)+'" aria-pressed="'+(s.id===sel)+'"><span>'+esc(formatStopName(s.attributes.name))+'</span><small>'+((m===null?'':esc(distanceLabel(m))+' from you · '))+'Stop '+esc(s.id)+'</small></button>').join('')+'</div>'+list.filter(({stop:s})=>s.id===sel).map(({stop:s})=>'<div class="transit-stop-arrivals is-selected"><b>'+esc(formatStopName(s.attributes.name))+'</b>'+arrivalRows(kind,s.id)+'</div>').join('');
   section.querySelectorAll('[data-stop-id]').forEach(b=>{b.addEventListener('click',()=>selectStop(kind,b.dataset.stopId));if(previousFocus===b.dataset.stopId)b.focus({preventScroll:true})});
  }
  const rail=el('stationArrivals');
- if(rail&&!gps&&!selected.train)rail.innerHTML=stops.train.map(s=>'<div class="station-arrivals"><b>'+esc(s.attributes.name)+'</b>'+arrivalRows('train',s.id)+'</div>').join('')||'<p>Loading Norwood stations…</p>';
+ if(rail&&!gps&&!selected.train)rail.innerHTML=stops.train.map(s=>'<div class="station-arrivals"><b>'+esc(formatStopName(s.attributes.name))+'</b>'+arrivalRows('train',s.id)+'</div>').join('')||'<p>Loading Norwood stations…</p>';
  else if(rail)rail.innerHTML='';
 }
 // Public stop metadata only: no device coordinates or location history are stored.
-const stopCacheKey=kind=>'norwood-transit-stops-v2-'+kind;
+const stopCacheKey=kind=>'norwood-transit-stops-v3-'+kind;
 function cachedStops(kind){
  try{const item=JSON.parse(localStorage.getItem(stopCacheKey(kind))||'null');
   return item&&Date.now()-item.at<86400000&&Array.isArray(item.data)?item.data:null;
@@ -174,10 +203,11 @@ function cachedStops(kind){
 function saveStops(kind,data){try{localStorage.setItem(stopCacheKey(kind),JSON.stringify({at:Date.now(),data}))}catch{}}
 function applyStops(kind,data){
  if(stops[kind].length||!data?.length)return;
- stops[kind]=data.filter(valid).filter(kind==='bus'?localBus:x=>/^(Norwood Central|Norwood Depot|Windsor Gardens)$/i.test(x.attributes.name));
+ routeStops[kind]=data.filter(valid);
+ stops[kind]=routeStops[kind].filter(kind==='bus'?localBus:x=>/^(Norwood Central|Norwood Depot|Windsor Gardens)$/i.test(x.attributes.name));
  for(const x of stops[kind]){
-  const m=L.circleMarker(coords(x),{radius:kind==='bus'?5:8,color:kind==='bus'?'#003B71':'#785a91',weight:2,fillColor:'#fff',fillOpacity:1}).bindPopup(()=>'<b>'+esc(x.attributes.name)+'</b><br>'+arrivalRows(kind,x.id),{autoPan:false}).on('click',()=>selectStop(kind,x.id,false)).addTo(layers[kind].stops);
-  markers[kind].set(x.id,m);if(kind==='train')m.bindTooltip(esc(x.attributes.name),{permanent:true,direction:'top',className:'station-label',offset:[0,-8]});
+  const m=L.circleMarker(coords(x),{radius:kind==='bus'?5:8,color:kind==='bus'?'#003B71':'#785a91',weight:2,fillColor:'#fff',fillOpacity:1}).bindPopup(()=>'<b>'+esc(formatStopName(x.attributes.name))+'</b><br>'+arrivalRows(kind,x.id),{autoPan:false}).on('click',()=>selectStop(kind,x.id,false)).addTo(layers[kind].stops);
+  markers[kind].set(x.id,m);if(kind==='train')m.bindTooltip(esc(formatStopName(x.attributes.name)),{permanent:true,direction:'top',className:'station-label',offset:[0,-8]});
  }
  chooseNearby(kind);if(gps&&(mode===kind||(mode==='all'&&kind==='bus')))frameSelected(kind);renderNearby();refreshArrivals(kind);
 }
@@ -196,7 +226,7 @@ function staticData(kind){
   if(stops[kind].length)return;
   const r=await staticGet('stops?filter[route]='+route+(kind==='train'?'&include=child_stops':''));
   applyStops(kind,r.data||[]);
-  if(stops[kind].length)saveStops(kind,stops[kind]);else throw Error('No stops returned');
+  if(stops[kind].length)saveStops(kind,routeStops[kind]);else throw Error('No stops returned');
  });
  staticTask(kind+'-route',async()=>{const r=await staticGet('routes/'+route);routes[kind]=r.data;renderNearby()});
  staticTask(kind+'-shapes',async()=>{
@@ -207,12 +237,15 @@ function staticData(kind){
 async function refreshVehicles(kind){
  const result=await get('vehicles?filter[route]='+modes[kind]);
  const layer=layers[kind].vehicles;layer.clearLayers();
- for(const v of (result.data||[]).filter(valid)){
+ const vehicles=(result.data||[]).filter(valid);vehicleReports[kind]=new Map(vehicles.map(v=>[v.id,v]));
+ for(const v of vehicles){
   const a=v.attributes, dir=dirName(kind,Number(a.direction_id));
-  const near=nearest(kind,coords(v),1)[0];
-  const loc=near&&near.distance<1000?'<br>Near '+esc(near.stop.attributes.name):'';
+  const near=nearestVehicleStop(kind,v);
+  const loc=near?'<br>Last reported near '+esc(formatStopName(near.attributes.name)):'';
   L.marker(coords(v),{icon:vehicleIcon(kind,a.bearing)}).bindPopup('<b>'+esc(kind==='bus'?'34E · '+dir:'Franklin/Foxboro · '+dir)+'</b>'+loc+'<br>'+esc(String(a.current_status||'Live vehicle').replaceAll('_',' '))+'<br>Last report: '+esc(new Date(a.updated_at).toLocaleTimeString()) ).addTo(layer);
  }
+ renderNearby();
+ for(const [id,m] of markers[kind])if(m.isPopupOpen?.()){const stop=stops[kind].find(s=>s.id===id);m.setPopupContent('<b>'+esc(formatStopName(stop?.attributes.name||id))+'</b><br>'+arrivalRows(kind,id))}
  return result.data?.length||0;
 }
 function idsFor(kind){
@@ -233,7 +266,7 @@ function refreshArrivals(kind){
  predictionState[kind]=next;
  const token={key,promise:null};arrivalRequests.set(kind,token);
  const current=()=>predictionState[kind]===next;
- const draw=()=>{if(!current())return;renderNearby();for(const [id,m] of markers[kind])if(m.isPopupOpen?.()){const stop=stops[kind].find(s=>s.id===id);m.setPopupContent('<b>'+esc(stop?.attributes.name||id)+'</b><br>'+arrivalRows(kind,id))}};
+ const draw=()=>{if(!current())return;renderNearby();for(const [id,m] of markers[kind])if(m.isPopupOpen?.()){const stop=stops[kind].find(s=>s.id===id);m.setPopupContent('<b>'+esc(formatStopName(stop?.attributes.name||id))+'</b><br>'+arrivalRows(kind,id))}};
  // Predictions render as soon as they arrive; slow schedule fallback never blocks them.
  const live=paged('predictions?filter[route]='+modes[kind]+'&filter[stop]='+encodeURIComponent(key)+'&page[limit]=100')
  .then(pred=>{if(current()){next.pred=pred;next.predOK=true;next.at=Date.now();next.pending=false;draw()}})
@@ -267,6 +300,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRef
 function alertDateTime(value){if(!value)return'';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function alertWindow(periods){const now=Date.now()/1000;const active=(periods||[]).find(p=>(!p.start||p.start<=now)&&(!p.end||p.end>=now))||(periods||[])[0];if(!active)return'';const a=active.start?alertDateTime(active.start*1000):'Now';const b=active.end?alertDateTime(active.end*1000):'until further notice';return `${a} – ${b}`;}
 async function updateTransitAlerts(){const panel=document.querySelector('#service-alerts'),box=document.querySelector('#transitAlertDetails'),verified=document.querySelector('#transitAlertVerified');if(!panel||!box)return;try{const r=await fetch('https://api-v3.mbta.com/alerts?filter[route]=34E,CR-Franklin',{cache:'no-store'});if(!r.ok)throw Error(r.status);const j=await r.json(),alerts=j.data||[];if(!alerts.length){panel.hidden=false;box.innerHTML='<p class="transit-alert-empty">No current MBTA service alerts for the 34E or Franklin/Foxboro Line.</p>';verified.textContent='No active alerts · MBTA';const title=panel.querySelector('#service-alerts-title');if(title)title.textContent='Service alerts';return;}box.innerHTML=alerts.map(x=>{const a=x.attributes||{};const title=a.header||a.short_header||a.effect||'MBTA service alert';const desc=a.description||a.service_effect||'';const window=alertWindow(a.active_period);const updated=a.updated_at?alertDateTime(a.updated_at):'';const source=a.url||'https://www.mbta.com/alerts';return `<article class="transit-alert-item"><h3>${esc(title)}</h3>${window?`<p class="alert-window"><b>When:</b> ${esc(window)}</p>`:''}${desc?`<p>${esc(desc)}</p>`:''}<div class="alert-meta">${updated?`Last updated by MBTA ${esc(updated)} · `:''}<a href="${esc(source)}" target="_blank" rel="noopener">View official MBTA alert ↗</a></div></article>`}).join('');verified.textContent=`${alerts.length} active alert${alerts.length===1?'':'s'} · MBTA`;const title=panel.querySelector('#service-alerts-title');if(title)title.textContent=`Service alerts (${alerts.length})`;panel.hidden=false;}catch(e){panel.hidden=false;box.innerHTML='<p class="transit-alert-empty">Live MBTA alert status is temporarily unavailable. <a href="https://www.mbta.com/alerts" target="_blank" rel="noopener">Check MBTA alerts ↗</a></p>';verified.textContent='Status unavailable';const title=panel.querySelector('#service-alerts-title');if(title)title.textContent='Service alerts';}}updateTransitAlerts();setInterval(updateTransitAlerts,60000);
+
 
 
 
