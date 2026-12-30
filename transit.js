@@ -4,6 +4,7 @@ const map=L.map('detailMap',{scrollWheelZoom:false,touchZoom:true,dragging:true,
 L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri — Source: Esri, HERE, Garmin, USGS, NGA, EPA, USDA, NPS'}).addTo(map);
 const layers={bus:{vehicles:L.layerGroup(),stops:L.layerGroup(),shapes:L.layerGroup()},train:{vehicles:L.layerGroup(),stops:L.layerGroup(),shapes:L.layerGroup()}};
 const gpsLayer=L.layerGroup().addTo(map);
+const gpsDotPane=map.createPane('transitGpsDot');gpsDotPane.style.zIndex=450;
 const modes={bus:'34E',train:'CR-Franklin'};
 const el=id=>document.getElementById(id);
 const panel=el('transitNearby'), status=el('transitLocationStatus');
@@ -27,7 +28,10 @@ async function paged(path){
  return data;
 }
 function dec(str){let i=0,a=0,o=0,c=[];while(i<str.length){let b,s=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);a+=(r&1)?~(r>>1):(r>>1);s=0;r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);o+=(r&1)?~(r>>1):(r>>1);c.push([a/1e5,o/1e5])}return c}
-function vehicleIcon(kind,bearing){const emoji=kind==='bus'?'🚌':'🚆',bg=kind==='bus'?'#F2C100':'#785a91',angle=Number.isFinite(bearing)?bearing:0;return L.divIcon({className:'',html:`<div class="vehicle transit-vehicle" style="background:${bg};transform:rotate(${angle}deg)"><span style="display:block;transform:rotate(${-angle}deg)">${emoji}</span><i class="direction-arrow">▲</i></div>`,iconSize:[34,34],iconAnchor:[17,17]})}
+function vehicleIcon(kind,bearing){
+ const emoji=kind==='bus'?'🚌':'🚆',bg=kind==='bus'?'#F2C100':'#785a91',known=Number.isFinite(bearing),angle=known?bearing:0;
+ return L.divIcon({className:'transit-vehicle-marker',html:`<div class="transit-map-vehicle" style="background:${bg};transform:rotate(${angle}deg)"><span style="transform:rotate(${-angle}deg)">${emoji}</span>${known?'<span class="transit-map-arrow" aria-hidden="true">▲</span>':''}</div>`,iconSize:[44,44],iconAnchor:[22,22]})
+}
 function dirName(kind,id){
  const route=routes[kind]?.attributes||{}, n=route.direction_names?.[id], dest=route.direction_destinations?.[id];
  const fallback=kind==='bus'?(id===0?'Inbound':'Outbound'):(id===1?'Inbound':'Outbound');
@@ -45,10 +49,25 @@ const valid=s=>Number.isFinite(s?.attributes?.latitude)&&Number.isFinite(s?.attr
 const localBus=s=>{const [a,b]=coords(s);return a>42.15&&a<42.23&&b>-71.24&&b<-71.15};
 const distanceLabel=m=>m<160?Math.round(m*3.28084)+' ft':(m/1609.344).toFixed(2)+' mi';
 function nearest(kind,point,limit){return stops[kind].map(s=>({stop:s,distance:distance(point,coords(s))})).sort((a,b)=>a.distance-b.distance).slice(0,limit)}
+function highlightStops(kind){
+ for(const [id,m] of markers[kind]){
+  const active=id===selected[kind],stroke=kind==='bus'?'#003B71':'#785a91';
+  m.setStyle({color:active?'#fff':stroke,weight:active?3:2,fillColor:active?'#1266b2':'#fff',fillOpacity:1});
+  m.setRadius(active?11:kind==='bus'?5:8);
+  if(active)m.bringToFront();
+ }
+}
+function frameSelected(kind){
+ const stop=stops[kind].find(s=>s.id===selected[kind]);
+ if(!stop)return;
+ if(gps)map.fitBounds([gps.point,coords(stop)],{padding:[35,35],maxZoom:17,animate:false});
+ else map.setView(coords(stop),Math.max(map.getZoom(),16));
+}
 function chooseNearby(kind){
  if(!gps||!stops[kind].length)return;
  candidates[kind]=nearest(kind,gps.point,3);
  if(!candidates[kind].some(c=>c.stop.id===selected[kind]))selected[kind]=candidates[kind][0]?.stop.id||null;
+ highlightStops(kind);
 }
 function setView(next,{write=true}={}){
  mode=allowed.includes(next)?next:'all';
@@ -60,12 +79,15 @@ function setView(next,{write=true}={}){
  el('stationArrivals').hidden=mode==='bus';
  document.querySelectorAll('[data-transit-kind]').forEach(n=>n.hidden=mode!=='all'&&n.dataset.transitKind!==mode);
  renderNearby();
+ if(gps)frameSelected(mode==='train'?'train':'bus');
  requestRefresh();
 }
 function selectStop(kind,id,pan=true){
  const s=stops[kind].find(x=>x.id===id);if(!s)return;
+ for(const [other,m] of markers[kind])if(other!==id&&m.isPopupOpen?.())m.closePopup();
  selected[kind]=id;requestVersion++;
- if(pan){map.setView(coords(s),Math.max(map.getZoom(),16));markers[kind].get(id)?.openPopup()}
+ highlightStops(kind);
+ if(pan||gps)frameSelected(kind);
  renderNearby();refreshArrivals(kind);
 }
 function locate(){
@@ -74,9 +96,10 @@ function locate(){
  const success=p=>{
   const {latitude,longitude,accuracy}=p.coords;gps={point:[latitude,longitude],accuracy};
   gpsLayer.clearLayers();
-  L.circle(gps.point,{radius:Math.max(accuracy||0,5),color:'#1675c1',weight:1,fillOpacity:.12}).addTo(gpsLayer);
-  L.circleMarker(gps.point,{radius:7,color:'#fff',weight:2,fillColor:'#1675c1',fillOpacity:1}).bindTooltip('Your location').addTo(gpsLayer);
+  L.circle(gps.point,{radius:Math.max(accuracy||0,5),color:'#178747',weight:1,fillColor:'#22a85b',fillOpacity:.12}).addTo(gpsLayer);
+  L.circleMarker(gps.point,{pane:'transitGpsDot',radius:7,color:'#fff',weight:2,fillColor:'#178747',fillOpacity:1}).bindTooltip('Your location').addTo(gpsLayer);
   map.setView(gps.point,16);selected={bus:null,train:null};for(const k of ['bus','train'])chooseNearby(k);
+  frameSelected(mode==='train'?'train':'bus');
   status.textContent='Location found · accuracy approximately '+distanceLabel(accuracy||0)+'. Choose a stop below.';
   button.disabled=false;requestVersion++;renderNearby();
   for(const k of visibleKinds()){staticData(k);refreshArrivals(k)}
@@ -134,11 +157,11 @@ function renderNearby(){
   if(sel&&!list.some(c=>c.stop.id===sel)){const s=stops[kind].find(x=>x.id===sel);if(s)list.unshift({stop:s,distance:gps?distance(gps.point,coords(s)):null})}
   if(!list.length){section.innerHTML='<p class="transit-muted">'+(gps?'Loading nearby '+(kind==='bus'?'stops':'stations')+'…':'Use My Location or tap a '+(kind==='bus'?'bus stop':'train station')+' on the map.')+'</p>';continue}
   const previousFocus=document.activeElement?.dataset?.stopId;
-  section.innerHTML='<h3>'+(kind==='bus'?'34E bus stops':'Commuter rail stations')+'</h3><div class="transit-stop-choices">'+list.map(({stop:s,distance:m})=>'<button class="transit-stop-choice" type="button" data-stop-id="'+esc(s.id)+'" aria-pressed="'+(s.id===sel)+'"><span>'+esc(s.attributes.name)+'</span><small>'+((m===null?'':esc(distanceLabel(m))+' away · '))+'Stop '+esc(s.id)+'</small></button>').join('')+'</div>'+list.map(({stop:s})=>'<div class="transit-stop-arrivals'+(sel===s.id?' is-selected':'')+'"><b>'+esc(s.attributes.name)+'</b>'+arrivalRows(kind,s.id)+'</div>').join('');
+  section.innerHTML='<h3>'+(kind==='bus'?'34E bus stops':'Commuter rail stations')+'</h3><div class="transit-stop-choices">'+list.map(({stop:s,distance:m})=>'<button class="transit-stop-choice" type="button" data-stop-id="'+esc(s.id)+'" aria-pressed="'+(s.id===sel)+'"><span>'+esc(s.attributes.name)+'</span><small>'+((m===null?'':esc(distanceLabel(m))+' away · '))+'Stop '+esc(s.id)+'</small></button>').join('')+'</div>'+list.filter(({stop:s})=>s.id===sel).map(({stop:s})=>'<div class="transit-stop-arrivals is-selected"><b>'+esc(s.attributes.name)+'</b>'+arrivalRows(kind,s.id)+'</div>').join('');
   section.querySelectorAll('[data-stop-id]').forEach(b=>{b.addEventListener('click',()=>selectStop(kind,b.dataset.stopId));if(previousFocus===b.dataset.stopId)b.focus({preventScroll:true})});
  }
  const rail=el('stationArrivals');
- if(rail&&!gps)rail.innerHTML=stops.train.map(s=>'<div class="station-arrivals"><b>'+esc(s.attributes.name)+'</b>'+arrivalRows('train',s.id)+'</div>').join('')||'<p>Loading Norwood stations…</p>';
+ if(rail&&!gps&&!selected.train)rail.innerHTML=stops.train.map(s=>'<div class="station-arrivals"><b>'+esc(s.attributes.name)+'</b>'+arrivalRows('train',s.id)+'</div>').join('')||'<p>Loading Norwood stations…</p>';
  else if(rail)rail.innerHTML='';
 }
 // Public stop metadata only: no device coordinates or location history are stored.
@@ -153,10 +176,10 @@ function applyStops(kind,data){
  if(stops[kind].length||!data?.length)return;
  stops[kind]=data.filter(valid).filter(kind==='bus'?localBus:x=>/^(Norwood Central|Norwood Depot|Windsor Gardens)$/i.test(x.attributes.name));
  for(const x of stops[kind]){
-  const m=L.circleMarker(coords(x),{radius:kind==='bus'?6:8,color:kind==='bus'?'#003B71':'#785a91',weight:2,fillColor:'#fff',fillOpacity:1}).bindPopup(()=>'<b>'+esc(x.attributes.name)+'</b><br>'+arrivalRows(kind,x.id)).on('click',()=>selectStop(kind,x.id,false)).addTo(layers[kind].stops);
+  const m=L.circleMarker(coords(x),{radius:kind==='bus'?5:8,color:kind==='bus'?'#003B71':'#785a91',weight:2,fillColor:'#fff',fillOpacity:1}).bindPopup(()=>'<b>'+esc(x.attributes.name)+'</b><br>'+arrivalRows(kind,x.id),{autoPan:false}).on('click',()=>selectStop(kind,x.id,false)).addTo(layers[kind].stops);
   markers[kind].set(x.id,m);if(kind==='train')m.bindTooltip(esc(x.attributes.name),{permanent:true,direction:'top',className:'station-label',offset:[0,-8]});
  }
- chooseNearby(kind);renderNearby();refreshArrivals(kind);
+ chooseNearby(kind);if(gps&&(mode===kind||(mode==='all'&&kind==='bus')))frameSelected(kind);renderNearby();refreshArrivals(kind);
 }
 const staticLoading=new Map(), staticDone=new Set();
 function staticTask(key,fn){
@@ -193,9 +216,9 @@ async function refreshVehicles(kind){
  return result.data?.length||0;
 }
 function idsFor(kind){
- const ids=candidates[kind].map(c=>c.stop.id);
- if(selected[kind])ids.push(selected[kind]);if(kind==='train'&&!gps)ids.push(...stops.train.map(s=>s.id));
- return [...new Set(ids)].sort();
+ if(selected[kind])return [selected[kind]];
+ if(kind==='train'&&!gps)return stops.train.map(s=>s.id).sort();
+ return [];
 }
 function visibleKinds(){return mode==='all'?['bus','train']:[mode]}
 function refreshArrivals(kind){
@@ -244,5 +267,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRef
 function alertDateTime(value){if(!value)return'';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function alertWindow(periods){const now=Date.now()/1000;const active=(periods||[]).find(p=>(!p.start||p.start<=now)&&(!p.end||p.end>=now))||(periods||[])[0];if(!active)return'';const a=active.start?alertDateTime(active.start*1000):'Now';const b=active.end?alertDateTime(active.end*1000):'until further notice';return `${a} – ${b}`;}
 async function updateTransitAlerts(){const panel=document.querySelector('#service-alerts'),box=document.querySelector('#transitAlertDetails'),verified=document.querySelector('#transitAlertVerified');if(!panel||!box)return;try{const r=await fetch('https://api-v3.mbta.com/alerts?filter[route]=34E,CR-Franklin',{cache:'no-store'});if(!r.ok)throw Error(r.status);const j=await r.json(),alerts=j.data||[];if(!alerts.length){panel.hidden=false;box.innerHTML='<p class="transit-alert-empty">No current MBTA service alerts for the 34E or Franklin/Foxboro Line.</p>';verified.textContent='No active alerts · MBTA';const title=panel.querySelector('#service-alerts-title');if(title)title.textContent='Service alerts';return;}box.innerHTML=alerts.map(x=>{const a=x.attributes||{};const title=a.header||a.short_header||a.effect||'MBTA service alert';const desc=a.description||a.service_effect||'';const window=alertWindow(a.active_period);const updated=a.updated_at?alertDateTime(a.updated_at):'';const source=a.url||'https://www.mbta.com/alerts';return `<article class="transit-alert-item"><h3>${esc(title)}</h3>${window?`<p class="alert-window"><b>When:</b> ${esc(window)}</p>`:''}${desc?`<p>${esc(desc)}</p>`:''}<div class="alert-meta">${updated?`Last updated by MBTA ${esc(updated)} · `:''}<a href="${esc(source)}" target="_blank" rel="noopener">View official MBTA alert ↗</a></div></article>`}).join('');verified.textContent=`${alerts.length} active alert${alerts.length===1?'':'s'} · MBTA`;const title=panel.querySelector('#service-alerts-title');if(title)title.textContent=`Service alerts (${alerts.length})`;panel.hidden=false;}catch(e){panel.hidden=false;box.innerHTML='<p class="transit-alert-empty">Live MBTA alert status is temporarily unavailable. <a href="https://www.mbta.com/alerts" target="_blank" rel="noopener">Check MBTA alerts ↗</a></p>';verified.textContent='Status unavailable';const title=panel.querySelector('#service-alerts-title');if(title)title.textContent='Service alerts';}}updateTransitAlerts();setInterval(updateTransitAlerts,60000);
+
 
 
