@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T10:49:57.113522-05:00",
+  "generated_at": "2026-12-30T10:58:37.490360-05:00",
   "offline": false,
-  "events_published": 1069,
+  "events_published": 1089,
   "news_published": 120,
   "civic_notices": 87,
   "calendar_feeds": [
@@ -9,43 +9,43 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1069,
-      "generated_at": "2026-12-30T10:49:56.497847-05:00"
+      "events": 1089,
+      "generated_at": "2026-12-30T10:58:37.221731-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 96,
-      "generated_at": "2026-12-30T10:49:56.503931-05:00"
+      "events": 110,
+      "generated_at": "2026-12-30T10:58:37.226667-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 520,
-      "generated_at": "2026-12-30T10:49:56.516138-05:00"
+      "generated_at": "2026-12-30T10:58:37.236470-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 453,
-      "generated_at": "2026-12-30T10:49:56.525816-05:00"
+      "generated_at": "2026-12-30T10:58:37.244515-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-30T10:49:56.531431-05:00"
+      "generated_at": "2026-12-30T10:58:37.248895-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 14,
-      "generated_at": "2026-12-30T10:49:56.537414-05:00"
+      "generated_at": "2026-12-30T10:58:37.253637-05:00"
     }
   ],
   "recreation_programs": 105,
@@ -1586,7 +1586,7 @@
       "source_id": "irish-brewing-live-friday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 3,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1595,7 +1595,7 @@
       "source_id": "irish-brewing-live-sunday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 5,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1604,7 +1604,7 @@
       "source_id": "byblos-live-friday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 3,
+      "found": 4,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1613,7 +1613,7 @@
       "source_id": "byblos-live-saturday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 5,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1643,6 +1643,42 @@
       "found": 0,
       "note": "configured pages checked; no dated events extracted",
       "outcome": "empty",
+      "access_limited": false
+    },
+    {
+      "source_id": "irish-brewing-trivia-wednesday",
+      "ok": true,
+      "method": "verified_recurring_schedule",
+      "found": 7,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
+    },
+    {
+      "source_id": "irish-brewing-karaoke-thursday",
+      "ok": true,
+      "method": "verified_recurring_schedule",
+      "found": 5,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
+    },
+    {
+      "source_id": "irish-brewing-paddywagon-jam",
+      "ok": true,
+      "method": "verified_recurring_schedule",
+      "found": 1,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
+    },
+    {
+      "source_id": "limeys-pub-live-saturday",
+      "ok": true,
+      "method": "verified_recurring_schedule",
+      "found": 6,
+      "note": null,
+      "outcome": "events",
       "access_limited": false
     }
   ],
@@ -1702,7 +1738,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 92,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1718,7 +1754,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 55,
+      "found": 52,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
