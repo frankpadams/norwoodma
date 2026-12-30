@@ -440,6 +440,37 @@
     ]
   },
   {
+    "id": "2026-12-30-trivia-night-at-irish-brewing-boston-1fb5dc3",
+    "title": "Trivia Night at Irish Brewing Boston",
+    "start": {
+      "date": "2026-12-30",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2026-12-30",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "games_social",
+    "source_id": "irish-brewing-trivia-wednesday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Trivia Night at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2026-12-30-boys-varsity-ice-hockey-walpole-high-school-6f5ea49",
     "title": "Boys Varsity Ice Hockey @ Walpole High School — Norwood High School",
     "start": {
@@ -931,8 +962,8 @@
       "date": "2027-01-01",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/norwood-special-hours",
@@ -948,7 +979,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-01-norwood-new-years-day-hike",
@@ -1307,6 +1339,38 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-01-02-limey-s-pub-scheduled-live-music-f0b5e7f",
+    "title": "Limey's Pub — scheduled live music",
+    "start": {
+      "date": "2027-01-02",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-02",
+      "time": null
+    },
+    "venue": "Limey's Pub",
+    "address": "659 Washington Street, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "limeys-pub-live-saturday",
+    "source_url": "https://www.limeyspub.com/events.html",
+    "verification_url": "https://www.limeyspub.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Limey's Pub — scheduled live music",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "The venue advertises live music on Saturdays; performer and time have not been confirmed for this date. Check the venue's schedule for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
     ]
   },
   {
@@ -2380,8 +2444,8 @@
       "date": "2027-01-05",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/musical-bingo-4-d2mnz-5785z-ypd9r-r5wpf-bb43e-l8ey2-8prm2-xjgm9-sm9zl",
@@ -2397,7 +2461,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-05-varsity-boys-basketball-dover-sherborn-high-s-03ca4d8",
@@ -3194,6 +3259,38 @@
     ]
   },
   {
+    "id": "2027-01-06-morrill-in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset",
+    "title": "[IN-PERSON] Clean Your Clothes Closet in a Weekend: A New Year Reset",
+    "description": "In-person library watch party for organizer Jamie Novak’s live presentation on sorting, sharing, selling and storing clothes. Register through this page for the library screening; a separate virtual-attendance option is linked there. The program will not be recorded.",
+    "start": {
+      "date": "2027-01-06",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2027-01-06",
+      "time": "20:00"
+    },
+    "venue": "Morrill Memorial Library · Simoni Room",
+    "address": "33 Walpole Street, Norwood, MA 02062",
+    "town": "Norwood",
+    "category": "workshop",
+    "source_id": "library-assabet-calendar",
+    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset/",
+    "organizer": "Morrill Memorial Library",
+    "cost": null,
+    "public_access": "public",
+    "publish_candidate": true,
+    "curated_default": true,
+    "verification_status": "web_verified_official_library_2026-12-07",
+    "notes": "In-person library watch party for organizer Jamie Novak’s live presentation on sorting, sharing, selling and storing clothes. Register through this page for the library screening; a separate virtual-attendance option is linked there. The program will not be recorded.",
+    "calendar_ids": [
+      "library-calendar",
+      "norwood-community"
+    ],
+    "discovered_by": "official_organization_review",
+    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset/"
+  },
+  {
     "id": "2027-01-06-varsity-wrestling-vs-holliston-high-school-1a47b69",
     "title": "Varsity Wrestling vs Holliston High School — Norwood High School",
     "start": {
@@ -3228,38 +3325,6 @@
       "norwood-sports",
       "nps-athletics"
     ]
-  },
-  {
-    "id": "2027-01-06-morrill-in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset",
-    "title": "[IN-PERSON] Clean Your Clothes Closet in a Weekend: A New Year Reset",
-    "description": "In-person library watch party for organizer Jamie Novak’s live presentation on sorting, sharing, selling and storing clothes. Register through this page for the library screening; a separate virtual-attendance option is linked there. The program will not be recorded.",
-    "start": {
-      "date": "2027-01-06",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2027-01-06",
-      "time": "20:00"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "workshop",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset/",
-    "organizer": "Morrill Memorial Library",
-    "cost": null,
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "web_verified_official_library_2026-12-07",
-    "notes": "In-person library watch party for organizer Jamie Novak’s live presentation on sorting, sharing, selling and storing clothes. Register through this page for the library screening; a separate virtual-attendance option is linked there. The program will not be recorded.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/in-person-clean-your-clothes-closet-in-a-weekend-a-new-year-reset/"
   },
   {
     "id": "2027-01-06-tvl-girls-varsity-ice-hockey-dedham-ds-norton-ef2baff",
@@ -3323,6 +3388,37 @@
     "calendar_ids": [
       "norwood-community",
       "town-meetings"
+    ]
+  },
+  {
+    "id": "2027-01-06-trivia-night-at-irish-brewing-boston-cbff6e5",
+    "title": "Trivia Night at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-06",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-06",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "games_social",
+    "source_id": "irish-brewing-trivia-wednesday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Trivia Night at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -3569,6 +3665,38 @@
     "series": "3 Body Qigong for Health & Healing Session 1"
   },
   {
+    "id": "2027-01-07-karaoke-at-irish-brewing-boston-0aa2350",
+    "title": "Karaoke at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-07",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-07",
+      "time": "21:30"
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "music_community",
+    "source_id": "irish-brewing-karaoke-thursday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Karaoke at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Published Thursday karaoke schedule, 6:30–9:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-07-morrill-practical-philosophy-club",
     "title": "Norwood Practical Philosophy Club",
     "start": {
@@ -3653,8 +3781,8 @@
       "date": "2027-01-07",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/trivia-thursdays",
@@ -3670,7 +3798,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-08-sunnyside-up-aa",
@@ -4879,6 +5008,38 @@
     ]
   },
   {
+    "id": "2027-01-09-limey-s-pub-scheduled-live-music-d73e00b",
+    "title": "Limey's Pub — scheduled live music",
+    "start": {
+      "date": "2027-01-09",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-09",
+      "time": null
+    },
+    "venue": "Limey's Pub",
+    "address": "659 Washington Street, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "limeys-pub-live-saturday",
+    "source_url": "https://www.limeyspub.com/events.html",
+    "verification_url": "https://www.limeyspub.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Limey's Pub — scheduled live music",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "The venue advertises live music on Saturdays; performer and time have not been confirmed for this date. Check the venue's schedule for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-09-live-music-belly-dancing-at-byblos-66906d4",
     "title": "Live music & belly dancing at Byblos",
     "start": {
@@ -5582,8 +5743,8 @@
       "date": "2027-01-12",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/musical-bingo-4-d2mnz-5785z-ypd9r-r5wpf-bb43e-l8ey2-8prm2-xjgm9-gy8ar-k8r85",
@@ -5599,7 +5760,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-12-tri-valley-varsity-girls-basketball-hopkinton-c1d7290",
@@ -6389,8 +6551,8 @@
       "date": "2027-01-13",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/winter-cornhole-league",
@@ -6406,7 +6568,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-13-community-preservation-committee-meeting-8d78b1e",
@@ -6602,6 +6765,37 @@
       "norwood-community"
     ],
     "notes": "The December 9 organizer announcement explicitly names January 13 as the next meeting; the official club homepage gives the second-Wednesday 7:30 PM schedule and welcomes newcomers at Conrad’s. January end time is not stated. Announcement: https://stayhappening.com/e/njwc-december-meeting-E2IT063YKAG ."
+  },
+  {
+    "id": "2027-01-13-trivia-night-at-irish-brewing-boston-e690e95",
+    "title": "Trivia Night at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-13",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-13",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "games_social",
+    "source_id": "irish-brewing-trivia-wednesday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Trivia Night at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "2027-01-14-sunnyside-up-aa",
@@ -7120,6 +7314,38 @@
     "series": "3 Body Qigong for Health & Healing Session 2"
   },
   {
+    "id": "2027-01-14-karaoke-at-irish-brewing-boston-ee7ace8",
+    "title": "Karaoke at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-14",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-14",
+      "time": "21:30"
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "music_community",
+    "source_id": "irish-brewing-karaoke-thursday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Karaoke at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Published Thursday karaoke schedule, 6:30–9:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-14-morrill-practical-philosophy-club",
     "title": "Norwood Practical Philosophy Club",
     "start": {
@@ -7237,8 +7463,8 @@
       "date": "2027-01-14",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/trivia-thursdays-wfwjk",
@@ -7254,7 +7480,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-15-sunnyside-up-aa",
@@ -8219,6 +8446,38 @@
     ]
   },
   {
+    "id": "2027-01-16-limey-s-pub-scheduled-live-music-364e1d3",
+    "title": "Limey's Pub — scheduled live music",
+    "start": {
+      "date": "2027-01-16",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-16",
+      "time": null
+    },
+    "venue": "Limey's Pub",
+    "address": "659 Washington Street, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "limeys-pub-live-saturday",
+    "source_url": "https://www.limeyspub.com/events.html",
+    "verification_url": "https://www.limeyspub.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Limey's Pub — scheduled live music",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "The venue advertises live music on Saturdays; performer and time have not been confirmed for this date. Check the venue's schedule for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-16-live-music-belly-dancing-at-byblos-5fb172a",
     "title": "Live music & belly dancing at Byblos",
     "start": {
@@ -8372,6 +8631,38 @@
     "series": "Norwood Sunday Social Dance",
     "notes": "Public social dancing with ballroom, Latin and swing music, partner and line dances, and snacks and beverages. Newcomers welcome; no partner required. Dancing 6–9 PM. The organizer's current schedule confirms this date; check for changes.",
     "calendar_ids": [
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-17-paddywagon-open-trad-jam-irish-brewing-boston-b77aff9",
+    "title": "Paddywagon Open Trad Jam — Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-17",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-17",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "music_community",
+    "source_id": "irish-brewing-paddywagon-jam",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Paddywagon Open Trad Jam — Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Open traditional Irish music jam, third Sunday of the month; players welcome. The venue does not publish a jam-specific time; check its schedule before attending.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
       "norwood-community"
     ]
   },
@@ -8971,8 +9262,8 @@
       "date": "2027-01-19",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/musical-bingo-4-d2mnz-5785z-ypd9r-r5wpf-bb43e-l8ey2-8prm2-xjgm9-gy8ar-k8r85-gc3wb",
@@ -8988,7 +9279,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-19-varsity-boys-basketball-vs-medway-high-school-7297a8c",
@@ -9780,8 +10072,8 @@
       "date": "2027-01-20",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/winter-cornhole-league-yrnnk",
@@ -9797,7 +10089,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-20-community-preservation-committee-meeting-d1f1252",
@@ -9862,6 +10155,37 @@
     "public_access_status": "inferred_public",
     "access_type": "public",
     "public_access_evidence": "public attendance/registration signal"
+  },
+  {
+    "id": "2027-01-20-trivia-night-at-irish-brewing-boston-e3a14f3",
+    "title": "Trivia Night at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-20",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-20",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "games_social",
+    "source_id": "irish-brewing-trivia-wednesday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Trivia Night at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
+    ]
   },
   {
     "id": "2027-01-21-sunnyside-up-aa",
@@ -10241,6 +10565,38 @@
     "series": "3 Body Qigong for Health & Healing Session 3"
   },
   {
+    "id": "2027-01-21-karaoke-at-irish-brewing-boston-40c4f8a",
+    "title": "Karaoke at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-21",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-21",
+      "time": "21:30"
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "music_community",
+    "source_id": "irish-brewing-karaoke-thursday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Karaoke at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Published Thursday karaoke schedule, 6:30–9:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-21-morrill-practical-philosophy-club",
     "title": "Norwood Practical Philosophy Club",
     "start": {
@@ -10389,8 +10745,8 @@
       "date": "2027-01-21",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/trivia-thursdays-wfwjk-zfw2j",
@@ -10406,7 +10762,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-21-boys-varsity-indoor-track-ashland-high-school-13eeaf8",
@@ -11647,6 +12004,38 @@
     ]
   },
   {
+    "id": "2027-01-23-limey-s-pub-scheduled-live-music-d35f74a",
+    "title": "Limey's Pub — scheduled live music",
+    "start": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-23",
+      "time": null
+    },
+    "venue": "Limey's Pub",
+    "address": "659 Washington Street, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "limeys-pub-live-saturday",
+    "source_url": "https://www.limeyspub.com/events.html",
+    "verification_url": "https://www.limeyspub.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Limey's Pub — scheduled live music",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "The venue advertises live music on Saturdays; performer and time have not been confirmed for this date. Check the venue's schedule for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-23-live-music-belly-dancing-at-byblos-960fa51",
     "title": "Live music & belly dancing at Byblos",
     "start": {
@@ -12687,8 +13076,8 @@
       "date": "2027-01-26",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/musical-bingo-4-d2mnz-5785z-ypd9r-r5wpf-bb43e-l8ey2-8prm2-xjgm9-gy8ar-k8r85-gc3wb-j2m2f",
@@ -12704,7 +13093,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-26-varsity-boys-basketball-bellingham-high-schoo-dbb812c",
@@ -13433,8 +13823,8 @@
       "date": "2027-01-27",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/winter-cornhole-league-yrnnk-hddfp",
@@ -13450,7 +13840,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-27-school-committee-meeting-7119d43",
@@ -13574,6 +13965,37 @@
     "calendar_ids": [
       "norwood-community",
       "town-meetings"
+    ]
+  },
+  {
+    "id": "2027-01-27-trivia-night-at-irish-brewing-boston-67f686a",
+    "title": "Trivia Night at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-27",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-01-27",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "games_social",
+    "source_id": "irish-brewing-trivia-wednesday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Trivia Night at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -13925,6 +14347,38 @@
     "series": "3 Body Qigong for Health & Healing Session 4"
   },
   {
+    "id": "2027-01-28-karaoke-at-irish-brewing-boston-f3292aa",
+    "title": "Karaoke at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-28",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-01-28",
+      "time": "21:30"
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "music_community",
+    "source_id": "irish-brewing-karaoke-thursday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Karaoke at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Published Thursday karaoke schedule, 6:30–9:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-28-morrill-practical-philosophy-club",
     "title": "Norwood Practical Philosophy Club",
     "start": {
@@ -14009,8 +14463,8 @@
       "date": "2027-01-28",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/trivia-thursdays-wfwjk-zfw2j-2a67x",
@@ -14026,7 +14480,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-28-early-release-all-schools-46f7c96",
@@ -14450,6 +14905,38 @@
     ]
   },
   {
+    "id": "2027-01-29-live-music-at-irish-brewing-boston-dec14ea",
+    "title": "Live music at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-29",
+      "time": "19:00"
+    },
+    "end": {
+      "date": "2027-01-29",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "irish-brewing-live-friday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-29-varsity-gymnastics-mads-c19fd2c",
     "title": "Varsity Gymnastics @ MADS — Norwood High School",
     "start": {
@@ -14508,6 +14995,38 @@
     "verification_status": "official_venue_dated_calendar",
     "discovered_by": "official_organization_review",
     "notes": "Official venue listing; UTC-style card date converted to Eastern. Confirm changes with venue.",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-29-live-music-belly-dancing-at-byblos-23865a1",
+    "title": "Live music & belly dancing at Byblos",
+    "start": {
+      "date": "2027-01-29",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-29",
+      "time": null
+    },
+    "venue": "Byblos Restaurant",
+    "address": "678 Washington St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "byblos-live-friday",
+    "source_url": "https://byblosrestaurant.com/entertainment/",
+    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music & belly dancing at Byblos",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-arts",
       "norwood-community"
@@ -14836,33 +15355,6 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/special-screening-odyssey-2/"
   },
   {
-    "id": "2027-01-30-vfw-post-2452-meat-raffle-4abcdeb",
-    "title": "VFW Post 2452 Meat Raffle",
-    "start": {
-      "date": "2027-01-30",
-      "time": "14:00"
-    },
-    "end": {
-      "date": "2027-01-30",
-      "time": "17:00"
-    },
-    "venue": "Norwood VFW Post 2452",
-    "address": "193 Dean St, Norwood, MA 02062",
-    "category": "community",
-    "source_id": "vfw-post-2452-meat-raffle",
-    "source_url": "https://www.norwoodtownnews.com/2026/04/28/570769/calendar-may-2026",
-    "cost": "$2 per drawing; $20 pre-buy",
-    "public_access": "public",
-    "series": "VFW Post 2452 Meat Raffle",
-    "publish_candidate": true,
-    "verification_status": "established_recurring_schedule",
-    "notes": "Open to the public. Established weekly Saturday raffle, 2-5 p.m., during the September-May season.",
-    "discovered_by": "scheduled_recurring_series",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2027-01-30-varsity-boys-swimming-1-dover-sherborn-high-s-96bacd8",
     "title": "Varsity Boys Swimming 1 @ Dover-Sherborn High School — Norwood High School",
     "start": {
@@ -14930,6 +15422,33 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-01-30-vfw-post-2452-meat-raffle-4abcdeb",
+    "title": "VFW Post 2452 Meat Raffle",
+    "start": {
+      "date": "2027-01-30",
+      "time": "14:00"
+    },
+    "end": {
+      "date": "2027-01-30",
+      "time": "17:00"
+    },
+    "venue": "Norwood VFW Post 2452",
+    "address": "193 Dean St, Norwood, MA 02062",
+    "category": "community",
+    "source_id": "vfw-post-2452-meat-raffle",
+    "source_url": "https://www.norwoodtownnews.com/2026/04/28/570769/calendar-may-2026",
+    "cost": "$2 per drawing; $20 pre-buy",
+    "public_access": "public",
+    "series": "VFW Post 2452 Meat Raffle",
+    "publish_candidate": true,
+    "verification_status": "established_recurring_schedule",
+    "notes": "Open to the public. Established weekly Saturday raffle, 2-5 p.m., during the September-May season.",
+    "discovered_by": "scheduled_recurring_series",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -15131,6 +15650,70 @@
     ]
   },
   {
+    "id": "2027-01-30-limey-s-pub-scheduled-live-music-4d8f0a0",
+    "title": "Limey's Pub — scheduled live music",
+    "start": {
+      "date": "2027-01-30",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-30",
+      "time": null
+    },
+    "venue": "Limey's Pub",
+    "address": "659 Washington Street, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "limeys-pub-live-saturday",
+    "source_url": "https://www.limeyspub.com/events.html",
+    "verification_url": "https://www.limeyspub.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Limey's Pub — scheduled live music",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "The venue advertises live music on Saturdays; performer and time have not been confirmed for this date. Check the venue's schedule for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-30-live-music-belly-dancing-at-byblos-db9248d",
+    "title": "Live music & belly dancing at Byblos",
+    "start": {
+      "date": "2027-01-30",
+      "time": null
+    },
+    "end": {
+      "date": "2027-01-30",
+      "time": null
+    },
+    "venue": "Byblos Restaurant",
+    "address": "678 Washington St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "byblos-live-saturday",
+    "source_url": "https://byblosrestaurant.com/entertainment/",
+    "verification_url": "https://byblosrestaurant.com/entertainment/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music & belly dancing at Byblos",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-01-31-jv-girl-s-basketball-bridgewater-raynham-regi-205d549",
     "title": "JV Girl's Basketball @ Bridgewater-Raynham Regional High School — Norwood High School",
     "start": {
@@ -15207,8 +15790,8 @@
       "date": "2027-01-31",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/mahjong-101-and-102",
@@ -15224,7 +15807,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-01-31-varsity-girl-s-basketball-bridgewater-raynham-adbd834",
@@ -15292,6 +15876,38 @@
     "calendar_ids": [
       "norwood-arts",
       "norwood-family"
+    ]
+  },
+  {
+    "id": "2027-01-31-live-music-at-irish-brewing-boston-d7beee0",
+    "title": "Live music at Irish Brewing Boston",
+    "start": {
+      "date": "2027-01-31",
+      "time": "15:00"
+    },
+    "end": {
+      "date": "2027-01-31",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "live_music",
+    "source_id": "irish-brewing-live-sunday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Live music at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular venue schedule; performer and holiday exceptions subject to confirmation. Check venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
     ]
   },
   {
@@ -16581,8 +17197,8 @@
       "date": "2027-02-03",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/winter-cornhole-league-yrnnk-hddfp-287fz",
@@ -16598,7 +17214,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-02-03-community-preservation-committee-meeting-48aed7a",
@@ -16627,6 +17244,37 @@
     "calendar_ids": [
       "norwood-community",
       "town-meetings"
+    ]
+  },
+  {
+    "id": "2027-02-03-trivia-night-at-irish-brewing-boston-f7dc1e0",
+    "title": "Trivia Night at Irish Brewing Boston",
+    "start": {
+      "date": "2027-02-03",
+      "time": "19:30"
+    },
+    "end": {
+      "date": "2027-02-03",
+      "time": null
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "games_social",
+    "source_id": "irish-brewing-trivia-wednesday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Trivia Night at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -16811,8 +17459,8 @@
       "date": "2027-02-04",
       "time": null
     },
-    "venue": null,
-    "address": null,
+    "venue": "Castle Island Brewing — Norwood Taproom",
+    "address": "31 Astor Avenue, Norwood, MA 02062",
     "category": "community",
     "source_id": "castle-island-calendar",
     "source_url": "https://www.castleislandbeer.com/calendar/trivia-thursdays-wfwjk-zfw2j-2a67x-62we8",
@@ -16828,7 +17476,8 @@
     "public_access_evidence": "explicit event access field",
     "calendar_ids": [
       "norwood-community"
-    ]
+    ],
+    "town": "Norwood"
   },
   {
     "id": "2027-02-04-junior-varsity-gymnastics-vs-norton-high-scho-2dc349b",
@@ -25798,41 +26447,6 @@
     ]
   },
   {
-    "id": "2027-03-31-varsity-softball-westwood-high-school-17a3538",
-    "title": "Varsity Softball @ Westwood High School — Norwood High School",
-    "start": {
-      "date": "2027-03-31",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-03-31",
-      "time": "17:45"
-    },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
-    "address": "200 Nahatan Street, Westwood MA 02090",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Westwood High School Subsite: High School Softball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-03-31-varsity-baseball-westwood-high-school-51453de",
     "title": "Varsity baseball @ Westwood High School — Norwood High School",
     "start": {
@@ -25855,6 +26469,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Westwood High School Subsite: High School Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-03-31-varsity-softball-westwood-high-school-17a3538",
+    "title": "Varsity Softball @ Westwood High School — Norwood High School",
+    "start": {
+      "date": "2027-03-31",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-03-31",
+      "time": "17:45"
+    },
+    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "address": "200 Nahatan Street, Westwood MA 02090",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Westwood High School Subsite: High School Softball Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -26213,41 +26862,6 @@
     ]
   },
   {
-    "id": "2027-04-02-varsity-softball-ashland-high-school-6800d2f",
-    "title": "Varsity Softball @ Ashland High School — Norwood High School",
-    "start": {
-      "date": "2027-04-02",
-      "time": "16:45"
-    },
-    "end": {
-      "date": "2027-04-02",
-      "time": "18:45"
-    },
-    "venue": "65 East Union St, Ashland MA 01721",
-    "address": "65 East Union St, Ashland MA 01721",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Ashland HS Subsite: Softball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-02-varsity-baseball-ashland-high-school-bee9cb9",
     "title": "Varsity baseball @ Ashland High School — Norwood High School",
     "start": {
@@ -26270,6 +26884,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Ashland Middle School Subsite: Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-02-varsity-softball-ashland-high-school-6800d2f",
+    "title": "Varsity Softball @ Ashland High School — Norwood High School",
+    "start": {
+      "date": "2027-04-02",
+      "time": "16:45"
+    },
+    "end": {
+      "date": "2027-04-02",
+      "time": "18:45"
+    },
+    "venue": "65 East Union St, Ashland MA 01721",
+    "address": "65 East Union St, Ashland MA 01721",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Ashland HS Subsite: Softball Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -26593,41 +27242,6 @@
     ]
   },
   {
-    "id": "2027-04-05-varsity-softball-norton-high-school-a21bd5f",
-    "title": "Varsity Softball @ Norton High School — Norwood High School",
-    "start": {
-      "date": "2027-04-05",
-      "time": "17:00"
-    },
-    "end": {
-      "date": "2027-04-05",
-      "time": "19:00"
-    },
-    "venue": "66 W Main Street, Norton MA 02766",
-    "address": "66 W Main Street, Norton MA 02766",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Norton High School Subsite: Softball Field #1 (HS)",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-05-varsity-baseball-norton-high-school-59e7bda",
     "title": "Varsity baseball @ Norton High School — Norwood High School",
     "start": {
@@ -26650,6 +27264,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Norton High School Subsite: Veterans Field (MP)",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-05-varsity-softball-norton-high-school-a21bd5f",
+    "title": "Varsity Softball @ Norton High School — Norwood High School",
+    "start": {
+      "date": "2027-04-05",
+      "time": "17:00"
+    },
+    "end": {
+      "date": "2027-04-05",
+      "time": "19:00"
+    },
+    "venue": "66 W Main Street, Norton MA 02766",
+    "address": "66 W Main Street, Norton MA 02766",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Norton High School Subsite: Softball Field #1 (HS)",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -27049,42 +27698,6 @@
     ]
   },
   {
-    "id": "2027-04-07-varsity-softball-vs-millis-high-school-3bb1a71",
-    "title": "Varsity Softball vs Millis High School — Norwood High School",
-    "start": {
-      "date": "2027-04-07",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-04-07",
-      "time": "18:30"
-    },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
-    "address": "33 George Willett Parkway, Norwood MA 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-07-varsity-baseball-vs-millis-high-school-885cc2e",
     "title": "Varsity baseball vs Millis High School — Norwood High School",
     "start": {
@@ -27107,6 +27720,42 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Balch School Field (Norwood) Subsite: Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-07-varsity-softball-vs-millis-high-school-3bb1a71",
+    "title": "Varsity Softball vs Millis High School — Norwood High School",
+    "start": {
+      "date": "2027-04-07",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-04-07",
+      "time": "18:30"
+    },
+    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "address": "33 George Willett Parkway, Norwood MA 02062",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -28178,41 +28827,6 @@
     ]
   },
   {
-    "id": "2027-04-12-varsity-softball-dedham-high-school-db54aa5",
-    "title": "Varsity Softball @ Dedham High School — Norwood High School",
-    "start": {
-      "date": "2027-04-12",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-04-12",
-      "time": "18:30"
-    },
-    "venue": "140 Whiting Ave, Dedham MA 02026",
-    "address": "140 Whiting Ave, Dedham MA 02026",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Dedham High School Subsite: Loewen Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-12-varsity-baseball-dedham-high-school-119fb86",
     "title": "Varsity baseball @ Dedham High School — Norwood High School",
     "start": {
@@ -28235,6 +28849,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Dedham Memorial Park Subsite: Heaphy Baseball Field (Front)",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-12-varsity-softball-dedham-high-school-db54aa5",
+    "title": "Varsity Softball @ Dedham High School — Norwood High School",
+    "start": {
+      "date": "2027-04-12",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-04-12",
+      "time": "18:30"
+    },
+    "venue": "140 Whiting Ave, Dedham MA 02026",
+    "address": "140 Whiting Ave, Dedham MA 02026",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Dedham High School Subsite: Loewen Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -28592,42 +29241,6 @@
     ]
   },
   {
-    "id": "2027-04-14-varsity-softball-vs-hopkinton-high-school-8879d6a",
-    "title": "Varsity Softball vs Hopkinton High School — Norwood High School",
-    "start": {
-      "date": "2027-04-14",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-04-14",
-      "time": "18:30"
-    },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
-    "address": "33 George Willett Parkway, Norwood MA 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-14-varsity-baseball-vs-hopkinton-high-school-b614d52",
     "title": "Varsity baseball vs Hopkinton High School — Norwood High School",
     "start": {
@@ -28650,6 +29263,42 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Balch School Field (Norwood) Subsite: Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-14-varsity-softball-vs-hopkinton-high-school-8879d6a",
+    "title": "Varsity Softball vs Hopkinton High School — Norwood High School",
+    "start": {
+      "date": "2027-04-14",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-04-14",
+      "time": "18:30"
+    },
+    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "address": "33 George Willett Parkway, Norwood MA 02062",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -30160,41 +30809,6 @@
     ]
   },
   {
-    "id": "2027-04-26-varsity-softball-medfield-senior-high-school-e2007a9",
-    "title": "Varsity Softball @ Medfield Senior High School — Norwood High School",
-    "start": {
-      "date": "2027-04-26",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-04-26",
-      "time": "19:30"
-    },
-    "venue": "88R South St., Medfield MA 02052",
-    "address": "88R South St., Medfield MA 02052",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Medfield HS Subsite: Schilling Softball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-26-varsity-baseball-medfield-senior-high-school-f668cca",
     "title": "Varsity baseball @ Medfield Senior High School — Norwood High School",
     "start": {
@@ -30217,6 +30831,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Medfield HS Subsite: Schilling Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-26-varsity-softball-medfield-senior-high-school-e2007a9",
+    "title": "Varsity Softball @ Medfield Senior High School — Norwood High School",
+    "start": {
+      "date": "2027-04-26",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-04-26",
+      "time": "19:30"
+    },
+    "venue": "88R South St., Medfield MA 02052",
+    "address": "88R South St., Medfield MA 02052",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Medfield HS Subsite: Schilling Softball Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -30508,41 +31157,6 @@
     ]
   },
   {
-    "id": "2027-04-28-varsity-softball-holliston-high-school-12ebf55",
-    "title": "Varsity Softball @ Holliston High School — Norwood High School",
-    "start": {
-      "date": "2027-04-28",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-04-28",
-      "time": "18:30"
-    },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
-    "address": "370 Hollis Street, Holliston Massachusetts 01746",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Holliston High School Subsite: HHS Softball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-28-varsity-baseball-holliston-high-school-35c27bd",
     "title": "Varsity baseball @ Holliston High School — Norwood High School",
     "start": {
@@ -30565,6 +31179,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Holliston High School Subsite: HHS Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-28-varsity-softball-holliston-high-school-12ebf55",
+    "title": "Varsity Softball @ Holliston High School — Norwood High School",
+    "start": {
+      "date": "2027-04-28",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-04-28",
+      "time": "18:30"
+    },
+    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "address": "370 Hollis Street, Holliston Massachusetts 01746",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Holliston High School Subsite: HHS Softball Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -30677,41 +31326,6 @@
     ]
   },
   {
-    "id": "2027-04-29-jv-baseball-dover-sherborn-high-school-0cca0f7",
-    "title": "JV baseball @ Dover-Sherborn High School — Norwood High School",
-    "start": {
-      "date": "2027-04-29",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2027-04-29",
-      "time": "18:00"
-    },
-    "venue": "9 Junction Street, Dover MA 02030",
-    "address": "9 Junction Street, Dover MA 02030",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-jv-baseball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys JV Baseball",
-    "public_access": "public",
-    "series": "Norwood Boys JV Baseball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: baseball Level: JV Team: Norwood High School Site: Dover-Sherborn HS Subsite: Baseball Diamond",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-29-junior-varsity-softball-dover-sherborn-high-s-3ff9b0a",
     "title": "Junior Varsity Softball @ Dover-Sherborn High School — Norwood High School",
     "start": {
@@ -30734,6 +31348,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Dover-Sherborn HS Subsite: Softball Diamond",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-29-jv-baseball-dover-sherborn-high-school-0cca0f7",
+    "title": "JV baseball @ Dover-Sherborn High School — Norwood High School",
+    "start": {
+      "date": "2027-04-29",
+      "time": "16:00"
+    },
+    "end": {
+      "date": "2027-04-29",
+      "time": "18:00"
+    },
+    "venue": "9 Junction Street, Dover MA 02030",
+    "address": "9 Junction Street, Dover MA 02030",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-boys-jv-baseball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Boys JV Baseball",
+    "public_access": "public",
+    "series": "Norwood Boys JV Baseball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: baseball Level: JV Team: Norwood High School Site: Dover-Sherborn HS Subsite: Baseball Diamond",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -30853,42 +31502,6 @@
     ]
   },
   {
-    "id": "2027-04-29-varsity-softball-vs-dover-sherborn-high-schoo-bc244a8",
-    "title": "Varsity Softball vs Dover-Sherborn High School — Norwood High School",
-    "start": {
-      "date": "2027-04-29",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-04-29",
-      "time": "18:30"
-    },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
-    "address": "33 George Willett Parkway, Norwood MA 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-04-29-varsity-baseball-vs-dover-sherborn-high-schoo-6f78e6b",
     "title": "Varsity baseball vs Dover-Sherborn High School — Norwood High School",
     "start": {
@@ -30911,6 +31524,42 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Balch School Field (Norwood) Subsite: Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-04-29-varsity-softball-vs-dover-sherborn-high-schoo-bc244a8",
+    "title": "Varsity Softball vs Dover-Sherborn High School — Norwood High School",
+    "start": {
+      "date": "2027-04-29",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-04-29",
+      "time": "18:30"
+    },
+    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "address": "33 George Willett Parkway, Norwood MA 02062",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -31482,41 +32131,6 @@
     ]
   },
   {
-    "id": "2027-05-03-varsity-softball-medway-high-school-49543ab",
-    "title": "Varsity Softball @ Medway High School — Norwood High School",
-    "start": {
-      "date": "2027-05-03",
-      "time": "16:45"
-    },
-    "end": {
-      "date": "2027-05-03",
-      "time": "19:00"
-    },
-    "venue": "88 Summer Street, Medway MA 02053",
-    "address": "88 Summer Street, Medway MA 02053",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Medway High School (School Teams) Subsite: Lamson Turf",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-05-03-varsity-baseball-medway-high-school-eec79eb",
     "title": "Varsity baseball @ Medway High School — Norwood High School",
     "start": {
@@ -31539,6 +32153,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Medway High School (School Teams) Subsite: Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-05-03-varsity-softball-medway-high-school-49543ab",
+    "title": "Varsity Softball @ Medway High School — Norwood High School",
+    "start": {
+      "date": "2027-05-03",
+      "time": "16:45"
+    },
+    "end": {
+      "date": "2027-05-03",
+      "time": "19:00"
+    },
+    "venue": "88 Summer Street, Medway MA 02053",
+    "address": "88 Summer Street, Medway MA 02053",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Medway High School (School Teams) Subsite: Lamson Turf",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -31828,42 +32477,6 @@
     ]
   },
   {
-    "id": "2027-05-05-varsity-softball-vs-bellingham-high-school-4a61f83",
-    "title": "Varsity Softball vs Bellingham High School — Norwood High School",
-    "start": {
-      "date": "2027-05-05",
-      "time": "16:00"
-    },
-    "end": {
-      "date": "2027-05-05",
-      "time": "18:00"
-    },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
-    "address": "33 George Willett Parkway, Norwood MA 02062",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls Varsity Softball",
-    "public_access": "public",
-    "series": "Norwood Girls Varsity Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-05-05-varsity-baseball-vs-bellingham-high-school-cfec3b5",
     "title": "Varsity baseball vs Bellingham High School — Norwood High School",
     "start": {
@@ -31886,6 +32499,42 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: Varsity Team: Norwood High School Site: Balch School Field (Norwood) Subsite: Baseball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-community",
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-05-05-varsity-softball-vs-bellingham-high-school-4a61f83",
+    "title": "Varsity Softball vs Bellingham High School — Norwood High School",
+    "start": {
+      "date": "2027-05-05",
+      "time": "16:00"
+    },
+    "end": {
+      "date": "2027-05-05",
+      "time": "18:00"
+    },
+    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "address": "33 George Willett Parkway, Norwood MA 02062",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-varsity-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls Varsity Softball",
+    "public_access": "public",
+    "series": "Norwood Girls Varsity Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Varsity Team: Norwood High School Site: Cleveland School Subsite: Lower Softball Diamond",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -32169,6 +32818,41 @@
     ]
   },
   {
+    "id": "2027-05-06-junior-varsity-softball-ashland-high-school-8c61821",
+    "title": "Junior Varsity Softball @ Ashland High School — Norwood High School",
+    "start": {
+      "date": "2027-05-06",
+      "time": "16:45"
+    },
+    "end": {
+      "date": "2027-05-06",
+      "time": "17:15"
+    },
+    "venue": "65 East Union St, Ashland MA 01721",
+    "address": "65 East Union St, Ashland MA 01721",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-jv-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls JV Softball",
+    "public_access": "public",
+    "series": "Norwood Girls JV Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Ashland HS Subsite: Softball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
     "id": "2027-05-06-jv-baseball-ashland-high-school-jv1-34df820",
     "title": "JV baseball @ Ashland High School - JV1 — Norwood High School",
     "start": {
@@ -32226,41 +32910,6 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: baseball Level: JV Team: Norwood High School Site: Ashland Middle School Subsite: Baseball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
-    "id": "2027-05-06-junior-varsity-softball-ashland-high-school-8c61821",
-    "title": "Junior Varsity Softball @ Ashland High School — Norwood High School",
-    "start": {
-      "date": "2027-05-06",
-      "time": "16:45"
-    },
-    "end": {
-      "date": "2027-05-06",
-      "time": "17:15"
-    },
-    "venue": "65 East Union St, Ashland MA 01721",
-    "address": "65 East Union St, Ashland MA 01721",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-jv-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls JV Softball",
-    "public_access": "public",
-    "series": "Norwood Girls JV Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Ashland HS Subsite: Softball Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -32908,41 +33557,6 @@
     ]
   },
   {
-    "id": "2027-05-10-jv-baseball-westwood-high-school-ff76153",
-    "title": "JV baseball @ Westwood High School — Norwood High School",
-    "start": {
-      "date": "2027-05-10",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-05-10",
-      "time": "18:30"
-    },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
-    "address": "200 Nahatan Street, Westwood MA 02090",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-jv-baseball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys JV Baseball",
-    "public_access": "public",
-    "series": "Norwood Boys JV Baseball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: baseball Level: JV Team: Norwood High School Site: Westwood High School Subsite: High School Baseball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-05-10-junior-varsity-softball-westwood-high-school-85d1775",
     "title": "Junior Varsity Softball @ Westwood High School — Norwood High School",
     "start": {
@@ -32965,6 +33579,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Westwood High School Subsite: High School Softball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-05-10-jv-baseball-westwood-high-school-ff76153",
+    "title": "JV baseball @ Westwood High School — Norwood High School",
+    "start": {
+      "date": "2027-05-10",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-05-10",
+      "time": "18:30"
+    },
+    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "address": "200 Nahatan Street, Westwood MA 02090",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-boys-jv-baseball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Boys JV Baseball",
+    "public_access": "public",
+    "series": "Norwood Boys JV Baseball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: baseball Level: JV Team: Norwood High School Site: Westwood High School Subsite: High School Baseball Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -33851,41 +34500,6 @@
     ]
   },
   {
-    "id": "2027-05-17-jv-baseball-medfield-senior-high-school-7acb755",
-    "title": "JV baseball @ Medfield Senior High School — Norwood High School",
-    "start": {
-      "date": "2027-05-17",
-      "time": "16:30"
-    },
-    "end": {
-      "date": "2027-05-17",
-      "time": "19:30"
-    },
-    "venue": "88R South St., Medfield MA 02052",
-    "address": "88R South St., Medfield MA 02052",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-jv-baseball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys JV Baseball",
-    "public_access": "public",
-    "series": "Norwood Boys JV Baseball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: baseball Level: JV Team: Norwood High School Site: Medfield HS Subsite: Schilling Baseball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-05-17-junior-varsity-softball-medfield-senior-high--9f158c8",
     "title": "Junior Varsity Softball @ Medfield Senior High School — Norwood High School",
     "start": {
@@ -33908,6 +34522,41 @@
     "publish_candidate": true,
     "verification_status": "auto_primary_source",
     "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Medfield HS Subsite: Schilling Softball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
+    "id": "2027-05-17-jv-baseball-medfield-senior-high-school-7acb755",
+    "title": "JV baseball @ Medfield Senior High School — Norwood High School",
+    "start": {
+      "date": "2027-05-17",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-05-17",
+      "time": "19:30"
+    },
+    "venue": "88R South St., Medfield MA 02052",
+    "address": "88R South St., Medfield MA 02052",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-boys-jv-baseball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Boys JV Baseball",
+    "public_access": "public",
+    "series": "Norwood Boys JV Baseball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: baseball Level: JV Team: Norwood High School Site: Medfield HS Subsite: Schilling Baseball Field",
     "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
