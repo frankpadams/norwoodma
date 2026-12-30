@@ -7,7 +7,8 @@ const status=document.getElementById('norwoodNativeOutagesStatus');
 const map=window.norwoodTrailMap;
 const mapReady=Boolean(toggle&&status&&map&&window.L);
 if(!home&&!mapReady)return;
-const source='/data/norwood-utility-outages.geojson';
+const source='https://norwood-outage-feed.frankpadams.workers.dev/outages';
+const fallback='/data/norwood-utility-outages.geojson';
 const panel=document.getElementById('utilityOutages');
 const mapLink=new URLSearchParams(location.search).get('outages')==='1';
 let layer=null;
@@ -78,20 +79,38 @@ function showMapStatus(){
  const time=new Date(lastUpdated).toLocaleTimeString();
  status.textContent=lastFeatures.length?'Power outage locations shown. Updated '+time+'.':'No mapped power outages reported in the latest provider feed. Updated '+time+'.';
 }
+function isCurrent(data,now){
+ const meta=data.metadata||{},age=now-Date.parse(meta.updated_at);
+ return meta.status==='connected'&&Number.isFinite(age)&&age>=-120000&&age<30*60000;
+}
+async function getSnapshot(url){
+ const response=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw Error('Outage feed unavailable');
+ const data=await response.json();
+ if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('Invalid outage data');
+ return data;
+}
 async function refresh(){
  if(busy)return;
  busy=true;
  try{
-  const response=await fetch(source+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});
-  if(!response.ok)throw Error('Outage feed unavailable');
-  const data=await response.json(),now=Date.now(),meta=data.metadata||{},updated=Date.parse(meta.updated_at),age=now-updated;
-  if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('Invalid outage data');
-  const features=validFeatures(data.features,now);
-  if(meta.status==='connected'&&Number.isFinite(age)&&age>=-120000&&age<30*60000){
-   lastFeatures=features;lastUpdated=updated;feedState='current';
+  let primary=null,backup=null,now=Date.now();
+  try{primary=await getSnapshot(source);}catch(e){}
+  if(!primary||!isCurrent(primary,Date.now())){
+   try{backup=await getSnapshot(fallback);}catch(e){}
+  }
+  now=Date.now();
+  const candidates=[primary,backup].filter(Boolean).filter(data=>Number.isFinite(Date.parse(data.metadata?.updated_at))).sort((a,b)=>Date.parse(b.metadata.updated_at)-Date.parse(a.metadata.updated_at));
+  const data=candidates.find(d=>isCurrent(d,now))||candidates[0];
+  if(data&&isCurrent(data,now)&&(!lastUpdated||Date.parse(data.metadata.updated_at)>=lastUpdated)){
+   lastFeatures=validFeatures(data.features,now);lastUpdated=Date.parse(data.metadata.updated_at);feedState='current';
+  }else if(lastUpdated&&now-lastUpdated<30*60000&&feedState==='current'){
+   // Keep a recently verified snapshot if the request briefly fails.
   }else{
-   // Do not clear a previously reported outage merely because the feed failed.
-   if(features.length)lastFeatures=features;
+   if(data&&(!lastUpdated||Date.parse(data.metadata.updated_at)>=lastUpdated)){
+    const features=validFeatures(data.features,now);
+    if(features.length){lastFeatures=features;lastUpdated=Date.parse(data.metadata.updated_at);}
+   }
    feedState='unavailable';
   }
  }catch(e){feedState='unavailable';}
