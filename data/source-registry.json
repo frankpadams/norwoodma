@@ -13935,7 +13935,7 @@
         "frequency": "weekly",
         "byweekday": "FR"
       },
-      "rolling_days": 28,
+      "rolling_days": 35,
       "excluded_month_days": [
         "12-25",
         "01-01"
@@ -13956,7 +13956,7 @@
     },
     "verification": {
       "status": "web_checked",
-      "verified_at": "2026-12-22",
+      "verified_at": "2026-12-30",
       "basis": "Official venue website reviewed"
     },
     "health_policy": {
@@ -13998,7 +13998,7 @@
         "frequency": "weekly",
         "byweekday": "SU"
       },
-      "rolling_days": 28,
+      "rolling_days": 35,
       "excluded_month_days": [
         "12-25",
         "01-01"
@@ -14019,7 +14019,7 @@
     },
     "verification": {
       "status": "web_checked",
-      "verified_at": "2026-12-22",
+      "verified_at": "2026-12-30",
       "basis": "Official venue website reviewed"
     },
     "health_policy": {
@@ -14061,7 +14061,7 @@
         "frequency": "weekly",
         "byweekday": "FR"
       },
-      "rolling_days": 28,
+      "rolling_days": 35,
       "excluded_month_days": [
         "12-25",
         "01-01"
@@ -14083,7 +14083,7 @@
     },
     "verification": {
       "status": "web_checked",
-      "verified_at": "2026-12-22",
+      "verified_at": "2026-12-30",
       "basis": "Official venue website reviewed"
     },
     "health_policy": {
@@ -14125,7 +14125,7 @@
         "frequency": "weekly",
         "byweekday": "SA"
       },
-      "rolling_days": 28,
+      "rolling_days": 35,
       "excluded_month_days": [
         "12-25",
         "01-01"
@@ -14147,7 +14147,7 @@
     },
     "verification": {
       "status": "web_checked",
-      "verified_at": "2026-12-22",
+      "verified_at": "2026-12-30",
       "basis": "Official venue website reviewed"
     },
     "health_policy": {
@@ -14309,6 +14309,269 @@
       "track_consecutive_failures": true,
       "report_stale": true,
       "empty_result_is_failure": false
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "irish-brewing-trivia-wednesday",
+    "name": "Irish Brewing Boston — Wednesday trivia",
+    "organization": "Irish Brewing Boston",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://www.irishbrewingboston.com/",
+    "domain": "irishbrewingboston.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://www.irishbrewingboston.com/",
+      "event_title": "Trivia Night at Irish Brewing Boston",
+      "venue": "Irish Brewing Boston",
+      "address": "83 Morse St, Norwood, MA 02062",
+      "category": "games_social",
+      "recurrence": {
+        "frequency": "weekly",
+        "byweekday": "WE"
+      },
+      "rolling_days": 35,
+      "excluded_month_days": [
+        "12-25",
+        "12-31",
+        "01-01"
+      ],
+      "start_time": "19:30",
+      "end_time": null,
+      "validation_terms": [
+        "trivia night with dan maloof"
+      ],
+      "publish_candidate": true,
+      "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
+      "series_label": "Trivia Night at Irish Brewing Boston",
+      "validation_weekday_label": "wed:"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-30",
+      "basis": "Official venue schedule reviewed December 30, 2026."
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "irish-brewing-karaoke-thursday",
+    "name": "Irish Brewing Boston — Thursday karaoke",
+    "organization": "Irish Brewing Boston",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://www.irishbrewingboston.com/",
+    "domain": "irishbrewingboston.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://www.irishbrewingboston.com/",
+      "event_title": "Karaoke at Irish Brewing Boston",
+      "venue": "Irish Brewing Boston",
+      "address": "83 Morse St, Norwood, MA 02062",
+      "category": "music_community",
+      "recurrence": {
+        "frequency": "weekly",
+        "byweekday": "TH"
+      },
+      "rolling_days": 35,
+      "excluded_month_days": [
+        "12-25",
+        "12-31",
+        "01-01"
+      ],
+      "start_time": "18:30",
+      "end_time": "21:30",
+      "validation_terms": [
+        "thursday karaoke"
+      ],
+      "publish_candidate": true,
+      "notes": "Published Thursday karaoke schedule, 6:30–9:30 PM. Check the venue for changes.",
+      "series_label": "Karaoke at Irish Brewing Boston",
+      "validation_time_range": "6.30pm 9.30pm"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-30",
+      "basis": "Official venue schedule reviewed December 30, 2026."
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "irish-brewing-paddywagon-jam",
+    "name": "Irish Brewing Boston — Third Sunday trad jam",
+    "organization": "Irish Brewing Boston",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://www.irishbrewingboston.com/",
+    "domain": "irishbrewingboston.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://www.irishbrewingboston.com/",
+      "event_title": "Paddywagon Open Trad Jam — Irish Brewing Boston",
+      "venue": "Irish Brewing Boston",
+      "address": "83 Morse St, Norwood, MA 02062",
+      "category": "music_community",
+      "recurrence": {
+        "frequency": "monthly",
+        "byweekday": "SU",
+        "ordinal": [
+          3
+        ]
+      },
+      "rolling_days": 35,
+      "excluded_month_days": [
+        "12-25",
+        "12-31",
+        "01-01"
+      ],
+      "start_time": null,
+      "end_time": null,
+      "validation_terms": [
+        "paddywagon open trad jam",
+        "third sunday every month"
+      ],
+      "publish_candidate": true,
+      "notes": "Open traditional Irish music jam, third Sunday of the month; players welcome. The venue does not publish a jam-specific time; check its schedule before attending.",
+      "series_label": "Paddywagon Open Trad Jam — Irish Brewing Boston"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-30",
+      "basis": "Official venue schedule reviewed December 30, 2026."
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
+    },
+    "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
+    "conflict_profile": "optional"
+  },
+  {
+    "id": "limeys-pub-live-saturday",
+    "name": "Limey's Pub — Saturday live music",
+    "organization": "Limey's Pub",
+    "source_class": "venue_events",
+    "authority": "business",
+    "coverage": "Norwood, MA",
+    "url": "https://www.limeyspub.com/",
+    "domain": "limeyspub.com",
+    "produces": [
+      "events"
+    ],
+    "potential_outputs": [
+      "events"
+    ],
+    "active_monitor": true,
+    "monitor_priority": 2,
+    "ingestion": {
+      "method": "verified_recurring_schedule",
+      "automation": "preferred",
+      "revalidation_url": "https://www.limeyspub.com/",
+      "event_title": "Limey's Pub — scheduled live music",
+      "venue": "Limey's Pub",
+      "address": "659 Washington Street, Norwood, MA 02062",
+      "category": "live_music",
+      "recurrence": {
+        "frequency": "weekly",
+        "byweekday": "SA"
+      },
+      "rolling_days": 35,
+      "excluded_month_days": [
+        "12-25",
+        "12-31",
+        "01-01"
+      ],
+      "start_time": null,
+      "end_time": null,
+      "validation_terms": [
+        "live entertainment on saturdays"
+      ],
+      "publish_candidate": true,
+      "notes": "The venue advertises live music on Saturdays; performer and time have not been confirmed for this date. Check the venue's schedule for changes.",
+      "series_label": "Limey's Pub — scheduled live music",
+      "display_url": "https://www.limeyspub.com/events.html"
+    },
+    "filters": {
+      "require_norwood_relevance": true,
+      "require_public_access_for_whats_happening": true,
+      "dedupe_against_primary_source": true
+    },
+    "verification": {
+      "status": "web_checked",
+      "verified_at": "2026-12-30",
+      "basis": "Official venue schedule reviewed December 30, 2026."
+    },
+    "health_policy": {
+      "track_last_checked": true,
+      "track_last_successful_update": true,
+      "track_consecutive_failures": true,
+      "report_stale": true,
+      "empty_result_is_failure": true
     },
     "notes": "Check official dated performances; skip unconfirmed holiday exceptions, do not invent dates or classify music bingo as live music.",
     "conflict_profile": "optional"
