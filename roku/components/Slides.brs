@@ -548,7 +548,7 @@ sub renderWeather()
                 lowTemp = numberOrInvalid(data.temperature_2m_min[i])
                 code = numberOrInvalid(data.weather_code[i])
                 day = strOr(data.time[i])
-                if highTemp = invalid or lowTemp = invalid or code = invalid or day = "" then continue for
+                if highTemp = invalid or lowTemp = invalid or code = invalid or day < Left(eastern(utcNow().AsSeconds()).ToISOString(),10) then continue for
                 periods.Push({day:dateText(localEpoch(day, "12:00")), temp:nearestInt(highTemp).ToStr()+"°", low:"Low "+nearestInt(lowTemp).ToStr()+"°", condition:describeWeather(Int(code))})
             end for
         end if
@@ -731,13 +731,16 @@ sub onMemoryPressure()
 end sub
 
 sub preparePhoto()
-    if m.top.memoryPressure or not showSlide("photos") then return
+    if m.top.memoryPressure or (not showSlide("photos") and not m.offlineRotation) then return
+    m.forceLocalPhoto = false
     if m.preload <> invalid
         if m.preload.loadStatus = "ready" then return
         if m.preload.loadStatus <> "failed" and m.session.TotalMilliseconds() - m.preloadStarted < 15000 then return
+        m.forceLocalPhoto = true
         m.canvas.RemoveChild(m.preload)
     end if
     item = selectUnique(photoPool(), m.photoSeen, "id")
+    m.forceLocalPhoto = false
     if item = invalid then return
     url = strOr(item.url)
     if Left(url,5) <> "pkg:/" and Left(url,8) <> "https://"

@@ -44,8 +44,26 @@ sub refresh()
             end if
         end for
     end if
+    ' For owner-hosted feeds, try the primary first; retry only unsuccessful
+    ' entries against the public GitHub repository (not Pages, which redirects).
+    failed = fetchBatch(kind, urls, 7000, false)
+    mirror = {}
+    for each key in failed
+        url = failed[key]
+        if Left(url, Len(site)) = site
+            path = Mid(url, Len(site)+1)
+            if path = "" then path = "index.html"
+            mirror[key] = "https://raw.githubusercontent.com/frankpadams/norwoodma/main/" + path
+        end if
+    end for
+    if mirror.Count() > 0 then failed = fetchBatch(kind, mirror, 14000, true)
+end sub
+
+function fetchBatch(kind as string, urls as object, timeoutMs as integer, mirrored as boolean) as object
     requests = {}
+    failed = {}
     for each key in urls
+        failed[key] = urls[key]
         request = CreateObject("roUrlTransfer")
         request.SetCertificatesFile("common:/certs/ca-bundle.crt")
         request.SetPort(m.port)
@@ -54,8 +72,10 @@ sub refresh()
         if request.AsyncGetToString() then requests[request.GetIdentity().ToStr()] = {request:request,key:key}
     end for
     deadline = CreateObject("roTimespan")
-    while requests.Count() > 0 and deadline.TotalMilliseconds() < 14000
-        event = wait(500, m.port)
+    ' External live feeds retain their original 14-second time allowance.
+    if kind = "weather" or kind = "transit" or kind = "railschedule" or kind = "alerts" then timeoutMs = 14000
+    while requests.Count() > 0 and deadline.TotalMilliseconds() < timeoutMs
+        event = wait(250, m.port)
         if type(event) = "roUrlEvent"
             id = event.GetSourceIdentity().ToStr()
             entry = requests[id]
@@ -63,7 +83,8 @@ sub refresh()
                 requests.Delete(id)
                 if event.GetResponseCode() = 200
                     value = decode(entry.key, event.GetString())
-                    if value <> invalid
+                    if feedValueValid(entry.key,value)
+                        failed.Delete(entry.key)
                         if entry.key = "points" and value.properties <> invalid and value.properties.forecast <> invalid
                             request = CreateObject("roUrlTransfer")
                             request.SetCertificatesFile("common:/certs/ca-bundle.crt")
@@ -72,7 +93,7 @@ sub refresh()
                             request.SetUrl(value.properties.forecast)
                             if request.AsyncGetToString() then requests[request.GetIdentity().ToStr()] = {request:request,key:"forecast"}
                         else
-                            m.top.result = {kind:kind, key:entry.key, value:value}
+                            m.top.result = {kind:kind, key:entry.key, value:value, mirrored:mirrored}
                         end if
                     end if
                 end if
@@ -82,11 +103,34 @@ sub refresh()
     for each id in requests
         requests[id].request.AsyncCancel()
     end for
-end sub
+    return failed
+end function
+
+function feedValueValid(key as string, value as dynamic) as boolean
+    if value = invalid then return false
+    if key = "homepage" then return GetInterface(value,"ifString") <> invalid
+    if key = "civic" then return type(value) = "roArray" or type(value) = "roAssociativeArray"
+    if key = "news" or key = "events" or key = "regional" or key = "photos" or key = "giving" or key = "restaurants" or key = "trivia" or key = "local" or key = "history"
+        return type(value) = "roArray"
+    end if
+    if type(value) <> "roAssociativeArray" then return false
+    if key = "community"
+        generated = strOr(value.generated_at)
+        if generated = "" then return false
+        age = utcNow().AsSeconds() - epoch(generated)
+        return age >= -300 and age <= 43200
+    end if
+    if key = "tvsettings" then return type(value.slideEnabled) = "roAssociativeArray"
+    return true
+end function
 
 function decode(key as string, body as string) as dynamic
-    if key = "giving" then return parseGiving(body)
+    if key = "giving"
+        if Instr(1,body,"<!-- BEGIN GENERATED CURRENT FUNDRAISERS -->") = 0 or Instr(1,body,"<!-- END GENERATED CURRENT FUNDRAISERS -->") = 0 then return invalid
+        return parseGiving(body)
+    end if
     if key = "homepage"
+        if Instr(1,LCase(body),"<html") = 0 or Instr(1,LCase(body),"norwood.ma") = 0 then return invalid
         return capture(body, "(?s)data-home-notice=.overnight-parking.[^>]*>.*?<strong>(Overnight parking restrictions in effect until [^<]+)</strong>")
     end if
     if key = "history" then return riverSamples(body)

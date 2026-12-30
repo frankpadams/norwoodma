@@ -1,6 +1,14 @@
 # Norwood.ma TV – Roku release ledger
 
-## Current candidate: 2.13.00043 (2026-12-23 Eastern)
+## Current candidate: 2.13.00044 (2026-12-30 Eastern)
+- File: `norwood-roku-v2.13.44-failover.zip`
+- SHA-256: `1aeb4b860ca80ab89515a06fc857d56e1de3982c46445d1bb68f7d659935f1c0`
+- Parent: canonical 2.13.00043; exact uploaded archive and prior baseline verified.
+- Owner direction: Norwood.ma always primary; per-file GitHub raw main-branch failover only on unsuccessful or unusable website response. No DigitalCatharsis dependency; GitHub Pages custom-domain redirect avoided. Refreshes retry the primary. Independent live feeds keep their direct URLs.
+- Expire community fetches after 10 minutes, news/events/fundraisers after 30 minutes of failed refreshes, and weather/transit per the existing source-specific freshness bounds. Date and alert expiration checks retained. Omit stale slides, use approved bundled photographs and the bouncing station when data is unavailable; continue retrying while offline. Failed remote photo loads fall back to local photos. No persistent civic/news cache is written.
+- Guarded delta and archive/source CRC and hash checks passed. No change to weather panel geometry, QR assets or bounce physics. Actual external URL access from a Roku, compile/playback, signing and Store dashboard version/approval not verified.
+
+## Previous candidate: 2.13.00043 (2026-12-23 Eastern)
 - File: `norwood-roku-v2.13.43-river-alerts.zip`
 - SHA-256: `b02a0af74460724a0bb8da59303571a129e7475865a4c1cb10601b887c997a60`
 - Parent: canonical 2.13.00041. Intermediate 42 was built locally (river graph only) but not delivered; 43 adds the owner's immediately subsequent centered-dot alert crawl separators. Do not reuse 42.

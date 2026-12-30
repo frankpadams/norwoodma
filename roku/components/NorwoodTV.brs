@@ -11,6 +11,9 @@ sub init()
     m.snapshot = {}
     m.bundledSchedules = ParseJson(ReadAsciiFile("pkg:/data/rail-schedules.json"))
     m.updated = {}
+    m.mirrored = {}
+    m.forceLocalPhoto = false
+    m.offlineRotation = false
     m.tasks = {}
     m.nextFetch = {town:0, community:0, weather:0, transit:0, railschedule:0, alerts:0}
     m.interval = {town:300, community:120, weather:300, transit:30, railschedule:300, alerts:60}
@@ -117,13 +120,17 @@ sub tick()
     if now <> m.lastSecond
         m.lastSecond = now
         syncBranding()
+        if m.template.uri <> "" and m.template.loadStatus = "failed"
+            index = nextBackground(false)
+            if index >= 0 then m.template.uri = "pkg:/images/background-" + index.ToStr() + ".jpg"
+        end if
         nextClock = clockText(eastern(now))
         if nextClock <> m.clockValue
             m.clockValue = nextClock
             m.clock.text = nextClock
         end if
+        refreshFeeds(elapsed)
         if m.slide.kind <> "station"
-            refreshFeeds(elapsed)
             if m.heyDirty
                 m.heyDirty = false
                 refreshHeyQueue()
@@ -152,9 +159,9 @@ sub tick()
 
     if m.slide.kind = "alerts" and m.slide.alertKey <> m.alertKey then age = m.slide.seconds
     if age >= m.slide.seconds
-        print "Norwood 2.13.43 leaving slide: "; m.slide.kind
+        print "Norwood 2.13.44 leaving slide: "; m.slide.kind
         nextSlide()
-        print "Norwood 2.13.43 entered slide: "; m.slide.kind
+        print "Norwood 2.13.44 entered slide: "; m.slide.kind
         age = 0
     end if
     m.progress.width = m.safeWidth * (1 - age / m.slide.seconds)
@@ -196,6 +203,8 @@ sub feedArrived(event as object)
     result = event.GetData()
     m.snapshot[result.key] = result.value
     m.updated[result.key] = utcNow().AsSeconds()
+    m.mirrored[result.key] = false
+    if result.mirrored = true then m.mirrored[result.key] = true
     if result.key = "current" or result.key = "backup" or result.key = "community" or result.key = "forecast" then m.weatherDirty = true
     if result.key = "backup" or result.key = "community" or result.key = "forecast" or result.key = "river" or result.key = "history" then m.weatherSlideDirty = true
     if result.key = "community" or result.key = "civic" or result.key = "homepage" then m.heyDirty = true
@@ -420,6 +429,7 @@ sub nextSlide()
         end if
         m.slide = m.round.Shift()
     end while
+    if not slideDataFresh(m.slide.kind) then m.slide = {kind:"photo",seconds:m.slideDurations.photo}
     if m.slide.kind = "photo"
         if m.preload = invalid or m.preload.loadStatus <> "ready"
             preparePhoto()
@@ -428,7 +438,7 @@ sub nextSlide()
             m.slide.item = m.preloadItem
         end if
     end if
-    if m.slide.kind = "custom" and not customActive(m.slide.item) then m.slide = {kind:"station",seconds:8}
+    if m.slide.kind = "custom" and (not recent("tvsettings",86400) or not customActive(m.slide.item)) then m.slide = {kind:"station",seconds:8}
     if m.slide.kind = "trivia" and not m.slide.reveal
         m.question = selectUnique(rows("trivia", "trivia"), m.triviaSeen, "q")
     end if
@@ -446,11 +456,28 @@ function railReady() as boolean
     return true
 end function
 
+function slideDataFresh(kind as string) as boolean
+    if kind = "weather" then return recent("forecast",1800) or recent("backup",1800)
+    if kind = "transit"
+        if recent("vehicles",120) then return true
+        for i = 0 to 2
+            id = i.ToStr()
+            if recent("prediction"+id,150) or recent("schedule"+id,1800) or recent("tomorrow"+id,1800) then return true
+        end for
+        return false
+    end if
+    if kind = "events" then return recent("events",1800) or recent("regional",1800) or recent("civic",1800)
+    if kind = "news" then return recent("news",1800)
+    if kind = "giving" then return recent("giving",1800)
+    if kind = "hey" then return recent("community",600) or recent("civic",1800) or recent("homepage",1800)
+    return true
+end function
+
 sub buildRound()
     groups = []
-    if showSlide("weather") then groups.Push([{kind:"weather", seconds:m.slideDurations.weather}])
-    if showSlide("transit") then groups.Push([{kind:"transit", seconds:m.slideDurations.transit}])
-    if showSlide("hey") then groups.Push([{kind:"hey", seconds:m.slideDurations.hey}])
+    if showSlide("weather") and slideDataFresh("weather") then groups.Push([{kind:"weather", seconds:m.slideDurations.weather}])
+    if showSlide("transit") and slideDataFresh("transit") then groups.Push([{kind:"transit", seconds:m.slideDurations.transit}])
+    if showSlide("hey") and slideDataFresh("hey") then groups.Push([{kind:"hey", seconds:m.slideDurations.hey}])
     if showSlide("events") then appendEventPages(groups, upcomingEvents())
     if showSlide("news") then appendPages(groups, "news", latestNews(), 6)
     if m.alertRows.Count() > 0 then groups.Push(alertDetailPages(m.alertRows))
@@ -466,6 +493,12 @@ sub buildRound()
             end if
         end if
     end for
+    ' When live content is absent, prefer an offline photo/bounce rotation.
+    m.offlineRotation = not slideDataFresh("weather") and not slideDataFresh("transit") and not slideDataFresh("events") and not slideDataFresh("news") and not slideDataFresh("giving") and not slideDataFresh("hey")
+    if m.offlineRotation
+        groups = [[{kind:"station",seconds:m.slideDurations.station}]]
+        if m.alertRows.Count() > 0 then groups.Push(alertDetailPages(m.alertRows))
+    end if
     if groups.Count() = 0 then groups.Push([{kind:"station",seconds:15}])
     groups = orderGroups(groups)
     if m.firstRound <> true
@@ -475,7 +508,7 @@ sub buildRound()
         end for
         m.firstRound = true
     end if
-    havePhotos = showSlide("photos") and photoPool().Count() > 0
+    havePhotos = (showSlide("photos") or m.offlineRotation) and photoPool().Count() > 0
     duration = 0
     count = 0
     for g = 0 to groups.Count() - 1
@@ -580,6 +613,7 @@ function photoPool(background = false as boolean) as object
     photos = []
     author = CreateObject("roRegex", "^Frank\s+(P\.?\s+)?Adams$", "i")
     exclude = CreateObject("roRegex", "wikimedia|wikipedia|historical.?society", "i")
+    if not recent("photos",86400) or m.forceLocalPhoto or m.offlineRotation then return bundledPhotoPool(background)
     for each photo in rows("photos", "photos")
         url = strOr(photo.url)
         id = LCase(strOr(photo.id))
@@ -589,10 +623,43 @@ function photoPool(background = false as boolean) as object
             if m.excludedPhotoIds.DoesExist(id) then continue for
         end if
         if url <> "" and strOr(photo.title) <> "" and author.IsMatch(strOr(photo.creator).Trim()) and not exclude.IsMatch(url + strOr(photo.source) + strOr(photo.license))
-            photos.Push(photo)
+            if m.mirrored.photos = true
+                copy = {}
+                copy.Append(photo)
+                copy.url = mirrorAssetUrl(url)
+                photos.Push(copy)
+            else
+                photos.Push(photo)
+            end if
         end if
     end for
+    if photos.Count() = 0 then return bundledPhotoPool(background)
     return photos
+end function
+
+function bundledPhotoPool(background as boolean) as object
+    photos = []
+    for i = 0 to m.backgroundPhotoIds.Count()-1
+        id = m.backgroundPhotoIds[i]
+        if background
+            if m.excludedBackgroundPhotoIds.DoesExist(id) then continue for
+        else
+            if m.excludedPhotoIds.DoesExist(id) then continue for
+        end if
+        photos.Push({id:id,url:"pkg:/images/background-"+i.ToStr()+".jpg",title:"Norwood, Massachusetts",creator:"Frank Adams"})
+    end for
+    return photos
+end function
+
+function mirrorAssetUrl(value as string) as string
+    url = value
+    for each origin in ["https://norwood.ma/","https://www.norwood.ma/"]
+        if Left(url,Len(origin)) = origin then url = Mid(url,Len(origin)+1)
+    end for
+    if Left(url,1) = "/" then url = Mid(url,2)
+    if url = "" or Instr(1,url,":") > 0 or Left(url,1) = "/" then return value
+    parts = url.Split("?")
+    return "https://raw.githubusercontent.com/frankpadams/norwoodma/main/" + parts[0]
 end function
 
 function nextRemoteBackground(reveal as boolean) as dynamic
@@ -606,6 +673,7 @@ end function
 
 function safeImageUrl(value as dynamic) as string
     url = strOr(value)
+    if Left(url,5) = "pkg:/" then return url
     if Left(url,8) = "https://" then return url
     if Left(url,1) = "/" then url = Mid(url,2)
     if url <> "" and Instr(1,url,":") = 0 and Left(url,1) <> "/" then return "https://norwood.ma/" + url
@@ -648,6 +716,7 @@ end function
 
 function communityNotices() as object
     notices = []
+    if not recent("community",600) then return notices
     data = m.snapshot.community
     if type(data) <> "roAssociativeArray" then return notices
     now = utcNow().AsSeconds()
@@ -696,6 +765,7 @@ function latestNews() as object
     promoTitle = CreateObject("roRegex", "^\s*\[?(sponsored|advertorial|advertisement|paid partnership|partner content|promoted content)|use (promo|coupon|discount) code|shop now and save|limited.time offer|buy one get one|exclusive discount|book now and save", "i")
     promoSummary = CreateObject("roRegex", "^\s*(this (article|post|content) (is|was) (paid for|sponsored)|paid advertisement|sponsored by|paid partnership with)", "i")
     promoUrl = CreateObject("roRegex", "/(sponsored-content|advertorial|paid-content|advertisements)/", "i")
+    if not recent("news",1800) then return headlines
     for each item in rows("news")
         title = strOr(item.title).Trim()
         stamp = epoch(strOr(item.date))
@@ -743,13 +813,16 @@ function upcomingEvents() as object
     lastDay = Left(eastern(localEpoch(today, "12:00") + (m.eventDays-1)*86400).ToISOString(), 10)
     events = []
     inputs = []
-    inputs.Append(rows("events"))
-    for each item in rows("regional")
+    if recent("events",1800) then inputs.Append(rows("events"))
+    regionalRows = []
+    if recent("regional",1800) then regionalRows = rows("regional")
+    for each item in regionalRows
         if item.start_date <> invalid and item.title <> invalid
             inputs.Push({title:item.title, start:{date:item.start_date,time:item.start_time},end:{date:strOr(item.end_date,item.start_date)},venue:item.venue,town:item.city,out_of_town:true,public_access:"public",publish_candidate:true})
         end if
     end for
-    civic = m.snapshot.civic
+    civic = invalid
+    if recent("civic",1800) then civic = m.snapshot.civic
     if type(civic) = "roAssociativeArray" then civic = civic.notices
     if type(civic) <> "roArray" then civic = []
     for each item in civic
@@ -814,6 +887,7 @@ function activeGiving() as object
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
     giving = []
+    if not recent("giving",1800) then return giving
     for each item in rows("giving")
         if (item.endDate <> "" and item.endDate < today) or (item.deadline <> "" and item.deadline < today)
             continue for
@@ -864,7 +938,8 @@ function heyNorwood() as object
     now = utcNow().AsSeconds()
     today = Left(eastern(now).ToISOString(), 10)
     notices = communityNotices()
-    parking = strOr(m.snapshot.homepage)
+    parking = ""
+    if recent("homepage",1800) then parking = strOr(m.snapshot.homepage)
     deadline = CreateObject("roRegex", "until April 1, ([0-9]{4})$", "i").Match(parking)
     if deadline.Count() > 1 and today <= deadline[1] + "-04-01"
         alreadyParking = false
@@ -873,6 +948,7 @@ function heyNorwood() as object
         end for
         if not alreadyParking then notices.Push({title:parking, detail:"Town parking rules and exemption details at Norwood.ma"})
     end if
+    if not recent("civic",1800) then return notices
     civic = m.snapshot.civic
     if civic = invalid then return notices
     if type(civic) = "roAssociativeArray" then civic = civic.notices
