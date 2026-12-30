@@ -130,7 +130,25 @@ function compare(a,b){
   if(bt===null&&at!==null)return -1;
   return (at??0)-(bt??0);
 }
-function render(items,opts={}){const today=opts.today||todayKey(),days=new Map();for(const e of deduplicate(groupRecreationPrograms(items))){const start=e.start?.date,end=e.end?.date||start;if(!e.title||!validDate(start)||!validDate(end)||end<today)continue;const key=start<today?today:start;if(!days.has(key))days.set(key,[]);days.get(key).push(e);}const fundraiser='<a class="fundraiser-agenda-link" href="fundraising.html"><span class="fundraiser-agenda-icon" aria-hidden="true">♥</span><span class="fundraiser-agenda-copy"><span class="event-agenda-title">Current &amp; Upcoming Norwood Fundraisers</span><span class="event-agenda-meta">View the fundraisers currently happening to support Norwood organizations</span></span><span class="fundraiser-agenda-arrow" aria-hidden="true">›</span></a>';const listings=[...days.keys()].sort().map(key=>{const d=date(key),label=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});return '<section class="event-agenda-day" aria-label="'+esc(label)+'"><h2 class="event-agenda-date"><time datetime="'+key+'"><span class="agenda-weekday">'+d.toLocaleDateString('en-US',{weekday:'short'})+'</span><span class="agenda-day-number">'+d.getDate()+'</span><span class="agenda-month">'+d.toLocaleDateString('en-US',{month:'short'})+' '+d.getFullYear()+'</span></time></h2><div class="event-agenda-list">'+days.get(key).sort(compare).map(row).join('')+'</div></section>';}).join('');return fundraiser+(listings||'<p class="event-agenda-empty">No upcoming public events match this search.</p>');}
+function intermixLibrary(list,priority=rank,lastLibrary=null){
+  const out=[];
+  // Only reorder within equal-priority groups; both queues retain time order.
+  for(let i=0;i<list.length;){
+    const tier=priority(list[i]);let j=i+1;
+    while(j<list.length&&priority(list[j])===tier)j++;
+    const library=[],other=[];
+    for(const e of list.slice(i,j))(/library|morrill/i.test([e.source_id,e.organizer,e.venue].filter(Boolean).join(' '))?library:other).push(e);
+    let last=lastLibrary;
+    if(last===null)last=!!other.length&&list[i]===other[0];
+    while(library.length||other.length){
+      const takeLibrary=library.length&&(!other.length||!last);
+      out.push((takeLibrary?library:other).shift());last=!!takeLibrary;
+    }
+    lastLibrary=last;i=j;
+  }
+  return out;
+}
+function render(items,opts={}){const today=opts.today||todayKey(),days=new Map();for(const e of deduplicate(groupRecreationPrograms(items))){const start=e.start?.date,end=e.end?.date||start;if(!e.title||!validDate(start)||!validDate(end)||end<today)continue;const key=start<today?today:start;if(!days.has(key))days.set(key,[]);days.get(key).push(e);}const fundraiser='<a class="fundraiser-agenda-link" href="fundraising.html"><span class="fundraiser-agenda-icon" aria-hidden="true">♥</span><span class="fundraiser-agenda-copy"><span class="event-agenda-title">Current &amp; Upcoming Norwood Fundraisers</span><span class="event-agenda-meta">View the fundraisers currently happening to support Norwood organizations</span></span><span class="fundraiser-agenda-arrow" aria-hidden="true">›</span></a>';const listings=[...days.keys()].sort().map(key=>{const d=date(key),label=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});return '<section class="event-agenda-day" aria-label="'+esc(label)+'"><h2 class="event-agenda-date"><time datetime="'+key+'"><span class="agenda-weekday">'+d.toLocaleDateString('en-US',{weekday:'short'})+'</span><span class="agenda-day-number">'+d.getDate()+'</span><span class="agenda-month">'+d.toLocaleDateString('en-US',{month:'short'})+' '+d.getFullYear()+'</span></time></h2><div class="event-agenda-list">'+intermixLibrary(days.get(key).sort(compare)).map(row).join('')+'</div></section>';}).join('');return fundraiser+(listings||'<p class="event-agenda-empty">No upcoming public events match this search.</p>');}
     function confirmedNcmLive(notice,schedule,now){
       if(schedule?.date!==now.date)return false;
       const channel=schedule.channels?.[/school committee/i.test(notice.title||'')?'schools':'government'];
@@ -159,5 +177,5 @@ function render(items,opts={}){const today=opts.today||todayKey(),days=new Map()
   if(e.start?.date!==now.date||!confirmedNcmLive(e,schedule,now))return '';
   return safeUrl(schedule.channels[/school committee/i.test(e.title)?'schools':'government'].url);
  }
- return {render,row,deduplicate,groupRecreationPrograms,recreationGroup,todayKey,time,metadata,links,rank,compare,liveLink};
+ return {render,row,deduplicate,groupRecreationPrograms,recreationGroup,todayKey,time,metadata,links,rank,compare,intermixLibrary,liveLink};
 });
