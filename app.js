@@ -598,7 +598,7 @@ function groupEvents(items){
 });
  return g;
 }
-function eventLinks(e){const links=[];const add=(url,label)=>{if(url&&!links.some(x=>x.url===url))links.push({url,label})};add(e.registration_url,'Participate / register');add(e.donation_url,'Donate / support');add(e.purchase_url,'Purchase / order');add((/\.(?:json|xml|ics|csv)(?:[?#]|$)|\/api\/|calendar_data_handler|\/feed\/?(?:[?#]|$)/i.test(String(e.source_url||'')) ? (e.source_id==='town-civic-meetings'||e.category==='civic_meeting' ? 'https://www.norwoodma.gov/' : '') : e.source_url),'Official event information');add(e.field_status_url,'Check field status');(Array.isArray(e.links)?e.links:[]).forEach(x=>{if(typeof x==='string')add(x,'More information');else if(x&&x.url)add(x.url,x.label||'More information')});return links;}
+function eventLinks(e){const links=[];const add=(url,label)=>{if(url&&!links.some(x=>x.url===url))links.push({url,label})};add(e.registration_url,'Participate / register');add(e.donation_url,'Donate / support');add(e.purchase_url,'Purchase / order');add(window.NorwoodEventAgenda?.venueSchedule?.(e),'Venue entertainment schedule');add((/\.(?:json|xml|ics|csv)(?:[?#]|$)|\/api\/|calendar_data_handler|\/feed\/?(?:[?#]|$)/i.test(String(e.source_url||'')) ? (e.source_id==='town-civic-meetings'||e.category==='civic_meeting' ? 'https://www.norwoodma.gov/' : '') : e.source_url),'Official event information');add(e.field_status_url,'Check field status');(Array.isArray(e.links)?e.links:[]).forEach(x=>{if(typeof x==='string')add(x,'More information');else if(x&&x.url)add(x.url,x.label||'More information')});return links;}
 function eventDateType(e){
  const start=String(e.start?.date||''),end=String(e.end?.date||'');
  if(e.recurrence||e.recurring===true||e.schedule_days||e.selected_dates||e.occurrence_dates)return 'recurring';
@@ -733,8 +733,9 @@ function decorateAgendaSharing(items,root){
   const cal= e.start?.date?'<div class="event-agenda-service"><strong>Add to calendar:</strong>'+link(googleCalendarUrl(e),'Google Calendar','https://calendar.google.com/googlecalendar/images/favicons_2020q4/calendar_31.ico')+'<button type="button" class="event-ics-download" data-ics-event="'+esc(String(e.id||''))+'" title="Download for Apple Calendar" aria-label="Download for Apple Calendar"><img src="https://www.apple.com/favicon.ico" alt="" width="15" height="15"></button>'+link(outlookCalendarUrl(e),'Outlook Calendar','assets/outlook-calendar-icon.svg')+'</div>':'';
   const q=eventMapQuery(e);
   const dirs=q?'<div class="event-agenda-service"><strong>Get directions:</strong>'+link('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q),'Google Maps','https://www.google.com/favicon.ico')+link('https://maps.apple.com/?daddr='+encodeURIComponent(q)+'&dirflg=d','Apple Maps','https://www.apple.com/favicon.ico')+'</div>':'';
-  const official=eventExternalLinks(e).find(x=>/official|event|register|tickets/i.test(x.label))||eventExternalLinks(e)[0];
-  const website=official?'<div class="event-agenda-service"><a class="event-agenda-website" href="'+esc(official.url)+'" target="_blank" rel="noopener">Event website ↗</a></div>':'';
+  const official=eventLinks(e).find(x=>x.label!=='Venue entertainment schedule'&&/official|event|register|tickets/i.test(x.label))||eventLinks(e)[0];
+  const schedule=window.NorwoodEventAgenda?.venueSchedule?.(e);
+  const website=(official&&official.url!==schedule?'<div class="event-agenda-service"><a class="event-agenda-website" href="'+esc(official.url)+'" target="_blank" rel="noopener">Event website ↗</a></div>':'')+(schedule?'<div class="event-agenda-service"><a class="event-agenda-website" href="'+esc(schedule)+'" target="_blank" rel="noopener">Venue entertainment schedule ↗</a></div>':'');
   detail.querySelector('.event-agenda-links')?.remove();
   const updateLive=async()=>{
    try{
@@ -838,7 +839,7 @@ function downloadEventIcs(e){
 }
 function eventExternalLinks(e){
  const links=eventLinks(e),seen=new Set(),out=[];
- for(const x of links){if(!x.url||seen.has(x.url))continue;seen.add(x.url);out.push(x);if(out.length===2)break}
+ for(const x of links){if(!x.url||seen.has(x.url))continue;seen.add(x.url);out.push(x);if(out.length===3)break}
  return out;
 }
 function brandIcon(src,alt){return '<img class="event-brand-icon" src="'+src+'" alt="'+alt+'">';}
