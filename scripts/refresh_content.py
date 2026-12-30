@@ -655,6 +655,12 @@ def dedupe_events(events):
     # Repair/reject scraper title artifacts before deduplication.
     events=[x for x in (normalize_published_event_title(e) for e in events) if x]
     events=[e for e in events if canonical_title(e.get('title','')) not in {'recurring','recurrence','all events'}]
+    # Prefer a named, dated live performance over the venue's generic recurring slot.
+    generic_sources={'irish-brewing-live-friday','irish-brewing-live-sunday','limeys-pub-live-saturday'}
+    def venue_key(e):
+        return re.sub(r'[^a-z0-9]+','',str(e.get('venue') or '').lower())
+    named=[e for e in events if e.get('category')=='live_music' and e.get('source_id') not in generic_sources and e.get('discovered_by')!='scheduled_verified_recurrence' and not re.search(r'\b(?:tba|to be announced|scheduled live music|live music at)\b',str(e.get('title') or ''),re.I)]
+    events=[e for e in events if e.get('source_id') not in generic_sources or not any(venue_key(e) and venue_key(e)==venue_key(n) and e.get('start',{}).get('date')==n.get('start',{}).get('date') and (not e.get('start',{}).get('time') or not n.get('start',{}).get('time') or e['start']['time']==n['start']['time']) for n in named)]
     chosen={}
     def score(e):
         v=0
@@ -1309,7 +1315,7 @@ def _verified_recurrence_page_check(source):
         raise RuntimeError('authoritative page no longer contains required schedule identity terms')
     day_names={'MO':['monday','mondays'],'TU':['tuesday','tuesdays'],'WE':['wednesday','wednesdays'],'TH':['thursday','thursdays'],'FR':['friday','fridays'],'SA':['saturday','saturdays'],'SU':['sunday','sundays']}
     wd=rec.get('byweekday')
-    if wd and not any(x in text for x in day_names.get(wd,[])):
+    if wd and not (any(x in text for x in day_names.get(wd,[])) or (ing.get('validation_weekday_label') and ing['validation_weekday_label'].lower() in text)):
         raise RuntimeError('authoritative page no longer confirms configured weekday')
     def time_tokens(t):
         if not t:return []
@@ -1318,7 +1324,9 @@ def _verified_recurrence_page_check(source):
     st=ing.get('start_time')
     bare_range=ing.get('validation_time_range')
     range_confirmed=bool(bare_range and bare_range.lower() in text)
-    if st and not range_confirmed and not any(tok in text for tok in time_tokens(st)):
+    # Venue schedules also use dot-separated clock times, e.g. 6.30pm.
+    clock_text=re.sub(r'(?<=\d)\.(?=\d{2}\s*(?:am|pm)\b)', ':', text)
+    if st and not range_confirmed and not any(tok in clock_text for tok in time_tokens(st)):
         raise RuntimeError('authoritative page no longer confirms configured start time')
     # Explicit cancellation/hiatus language near a source is safer treated as stale.
     if re.search(r'\b(cancelled|canceled|suspended|on hiatus|no longer meeting|discontinued)\b',text,re.I):
@@ -3725,6 +3733,10 @@ def assign_calendar_ids(events):
     defs=read_json('calendar-sources.json',[])
     selectable=[s for s in defs if s.get('id')!='norwood-community' and s.get('selector')]
     for e in events:
+        if e.get('source_id')=='castle-island-calendar' and re.search(r'\bnorwood taproom\b',str(e.get('notes') or ''),re.I):
+            e['venue']=e.get('venue') or 'Castle Island Brewing — Norwood Taproom'
+            e['address']=e.get('address') or '31 Astor Avenue, Norwood, MA 02062'
+            e['town']='Norwood'
         ids=set(str(x) for x in (e.get('calendar_ids') or []) if x)
         if event_is_curated_default(e): ids.add('norwood-community')
         for s in selectable:
