@@ -310,36 +310,6 @@
     "discovered_by": "official_organization_review"
   },
   {
-    "id": "2026-12-30-mass-cultural-council-publishes-updates-daily-99b05bf",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2026-12-30",
-      "time": "12:06"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 30, 2026 at 12:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2026-12-30-zoom-with-a-law-librarian-8ca45ab",
     "title": "Zoom with a Law Librarian",
     "start": {
@@ -405,6 +375,36 @@
       "norwood-community",
       "norwood-family",
       "norwood-sports"
+    ]
+  },
+  {
+    "id": "2026-12-30-mass-cultural-council-publishes-updates-daily-99b05bf",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2026-12-30",
+      "time": "16:06"
+    },
+    "end": {
+      "date": "2026-12-30",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 30, 2026 at 04:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-community"
     ]
   },
   {
@@ -739,7 +739,7 @@
     "registration_url": null
   },
   {
-    "id": "2026-12-31-norwood-closed-b4b2936",
+    "id": "2026-12-31-norwood-closed-604b88e",
     "title": "NORWOOD CLOSED",
     "start": {
       "date": "2026-12-31",
@@ -747,20 +747,21 @@
     },
     "end": {
       "date": "2026-12-31",
-      "time": null
+      "time": "21:00"
     },
-    "venue": null,
+    "venue": "Castle Island Brewing",
     "address": null,
     "category": "community",
     "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar/norwood-closed-2",
+    "source_url": "https://www.castleislandbeer.com/calendar",
     "cost": null,
+    "organizer": "Castle Island Brewing",
     "public_access": "public",
-    "series": "Castle Island Brewing — Calendar",
+    "series": null,
     "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "NORWOOD CLOSED Thursday, December 31, 2026 4:00 PM 9:00 PM Google Calendar ICS View Event →",
-    "discovered_by": "visible_dated_page",
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
@@ -953,7 +954,7 @@
     ]
   },
   {
-    "id": "2027-01-01-norwood-special-hours-72c6248",
+    "id": "2027-01-01-norwood-special-hours-edccaa7",
     "title": "Norwood Special Hours",
     "start": {
       "date": "2027-01-01",
@@ -961,20 +962,21 @@
     },
     "end": {
       "date": "2027-01-01",
-      "time": null
+      "time": "21:00"
     },
-    "venue": null,
-    "address": null,
+    "venue": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
+    "address": "Norwood Taproom, 31 Astor Avenue, Norwood, Massachusetts, 02062, United States",
     "category": "community",
     "source_id": "castle-island-calendar",
-    "source_url": "https://www.castleislandbeer.com/calendar/norwood-special-hours",
+    "source_url": "https://www.castleislandbeer.com/calendar",
     "cost": null,
+    "organizer": "Castle Island Brewing",
     "public_access": "public",
-    "series": "Castle Island Brewing — Calendar",
+    "series": null,
     "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Norwood Special Hours Friday, January 1, 2027 12:00 PM 9:00 PM Norwood Taproom (map) Google Calendar ICS View Event →",
-    "discovered_by": "visible_dated_page",
+    "verification_status": "auto_primary_source",
+    "notes": null,
+    "discovered_by": "scheduled_ical",
     "public_access_status": "confirmed_public",
     "access_type": "public",
     "public_access_evidence": "explicit event access field",
@@ -5994,6 +5996,42 @@
     "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/for-griefs-sake-2/"
   },
   {
+    "id": "rec-occurrence-rec-7ff2b68491f5-2027-01-13",
+    "title": "Hitting Lessons",
+    "start": {
+      "date": "2027-01-13",
+      "time": "15:00"
+    },
+    "end": {
+      "date": "2027-01-13",
+      "time": "15:30"
+    },
+    "venue": "Norwood Civic Center - Batting Cage",
+    "category": "programs",
+    "source_id": "town-recreation-programs",
+    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
+    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
+    "organizer": "Norwood Recreation Department",
+    "cost": "$55.00 Res, $65.00 Non-Res",
+    "public_access": "registration_required",
+    "publish_candidate": true,
+    "curated_default": false,
+    "session_based": false,
+    "drop_in": false,
+    "session_start": "2027-01-13",
+    "session_end": "2027-01-13",
+    "days": "W",
+    "notes": "Individual hitting lessons with Baseball Coach Bill Andruskevich. 4 year player at Holy Cross Current Head Coach for GBG & Norwood Little League, winning multiple district championships Lessons focus on swing mechanics, confidence at the plate, offer targeted feedback. Registration Required! 30 minute lessons $55.00/half hour Wednesdays 3pm-7pm",
+    "rec_program_id": "rec-7ff2b68491f5",
+    "verification_status": "auto_primary_source",
+    "discovered_by": "myrec_program_weekday_expansion",
+    "calendar_ids": [
+      "rec-all",
+      "recreation-calendar"
+    ]
+  },
+  {
     "id": "rec-occurrence-rec-bf3c9c11bb06-2027-01-13",
     "title": "Just Bake It Session 2",
     "start": {
@@ -6696,42 +6734,6 @@
       "norwood-high-athletics",
       "norwood-sports",
       "nps-athletics"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-7ff2b68491f5-2027-01-13",
-    "title": "Hitting Lessons",
-    "start": {
-      "date": "2027-01-13",
-      "time": "19:05"
-    },
-    "end": {
-      "date": "2027-01-13",
-      "time": "19:35"
-    },
-    "venue": "Norwood Civic Center - Batting Cage",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30961",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$55.00 Res, $65.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2027-01-13",
-    "session_end": "2027-01-13",
-    "days": "W",
-    "notes": "Individual hitting lessons with Baseball Coach Bill Andruskevich. 4 year player at Holy Cross Current Head Coach for GBG & Norwood Little League, winning multiple district championships Lessons focus on swing mechanics, confidence at the plate, offer targeted feedback. Registration Required! 30 minute lessons $55.00/half hour Wednesdays 3pm-7pm",
-    "rec_program_id": "rec-7ff2b68491f5",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "recreation-calendar"
     ]
   },
   {
