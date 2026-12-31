@@ -5,19 +5,19 @@ The `refresh-gas-prices.yml` GitHub Actions workflow runs twice daily at 09:17 a
 ## Sources checked on every scheduled run
 
 1. **Google Places API (New):** search by station name/address and address-only when necessary. Examine up to five candidates per search. Require a gas-station listing (or an explicitly allowlisted known station name when Google omits its gas-station type) with the expected street number, normalized street, town and Massachusetts state component. Record chosen/rejected place IDs, names, addresses and outcomes. A changed brand must still match the exact physical location.
-2. **GasWiser:** check curated public station pages for Broadway Gulf and Shell at Walpole Street. Verify exact street address and town. Accept per-grade prices only with the page's explicit UTC “Last updated” time.
+2. **GasWiser:** check the public Norwood city list by fuel grade (regular, midgrade, premium and diesel). Match exact station address and town against the shared inventory; accept only a per-row price with an explicit UTC report timestamp. No undated price or name-only match is imported.
 3. **GasDip:** check curated public station pages with exact matching addresses. Preserve relative ages such as “seen 6 h ago” exactly as reported; do not invent an exact timestamp. Only accept recognized grade prices with a clear report age no older than 30 days.
 4. **GasBuddy:** use the free `py-gasbuddy==0.7.2` community feed as a best-effort lookup for all station ZIP codes, following at most three result pages per ZIP. Require exact address, town, state, USD/gallons, and the fuel's `last_updated`. Use credit pump prices, never `deal_price` or un-timestamped cash prices.
 5. **Costco official warehouse pages:** check curated Dedham and Sharon warehouse URLs. Verify warehouse name/address before accepting. Costco does not provide a report timestamp on the inspected page; store the observation time and label it “Checked on source,” not a fabricated “Reported” date.
 
-Each provider is checked during every scheduled refresh. The merge keeps the newest acceptable report for each fuel grade. No login or paid GasBuddy API key is used. Community-source pages and feeds can fail or omit a station; record the failure and preserve the last known report and its original age.
+Each provider is checked during every scheduled refresh. The merge normally keeps the newest acceptable dated report for each fuel grade. Prefer explicitly dated GasWiser reports up to 72 hours old over GasDip's relative-age reports; GasDip cannot displace an exact recent GasWiser report (72 hours) or another exact recent report (48 hours). No login or paid GasBuddy API key is used. Community-source pages and feeds can fail or omit a station; record the failure and preserve the last known report and its original age.
 
 ## Free-source coverage
 
 | Source | Verified use | Limitation |
 |---|---|---|
 | Google Places API (New) | Per-grade reports with station identity verification | Not every station or grade returns a current report |
-| GasWiser | Broadway Gulf and Shell, 491 Walpole St | Public pages; explicit timestamps available for these mapped locations |
+| GasWiser | Norwood city list, matched by street address across the tracked stations | Public listings; unverified or undated reports are excluded |
 | GasDip | Curated Norwood station pages with exact street addresses | Community prices use source-provided relative ages; some stations or grades have no recent report |
 | GasBuddy | Community station/fuel records with report timestamps | Best effort; may be rate-limited or unavailable; no paid API access |
 | Costco official pages | Dedham and Sharon direct warehouse pages | Prices are checked when fetched; page does not provide its own report timestamp |

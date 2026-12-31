@@ -14,9 +14,12 @@ COSTCO={
     'Costco Gas — Sharon':{'url':'https://www.costco.com/warehouse-locations-1704.html','address':'160 old post road'},
 }
 
-GASWISER={
-    'Gulf — Broadway':'https://www.gaswiser.com/station/norwood-ma/145-broadway',
-    'Shell — Walpole Street':'https://www.gaswiser.com/station/norwood-ma/491-walpole-st',
+GASWISER_CITY = 'https://www.gaswiser.com/city/norwood-ma'
+GASWISER_PAGES = {
+    'regular': GASWISER_CITY,
+    'midgrade': GASWISER_CITY+'/fuel/midgrade',
+    'premium': GASWISER_CITY+'/fuel/premium',
+    'diesel': GASWISER_CITY+'/fuel/diesel',
 }
 GASDIP={
     'Norwood Gulf':'https://gasdip.com/station/norwood-gulf-norwood-ma-4a5ee8jk',
@@ -35,23 +38,34 @@ def page_text(html):
     text=unescape(re.sub(r'<[^>]+>', '\n', html))
     return re.sub(r'\n+', '\n', re.sub(r'[ \t]+', ' ', text)).strip()
 
-def gaswiser_prices(spec,html,url):
-    text=page_text(html)
-    address=re.search(r'((?:\d+)(?:[-–]\d+)?\s+[^,\n]+),\s*([^,\n]+),\s*MA(?:,|\s)',text,re.I)
-    if not address or not address_matches(spec,address.group(1),address.group(2),'MA'):return {}
-    stamp_match=re.search(r'Last updated:\s*(\d{1,2}\s+[A-Za-z]{3}\s+\d{4},\s*\d{2}:\d{2}\s*UTC)',text,re.I)
-    if not stamp_match:return {}
-    try:
-        observed=datetime.strptime(stamp_match[1].upper(),'%d %b %Y, %H:%M UTC').replace(tzinfo=timezone.utc).isoformat().replace('+00:00','Z')
-    except ValueError:return {}
-    fuels={'Regular Gas':'regular','Midgrade Gas':'midgrade','Premium Gas':'premium','Diesel':'diesel'}
+def gaswiser_city_prices(html,fuel,url,at=None):
+    """Read only exact address + grade + price + per-row UTC time from the public city list."""
+    at=at or now()
+    grade={'regular':r'Regular(?:\s+Gas)?','midgrade':r'Mid[- ]?grade(?:\s+Gas)?',
+           'premium':r'Premium(?:\s+Gas)?','diesel':r'Diesel'}[fuel]
+    # Ignore scripts/styles and flatten markup including the price label's nested spans.
+    text=page_text(re.sub(r'<(script|style)\b[^>]*>.*?</\1\s*>',' ',html,flags=re.I|re.S))
+    text=re.sub(r'\s+',' ',text)
     out={}
-    for title,fuel in fuels.items():
-        section=re.search(re.escape(title)+r'\s*(.*?)(?=Regular Gas|Midgrade Gas|Premium Gas|Diesel|E85|Station details|$)',text,re.I|re.S)
-        if not section:continue
-        price=re.search(r'\$(\d+\.\d{2})\s*/\s*gal',section[1],re.I)
-        if price:out[fuel]={'price':float(price[1]),'updated':observed,'source':'GasWiser public listing','source_url':url}
+    for spec in STATIONS:
+        if spec['city']!='Norwood':continue
+        numbers='|'.join(re.escape(n) for n in sorted(spec['numbers'],key=len,reverse=True))
+        pattern=(r'(?<![\w.-])((?:'+numbers+r')\s+[A-Za-z][A-Za-z .\x27–-]{0,70}?)'
+                 r'\s*,?\s+Norwood,\s*MA\b(?:\s*,?\s*02062)?\s*'+grade+
+                 r'\s*\$\s*(\d+\.\d{2,3})(?:\s*/\s*gal)?\s*Last updated:?\s*'
+                 r'(\d{1,2}\s+[A-Za-z]{3}\s+\d{4},\s*\d{1,2}:\d{2}\s*UTC)')
+        for match in re.finditer(pattern,text,re.I):
+            if not address_matches(spec,match[1],'Norwood','MA'):continue
+            try: dt=datetime.strptime(match[3].upper(),'%d %b %Y, %H:%M UTC').replace(tzinfo=timezone.utc)
+            except ValueError:continue
+            price=float(match[2])
+            if not usable_price(price,iso(dt),at):continue
+            report={'price':price,'updated':iso(dt),'source':'GasWiser public listing','source_url':url}
+            if spec['name']=="BJ's Gas Station":report['payment']='membership'
+            previous=out.get(spec['name'])
+            if not previous or stamp(previous['updated'])<dt:out[spec['name']]=report
     return out
+
 
 def gasdip_prices(spec,html,url):
     text=page_text(html)
@@ -135,10 +149,30 @@ def main():
     status=read(STATUS,{'stations':{}})
     status['generated_at']=iso(now())
     count=0
+    # Four city-level pages cover many stations without per-station requests.
+    preferred={}
+    gaswiser_outcomes={}
+    for fuel,url in GASWISER_PAGES.items():
+        try:
+            found=gaswiser_city_prices(fetch_html(url),fuel,url)
+            gaswiser_outcomes[fuel]={'outcome':'prices_observed' if found else 'no_timestamped_matches','matched_stations':len(found),'source_url':url}
+            for label,report in found.items():preferred.setdefault(label,{})[fuel]=report
+        except Exception as exc:
+            gaswiser_outcomes[fuel]={'outcome':'source_unavailable','error':type(exc).__name__,'source_url':url}
+    status['gaswiser_city']=gaswiser_outcomes
+    for spec in STATIONS:
+        label=spec['name']
+        if spec['city']!='Norwood':continue
+        incoming=preferred.get(label,{})
+        result,accepted=merge(rows.get(label,{}),incoming)
+        if accepted:rows[label]=result
+        count+=len(accepted)
+        status.setdefault('stations',{}).setdefault(label,{})['gaswiser']={
+            'outcome':'prices_observed' if incoming else 'no_timestamped_matches',
+            'accepted_grades':accepted,'source_url':GASWISER_CITY}
     for spec in STATIONS:
         label=spec['name']
         for provider,registry,parser in (
-            ('gaswiser',GASWISER,gaswiser_prices),
             ('gasdip',GASDIP,gasdip_prices),
         ):
             if label not in registry:continue

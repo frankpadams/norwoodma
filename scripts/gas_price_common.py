@@ -250,7 +250,16 @@ def merge(row,incoming):
         old_time=stamp(old.get('observed_at') or old.get('updated'))
         if not old_time and reported_age_days(old.get('reported_text')) is not None:
             old_time=now()-timedelta(days=reported_age_days(old.get('reported_text')))
-        if old_time and candidate_time<=old_time:continue
+        # GasDip reports only a relative age, not a verifiable report timestamp.
+        # Prefer an independently dated report from the last 72 hours rather
+        # than treating an approximate GasDip age as a newer exact observation.
+        incoming_dip=report.get('source')=='GasDip public listing'
+        old_dip=old.get('source')=='GasDip public listing'
+        if incoming_dip and not old_dip and old_time and now()-old_time<=timedelta(hours=72 if old.get('source')=='GasWiser public listing' else 48):
+            continue
+        prefer_gaswiser=(report.get('source')=='GasWiser public listing' and old_dip
+                         and date and now()-candidate_time<=timedelta(hours=72))
+        if old_time and candidate_time<=old_time and not prefer_gaswiser:continue
         result[fuel]=price
         reports[fuel]={k:v for k,v in report.items() if k!='price'}
         changed.append(fuel)

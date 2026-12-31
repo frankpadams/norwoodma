@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31T01:44:52.880112Z",
+  "generated_at": "2026-12-31T06:17:40Z",
   "source": "Station-specific fuel reports; see per-fuel provenance",
   "stations": {
     "BJ's Gas Station": {
       "address": "1412–1420 Boston-Providence Turnpike",
-      "checked": "2026-12-31T01:44:45.816294Z",
+      "checked": "2026-12-31T06:17:40Z",
       "city": "Norwood",
       "diesel": 4.74,
       "display_name": "BJ's Gas Station",
@@ -21,9 +21,9 @@
         },
         "regular": {
           "payment": "membership",
-          "reported_text": "last seen 6 hours ago",
-          "source": "GasDip public listing",
-          "source_url": "https://gasdip.com/station/bj-s-gas-station-norwood-ma-fg2v4v44"
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/city/norwood-ma",
+          "updated": "2026-12-29T19:41:00Z"
         }
       },
       "map_address": "1412–1420 Boston-Providence Turnpike, Norwood, MA 02062",
@@ -32,13 +32,13 @@
       "name": "BJ's Gas Station",
       "phone": "781-619-1250",
       "premium": 3.98,
-      "regular": 3.3,
-      "reported_text": "last seen 6 hours ago",
-      "source": "GasDip public listing"
+      "regular": 2.99,
+      "source": "GasWiser public listing",
+      "updated": "2026-12-29T19:41:00Z"
     },
     "CITGO": {
       "address": "960 Boston Providence Hwy",
-      "checked": "2026-12-31T01:44:46.190910Z",
+      "checked": "2026-12-31T06:17:40Z",
       "city": "Norwood",
       "diesel": 5.4,
       "display_name": "CITGO",
@@ -59,9 +59,9 @@
           "updated": "2026-12-29T13:41:06Z"
         },
         "regular": {
-          "reported_text": "last seen 7 hours ago",
-          "source": "GasDip public listing",
-          "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/city/norwood-ma",
+          "updated": "2026-12-28T22:22:00Z"
         }
       },
       "map_address": "960 Boston Providence Highway, Norwood, MA 02062",
@@ -71,9 +71,9 @@
       "name": "CITGO",
       "phone": "781-769-8449",
       "premium": 4.9,
-      "regular": 3.5,
-      "reported_text": "last seen 7 hours ago",
-      "source": "GasDip public listing"
+      "regular": 3.29,
+      "source": "GasWiser public listing",
+      "updated": "2026-12-28T22:22:00Z"
     },
     "Costco Gas — Dedham": {
       "address": "200 Legacy Blvd, Dedham",
@@ -165,7 +165,7 @@
       "address": "69 Providence Hwy",
       "checked": "2026-12-31T01:44:45.347330Z",
       "city": "Norwood",
-      "diesel": 5.0,
+      "diesel": 5,
       "display_name": "Marathon / Rojo",
       "fuel_reports": {
         "diesel": {
@@ -228,7 +228,7 @@
       "midgrade": 5.4,
       "name": "Mobil / On the Run — Norwood Center",
       "phone": "781-769-6092",
-      "premium": 6.0,
+      "premium": 6,
       "regular": 4.6,
       "reported_text": "last seen 7 hours ago",
       "source": "GasDip public listing"
@@ -325,7 +325,7 @@
       "midgrade": 3.8,
       "name": "Norwood Gulf",
       "phone": "781-255-7368",
-      "premium": 4.0,
+      "premium": 4,
       "regular": 3.5,
       "reported_text": "last seen 7 hours ago",
       "source": "GasDip public listing"
@@ -341,9 +341,9 @@
     },
     "Shell — Pleasant Street": {
       "address": "238 Pleasant St",
-      "checked": "2026-12-31T01:44:47.554412Z",
+      "checked": "2026-12-31T06:17:40Z",
       "city": "Norwood",
-      "diesel": 5.0,
+      "diesel": 5,
       "display_name": "Shell — Pleasant Street",
       "fuel_reports": {
         "diesel": {
@@ -362,9 +362,9 @@
           "updated": "2026-12-30T15:21:13Z"
         },
         "regular": {
-          "reported_text": "last seen 7 hours ago",
-          "source": "GasDip public listing",
-          "source_url": "https://gasdip.com/station/shell-norwood-ma-7pemzp0e"
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/city/norwood-ma",
+          "updated": "2026-12-29T23:40:00Z"
         }
       },
       "map_address": "238 Pleasant Street, Norwood, MA 02062",
@@ -374,13 +374,13 @@
       "name": "Shell — Pleasant Street",
       "phone": "781-762-1952",
       "premium": 4.3,
-      "regular": 3.6,
-      "reported_text": "last seen 7 hours ago",
-      "source": "GasDip public listing"
+      "regular": 3.39,
+      "source": "GasWiser public listing",
+      "updated": "2026-12-29T23:40:00Z"
     },
     "Shell — Walpole Street": {
       "address": "491 Walpole St",
-      "checked": "2026-10-07T03:42:00Z",
+      "checked": "2026-12-31T06:17:40Z",
       "city": "Norwood",
       "diesel": 5.59,
       "display_name": "Shell — Walpole Street",
@@ -402,8 +402,8 @@
         },
         "regular": {
           "source": "GasWiser public listing",
-          "source_url": "https://www.gaswiser.com/station/norwood-ma/491-walpole-st",
-          "updated": "2026-11-29T16:10:00Z"
+          "source_url": "https://www.gaswiser.com/city/norwood-ma",
+          "updated": "2026-12-29T03:06:00Z"
         }
       },
       "map_address": "491 Walpole Street, Norwood, MA 02062",
@@ -413,13 +413,13 @@
       "name": "Shell — Walpole Street",
       "phone": "781-551-9184",
       "premium": 4.72,
-      "regular": 3.47,
+      "regular": 3.25,
       "source": "GasWiser public listing",
-      "updated": "2026-11-29T16:10:00Z"
+      "updated": "2026-12-29T03:06:00Z"
     },
     "Sunoco — Route 1": {
       "address": "515 Providence Hwy",
-      "checked": "2026-12-31T01:44:43.407216Z",
+      "checked": "2026-12-31T06:17:40Z",
       "city": "Norwood",
       "display_name": "Sunoco — Route 1",
       "fuel_reports": {
@@ -434,9 +434,9 @@
           "updated": "2026-12-29T16:37:09Z"
         },
         "regular": {
-          "reported_text": "last seen 7 hours ago",
-          "source": "GasDip public listing",
-          "source_url": "https://gasdip.com/station/sunoco-norwood-ma-s295jxg4"
+          "source": "GasWiser public listing",
+          "source_url": "https://www.gaswiser.com/city/norwood-ma",
+          "updated": "2026-12-30T05:10:00Z"
         }
       },
       "map_address": "515 Providence Highway, Norwood, MA 02062",
@@ -446,9 +446,9 @@
       "name": "Sunoco — Route 1",
       "phone": "781-762-7380",
       "premium": 4.55,
-      "regular": 3.5,
-      "reported_text": "last seen 7 hours ago",
-      "source": "GasDip public listing"
+      "regular": 3.19,
+      "source": "GasWiser public listing",
+      "updated": "2026-12-30T05:10:00Z"
     }
   }
 }

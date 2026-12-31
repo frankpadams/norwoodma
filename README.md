@@ -86,7 +86,7 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 - Transit includes MBTA commuter rail and Route 34E context, with live information where available.
 - Weather uses National Weather Service forecast data plus local radar and the Norwood Airport webcam. On forecast failures, widgets show a labeled cached forecast only while its period is current and the cache is under three hours old; otherwise they offer the forecast link. Network requests time out after eight seconds.
 - Transit predictions beyond two hours use estimated clock times with Tomorrow/date labels in Norwood local time. Invalid or expired predictions are excluded.
-- The gas-price page and Super Map use the same station inventory and `data/gas-prices.json`. GitHub Actions refreshes Google, GasWiser, GasDip, GasBuddy and Costco sources twice daily, preserves per-grade provenance, and shows older reports with their report age. See `GAS-PRICES.md` for source and matching rules.
+- The gas-price page and Super Map use the same station inventory and `data/gas-prices.json`. GitHub Actions refreshes Google, GasWiser, GasDip, GasBuddy and Costco sources twice daily, preserves per-grade provenance, prefers recent explicitly dated GasWiser reports over approximate GasDip ages, and shows older reports with their report age. See `GAS-PRICES.md` for source and matching rules.
 - Interactive tools include Norwood Trivia, How Townie Are You?, the Norwood Pizza Passport, Norwood Bar Crawl Bingo, Dinner Spinner, calendar selection/subscription, maps, gas-price information, and other resident-oriented utilities.
 
 ### PWA, navigation, and presentation

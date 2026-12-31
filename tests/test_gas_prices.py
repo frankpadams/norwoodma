@@ -119,4 +119,31 @@ class GasPriceTests(unittest.TestCase):
         self.assertFalse(needs_fallback(result))
         self.assertEqual(fallback.costco_prices(STATIONS[12],html.replace('200 LEGACY','201 LEGACY'),'url',iso(now())),{})
 
+    def test_gaswiser_city_requires_per_row_exact_timestamp_and_address(self):
+        recent=now()-timedelta(hours=3)
+        ts=recent.strftime('%d %b %Y, %H:%M UTC')
+        html=f'''<ul>
+          <li>Norwood BJ's Club #0904<div>1412-1420 Boston Providence Turnpike</div><div>Norwood, MA</div><span>Regular</span><b>$2.99</b><span>Last updated {ts}</span></li>
+          <li>Gulf<div>145 Broadway</div>Norwood, MA <span>Regular</span><b>$3.25</b></li>
+          <li>Shell<div>491 Walpole St</div>Norwood, MA <span>Regular</span><b>$3.25</b><span>Last updated {ts}</span></li>
+          <li>Mr Franks Food Mart Walnut Avenue Norwood, MA Regular$3.25 Last updated {ts}</li>
+          <li>Mobil 499 Washington St Walpole, MA Regular$3.25 Last updated {ts}</li>
+          <li>Irving 69 Providence Hwy Norwood, MA Premium$4.19 Last updated {ts}</li>
+        </ul>'''
+        rows=fallback.gaswiser_city_prices(html,'regular','url')
+        self.assertEqual(set(rows),{"BJ's Gas Station",'Shell — Walpole Street'})
+        self.assertEqual(rows["BJ's Gas Station"]['payment'],'membership')
+        self.assertEqual(rows['Shell — Walpole Street']['updated'],iso(recent.replace(second=0,microsecond=0)))
+        self.assertEqual(fallback.gaswiser_city_prices(html,'premium','url')['Irving Oil / Rojo']['price'],4.19)
+
+    def test_dated_gaswiser_takes_priority_over_relative_gasdip(self):
+        old={'regular':4.32,'fuel_reports':{'regular':{'source':'GasDip public listing','reported_text':'last seen 5 hours ago'}}}
+        incoming={'regular':{'price':3.25,'source':'GasWiser public listing','updated':iso(now()-timedelta(hours=24))}}
+        row,changed=merge(old,incoming)
+        self.assertEqual(changed,['regular'])
+        self.assertEqual(row['regular'],3.25)
+        back,changed=merge(row,{'regular':{'price':4.32,'source':'GasDip public listing','reported_text':'last seen 1 hour ago'}})
+        self.assertEqual(changed,[])
+        self.assertEqual(back,row)
+
 if __name__=='__main__':unittest.main()
