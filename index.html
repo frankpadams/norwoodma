@@ -544,7 +544,7 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
     <details class="today-transit-alerts"><summary><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:5px;color:#111"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 12h14M12 3v9M8 18l-2 3m10-3 2 3M8 15h.01m8 0h.01"/></svg> Transit service notifications <span id="todayTransitCount">Checking MBTA…</span></summary><div id="todayTransitDetails">Checking Franklin Line and 34E service…</div></details>
     <section class="today-block"><div class="today-block-head"><h3>What's happening</h3><a href="events.html">More events ↗</a></div><a class="home-fundraisers-link" href="fundraising.html"><span class="home-event-date">Now</span><strong>Current &amp; Upcoming Norwood Fundraisers →</strong></a><div class="today-scroll" id="todayEventScroll"><div class="today-loading">Loading the community calendar…</div></div><a class="today-expand-more-link" href="events.html">Show more events</a></section>
     <section class="today-block"><div class="today-block-head"><h3>Local news</h3><a href="news.html">More news ↗</a></div><div class="today-scroll" id="todayNewsScroll"><div class="today-loading">Loading recent local reporting…</div></div><a class="today-expand-more-link" href="news.html">Show more news</a></section>
-    <section class="today-block town-block"><div class="today-block-head"><h3>Heads-Up Norwood</h3></div><div class="town-announcement-list" id="todayTownAnnouncements"><p class="today-loading">Loading town announcements…</p></div></section>
+    <section class="today-block town-block"><div class="today-block-head"><h3>Heads-Up Norwood</h3><a href="town-updates.html">All town updates ↗</a></div><div class="town-announcement-list" id="todayTownAnnouncements"><p class="today-loading">Loading town announcements…</p></div></section>
     <div class="preview-community-promos" aria-label="Norwood community and store">
 <section class="preview-community-facebook" aria-label="Norwood Next Facebook group"><span class="preview-community-facebook-label">SPONSOR</span><a class="preview-community-promo-link" href="https://www.facebook.com/share/g/1DfoBGetvb/" target="_blank" rel="noopener" aria-label="Join Norwood Next: News and Community Facebook Group"><img src="assets/ads/norwood-next-facebook.png" alt="Norwood Next: News and Community — Local news, conversations, and community updates. Join the Facebook Group." loading="lazy" decoding="async"></a></section>
 <section class="preview-community-store" aria-label="Norwood Trading and Supply"><span class="preview-community-facebook-label">Shop</span><a class="preview-community-promo-link" href="nts.html" aria-label="Explore Norwood Trading and Supply"><img src="assets/ads/norwood-trading-supply.webp" alt="Norwood Trading &amp; Supply" loading="lazy" decoding="async"></a></section>
@@ -618,11 +618,29 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
  const town=[...holidayNotices,overnightParkingNotice,fluVaccineNotice,...(Date.now()<Date.parse('2026-11-12T00:00:00-05:00')?[veteransDayClosureNotice]:[]),hitRunNotice,recyclingNotice,...recent.filter(n=>/town of norwood|norwood town government|norwood (police|fire|dpw|public works|light)/i.test(n.source||'')).filter(n=>!/(november.{0,20}december|december.{0,20}november).{0,60}recycl/i.test(n.title||'')).filter(n=>!/(town clerk.{0,30}election business|state election.{0,30}sample ballot)/i.test(n.title||''))];
  hitRunNotice.details='<p>Norwood Police are asking for help identifying the driver involved in a hit-and-run that injured two pedestrians on Saturday, October 24.</p><p>At about 6:30 p.m., a vehicle struck two pedestrians at Washington and Day streets. One person suffered serious injuries and the other minor injuries; both were treated at an area hospital and released. The driver fled.</p><p>The vehicle is believed to be an older black mid-size car or small SUV. A witness said it briefly stopped a short distance away, then left before police arrived.</p><p>If you saw a matching vehicle or have dashcam footage from the area before or after the crash, contact Detective Jennifer Hoyle at <a href="tel:7817621212">781-762-1212</a> or <a href="mailto:reportatip@norwoodma.gov">reportatip@norwoodma.gov</a>.</p><p><a href="https://news.jgpr.net/2026/10/26/norwood-police-seek-publics-assistance-identifying-driver-involved-in-hit-and-run-incident-that-injured-two-pedestrians/" target="_blank" rel="noopener">Read the Norwood Police release ↗</a></p>';
  window.NORWOOD_HOME_NOTICES=Object.fromEntries(town.filter(n=>n.popup).map(n=>[n.popup,n]));
- $('todayTownAnnouncements').innerHTML=town.slice(0,6).map(n=>{
-   const content='<strong>'+esc(n.title)+'</strong><small>'+esc(date(n.date))+(n.popup?' · Details':'')+'</small>';
-   if(n.popup)return '<a href="#'+esc(n.popup)+'" data-home-notice="'+esc(n.popup)+'" aria-haspopup="dialog">'+content+'</a>';
-   return '<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+content+'</a>';
- }).join('')||'<a href="https://www.norwoodma.gov/" target="_blank" rel="noopener">Browse current announcements from the Town of Norwood ↗</a>';
+ function renderTown(social=[],activeSocial=[]){
+   const topics=new Set([...social,...activeSocial].map(n=>n.topic).filter(Boolean));
+   const validTown=town.filter(n=>{
+     if(/^(services|calendar|social media|website accessibility|home|contact us)$/i.test(n.title||''))return false;
+     if(/simoni foundation youth sports grant/i.test(n.title||'')&&Date.now()>=Date.parse('2026-12-30T15:30:00-05:00'))return false;
+     if(n.popup==='holiday-closures-2026'&&topics.has('holiday-hours'))return false;
+     if(n.popup==='leaf-pickup-ended-2026'&&topics.has('winter-street'))return false;
+     if(n.popup==='overnight-parking'&&topics.has('overnight-parking'))return false;
+     if(n.popup==='flu-vaccine'&&topics.has('flu-vaccine'))return false;
+     if(n.popup==='hit-run'||n===recyclingNotice)return Date.now()-Date.parse(n.date)<14*86400000;
+     if(!n.popup&&n!==recyclingNotice&&Date.now()-Date.parse(n.date)>14*86400000)return false;
+     return true;
+   });
+   const seen=new Set();
+   const rows=[...social,...validTown].filter(n=>{const key=String(n.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!key||seen.has(key))return false;seen.add(key);return true;});
+   $('todayTownAnnouncements').innerHTML=rows.slice(0,6).map(n=>{
+     const content='<strong>'+esc(n.title)+'</strong><small>'+esc(date(n.date))+(n.popup?' · Details':'')+'</small>';
+     if(n.popup)return '<a href="#'+esc(n.popup)+'" data-home-notice="'+esc(n.popup)+'" aria-haspopup="dialog">'+content+'</a>';
+     return '<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+content+'</a>';
+   }).join('')||'<a href="town-updates.html">Browse current town announcements ↗</a>';
+ }
+ window.NorwoodRenderTownAnnouncements=renderTown;
+ renderTown();
  const ev=$('todayEventScroll');
  const renderEvents=arr=>{
    const agenda=window.NorwoodEventAgenda;
@@ -678,7 +696,7 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
 #heyIssDialog p{margin:8px 0}
 </style><dialog id="heyIssDialog" class="place-dialog" aria-labelledby="heyIssTitle"><button type="button" class="dialog-close" id="heyIssClose" aria-label="Close sighting details">×</button><h2 id="heyIssTitle">International Space Station over Norwood</h2><div id="heyIssPasses"></div><p><strong>Viewing tip:</strong> No telescope or binoculars needed. Look for a bright, steadily moving light without flashing lights. Cloud cover may affect visibility.</p><h3>Useful links</h3><ul><li><a href="https://www.nasa.gov/spot-the-station/" target="_blank" rel="noopener noreferrer">Track the Space Station</a> — live tracking and future sightings.</li><li><a href="https://www.nasa.gov/live/" target="_blank" rel="noopener noreferrer">Watch Earth from Space</a> — live space station views.</li><li><a href="https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/" target="_blank" rel="noopener noreferrer">How to Spot the Space Station</a> — NASA viewing information and FAQs.</li><li><a href="https://www.nasa.gov/international-space-station/" target="_blank" rel="noopener noreferrer">Explore the Space Station</a> — astronauts, science and life in orbit.</li></ul></dialog><script id="hey-community-notices">
 (async function(){
- let data={},lastIssKey='';
+ let data={},socialData=[],lastIssKey='';
  const zone='America/New_York',clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'}),dateLabel=new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'long',month:'long',day:'numeric'});
  const dlg=document.getElementById('heyIssDialog'),passBox=document.getElementById('heyIssPasses');
  const directionNames={N:'North',NNE:'North-northeast',NE:'Northeast',ENE:'East-northeast',E:'East',ESE:'East-southeast',SE:'Southeast',SSE:'South-southeast',S:'South',SSW:'South-southwest',SW:'Southwest',WSW:'West-southwest',W:'West',WNW:'West-northwest',NW:'Northwest',NNW:'North-northwest'};
@@ -711,10 +729,68 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
   a.className='good-to-know-item';a.dataset.issNotice='true';a.dataset.feedNotice='iss';a.dataset.heyKey='iss';a.dataset.meetingExpiry=String(Date.parse(passes.at(-1).end));a.href='https://www.nasa.gov/spot-the-station/';a.setAttribute('aria-haspopup','dialog');
   strong.textContent='International Space Station over Norwood';span.append(strong,document.createTextNode(' — '+passes.map(p=>p.time||clock.format(new Date(p.start))).join(', ')));more.textContent='More info →';a.append(span,more);return a;
  }
- async function refresh(){try{const r=await fetch('/data/tv-community.json',{cache:'no-store'});if(r.ok)data=await r.json()}catch(_){}render()}
+ // The official social feed is separate from news reporting. Route actionable current posts
+ // to Hey Norwood and everything else recent to Heads-Up; never publish the same post in both.
+ const socialOverrides={
+  '397995802':{topic:'winter-street',title:'Winter Street recycling facility holiday hours',expires:'2027-01-02T13:00:00-05:00'},
+  '397885198':{topic:'power-outage',title:'Town power outage update',expires:'2026-12-25T12:00:00-05:00'},
+  '397802785':{topic:'holiday-hours',title:'Town holiday hours and closures',expires:'2027-01-03T00:00:00-05:00'},
+  '397598811':{topic:'holiday-hours',title:'Town holiday hours and closures',expires:'2027-01-03T00:00:00-05:00'},
+  '397347730':{title:'Town Clerk: 2027 dog licenses available after January 1',generalUntil:'2027-01-03T00:00:00-05:00'},
+  '397141701':{title:'Home insulation program: sign up by December 31',expires:'2027-01-01T00:00:00-05:00'},
+  '396799671':{title:'Youth sports grant application deadline',expires:'2026-12-30T15:30:00-05:00'},
+  '396405714':{topic:'overnight-parking',generalUntil:'2026-11-16T00:00:00-05:00'},
+  '396536867':{topic:'flu-vaccine',generalUntil:'2026-12-01T00:00:00-05:00'}
+ };
+ function classifySocial(posts,now=Date.now()){
+  const general=[],urgent=[],seen=new Set();
+  const day=86400000;
+  for(const p of [...posts].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))){
+   const ts=Date.parse(p.date),raw=String(p.text||'').trim();
+   if(!Number.isFinite(ts)||ts>now||!raw||/^https?:\/\/\S+$/.test(raw))continue;
+   const url=p.links?.find(l=>/^https:\/\/(?:www\.)?facebook\.com\//i.test(l.url||''))?.url||p.links?.find(l=>/^https:\/\/(?:www\.)?instagram\.com\//i.test(l.url||''))?.url;
+   if(!url)continue;
+   const o=socialOverrides[p.id]||{};
+   let heading=raw.split(/\r?\n/).find(l=>l.trim())?.replace(/\*\*/g,'').replace(/^[^\p{L}\p{N}]+/u,'').trim()||'';
+   if(!heading)continue;
+   if(heading.length>118)heading=heading.slice(0,115).replace(/\s+\S*$/,'')+'…';
+   const title=o.title||heading, lower=raw.toLowerCase();
+   const emergency=/\b(?:power outage|boil water|shelter in place|evacuation|emergency alert|missing person|road (?:is |will be )?closed|road closure|water main break)\b/i.test(heading);
+   const actionable=/\b(?:holiday hours|hours (?:update|change)|schedule (?:change|update)|trash (?:delay|collection delay)|delayed pickup|school (?:closure|closing|delay)|cancel(?:led|ed|lation)|deadline|parking ban|polls are open)\b/i.test(heading)||(/\b(?:today|tomorrow|tonight)\b/i.test(lower)&&/\b(?:closed|closing|delay|deadline|due|cancelled|canceled|detour|no parking)\b/i.test(lower));
+   const topic=o.topic||(/holiday hours|holiday.{0,35}closures/i.test(heading)?'holiday-hours':/winter street.*(?:hours|closure)/i.test(heading)?'winter-street':/power outage/i.test(heading)?'power-outage':/overnight parking/i.test(heading)?'overnight-parking':null);
+   const key=topic||title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+   if(seen.has(key))continue;
+   seen.add(key);
+   const expiry=o.expires?Date.parse(o.expires):emergency?ts+12*3600000:actionable?ts+48*3600000:null;
+   const row={id:p.id,title,date:p.date,url,topic,expiry};
+   if(o.generalUntil){if(now<Date.parse(o.generalUntil))general.push(row);continue;}
+   if(expiry!==null){if(now<expiry)urgent.push(row);continue;}
+   if(now-ts<=14*day)general.push(row);
+  }
+  return {general,urgent};
+ }
+ function socialNotice(n){
+  const a=document.createElement('a'),span=document.createElement('span'),strong=document.createElement('strong'),more=document.createElement('b');
+  a.className='good-to-know-item';a.dataset.feedNotice='town-social-'+n.id;a.dataset.heyKey=n.title;a.dataset.meetingExpiry=String(n.expiry);
+  a.href=n.url;a.target='_blank';a.rel='noopener';strong.textContent=n.title;span.append(strong);more.textContent='Town update →';a.append(span,more);return a;
+ }
+ async function refresh(){
+  await Promise.all([
+   fetch('/data/tv-community.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v)data=v}).catch(()=>{}),
+   fetch('/data/town-social.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(Array.isArray(v))socialData=v}).catch(()=>{})
+  ]);render();
+ }
  function render(){
   const passes=currentPasses();lastIssKey=passKey(passes);
   const items=window.NorwoodTVShared.notices(data).filter(n=>n.kind!=='iss').map(n=>{const a=document.createElement('a');a.className='good-to-know-item';a.dataset.feedNotice=n.id;a.dataset.heyKey=n.id;a.dataset.meetingExpiry=String(Date.parse(n.expires));a.href=/^https:\/\//.test(n.url||'')?n.url:'/';a.target='_blank';a.rel='noopener';const span=document.createElement('span'),strong=document.createElement('strong'),more=document.createElement('b');strong.textContent=n.title;span.append(strong,document.createTextNode(' — '+n.detail));more.textContent='Details →';a.append(span,more);return a});
+  const routed=classifySocial(socialData);
+  window.NorwoodRenderTownAnnouncements?.(routed.general,routed.urgent);
+  for(const n of routed.urgent){
+   // The existing outage banner and overnight-parking notice already represent these items.
+   if(n.topic==='power-outage'&&!document.getElementById('heyNorwoodOutageNotice')?.hidden)continue;
+   if(n.topic==='overnight-parking'&&document.querySelector('#heyNorwoodNotices [data-home-notice="overnight-parking"]'))continue;
+   items.push(socialNotice(n));
+  }
   if(passes.length)items.push(makeIssNotice(passes));
   window.dispatchEvent(new CustomEvent('norwood-community-notices',{detail:items}));
   if(dlg.open)showPasses(passes);
