@@ -5,18 +5,24 @@
  const resultsPage=document.body.classList.contains('search-results-page');
  const howDoPage=document.body.classList.contains('how-do-page');
  let submitted=resultsPage;
- let archiveRequest=0;
+ let archiveRequest=0, archiveTextPromise=null, visibleLimit=30;
  const archiveNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  async function archiveHasMatch(raw){
   const q=archiveNorm(raw);if(!q)return false;
-  try{const html=await fetch('town-meeting-archive.html',{cache:'no-store'}).then(r=>r.ok?r.text():'');if(!html)return false;const doc=new DOMParser().parseFromString(html,'text/html');return [...doc.querySelectorAll('.meeting')].some(m=>archiveNorm([m.textContent,m.getAttribute('data-source-index')||'',...[...m.querySelectorAll('[data-videos]')].map(x=>x.getAttribute('data-videos')||'')].join(' ')).includes(q));}catch(e){return false;}
+  try{if(!archiveTextPromise)archiveTextPromise=fetch('town-meeting-archive.html',{cache:'default'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(html=>[...new DOMParser().parseFromString(html,'text/html').querySelectorAll('.meeting')].map(m=>archiveNorm([m.textContent,m.getAttribute('data-source-index')||'',...[...m.querySelectorAll('[data-videos]')].map(x=>x.getAttribute('data-videos')||'')].join(' ')))).catch(e=>{archiveTextPromise=null;throw e});return (await archiveTextPromise).some(t=>t.includes(q));}catch(e){return false;}
  }
  function insertArchiveBridge(raw){
   const request=++archiveRequest;
   archiveHasMatch(raw).then(hit=>{if(request!==archiveRequest||archiveNorm(input.value)!==archiveNorm(raw)||!hit)return;const links=[...box.querySelectorAll(':scope > a')];if(box.querySelector('.town-meeting-search-bridge'))return;const a=document.createElement('a');a.className='town-meeting-search-bridge';a.href='town-meeting-archive.html?q='+encodeURIComponent(raw);a.innerHTML='<b>📜 Town Meeting Archive — Matching records found →</b><small>View relevant archive records for “'+esc(raw)+'” →</small>';const sixth=links[5];if(sixth)box.insertBefore(a,sixth);else{const google=box.querySelector('.site-search-google');box.insertBefore(a,google||null);}});
  }
  const pages=[
-  {name:'Norwood MWRA CSO Plan & Water Costs',url:'mwra-cso-plan.html',type:'Town & Utilities',text:'MWRA combined sewer overflow CSO plan water sewer bills costs Charles River water quality federal project Norwood'},
+  {name:'Jobs in Norwood',url:'jobs.html',type:'Jobs & employment',text:'jobs employment hiring careers full time part time openings apply local employers'},
+  {name:'Fundraisers & Giving',url:'fundraising.html',type:'Fundraisers',text:'fundraising fundraisers charity donation benefit giving drives nonprofits community support'},
+  {name:'Games & Shenanigans',url:'games.html',type:'Games & Shenanigans',text:'games local challenges trivia pizza passport bar crawl bingo'},
+  {name:'Pizza Passport',url:'pizza-passport.html',type:'Games & Shenanigans',text:'pizza passport pizzeria stamps challenge local game'},
+  {name:'Bar Crawl Bingo',url:'bar-crawl-bingo.html',type:'Games & Shenanigans',text:'bar crawl bingo local game venues certificate'},
+  {name:'Town Departments & Municipal Services Directory',url:'unofficialsitemap.html',type:'Town Government',text:'unofficial town sitemap departments municipal services records permits official website'},
+  {name:'The Norwood.ma Feed',url:'tv/index.html',type:'Norwood.ma TV',text:'live web feed television photos news weather events screen saver'},
   {name:'The Conflict Contraption',url:'conflict-contraption.html',type:'Games & Shenanigans',text:'conflict contraption interactive game communication disagreements perspectives Norwood game'},
   {name:'Pizza in Norwood',url:'restaurants-pizza.html',type:'Food & Drink',text:'pizza pizzeria pizza places slices takeout delivery Norwood'},
   {name:'Pizza & Italian Restaurants in Norwood',url:'restaurants-pizza-italian.html',type:'Food & Drink',text:'pizza Italian restaurant pasta pizzeria Norwood'},
@@ -35,7 +41,6 @@
   {name:'Norwood Town Meeting & Archive',url:'town-meeting-archive.html',type:'Town Government',text:'town meeting archive articles votes attendance representatives agendas minutes warrant videos records members historical Norwood civic meetings'},
   {name:'Explore Norwood',url:'explore.html',type:'Explore',text:'things to do restaurants live music parks trails family activities entertainment nearby destinations local favorites'},
   {name:'Norwood Opportunity Center',url:'opportunity-center.html',type:'Grants & Opportunities',text:'grant grants opportunity opportunities funding scholarship scholarships community funding local Norwood open applications resources'},
-  {name:'Regional Events',url:'regional-events.html',type:'Events',text:'regional events near Norwood neighboring towns Canton Foxborough Westwood Dover calendar activities outings'},
 
   {name:'Norwood Elections & Voter Guide',url:'elections.html',type:'Elections & Voting',text:'election elections voter voters guide voting vote ballot sample ballot polling place polls precinct early voting absentee mail in ballot registration voter registration election day November 3 2026 Norwood town clerk Massachusetts state election where do I vote election protection'},
   {name:'Understanding Norwood Town Government',url:'government-guide.html',type:'Town Government',text:'government guide departments boards committees members contacts FAQs bylaws charter budgets annual reports selectmen general manager town meeting'},
@@ -65,13 +70,13 @@
   {name:'Living in Norwood — Homes & Real Estate',url:'real-estate.html',type:'Moving & Real Estate',text:'moving move relocate relocation living homes houses real estate homebuyer buyers property recent sales schools elementary school lookup taxes utilities commute transit community culture religion religious houses worship nonprofits organizations events agent realtor mortgage calculator'},
   {name:'Business Directory',url:'businesses.html',type:'Businesses',text:'business businesses directory shops stores services contractors trades professional real estate agents groceries supermarkets hotels banks salons automotive local business'},
   {name:'Restaurants & Food',url:'restaurants.html',type:'Food & Drink',text:'restaurants dining food takeout dinner lunch breakfast brunch pizza italian indian asian mexican gluten free international grocers'},
-  {name:'Explore Norwood by Map',url:'map.html',type:'Map',text:'map explore parks trails athletic fields schools playgrounds government historic restaurants parking businesses resources transit events landmarks voting precincts'},
+  {name:'Norwood Super Map',url:'map.html',type:'Map',text:'map explore property records property assessments parcels zoning deeds public wifi gas prices power outages traffic aircraft crashes crime parks trails athletic fields schools playgrounds government historic restaurants parking businesses resources transit events landmarks voting precincts nature sightings eBird iNaturalist'},
   {name:'News',url:'news.html',type:'News',text:'news local news Norwood Record community updates town police public works schools headlines'},
-  {name:'Norwood Roku Screensaver',url:'roku.html',type:'Explore',text:'Roku screensaver Norwood.ma Screensaver Norwood.ma TV television streaming store download install theme screen saver photos news weather events traffic transit fundraisers'},
+  {name:'Norwood.ma Screensavers',url:'screensavers.html',type:'Explore',text:'Roku Mac Windows screensaver screen saver Norwood.ma TV television streaming store download install theme photos news weather events traffic transit fundraisers'},
   {name:'Discover Norwood',url:'discover.html',type:'Explore',text:'discover community guides local places resources Norwood'},
   {name:'Contact Norwood.ma',url:'contact.html',type:'Norwood.ma',text:'contact submit suggestion correction event organization volunteer opportunity feedback'},
   {name:'About Norwood.ma',url:'about.html',type:'Norwood.ma',text:'about editorial standards independent community site not town government methodology corrections sources'},
-  {name:'Support Norwood.ma',url:'support.html',type:'Norwood.ma',text:'support donate sponsor sponsorship advertising community site'},
+  {name:'Support Norwood.ma',url:'contact.html',type:'Norwood.ma',text:'support donate sponsor sponsorship advertising community site'},
   {name:'Norwood Weather & Forecast',url:'weather.html',type:'Weather',text:'weather forecast 02062 temperature rain snow storm radar National Weather Service NWS local weather'},
   {name:'Official Town Updates',url:'town-updates.html',type:'Town Updates',text:'official public service updates town departments police public works DPW Norwood Light government notices announcements'},
   {name:'Live Music in Norwood',url:'live-music.html',type:'Things to Do',text:'live music bands concerts performances venues restaurants breweries pubs entertainment'},
@@ -79,7 +84,7 @@
   {name:'Credits',url:'credits.html',type:'Norwood.ma',text:'credits sources acknowledgments attribution community information'},
   {name:'Transit',url:'transit.html',type:'Transit',text:'train commuter rail bus MBTA Windsor Gardens Norwood Central Norwood Depot 34E schedules'},
   {name:'What’s Happening',url:'events.html',type:'Events',text:'events calendar music trivia community town common elections school theatre marching band fundraiser'},
-  {name:'Calendars',url:'calendars.html',type:'Calendars',text:'town meetings schools community events subscribe calendar'},
+  {name:'Calendars',url:'events.html?calendars=open#calendarPicker',type:'Calendars',text:'town meetings schools community events subscribe calendar'},
   {name:'Local Resources',url:'resources.html',type:'Resources',text:'services organizations health housing youth seniors disability community'},
   {name:'Food & Basic Needs',url:'resources.html#basic-needs',type:'Resource category',text:'food assistance pantry groceries meals SNAP WIC hunger clothing diapers hygiene basic needs',norwoodPage:true,resourceCategory:true},
   {name:'Housing & Utilities',url:'resources.html#housing',type:'Resource category',text:'housing rent rental tenant eviction RAFT shelter utilities electric heat energy assistance',norwoodPage:true,resourceCategory:true},
@@ -250,6 +255,7 @@
   if(businessRows.some(b=>/roof/i.test([b.category,b.name,(b.labels||[]).join(' '),(b.tags||[]).join(' ')].join(' '))))out.push({name:'Roofers & Roofing Contractors',url:'businesses.html?q=roof',type:'Business directory',text:'roof roofer roofers roofing contractor contractors home repair exterior shingles gutters',norwoodPage:true,businessCategory:true});
   (window.NORWOOD_CALENDAR_SOURCES||[]).forEach(c=>out.push({name:(c.name||'Calendar')+' calendar',url:c.view_url||'calendars.html',type:'Calendar',text:[c.name,c.description,c.provider,c.group,'calendar schedule dates events school'].join(' '),calendar:true}));
   (window.NORWOOD_EVENTS||[]).forEach(e=>out.push({name:e.title||e.name||'Community event',url:'events.html',type:'Event',date:e.start?.date||'',text:[e.description,e.category,e.venue,e.address,e.town,e.organizer,e.source,e.tags,e.start?.date,e.end?.date].join(' ')}));
+  (window.NORWOOD_NEWS||[]).filter(n=>n.title&&/^https?:\/\//i.test(String(n.url||''))).forEach(n=>out.push({name:n.title,url:n.url,type:'News story',date:n.date||'',text:[n.summary,n.source,n.date].join(' '),snippet:[n.source,n.date?String(n.date).slice(0,10):'',n.summary].filter(Boolean).join(' · ').slice(0,220)}));
   (window.NORWOOD_RECREATION_PROGRAMS||[]).filter(r=>r.searchable!==false).forEach(r=>out.push({name:r.name||r.program||'Recreation program',url:'events.html?rec='+encodeURIComponent(r.id),type:'Norwood Recreation',date:r.start_date||'',text:[r.program,r.subcategory,r.section,r.description,r.ages,r.grades,r.days,r.venue,r.fees,r.source,r.start_date,r.end_date,r.start_time,r.end_time,r.drop_in?'drop in':''].join(' '),recreation:true}));
   (window.NORWOOD_HOWDO||[]).forEach(h=>out.push({name:h.title,url:'how-do-i.html#'+h.id,type:'How Do I?',text:[h.text,h.keywords,'question answer help'].join(' '),norwoodPage:true}));
   return out.map(x=>({
@@ -320,7 +326,7 @@
     return !arr.some((p,j)=>j<idx&&p.x.canonicalTown&&(norm(p.x.url)===u||norm(p.x.name)===n));
    }).slice(0,limit);
  }
- window.NorwoodSiteSearch.search=(raw,limit=12)=>search(raw,limit);
+ window.NorwoodSiteSearch.search=(raw,limit=12)=>mergeContentHits(search(raw,200),contentMatches(raw)).sort((a,b)=>b.score-a.score).slice(0,limit);
  function noteSearch(query,count){
    try{
      const key='norwood-search-insights',now=new Date().toISOString();
@@ -336,7 +342,8 @@
  const homepageSources=[
   ['NORWOOD_RESTAURANTS','data/restaurants-data.js?v=20261111-expanded'],
   ['NORWOOD_RESOURCES','data/resources-data.js?v=0.13.3.42'],
-  ['NORWOOD_BUSINESSES','data/businesses-data.js?v=20261123-barber-search-fix']
+  ['NORWOOD_BUSINESSES','data/businesses-data.js?v=20261123-barber-search-fix'],
+   ['NORWOOD_RECREATION_PROGRAMS','data/recreation-programs-data.js']
  ];
  function loadHomepageDirectories(){
   if(directoryReady)return Promise.resolve();
@@ -513,8 +520,76 @@
  window.NorwoodSiteSearch.loadGovernmentIndex=loadGovernmentIndex;
  input.addEventListener('focus',()=>{loadGovernmentIndex()});
 
+ 
+ // Public page text supplements curated and live data; no startup fetch.
+ let contentPages=[],contentPromise=null,contentLoaded=false;
+ const termSet=s=>new Set(words(s));
+ const isContentURL=s=>/^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+(?:\.html|\/)$/i.test(s)&&!/(?:^|\/)(?:admin|private|preview|draft|test|tests)(?:\/|$)/i.test(s);
+ function prepareContentIndex(data){
+  return (Array.isArray(data?.pages)?data.pages:[]).filter(p=>p.name&&isContentURL(p.url)).map(p=>{
+   const title=norm(p.name),description=norm(p.description);
+   const sections=(p.sections||[]).filter(s=>s&&typeof s.text==='string').map(s=>({...s,h:norm(s.heading),body:norm(s.text),terms:termSet(s.heading+' '+s.text)}));
+   const all=termSet(p.name+' '+p.description+' '+(p.extra||''));
+   sections.forEach(s=>s.terms.forEach(t=>all.add(t)));
+   return {...p,title,description,headingTerms:termSet(p.name+' '+p.description),all,sections};
+  });
+ }
+ function loadContentIndex(){
+  if(contentPromise)return contentPromise;
+  contentPromise=fetch('data/site-content-search.json',{cache:'default'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+   contentPages=prepareContentIndex(data);contentLoaded=true;
+   if(input.value.trim()&&(resultsPage||submitted||document.activeElement===input))render(false);
+  }).catch(()=>{contentLoaded=true;contentPromise=null;});
+  return contentPromise;
+ }
+ function snippetFor(section,terms,fallback){
+  if(!section)return String(fallback||'').slice(0,180);
+  const s=String(section.text||''),low=s.toLowerCase();
+  let pos=terms.map(t=>low.indexOf(t)).filter(i=>i>=0).sort((a,b)=>a-b)[0]??0;
+  let start=Math.max(0,pos-65),end=Math.min(s.length,start+170);
+  if(start>0){const gap=s.indexOf(' ',start);if(gap>0&&gap<pos)start=gap+1;}
+  return (start?'…':'')+s.slice(start,end).trim()+(end<s.length?'…':'');
+ }
+ function contentMatches(raw,limit=60){
+  const query=norm(raw);let terms=[...new Set(words(query))];
+  if(terms.length>1)terms=terms.filter(t=>!['norwood','ma','massachusetts','find','near'].includes(t));
+  if(!terms.length||query.length<2)return [];
+  const phrase=terms.join(' '),matches=set=>terms.filter(t=>set.has(t)).length,rows=[];
+  for(const p of contentPages){
+   if(matches(p.all)!==terms.length)continue;
+   let score=0,best=null,bestScore=0;
+   if(p.title===query||p.title===phrase)score+=180;
+   else if(p.title.includes(phrase))score+=115;
+   else if(terms.every(t=>p.headingTerms.has(t)))score+=75;
+   if(p.description.includes(phrase))score+=30;
+   for(const s of p.sections){
+    if(matches(s.terms)!==terms.length)continue;
+    const v=(s.h.includes(phrase)?85:0)+(s.body.includes(phrase)?45:0)+22+Math.min(terms.length,5)*5;
+    if(v>bestScore){best=s;bestScore=v;}
+   }
+   score+=bestScore||24;
+   if(terms.length===1&&terms[0].length<4&&!p.title.includes(phrase)&&!best?.h.includes(phrase))continue;
+   const anchor=p.url!=='map.html'&&best?.anchor?'#'+encodeURIComponent(best.anchor):'';
+   const heading=p.url!=='map.html'&&best&&best.heading&&!norm(p.name).includes(norm(best.heading))?best.heading:'';
+   const name=p.name.replace(/\s*[|·]\s*Norwood\.ma\s*$/i,'');
+   rows.push({x:{name:heading&&bestScore>=100?heading+' — '+name:name,url:p.url+anchor,type:p.url.startsWith('town-meeting-documents/')?'Town Meeting document':'Site page',text:p.description,snippet:snippetFor(best,terms,p.description),norwoodPage:true,contentPage:true,pageKey:p.url},score,tier:score>=115?1:3});
+  }
+  return rows.sort((a,b)=>b.score-a.score||a.x.name.localeCompare(b.x.name)).slice(0,limit);
+ }
+ function mergeContentHits(local,content){
+  const out=local.slice();
+  for(const hit of content){
+   const duplicate=out.findIndex(o=>o.x.url===hit.x.url||o.x.url===hit.x.pageKey);
+   if(duplicate<0)out.push(hit);
+   else if(hit.score>out[duplicate].score&&!out[duplicate].x.businessCategory&&!out[duplicate].x.resourceCategory)out[duplicate]=hit;
+  }
+  return out;
+ }
+ input.addEventListener('focus',()=>{if(!contentLoaded)loadContentIndex()});
+
  function render(track=false){
   const raw=input.value.trim(); if(!raw){submitted=false;box.hidden=true;box.innerHTML='';return []}
+  if(!contentLoaded)loadContentIndex();
   if(lazyHomepage&&!directoryReady){
    box.hidden=false;box.innerHTML='<p role="status">Loading search directories…</p>';
    const query=raw;
@@ -524,13 +599,14 @@
   if(lazyHomepage)loadRestaurantIndex();
   loadGovernmentIndex();
   loadTownIndex();
-  const localHits=search(raw,200);
+  const localHits=mergeContentHits(search(raw,200),contentMatches(raw));
   const townHits=townMatches(raw);
   const allHits=[...localHits,...townHits].sort((a,b)=>b.score-a.score);
   const businessHits=allHits.filter(({x})=>x.business);
   // Autocomplete stays task-focused: individual businesses belong on the full
   // results page, not in the live dropdown.
-  let hits=(resultsPage?allHits:allHits.filter(({x})=>!x.business)).slice(0,12);
+  const eligible=resultsPage?allHits:allHits.filter(({x})=>!x.business);
+  let hits=eligible.slice(0,resultsPage?visibleLimit:12);
   if(/^lock/i.test(raw)){const dup=hits.filter(v=>v.x.businessCategory&&/Locksmith/i.test(v.x.name));if(dup.length>1){hits=hits.filter(v=>!dup.includes(v));hits.unshift({x:{name:'Locksmiths & Emergency Lockout Services',url:'businesses.html?q=lock',type:'Business directory',text:'Locksmiths and lockout services',norwoodPage:true,businessCategory:true},score:dup[0].score});}}
   if(howDoPage)hits=[...hits.filter(({x})=>x.type==='How Do I?'),...hits.filter(({x})=>x.type!=='How Do I?')].slice(0,12);
   if(hits.some(({x})=>x.url==='trash-recycling.html')) hits=hits.filter(({x})=>!x.officialTown);
@@ -548,9 +624,10 @@
   const foodIntent=restaurantMatchCount(raw)>0;
   const foodMoreHtml=foodIntent?`<a class="restaurant-search-bridge" href="restaurants.html?q=${encodeURIComponent(raw)}" style="display:block;background:#fff9db;border:1px solid #eadc99;border-radius:10px;padding:12px;margin:8px 0;color:inherit;text-decoration:none"><b>🍽️ Food &amp; Drink — Matching restaurants found →</b><small>View matching restaurants and menu items</small></a>`:'';
   const businessMoreHtml=!resultsPage&&businessHits.length?`<a href="businesses.html?q=${encodeURIComponent(raw)}" style="display:block;background:#edf6fc;border:1px solid #c7ddeb;border-radius:9px;padding:12px;margin:5px 0"><b>🏪 Business Directory — ${businessHits.length} matching business${businessHits.length===1?'':'es'} found →</b><small>Open matching business listings</small></a>`:'';
-  const regularHtml=hits.length?hits.map(({x})=>`<a href="${esc(x.url)}"${x.business?' style="display:block;background:#edf6fc;border:1px solid #c7ddeb;border-radius:9px;padding:10px;margin:5px 0"':''}><b>${esc(x.name)}${x.norwoodPage?' <img class="search-source-icon norwoodma-search-icon" src="assets/favicon-approved.png" alt="Norwood.ma page" title="Norwood.ma page">':''}${x.officialTown?' <img class="search-source-icon town-search-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Seal_of_Norwood%2C_Massachusetts.png" alt="Official Town of Norwood resource" title="Official Town of Norwood resource">':''}${x.officialSchool?' <img class="search-source-icon school-search-icon" src="https://www.norwood.k12.ma.us/favicon.ico" alt="Official Norwood Public Schools resource" title="Official Norwood Public Schools resource">':''}${x.type==='Event'?' <span class="search-source-icon event-search-icon" aria-label="Event" title="Event">📅</span>':''}</b><small>${esc(x.type)}${x.type==='Event'&&x.date?' · '+esc(eventDate(x.date)):''}${x.text?' · '+esc(String(x.text).split(/\s+/).slice(0,7).join(' ')):''}</small></a>`).join(''):'<p>No matches. Try a shorter or different term.</p>';
-  const heading=track?`<div class="site-search-submitted-head" role="status"><b>Search results for “${esc(raw)}”</b><small>${hits.length+things.length+(facilitySport?1:0)} result${hits.length+things.length+(facilitySport?1:0)===1?'':'s'}</small></div>`:'';
-  const resultCount=hits.length+things.length+(facilitySport?1:0)+(seedIntent?1:0); const googleHtml=resultCount<10?`<div class="site-search-google"><a href="https://www.google.com/search?q=${encodeURIComponent(raw+' Norwood MA')}" target="_blank" rel="noopener"><b>Search Google for “${esc(raw)}” →</b><small>Search the wider web for Norwood-related results</small></a></div>`:''; const leagueIntent=/\b(youth|kids|children|softball|baseball|soccer|basketball|football|cheer|hockey|lacrosse|leagues)\b/.test(norm(raw))&&!/\b(field|fields|court|courts|facility|facilities|park|parks|adult|adults)\b/.test(norm(raw)); box.innerHTML=heading+(leagueIntent?regularHtml:'')+facilityHtml+foodMoreHtml+howDoHtml+seedLibraryHtml+thingHtml+(leagueIntent?'':regularHtml)+businessMoreHtml+googleHtml;
+  const moreHtml=resultsPage&&eligible.length>visibleLimit?`<button type="button" data-search-show-more style="display:block;margin:12px auto;padding:10px 18px">Show more results (${eligible.length-visibleLimit} remaining)</button>`:'';
+  const regularHtml=hits.length?hits.map(({x})=>`<a href="${esc(x.url)}"${x.business?' style="display:block;background:#edf6fc;border:1px solid #c7ddeb;border-radius:9px;padding:10px;margin:5px 0"':''}><b>${esc(x.name)}${x.norwoodPage?' <img class="search-source-icon norwoodma-search-icon" src="assets/favicon-approved.png" alt="Norwood.ma page" title="Norwood.ma page">':''}${x.officialTown?' <img class="search-source-icon town-search-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Seal_of_Norwood%2C_Massachusetts.png" alt="Official Town of Norwood resource" title="Official Town of Norwood resource">':''}${x.officialSchool?' <img class="search-source-icon school-search-icon" src="https://www.norwood.k12.ma.us/favicon.ico" alt="Official Norwood Public Schools resource" title="Official Norwood Public Schools resource">':''}${x.type==='Event'?' <span class="search-source-icon event-search-icon" aria-label="Event" title="Event">📅</span>':''}</b><small>${esc(x.type)}${x.type==='Event'&&x.date?' · '+esc(eventDate(x.date)):''}${x.snippet?' · '+esc(x.snippet):x.text?' · '+esc(String(x.text).split(/\s+/).slice(0,7).join(' ')):''}</small></a>`).join(''):'<p>No matches. Try a shorter or different term.</p>';
+  const heading=(track||resultsPage)?`<div class="site-search-submitted-head" role="status"><b>Search results for “${esc(raw)}”</b><small>${resultsPage?eligible.length:hits.length} result${(resultsPage?eligible.length:hits.length)===1?'':'s'}</small></div>`:'';
+  const resultCount=hits.length+things.length+(facilitySport?1:0)+(seedIntent?1:0); const googleHtml=resultCount<10?`<div class="site-search-google"><a href="https://www.google.com/search?q=${encodeURIComponent(raw+' Norwood MA')}" target="_blank" rel="noopener"><b>Search Google for “${esc(raw)}” →</b><small>Search the wider web for Norwood-related results</small></a></div>`:''; const leagueIntent=/\b(youth|kids|children|softball|baseball|soccer|basketball|football|cheer|hockey|lacrosse|leagues)\b/.test(norm(raw))&&!/\b(field|fields|court|courts|facility|facilities|park|parks|adult|adults)\b/.test(norm(raw)); box.innerHTML=heading+(leagueIntent?regularHtml:'')+facilityHtml+foodMoreHtml+howDoHtml+seedLibraryHtml+thingHtml+(leagueIntent?'':regularHtml)+businessMoreHtml+moreHtml+googleHtml;
   if(directoryFailed)box.insertAdjacentHTML('beforeend','<p>Some directory results are unavailable. Reload the page to retry.</p>');box.hidden=false;insertArchiveBridge(raw);if(track)noteSearch(raw,hits.length+things.length);return hits;
  }
 
@@ -583,11 +660,11 @@
    const selectedRow=[...dialog.querySelectorAll('[data-lot-item]')].find(el=>el.getAttribute('data-lot-item')===selected);
    if(selectedRow){selectedRow.style.background='#fff1b8';selectedRow.style.outline='2px solid #e5b93e';selectedRow.scrollIntoView({block:'center'});}
  }
- document.addEventListener('click',e=>{const btn=e.target.closest('[data-library-things-open]');if(btn){e.preventDefault();showLibraryThings(btn.getAttribute('data-library-things-open'));}});
+ document.addEventListener('click',e=>{const more=e.target.closest('[data-search-show-more]');if(more){e.preventDefault();visibleLimit+=30;render(false);return;}const btn=e.target.closest('[data-library-things-open]');if(btn){e.preventDefault();showLibraryThings(btn.getAttribute('data-library-things-open'));}});
 
- input.addEventListener('input',()=>{submitted=false;render(false)});
+ input.addEventListener('input',()=>{submitted=false;visibleLimit=30;render(false)});
  input.addEventListener('focus',()=>{if(input.value.trim())render(false)});
- form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;if(!resultsPage){location.href='search.html?q='+encodeURIComponent(q);return;}submitted=true;history.replaceState(null,'','search.html?q='+encodeURIComponent(q));render(true);box.setAttribute('tabindex','-1');const anchor=form.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:Math.max(0,anchor-24),behavior:'smooth'});box.focus({preventScroll:true});});
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;if(!resultsPage){location.href='search.html?q='+encodeURIComponent(q);return;}submitted=true;visibleLimit=30;history.replaceState(null,'','search.html?q='+encodeURIComponent(q));render(true);box.setAttribute('tabindex','-1');const anchor=form.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:Math.max(0,anchor-24),behavior:'smooth'});box.focus({preventScroll:true});});
  input.addEventListener('keydown',e=>{if(e.key==='Escape'){box.hidden=true;input.blur()}if(e.key==='ArrowDown'){const a=box.querySelector('a');if(a){e.preventDefault();a.focus()}}});
  box.addEventListener('keydown',e=>{if(e.key==='Escape'){box.hidden=true;input.focus()}});
  document.addEventListener('click',e=>{if(!form.contains(e.target)&&!submitted)box.hidden=true});
