@@ -1,5 +1,27 @@
 {
-  "generated_at": "2026-12-31T01:44:48.519505Z",
+  "gaswiser_city": {
+    "diesel": {
+      "error": "HTTPError",
+      "outcome": "source_unavailable",
+      "source_url": "https://www.gaswiser.com/city/norwood-ma/fuel/diesel"
+    },
+    "midgrade": {
+      "error": "HTTPError",
+      "outcome": "source_unavailable",
+      "source_url": "https://www.gaswiser.com/city/norwood-ma/fuel/midgrade"
+    },
+    "premium": {
+      "error": "HTTPError",
+      "outcome": "source_unavailable",
+      "source_url": "https://www.gaswiser.com/city/norwood-ma/fuel/premium"
+    },
+    "regular": {
+      "error": "HTTPError",
+      "outcome": "source_unavailable",
+      "source_url": "https://www.gaswiser.com/city/norwood-ma"
+    }
+  },
+  "generated_at": "2026-12-31T06:19:50.008692Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -12,9 +34,14 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/bj-s-gas-station-norwood-ma-fg2v4v44"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
         "accepted_grades": [
-          "diesel"
+          "regular"
         ],
         "candidates": [
           {
@@ -52,9 +79,14 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/citgo-norwood-ma-k3v2zfyx"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
         "accepted_grades": [
-          "diesel"
+          "regular"
         ],
         "candidates": [
           {
@@ -71,8 +103,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -135,10 +167,7 @@
         "outcome": "no_address_match"
       },
       "google": {
-        "accepted_grades": [
-          "premium",
-          "regular"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "162 Old Post Rd, Sharon, MA 02067, USA",
@@ -154,8 +183,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -175,8 +204,9 @@
         "source_url": "https://gasdip.com/station/gulf-norwood-ma-97y96q8d"
       },
       "gaswiser": {
-        "error": "HTTPError",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
         "accepted_grades": [],
@@ -213,10 +243,16 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/marathon-norwood-ma-r5t1afm6"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
         "accepted_grades": [
           "diesel",
           "premium",
+          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -257,11 +293,11 @@
               "gas_station",
               "car_wash",
               "food_store",
+              "store",
               "restaurant",
               "food",
-              "service",
-              "store",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -279,8 +315,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -299,6 +335,11 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-kanc4sc0"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
         "accepted_grades": [],
         "candidates": [
@@ -316,8 +357,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -336,11 +377,13 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/mobil-norwood-ma-jfef9x0t"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
-        "accepted_grades": [
-          "premium",
-          "midgrade"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "971 Providence Hwy, Norwood, MA 02062, USA",
@@ -375,6 +418,11 @@
         "accepted_grades": [],
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/mr-franks-food-mart-norwood-ma-xht44jp3"
+      },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
         "accepted_grades": [],
@@ -421,27 +469,6 @@
             ]
           },
           {
-            "address": "683 Washington St, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Norwood Convenience and News",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "683 Washington St",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
-            "station_verified": false,
-            "types": [
-              "convenience_store",
-              "food_store",
-              "food",
-              "store",
-              "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
             "address": "499 Washington St, Norwood, MA 02062, USA",
             "address_verified": false,
             "name": "Mobil",
@@ -455,8 +482,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -471,6 +498,27 @@
               "MA"
             ],
             "place_id": "ChIJsfhtF9p_5IkR3S9AAJHPmmg",
+            "station_verified": false,
+            "types": [
+              "convenience_store",
+              "food_store",
+              "food",
+              "store",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
+            "address": "683 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Norwood Convenience and News",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "683 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
             "station_verified": false,
             "types": [
               "convenience_store",
@@ -496,11 +544,13 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/norwood-gulf-norwood-ma-4a5ee8jk"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
-        "accepted_grades": [
-          "diesel",
-          "premium"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "707 Neponset St, Norwood, MA 02062, USA",
@@ -517,8 +567,8 @@
             "types": [
               "gas_station",
               "car_repair",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -531,6 +581,11 @@
         "accepted_grades": [],
         "matched_stations": 0,
         "outcome": "no_address_match"
+      },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
         "accepted_grades": [],
@@ -549,9 +604,9 @@
             "station_verified": true,
             "types": [
               "car_repair",
+              "point_of_interest",
               "store",
               "service",
-              "point_of_interest",
               "establishment"
             ]
           },
@@ -572,30 +627,9 @@
               "convenience_store",
               "food_store",
               "food",
-              "point_of_interest",
-              "service",
               "store",
-              "establishment"
-            ]
-          },
-          {
-            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Norwood Bottled Gas",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "305 Boston-Providence Turnpike",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
-            "station_verified": false,
-            "types": [
-              "manufacturer",
-              "supplier",
-              "point_of_interest",
               "service",
-              "store",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -613,8 +647,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -632,8 +666,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -652,9 +686,13 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/shell-norwood-ma-7pemzp0e"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
         "accepted_grades": [
-          "diesel",
           "premium"
         ],
         "candidates": [
@@ -672,8 +710,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -688,8 +726,9 @@
         "outcome": "no_address_match"
       },
       "gaswiser": {
-        "error": "HTTPError",
-        "outcome": "source_unavailable"
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
         "accepted_grades": [],
@@ -708,8 +747,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -728,9 +767,14 @@
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/sunoco-norwood-ma-s295jxg4"
       },
+      "gaswiser": {
+        "accepted_grades": [],
+        "outcome": "no_timestamped_matches",
+        "source_url": "https://www.gaswiser.com/city/norwood-ma"
+      },
       "google": {
         "accepted_grades": [
-          "midgrade"
+          "regular"
         ],
         "candidates": [
           {
@@ -750,9 +794,9 @@
               "convenience_store",
               "food_store",
               "store",
-              "service",
               "food",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
