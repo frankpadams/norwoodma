@@ -1,0 +1,44 @@
+name: Refresh site content search
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 10 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+      - 'scripts/generate_search_index.py'
+      - '.github/workflows/refresh-site-search.yml'
+permissions:
+  contents: write
+concurrency:
+  group: norwood-site-search-index
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh from latest public content
+        run: |
+          git config user.name "norwood-ma-content-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/generate_search_index.py
+            python -m json.tool data/site-content-search.json > /dev/null
+            git add data/site-content-search.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "data: refresh public site search index"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
