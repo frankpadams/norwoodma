@@ -21,7 +21,7 @@
       "source_url": "https://www.gaswiser.com/city/norwood-ma"
     }
   },
-  "generated_at": "2026-12-31T06:19:50.008692Z",
+  "generated_at": "2026-12-31T17:17:25.355280Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -40,9 +40,7 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [
-          "regular"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "1412-1420 Boston-Providence Turnpike, Norwood, MA 02062, USA",
@@ -103,8 +101,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -143,8 +141,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -167,7 +165,10 @@
         "outcome": "no_address_match"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium",
+          "regular"
+        ],
         "candidates": [
           {
             "address": "162 Old Post Rd, Sharon, MA 02067, USA",
@@ -251,8 +252,6 @@
       "google": {
         "accepted_grades": [
           "diesel",
-          "premium",
-          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -293,11 +292,11 @@
               "gas_station",
               "car_wash",
               "food_store",
-              "store",
               "restaurant",
               "food",
-              "point_of_interest",
               "service",
+              "store",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -315,8 +314,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -357,8 +356,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -383,7 +382,9 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "midgrade"
+        ],
         "candidates": [
           {
             "address": "971 Providence Hwy, Norwood, MA 02062, USA",
@@ -399,8 +400,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -567,8 +568,8 @@
             "types": [
               "gas_station",
               "car_repair",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -604,8 +605,8 @@
             "station_verified": true,
             "types": [
               "car_repair",
-              "point_of_interest",
               "store",
+              "point_of_interest",
               "service",
               "establishment"
             ]
@@ -626,10 +627,10 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "food",
               "store",
-              "service",
+              "food",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -647,8 +648,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           },
@@ -666,8 +667,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -693,7 +694,7 @@
       },
       "google": {
         "accepted_grades": [
-          "premium"
+          "diesel"
         ],
         "candidates": [
           {
@@ -710,8 +711,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -747,8 +748,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "point_of_interest",
+              "service",
               "establishment"
             ]
           }
@@ -774,6 +775,7 @@
       },
       "google": {
         "accepted_grades": [
+          "premium",
           "regular"
         ],
         "candidates": [
@@ -793,8 +795,8 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "store",
               "food",
+              "store",
               "point_of_interest",
               "service",
               "establishment"
