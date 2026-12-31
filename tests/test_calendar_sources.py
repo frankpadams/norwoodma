@@ -27,6 +27,29 @@ class CalendarSourcesTest(unittest.TestCase):
         self.assertIn('Norwood High School',event['title'])
         self.assertEqual(event['venue'],'Four Points, Norwood')
 
+    def test_arbiter_venue_and_school_are_distinct(self):
+        original={'title':'TVL Boys Varsity Ice Hockey vs Bishop Fenwick',
+                  'source_id':'nps-athletics-arbiter-boys-varsity-hockey',
+                  'venue':'750 University Avenue, Norwood Massachusetts 02062',
+                  'address':'750 University Avenue, Norwood Massachusetts 02062',
+                  'notes':'Sport: Ice Hockey Level: TVL Boys Varsity Team: Norwood High School Site: Skating Club of Boston (Norwood) Subsite: East Rink'}
+        event=refresh.normalize_published_event_title(original)
+        self.assertEqual(event['venue'],'The Skating Club of Boston — East Rink')
+        self.assertEqual(event['address'],original['address'])
+        self.assertEqual(event['school_scope'],'Norwood High School')
+        self.assertEqual(refresh.normalize_published_event_title(event),event)
+        away={**original,'title':'Boys Varsity Ice Hockey @ Norton','notes':'Sport: Ice Hockey Team: Norwood High School Site: Foxboro Sports Center Subsite: Rink 2','address':'10 East Belcher Road, Foxborough MA'}
+        self.assertEqual(refresh.normalize_published_event_title(away)['venue'],'Foxboro Sports Center — Rink 2')
+
+    def test_arbiter_pool_track_and_unconfirmed_venue(self):
+        base={'title':'Varsity Swim Meet vs Dedham','source_id':'nps-athletics-arbiter-boys-varsity-swimming','venue':'Norwood High School'}
+        pool=refresh.normalize_published_event_title({**base,'notes':'Sport: Swimming Team: Medfield / Norwood Site: Blue Hills Regional Vocational Technical High Scho Subsite: Swimming Pool'})
+        self.assertEqual(pool['venue'],'Blue Hills Regional Technical School — Swimming Pool')
+        track=refresh.normalize_published_event_title({**base,'title':'Varsity Indoor Track','notes':'Sport: Track Site: Reggie Lewis Center Subsite: Reggie Lewis Center'})
+        self.assertEqual(track['venue'],'Reggie Lewis Center')
+        self.assertEqual(refresh.normalize_published_event_title(base)['venue'],'Venue to be confirmed')
+        self.assertEqual(refresh.repair_athletics_venue(base.copy(),'Site: Brandeis University Subsite: Gosman Sports and Convocation Center')['venue'],'Brandeis University — Gosman Sports and Convocation Center')
+
     def test_date_only_heading_and_verified_closure(self):
         for title in ('Thursday , Dec', 'Wednesday, December 23, 2026', 'Monday , Dec'):
             self.assertFalse(refresh.meaningful_event_title(title))

@@ -400,7 +400,7 @@ def events_from_ical(url,source):
                 ep['date']=(end_raw-timedelta(days=1)).isoformat()
         url_prop=clean_text(c.get('url')) or source.get('url')
         category='sports' if source.get('ingestion',{}).get('parent_source_id')=='nps-athletics' or str(source.get('id','')).startswith('nps-athletics-arbiter-') else category_from(f"{title} {desc}")
-        out.append({'id':event_id(title,sp['date'],loc),'title':title,'start':sp,'end':ep,'venue':loc or source.get('organization') or source.get('name'),'address':loc or None,'category':category,'source_id':source['id'],'source_url':url_prop,'cost':None,'organizer':source.get('organization') or source.get('name'),'public_access':'public','series':source.get('ingestion',{}).get('series_label'),'publish_candidate':True,'verification_status':'auto_primary_source','notes':desc[:240] or None,'discovered_by':'scheduled_ical'})
+        out.append(repair_athletics_venue({'id':event_id(title,sp['date'],loc),'title':title,'start':sp,'end':ep,'venue':loc or source.get('organization') or source.get('name'),'address':loc or None,'category':category,'source_id':source['id'],'source_url':url_prop,'cost':None,'organizer':source.get('organization') or source.get('name'),'public_access':'public','series':source.get('ingestion',{}).get('series_label'),'publish_candidate':True,'verification_status':'auto_primary_source','notes':(desc[:1000] if athletics_source(source['id']) else desc[:240]) or None,'discovered_by':'scheduled_ical'},desc))
     return out
 
 def events_from_norwood_food_pantry(source):
@@ -575,6 +575,39 @@ def recreation_venue(value):
     return value or None
 
 
+def athletics_source(source_id):
+    sid=str(source_id or '').lower()
+    return sid in ('nps-athletics','norwood-high-athletics') or sid.startswith('nps-athletics-arbiter-')
+
+
+def repair_athletics_venue(e, description=None):
+    """Arbiter DESCRIPTION names the actual facility; LOCATION is usually its address."""
+    if not athletics_source(e.get('source_id')):
+        return e
+    notes=clean_text(description if description is not None else e.get('notes'))
+    site=re.search(r'(?:^|\s)Site:\s*(.*?)(?=\s+Subsite:|$)',notes,re.I)
+    subsite=re.search(r'(?:^|\s)Subsite:\s*(.*)$',notes,re.I)
+    venue=clean_text(site.group(1)) if site else ''
+    sub=clean_text(subsite.group(1)) if subsite else ''
+    if venue and venue.lower() not in {'tba','tbd','unknown','none','n/a'}:
+        aliases={
+            'Skating Club of Boston (Norwood)':'The Skating Club of Boston',
+            'Blue Hills Regional Vocational Technical High Scho':'Blue Hills Regional Technical School',
+        }
+        venue=aliases.get(venue,venue)
+        key=lambda x: re.sub(r'[^a-z0-9]','',x.lower())
+        if sub and sub.lower() not in {'tba','tbd','unknown','none','n/a'} and key(sub)!=key(venue):
+            venue=f'{venue} — {sub}'
+        e['venue']=venue
+    elif not e.get('address'):
+        # Don't mistake the organizer for a confirmed physical location.
+        generic={'','norwood public schools','norwood high school','norwood high school athletics','nps athletics'}
+        generic.update(clean_text(e.get(k)).lower() for k in ('organizer','series') if e.get(k))
+        if clean_text(e.get('venue')).lower() in generic:
+            e['venue']='Venue to be confirmed'
+    return e
+
+
 def repair_calendar_record(e):
     """Apply source-specific corrections to both new and retained records."""
     e=dict(e or {})
@@ -599,7 +632,7 @@ def repair_calendar_record(e):
                      end={'date':end,'time':None},venue='Temple Beth David',address='7 Clapboardtree Street, Westwood, MA 02090',
                      town='Westwood',organizer='Temple Beth David',notes='Shalom Corner Early Learning Center is closed for the dates listed.',
                      verification_status='web_verified_2026-12-23')
-    return e
+    return repair_athletics_venue(e)
 
 
 def normalize_published_event_title(e):
