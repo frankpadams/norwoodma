@@ -1,0 +1,87 @@
+name: Build desktop screensaver beta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop-screensavers/**'
+      - '.github/workflows/build-screensaver.yml'
+permissions:
+  contents: read
+concurrency:
+  group: desktop-screensaver-beta
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build Windows x64 screensaver
+        shell: pwsh
+        run: |
+          dotnet publish desktop-screensavers/windows/NorwoodTVSaver.csproj -c Release -r win-x64 --self-contained true -o "$env:RUNNER_TEMP/publish"
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
+          $out = "$env:RUNNER_TEMP/publish"
+          Rename-Item "$out/NorwoodTVSaver.exe" "NorwoodTV-beta.scr"
+          Get-ChildItem $out -Filter *.pdb -Recurse | Remove-Item
+          if (!(Test-Path "$out/NorwoodTV-beta.scr")) { throw "missing screensaver" }
+          $bytes = [System.IO.File]::ReadAllBytes("$out/NorwoodTV-beta.scr")
+          if ($bytes[0] -ne 77 -or $bytes[1] -ne 90) { throw "invalid PE binary" }
+          New-Item -ItemType Directory -Force -Path dist
+          Compress-Archive -Path "$out/*" -DestinationPath dist/NorwoodTV-Windows-Beta.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-beta
+          path: dist/NorwoodTV-Windows-Beta.zip
+          if-no-files-found: error
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal Mac screensaver
+        run: |
+          set -euo pipefail
+          xcodebuild -project desktop-screensavers/macos/NorwoodTVSaver.xcodeproj -target NorwoodTVSaver -configuration Release ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/publish" build
+          bundle="$RUNNER_TEMP/publish/NorwoodTV.saver"
+          test -d "$bundle"
+          plutil -lint "$bundle/Contents/Info.plist"
+          lipo -verify_arch arm64 x86_64 "$bundle/Contents/MacOS/NorwoodTVSaver"
+          file "$bundle/Contents/MacOS/NorwoodTVSaver"
+          codesign --force --sign - "$bundle"
+          codesign --verify --strict "$bundle"
+          mkdir -p dist
+          ditto -c -k --keepParent "$bundle" dist/NorwoodTV-macOS-Beta.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-beta
+          path: dist/NorwoodTV-macOS-Beta.zip
+          if-no-files-found: error
+  publish:
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Verify and publish beta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: desktop-screensaver-beta-0.1.0
+        run: |
+          set -euo pipefail
+          cd dist
+          unzip -t NorwoodTV-Windows-Beta.zip
+          unzip -t NorwoodTV-macOS-Beta.zip
+          sha256sum NorwoodTV-Windows-Beta.zip NorwoodTV-macOS-Beta.zip > SHA256SUMS.txt
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Tag already released; increment the beta version rather than overwrite binaries."
+            exit 0
+          fi
+          gh release create "$TAG" NorwoodTV-Windows-Beta.zip NorwoodTV-macOS-Beta.zip SHA256SUMS.txt --target "$GITHUB_SHA" --title "Norwood.ma desktop screensavers 0.1.0 — Beta Test" --prerelease --latest=false --notes "Experimental, unverified on physical devices. Windows x64 requires Microsoft WebView2 Runtime; macOS is an ad-hoc-signed universal legacy .saver bundle, not Developer ID signed or notarized. Verify checksums and test only on a personal computer. See norwood.ma/screensavers.html for instructions."
