@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:00:59.232477-05:00",
+  "generated_at": "2026-12-31T18:45:44.673190-05:00",
   "offline": false,
   "events_published": 1078,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1078,
-      "generated_at": "2026-12-31T13:00:58.769171-05:00"
+      "generated_at": "2026-12-31T18:45:44.228578-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 111,
-      "generated_at": "2026-12-31T13:00:58.776211-05:00"
+      "generated_at": "2026-12-31T18:45:44.233373-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 516,
-      "generated_at": "2026-12-31T13:00:58.789832-05:00"
+      "generated_at": "2026-12-31T18:45:44.242894-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 447,
-      "generated_at": "2026-12-31T13:00:58.800895-05:00"
+      "generated_at": "2026-12-31T18:45:44.250608-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-31T13:00:58.806824-05:00"
+      "generated_at": "2026-12-31T18:45:44.254947-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 14,
-      "generated_at": "2026-12-31T13:00:58.813171-05:00"
+      "generated_at": "2026-12-31T18:45:44.259708-05:00"
     }
   ],
   "recreation_programs": 102,
@@ -1738,7 +1738,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 91,
+      "found": 90,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1754,7 +1754,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 54,
+      "found": 55,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1824,9 +1824,9 @@
       "source_counts": {
         "The Norwood Record": 39,
         "The Norwood Record — Latest": 8,
-        "NewsBreak: Local News & Alerts": 15,
+        "NewsBreak: Local News & Alerts": 16,
         "Town of Norwood": 5,
-        "CBS News": 9,
+        "CBS News": 8,
         "Norwood Town News": 19,
         "NBC Boston": 3,
         "Norwood Public Schools": 5,
