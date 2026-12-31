@@ -1,0 +1,23 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ A00000000000000000000001 = {isa = PBXProject; buildConfigurationList = A00000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = A00000000000000000000003; productRefGroup = A00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000005); };
+ A00000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000006); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ A00000000000000000000003 = {isa = PBXGroup; children = (A00000000000000000000007,A00000000000000000000008,A00000000000000000000004); sourceTree = "<group>";};
+ A00000000000000000000004 = {isa = PBXGroup; children = (A00000000000000000000009); name = Products; sourceTree = "<group>";};
+ A00000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A0000000000000000000000A; buildPhases = (A0000000000000000000000B,A0000000000000000000000C); buildRules = (); dependencies = (); name = NorwoodTVSaver; productName = NorwoodTVSaver; productReference = A00000000000000000000009; productType = "com.apple.product-type.bundle";};
+ A00000000000000000000006 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 13.0;};name = Release;};
+ A00000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NorwoodTVSaver.swift; sourceTree = "<group>";};
+ A00000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+ A00000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NorwoodTV.saver; sourceTree = BUILT_PRODUCTS_DIR;};
+ A0000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (A0000000000000000000000D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ A0000000000000000000000B = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A0000000000000000000000E); runOnlyForDeploymentPostprocessing = 0;};
+ A0000000000000000000000C = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ A0000000000000000000000D = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = NorwoodTV; EXECUTABLE_NAME = NorwoodTVSaver; PRODUCT_MODULE_NAME = NorwoodTVSaver; PRODUCT_BUNDLE_IDENTIFIER = ma.norwood.tvsaver; WRAPPER_EXTENSION = saver; MACH_O_TYPE = mh_bundle; INFOPLIST_FILE = Info.plist; GENERATE_INFOPLIST_FILE = NO; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; CODE_SIGNING_ALLOWED = NO; ONLY_ACTIVE_ARCH = NO; ARCHS = "arm64 x86_64"; OTHER_LDFLAGS = ("-framework",ScreenSaver,"-framework",WebKit,"-framework",Cocoa); SKIP_INSTALL = YES;};name = Release;};
+ A0000000000000000000000E = {isa = PBXBuildFile; fileRef = A00000000000000000000007;};
+ };
+ rootObject = A00000000000000000000001;
+}
