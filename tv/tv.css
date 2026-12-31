@@ -176,3 +176,6 @@ footer{justify-content:center;position:relative}footer strong{font-size:2.5cqw}f
 .custom-row strong{font-size:2cqw;line-height:1.15}
 .custom-row span{font-size:1.65cqw;color:#f3be37;text-align:right;line-height:1.15}
 .tv-legend-icon.bus{background:#3c89c9!important}
+
+/* Desktop beta preference overrides; never affect the TV browser defaults. */
+.desktop-no-clock #clock,.desktop-no-clock .bounce-clock{visibility:hidden!important}.desktop-no-qr .footer-qr,.desktop-no-qr .events-qr-caption,.desktop-no-qr .bounce-qr,.desktop-no-qr .promo-qr{display:none!important}.desktop-light #screen header,.desktop-light #screen footer{background:#f2f6fc;color:#17344d}.desktop-light #clock,.desktop-light #weatherTemp,.desktop-light footer strong{color:#003b71}.desktop-light #screen header>img{background:#16344e;border-radius:.4cqw;padding:.2cqw}.desktop-light #screen{background:#d8e7f4}.desktop-light #stage:not(.photo-slide):not(.bounce-station){background-color:#103456}.desktop-light #stage.bounce-station{background-color:#d8e7f4!important}.desktop-light #stage.bounce-station .bounce-clock{color:#16344e;background:#f7f9fc}.desktop-light #screen footer.event-footer .footer-qr{border:1px solid #9db2c3}.desktop-light #weatherText{color:#17344d}
