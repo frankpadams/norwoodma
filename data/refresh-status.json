@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T04:38:51.777606-05:00",
+  "generated_at": "2026-12-31T13:00:59.232477-05:00",
   "offline": false,
   "events_published": 1078,
   "news_published": 120,
@@ -10,42 +10,42 @@
       "name": "All public community events",
       "path": "feeds/community-events.ics",
       "events": 1078,
-      "generated_at": "2026-12-31T04:38:51.013876-05:00"
+      "generated_at": "2026-12-31T13:00:58.769171-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
       "events": 111,
-      "generated_at": "2026-12-31T04:38:51.018319-05:00"
+      "generated_at": "2026-12-31T13:00:58.776211-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
       "events": 516,
-      "generated_at": "2026-12-31T04:38:51.027502-05:00"
+      "generated_at": "2026-12-31T13:00:58.789832-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
       "events": 447,
-      "generated_at": "2026-12-31T04:38:51.034657-05:00"
+      "generated_at": "2026-12-31T13:00:58.800895-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-31T04:38:51.038740-05:00"
+      "generated_at": "2026-12-31T13:00:58.806824-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 14,
-      "generated_at": "2026-12-31T04:38:51.043104-05:00"
+      "generated_at": "2026-12-31T13:00:58.813171-05:00"
     }
   ],
   "recreation_programs": 102,
@@ -211,9 +211,9 @@
       "source_id": "friends-center-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 0,
+      "found": 1,
       "note": null,
-      "outcome": "empty",
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -334,13 +334,12 @@
     },
     {
       "source_id": "masshire-norwood-events",
-      "ok": false,
+      "ok": true,
       "method": "tribe_events",
-      "found": 0,
-      "note": "403 Client Error: Forbidden for url: https://masshiremsw.com/events-calendar/category/norwood-event/",
-      "outcome": "blocked",
-      "access_limited": true,
-      "retained_events": 25
+      "found": 25,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "mill-forge-events",
@@ -353,11 +352,10 @@
     },
     {
       "source_id": "ncm-home",
-      "ok": false,
+      "ok": true,
       "method": "html_hub",
       "found": 0,
-      "note": "all configured pages failed: https://norwoodcommunitymedia.org/: HTTPSConnectionPool(host='norwoodcommunitymedia.org', port=443): Read timed out. (read timeout=18)",
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted"
     },
     {
       "source_id": "ncm-school-live-broadcasts",
@@ -947,7 +945,7 @@
       "source_id": "nps-athletics-arbiter-jv-football",
       "ok": true,
       "method": "ical",
-      "found": 2,
+      "found": 1,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1477,7 +1475,7 @@
       "ok": true,
       "method": "event_platform_discovery",
       "found": 2,
-      "note": null,
+      "note": "1 configured page(s) unavailable; remaining sources checked",
       "outcome": "events",
       "access_limited": false
     },
@@ -1631,13 +1629,12 @@
     },
     {
       "source_id": "napper-tandys-norwood-events",
-      "ok": false,
+      "ok": true,
       "method": "html_page",
       "found": 0,
-      "note": "all configured pages failed: https://nappertandyspubs.com/location/napper-tandys-norwood: HTTPSConnectionPool(host='nappertandyspubs.com', port=443): Max retries exceeded with url:",
-      "outcome": "failed",
-      "access_limited": false,
-      "retained_events": 0
+      "note": "configured pages checked; no dated events extracted",
+      "outcome": "empty",
+      "access_limited": false
     },
     {
       "source_id": "lewis-restaurant-events",
@@ -1717,10 +1714,9 @@
     {
       "source": "Friends of Norwood Center",
       "url": "https://www.norwoodcenter.org/feed/",
-      "ok": false,
-      "found": 0,
-      "method": "rss",
-      "note": "not well-formed (invalid token): line 1, column 119"
+      "ok": true,
+      "found": 3,
+      "method": "rss"
     },
     {
       "source": "Norwood Town News",
@@ -1734,7 +1730,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 90,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1742,7 +1738,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 90,
+      "found": 91,
       "method": "google_news_rss",
       "query": "\"norwood ma\""
     },
@@ -1750,7 +1746,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 43,
+      "found": 44,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1758,7 +1754,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 52,
+      "found": 54,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1822,17 +1818,17 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 23,
+      "found": 19,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
+        "The Norwood Record": 39,
+        "The Norwood Record — Latest": 8,
+        "NewsBreak: Local News & Alerts": 15,
         "Town of Norwood": 5,
-        "CBS News": 12,
+        "CBS News": 9,
         "Norwood Town News": 19,
-        "NewsBreak: Local News & Alerts": 14,
-        "The Norwood Record": 30,
-        "The Norwood Record — Latest": 7,
-        "NBC Boston": 5,
+        "NBC Boston": 3,
         "Norwood Public Schools": 5,
         "Patch": 5,
         "Fiorentino Legal, P.C.": 1,
@@ -1842,13 +1838,9 @@
         "Business Wire": 1,
         "Hoodline": 1,
         "Connect CRE": 1,
-        "cedarnews.net": 2,
+        "cedarnews.net": 1,
         "Wisevoter": 1,
-        "cwibc.co.id": 1,
-        "Norwood Police Department": 1,
-        "Facebook": 2,
-        "spectrumnewsnecn.com": 1,
-        "YouTube": 1
+        "cwibc.co.id": 1
       },
       "note": null
     }
