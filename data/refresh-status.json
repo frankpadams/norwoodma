@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T20:10:56.331334-05:00",
+  "generated_at": "2026-12-31T00:30:51.135749-05:00",
   "offline": false,
-  "events_published": 1089,
+  "events_published": 1078,
   "news_published": 120,
   "civic_notices": 87,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1089,
-      "generated_at": "2026-12-30T20:10:55.944437-05:00"
+      "events": 1078,
+      "generated_at": "2026-12-31T00:30:50.798597-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 110,
-      "generated_at": "2026-12-30T20:10:55.947899-05:00"
+      "events": 111,
+      "generated_at": "2026-12-31T00:30:50.804664-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 520,
-      "generated_at": "2026-12-30T20:10:55.955123-05:00"
+      "events": 516,
+      "generated_at": "2026-12-31T00:30:50.817103-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 453,
-      "generated_at": "2026-12-30T20:10:55.960719-05:00"
+      "events": 447,
+      "generated_at": "2026-12-31T00:30:50.826849-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
       "events": 5,
-      "generated_at": "2026-12-30T20:10:55.963886-05:00"
+      "generated_at": "2026-12-31T00:30:50.832186-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
       "events": 14,
-      "generated_at": "2026-12-30T20:10:55.967378-05:00"
+      "generated_at": "2026-12-31T00:30:50.838102-05:00"
     }
   ],
-  "recreation_programs": 105,
-  "recreation_occurrences": 383,
+  "recreation_programs": 102,
+  "recreation_occurrences": 379,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -1408,8 +1408,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 105,
-      "note": "459 calendar occurrences generated"
+      "found": 102,
+      "note": "454 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1649,7 +1649,7 @@
       "source_id": "irish-brewing-trivia-wednesday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 7,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1658,7 +1658,7 @@
       "source_id": "irish-brewing-karaoke-thursday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 5,
+      "found": 6,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1730,7 +1730,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 91,
+      "found": 90,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1746,7 +1746,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=norwoodma%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 44,
+      "found": 45,
       "method": "google_news_rss",
       "query": "norwoodma"
     },
@@ -1754,7 +1754,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 54,
+      "found": 53,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1782,10 +1782,9 @@
     {
       "source": "Norwood Community Media",
       "url": "https://norwoodcommunitymedia.org/",
-      "ok": false,
+      "ok": true,
       "found": 0,
-      "method": "page_parsers",
-      "note": "HTTPSConnectionPool(host='norwoodcommunitymedia.org', port=443): Read timed out. (read timeout=18)"
+      "method": "jsonld+semantic_html+visible_dates"
     },
     {
       "source": "Norwood Public Schools",

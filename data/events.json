@@ -67,416 +67,6 @@
     "organizer": "Temple Beth David"
   },
   {
-    "id": "2026-12-30-sunnyside-up-aa",
-    "title": "Sunnyside Up AA",
-    "start": {
-      "date": "2026-12-30",
-      "time": "07:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "08:00"
-    },
-    "venue": "Grace Episcopal Church",
-    "address": "150 Chapel St, Norwood, MA 02062",
-    "category": "recovery",
-    "source_id": "recovery-aa",
-    "source_url": "https://www.gracenor.org/groups",
-    "cost": "Free",
-    "public_access": "public",
-    "series": "Sunnyside Up AA",
-    "publish_candidate": true,
-    "verification_status": "official_recurring_schedule_verified_2026-09-26",
-    "notes": "Open Alcoholics Anonymous meeting. Weekdays, 7:00–8:00 AM. Verify current schedule with the linked local host page.",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-sports",
-      "recovery-aa"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-93f504c58ffa-2026-12-30",
-    "title": "Batting Cage",
-    "start": {
-      "date": "2026-12-30",
-      "time": "08:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "09:00"
-    },
-    "venue": "Norwood Civic Center - Batting Cage",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30955",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$30.00 Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-30",
-    "session_end": "2026-12-30",
-    "days": "W",
-    "notes": "Single indoor batting cage adjacent to Civic gym. Available for hourly rentals for baseball and softball. Baseballs and softballs provided, bring your bat. Anyone under the age of 16 must be accompanied by an adult the entire time. (Coaches and Parents - area of cage space is small and not conducive for an entire team, 3-5 players at a time, participants must remain in the batting cage room).",
-    "rec_program_id": "rec-93f504c58ffa",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-743245f424eb-2026-12-30",
-    "title": "Fleece Throw Workshop",
-    "start": {
-      "date": "2026-12-30",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "12:00"
-    },
-    "venue": "Norwood Civic Center - Dance Room",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30899",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30899",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$45.00 Res, $55.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": false,
-    "drop_in": false,
-    "session_start": "2026-12-30",
-    "session_end": "2026-12-30",
-    "days": "W",
-    "notes": "Create your very own fleece throw from start to finish with Miss Mary. All materials will be provided, must register one week in advance.",
-    "rec_program_id": "rec-743245f424eb",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-4c30a59d6ba4-2026-12-30",
-    "title": "Mustang Sports - Winter Break",
-    "start": {
-      "date": "2026-12-30",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "15:00"
-    },
-    "venue": "Norwood Civic Center - Gymnasium",
-    "category": "sports_leagues",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30512",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30512",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$100.00 Res, $110.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-28",
-    "session_end": "2026-12-30",
-    "days": "MTuW",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-4c30a59d6ba4",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "norwood-sports",
-      "rec-all",
-      "rec-sports",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "rec-occurrence-rec-49295300bc77-2026-12-30",
-    "title": "Winter Wonderland Workshop with Lego Materials",
-    "start": {
-      "date": "2026-12-30",
-      "time": "09:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "12:00"
-    },
-    "venue": "Norwood Civic Center - Lydon Suite",
-    "category": "programs",
-    "source_id": "town-recreation-programs",
-    "source_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30896",
-    "registration_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30896",
-    "guide_url": "https://norwoodma.myrec.com/info/activities/program_details.aspx?ProgramID=30911",
-    "organizer": "Norwood Recreation Department",
-    "cost": "$138.00 Res, $148.00 Non-Res",
-    "public_access": "registration_required",
-    "publish_candidate": true,
-    "curated_default": false,
-    "session_based": true,
-    "drop_in": false,
-    "session_start": "2026-12-28",
-    "session_end": "2026-12-31",
-    "days": "MTuWTh",
-    "notes": "This activity is part of a multi-week Recreation session. The session may already be underway, and advance registration may be required. Check MyRec for current availability before attending.",
-    "rec_program_id": "rec-49295300bc77",
-    "verification_status": "auto_primary_source",
-    "discovered_by": "myrec_program_weekday_expansion",
-    "calendar_ids": [
-      "rec-all",
-      "recreation-calendar"
-    ]
-  },
-  {
-    "id": "2026-12-30-tri-wrestling-q-nq-5d96a03",
-    "title": "Tri Wrestling @ Q / NQ — Norwood High School",
-    "start": {
-      "date": "2026-12-30",
-      "time": "10:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "12:30"
-    },
-    "venue": "100 Coddington Street, Quincy MA 02169",
-    "address": "100 Coddington Street, Quincy MA 02169",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-varsity-wrestling",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Varsity Wrestling",
-    "public_access": "public",
-    "series": "Norwood Varsity Wrestling",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Wrestling Level: Tri Team: Norwood High School Site: Quincy High School Subsite: Gym",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
-    "id": "2026-12-30-morrill-sensory-friendly-lego-club-for-adults-58",
-    "title": "Sensory-friendly Lego Club for Adults",
-    "description": "Inclusive Lego building for adults 18+ with different abilities. Legos provided. Free; registration required.",
-    "start": {
-      "date": "2026-12-30",
-      "time": "10:30"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "11:30"
-    },
-    "venue": "Morrill Memorial Library · Simoni Room",
-    "address": "33 Walpole Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-lego-club-for-adults-58/",
-    "registration_url": "https://norwoodlibrary.assabetinteractive.com/calendar/sensory-friendly-lego-club-for-adults-58/",
-    "organizer": "Morrill Memorial Library",
-    "cost": "Free",
-    "public_access": "public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_website_verified_2026-11-28",
-    "notes": "Inclusive Lego building for adults 18+ with different abilities. Legos provided. Free; registration required.",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "discovered_by": "official_organization_review"
-  },
-  {
-    "id": "2026-12-30-zoom-with-a-law-librarian-8ca45ab",
-    "title": "Zoom with a Law Librarian",
-    "start": {
-      "date": "2026-12-30",
-      "time": "13:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "14:00"
-    },
-    "venue": "Online via Zoom",
-    "address": null,
-    "category": "community",
-    "source_id": "library-assabet-calendar",
-    "source_url": "https://www.mass.gov/info-details/zoom-video-chat-with-a-law-librarian",
-    "cost": null,
-    "public_access": "public",
-    "series": null,
-    "publish_candidate": true,
-    "verification_status": "official_website_verified_2026-12-22",
-    "notes": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "discovered_by": "official_organization_review",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "library-calendar",
-      "norwood-community"
-    ],
-    "town": null,
-    "organizer": "Massachusetts Trial Court Law Libraries",
-    "description": "Online legal-information assistance with a Massachusetts Trial Court law librarian. First come, first served; no appointment needed. This is a remote session, not an in-person program at Morrill Memorial Library. The Mass.gov event page provides the current Zoom link. Librarians provide legal information, not legal advice.",
-    "curated_default": true,
-    "registration_url": null
-  },
-  {
-    "id": "2026-12-30-simoni-foundation-youth-sports-grant-program-9574b33",
-    "title": "Simoni Foundation Youth Sports Grant Program",
-    "start": {
-      "date": "2026-12-30",
-      "time": "15:30"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-health-events",
-    "source_url": "https://www.norwoodma.gov/alert_detail.php",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Health Department — Public Clinics & Events",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Simoni Foundation Youth Sports Grant Program Applications are due by December 30, 2026 at 3:30 PM. Get yours in today! Read More Close",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family",
-      "norwood-sports"
-    ]
-  },
-  {
-    "id": "2026-12-30-town-common-books-5482",
-    "title": "Craft Night: Book Bedazzling",
-    "start": {
-      "date": "2026-12-30",
-      "time": "19:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "21:00"
-    },
-    "venue": "Town Common Books",
-    "address": "679 Washington Street, Norwood, MA 02062",
-    "town": "Norwood",
-    "category": "workshop",
-    "source_id": "town-common-books",
-    "source_url": "https://shop.towncommonbooks.com/event/5482",
-    "registration_url": "https://shop.towncommonbooks.com/event/5482",
-    "organizer": "Town Common Books",
-    "cost": "$15",
-    "public_access": "ticketed_public",
-    "publish_candidate": true,
-    "curated_default": true,
-    "verification_status": "official_storefront_event_verified_2026-12-06",
-    "description": "Decorate a book at the bookstore's craft night. All decorating supplies are provided; bring a book or buy one at the store. A paperback or hardcover without a dust jacket is recommended. Advance registration required by December 29.",
-    "notes": "Official bookstore event 5482 confirms December 30, 2026, 7–9 PM America/New_York (December 31 at 00:00–02:00 UTC), $15, registration deadline December 29 and registration open when checked December 6. Capacity is limited.",
-    "discovered_by": "official_organization_review",
-    "calendar_ids": [
-      "norwood-community",
-      "norwood-family"
-    ]
-  },
-  {
-    "id": "2026-12-30-trivia-night-at-irish-brewing-boston-1fb5dc3",
-    "title": "Trivia Night at Irish Brewing Boston",
-    "start": {
-      "date": "2026-12-30",
-      "time": "19:30"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": null
-    },
-    "venue": "Irish Brewing Boston",
-    "address": "83 Morse St, Norwood, MA 02062",
-    "category": "games_social",
-    "source_id": "irish-brewing-trivia-wednesday",
-    "source_url": "https://www.irishbrewingboston.com/",
-    "verification_url": "https://www.irishbrewingboston.com/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Trivia Night at Irish Brewing Boston",
-    "publish_candidate": true,
-    "verification_status": "live_revalidated_recurrence",
-    "notes": "Regular Wednesday trivia hosted by Dan Maloof; team sign-up at 7 PM, game at 7:30 PM. Check the venue for changes.",
-    "virtual": null,
-    "discovered_by": "scheduled_verified_recurrence",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
-    "id": "2026-12-30-boys-varsity-ice-hockey-walpole-high-school-6f5ea49",
-    "title": "Boys Varsity Ice Hockey @ Walpole High School — Norwood High School",
-    "start": {
-      "date": "2026-12-30",
-      "time": "20:00"
-    },
-    "end": {
-      "date": "2026-12-30",
-      "time": "22:00"
-    },
-    "venue": "2130 Providence Hgwy, Walpole MA 02081",
-    "address": "2130 Providence Hgwy, Walpole MA 02081",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Boys Varsity Hockey",
-    "public_access": "public",
-    "series": "Norwood Boys Varsity Hockey",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Ice Hockey Level: Boys Varsity Team: Norwood High School Site: Cadillac Ice Arena - Walpole Subsite: NHL Rink",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2026-12-31-centers-closed-virtual-services-only-95114db",
     "title": "CENTERS CLOSED – VIRTUAL SERVICES ONLY",
     "start": {
@@ -542,7 +132,7 @@
     "title": "Mass Cultural Council publishes updates daily. Last update was made on",
     "start": {
       "date": "2026-12-31",
-      "time": "00:06"
+      "time": "04:06"
     },
     "end": {
       "date": "2026-12-31",
@@ -558,7 +148,7 @@
     "series": "Norwood Cultural Council",
     "publish_candidate": true,
     "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 31, 2026 at 12:06 AM UTC",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on December 31, 2026 at 04:06 AM UTC",
     "discovered_by": "visible_dated_page",
     "public_access_status": "confirmed_public",
     "access_type": "public",
@@ -1159,7 +749,7 @@
       "date": "2027-01-02",
       "time": "14:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -1253,7 +843,7 @@
       "date": "2027-01-02",
       "time": "16:30"
     },
-    "venue": "121 Donald Lynch Boulevard, Marlborough Massachusetts 01752",
+    "venue": "New England Sports Center (Marlboro) — NESC Rink 1",
     "address": "121 Donald Lynch Boulevard, Marlborough Massachusetts 01752",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -1317,7 +907,7 @@
       "date": "2027-01-02",
       "time": "21:30"
     },
-    "venue": "10 East Belcher Road, Foxborough Massachusetts 02035",
+    "venue": "Foxboro Sports Center — Rink 2",
     "address": "10 East Belcher Road, Foxborough Massachusetts 02035",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -1445,7 +1035,7 @@
       "date": "2027-01-03",
       "time": "14:30"
     },
-    "venue": "260 Eliot St, Ashland Massachusetts 01721",
+    "venue": "Elite Gymnastics Academy",
     "address": "260 Eliot St, Ashland Massachusetts 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-gymnastics",
@@ -1480,7 +1070,7 @@
       "date": "2027-01-03",
       "time": "11:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -1546,7 +1136,7 @@
       "date": "2027-01-03",
       "time": "14:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -2270,7 +1860,7 @@
       "date": "2027-01-05",
       "time": "16:15"
     },
-    "venue": "9 Junction Street, Dover MA 02030",
+    "venue": "Dover-Sherborn HS — Richard Wakely Gymnasium",
     "address": "9 Junction Street, Dover MA 02030",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -2305,7 +1895,7 @@
       "date": "2027-01-05",
       "time": "17:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -2340,7 +1930,7 @@
       "date": "2027-01-05",
       "time": "17:30"
     },
-    "venue": "9 Junction Street, Dover MA 02030",
+    "venue": "Dover-Sherborn HS — Richard Wakely Gymnasium",
     "address": "9 Junction Street, Dover MA 02030",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -2375,7 +1965,7 @@
       "date": "2027-01-05",
       "time": "19:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -2475,7 +2065,7 @@
       "date": "2027-01-05",
       "time": "20:00"
     },
-    "venue": "9 Junction Street, Dover MA 02030",
+    "venue": "Dover-Sherborn HS — Richard Wakely Gymnasium",
     "address": "9 Junction Street, Dover MA 02030",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -2827,7 +2417,7 @@
       "date": "2027-01-06",
       "time": "17:30"
     },
-    "venue": "211 South Street, Waltham MA 02453",
+    "venue": "Brandeis University — Gosman Sports and Convocation Center",
     "address": "211 South Street, Waltham MA 02453",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-indoor-track",
@@ -2863,7 +2453,7 @@
       "date": "2027-01-06",
       "time": "17:30"
     },
-    "venue": "211 South Street, Waltham MA 02453",
+    "venue": "Brandeis University — Gosman Sports and Convocation Center",
     "address": "211 South Street, Waltham MA 02453",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-indoor-track",
@@ -2937,7 +2527,7 @@
       "date": "2027-01-06",
       "time": "18:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -3123,7 +2713,7 @@
       "date": "2027-01-06",
       "time": "20:00"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-swimming",
@@ -3159,7 +2749,7 @@
       "date": "2027-01-06",
       "time": "20:00"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-swimming",
@@ -3269,7 +2859,7 @@
       "date": "2027-01-06",
       "time": "21:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -3337,7 +2927,7 @@
       "date": "2027-01-06",
       "time": "21:15"
     },
-    "venue": "10 Campus Drive, Dedham Massachusetts 02026-4099",
+    "venue": "Noble & Greenough School — Flood Rink",
     "address": "10 Campus Drive, Dedham Massachusetts 02026-4099",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -4098,7 +3688,7 @@
       "date": "2027-01-08",
       "time": "17:00"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Rowles Field House",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -4133,7 +3723,7 @@
       "date": "2027-01-08",
       "time": "17:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Rowles Field House",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -4207,7 +3797,7 @@
       "date": "2027-01-08",
       "time": "20:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -4243,7 +3833,7 @@
       "date": "2027-01-08",
       "time": "20:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Rowles Field House",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -4278,7 +3868,7 @@
       "date": "2027-01-08",
       "time": "20:30"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-swimming",
@@ -4314,7 +3904,7 @@
       "date": "2027-01-08",
       "time": "20:30"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-swimming",
@@ -4546,7 +4136,7 @@
       "date": "2027-01-09",
       "time": "16:00"
     },
-    "venue": "275 Common Street, Walpole Massachusetts 02081-3232",
+    "venue": "Walpole High School — Fieldhouse",
     "address": "275 Common Street, Walpole Massachusetts 02081-3232",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -4918,7 +4508,7 @@
       "date": "2027-01-09",
       "time": "17:30"
     },
-    "venue": "260 Eliot St, Ashland Massachusetts 01721",
+    "venue": "Elite Gymnastics Academy",
     "address": "260 Eliot St, Ashland Massachusetts 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-gymnastics",
@@ -4953,7 +4543,7 @@
       "date": "2027-01-09",
       "time": "19:00"
     },
-    "venue": "100 Legends Way, Boston MA 02114",
+    "venue": "TD Garden",
     "address": "100 Legends Way, Boston MA 02114",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -5640,7 +5230,7 @@
       "date": "2027-01-12",
       "time": "16:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -5675,7 +5265,7 @@
       "date": "2027-01-12",
       "time": "17:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -5710,7 +5300,7 @@
       "date": "2027-01-12",
       "time": "17:30"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Athletic Center",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -5775,7 +5365,7 @@
       "date": "2027-01-12",
       "time": "19:00"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Athletic Center",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -5810,7 +5400,7 @@
       "date": "2027-01-12",
       "time": "20:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -6076,7 +5666,7 @@
       "date": "2027-01-13",
       "time": "17:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -6478,7 +6068,7 @@
       "date": "2027-01-13",
       "time": "19:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -6710,7 +6300,7 @@
       "date": "2027-01-13",
       "time": "20:30"
     },
-    "venue": "66 W Main Street, Norton MA 02766",
+    "venue": "Norton High School — Gym",
     "address": "66 W Main Street, Norton MA 02766",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -7050,7 +6640,7 @@
       "date": "2027-01-14",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -7085,7 +6675,7 @@
       "date": "2027-01-14",
       "time": "18:00"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — AHS Gym",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -7220,7 +6810,7 @@
       "date": "2027-01-14",
       "time": "19:30"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — AHS Gym",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -7255,7 +6845,7 @@
       "date": "2027-01-14",
       "time": "19:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -7781,7 +7371,7 @@
       "date": "2027-01-15",
       "time": "18:00"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-swimming",
@@ -7817,7 +7407,7 @@
       "date": "2027-01-15",
       "time": "18:00"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-swimming",
@@ -7853,7 +7443,7 @@
       "date": "2027-01-15",
       "time": "18:15"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -8184,7 +7774,7 @@
       "date": "2027-01-16",
       "time": "14:00"
     },
-    "venue": "100 Lothrop Street, North Easton Massachusetts 02356",
+    "venue": "Oliver Ames High School — Nixon Gym",
     "address": "100 Lothrop Street, North Easton Massachusetts 02356",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -8318,7 +7908,7 @@
       "date": "2027-01-16",
       "time": "17:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -8852,7 +8442,7 @@
       "date": "2027-01-18",
       "time": "15:00"
     },
-    "venue": "191 Hartwell Road, Bedford MA 01730",
+    "venue": "The Edge Sports Center - Bedford — Upper Rink",
     "address": "191 Hartwell Road, Bedford MA 01730",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -9024,7 +8614,7 @@
       "date": "2027-01-19",
       "time": "16:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -9059,7 +8649,7 @@
       "date": "2027-01-19",
       "time": "18:00"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Kevin Clark Gymnasium",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -9094,7 +8684,7 @@
       "date": "2027-01-19",
       "time": "17:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -9129,7 +8719,7 @@
       "date": "2027-01-19",
       "time": "20:00"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Kevin Clark Gymnasium",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -9164,7 +8754,7 @@
       "date": "2027-01-19",
       "time": "20:00"
     },
-    "venue": "78 Ave Louis Pasteur, Boston MA 02115",
+    "venue": "Boston Latin School — Lower Gym",
     "address": "78 Ave Louis Pasteur, Boston MA 02115",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -9295,7 +8885,7 @@
       "date": "2027-01-19",
       "time": "20:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -9493,7 +9083,7 @@
       "date": "2027-01-20",
       "time": "18:00"
     },
-    "venue": "651 Willard St, Quincy MA 02169",
+    "venue": "Shea Rink Quincy — Shea Rink",
     "address": "651 Willard St, Quincy MA 02169",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -9602,7 +9192,7 @@
       "date": "2027-01-20",
       "time": "18:30"
     },
-    "venue": "456 Wellesley Street, Weston Massachusetts 02493",
+    "venue": "Weston Middle School",
     "address": "456 Wellesley Street, Weston Massachusetts 02493",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-swimming",
@@ -9637,7 +9227,7 @@
       "date": "2027-01-20",
       "time": "18:30"
     },
-    "venue": "456 Wellesley Street, Weston Massachusetts 02493",
+    "venue": "Weston Middle School",
     "address": "456 Wellesley Street, Weston Massachusetts 02493",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-swimming",
@@ -9786,7 +9376,7 @@
       "date": "2027-01-20",
       "time": "18:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -10778,7 +10368,7 @@
       "date": "2027-01-21",
       "time": "22:00"
     },
-    "venue": "1350 Tremont St., Boston Massachusetts 02120",
+    "venue": "Reggie Lewis Center",
     "address": "1350 Tremont St., Boston Massachusetts 02120",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-indoor-track",
@@ -10813,7 +10403,7 @@
       "date": "2027-01-21",
       "time": "22:00"
     },
-    "venue": "1350 Tremont St., Boston Massachusetts 02120",
+    "venue": "Reggie Lewis Center",
     "address": "1350 Tremont St., Boston Massachusetts 02120",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-indoor-track",
@@ -11131,7 +10721,7 @@
       "date": "2027-01-22",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -11166,7 +10756,7 @@
       "date": "2027-01-22",
       "time": "17:00"
     },
-    "venue": "245 Plain St, Millis MA 02054",
+    "venue": "Millis High School — Marak Gymnasium",
     "address": "245 Plain St, Millis MA 02054",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -11234,7 +10824,7 @@
       "date": "2027-01-22",
       "time": "19:30"
     },
-    "venue": "245 Plain St, Millis MA 02054",
+    "venue": "Millis High School — Marak Gymnasium",
     "address": "245 Plain St, Millis MA 02054",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -11269,7 +10859,7 @@
       "date": "2027-01-22",
       "time": "19:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -11305,7 +10895,7 @@
       "date": "2027-01-22",
       "time": "20:00"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-swimming",
@@ -11341,7 +10931,7 @@
       "date": "2027-01-22",
       "time": "20:00"
     },
-    "venue": "800 Randolph St., Canton MA 02021",
+    "venue": "Blue Hills Regional Technical School — Swimming Pool",
     "address": "800 Randolph St., Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-swimming",
@@ -11608,7 +11198,7 @@
       "date": "2027-01-23",
       "time": "11:00"
     },
-    "venue": "264 Old Connecticut Path, Wayland MA 01778",
+    "venue": "Wayland HS — Field House",
     "address": "264 Old Connecticut Path, Wayland MA 01778",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -11778,7 +11368,7 @@
       "date": "2027-01-23",
       "time": "17:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -11918,7 +11508,7 @@
       "date": "2027-01-23",
       "time": "21:00"
     },
-    "venue": "333 Winter Street, Weston Massachusetts 02493",
+    "venue": "Rivers School (Weston) — MacDowell Ice Arena",
     "address": "333 Winter Street, Weston Massachusetts 02493",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -12501,7 +12091,7 @@
       "date": "2027-01-25",
       "time": "17:00"
     },
-    "venue": "470 Forest Ave, Brockton MA 02301",
+    "venue": "Brockton High School — Gym 1",
     "address": "470 Forest Ave, Brockton MA 02301",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -12536,7 +12126,7 @@
       "date": "2027-01-25",
       "time": "18:15"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -12572,7 +12162,7 @@
       "date": "2027-01-25",
       "time": "18:15"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — Swimming Pool",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-swimming",
@@ -12607,7 +12197,7 @@
       "date": "2027-01-25",
       "time": "18:15"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — Swimming Pool",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-swimming",
@@ -12642,7 +12232,7 @@
       "date": "2027-01-25",
       "time": "19:30"
     },
-    "venue": "470 Forest Ave, Brockton MA 02301",
+    "venue": "Brockton High School — Gym 1",
     "address": "470 Forest Ave, Brockton MA 02301",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -12775,7 +12365,7 @@
       "date": "2027-01-25",
       "time": "21:30"
     },
-    "venue": "90 Providence Highway Walpole Mall, Walpole Massachusetts 02032",
+    "venue": "Brodericks Gymnastics Academy Walpole",
     "address": "90 Providence Highway Walpole Mall, Walpole Massachusetts 02032",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-gymnastics",
@@ -12938,7 +12528,7 @@
       "date": "2027-01-26",
       "time": "17:00"
     },
-    "venue": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
+    "venue": "Bellingham High School — Gym",
     "address": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -12973,7 +12563,7 @@
       "date": "2027-01-26",
       "time": "17:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -13008,7 +12598,7 @@
       "date": "2027-01-26",
       "time": "18:30"
     },
-    "venue": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
+    "venue": "Bellingham High School — Gym",
     "address": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -13043,7 +12633,7 @@
       "date": "2027-01-26",
       "time": "19:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -13109,7 +12699,7 @@
       "date": "2027-01-26",
       "time": "19:45"
     },
-    "venue": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
+    "venue": "Bellingham High School — Gym",
     "address": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -13342,7 +12932,7 @@
       "date": "2027-01-27",
       "time": "17:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -13678,7 +13268,7 @@
       "date": "2027-01-27",
       "time": "19:30"
     },
-    "venue": "140 Whiting Ave, Dedham MA 02026",
+    "venue": "Dedham High School — DHS Gym",
     "address": "140 Whiting Ave, Dedham MA 02026",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -14011,7 +13601,7 @@
       "date": "2027-01-27",
       "time": "21:30"
     },
-    "venue": "10 East Belcher Road, Foxborough Massachusetts 02035",
+    "venue": "Foxboro Sports Center — Rink 3",
     "address": "10 East Belcher Road, Foxborough Massachusetts 02035",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -14779,7 +14369,7 @@
       "date": "2027-01-29",
       "time": "16:00"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — High School Gym",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -14814,7 +14404,7 @@
       "date": "2027-01-29",
       "time": "18:15"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — High School Gym",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -14849,7 +14439,7 @@
       "date": "2027-01-29",
       "time": "20:15"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — High School Gym",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -14950,7 +14540,7 @@
       "date": "2027-01-29",
       "time": "20:30"
     },
-    "venue": "46 Middlesex Ave, Natick Massachusetts 01760",
+    "venue": "HCL Gymnastics Express",
     "address": "46 Middlesex Ave, Natick Massachusetts 01760",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-gymnastics",
@@ -15191,7 +14781,7 @@
       "date": "2027-01-30",
       "time": "15:00"
     },
-    "venue": "167 Forest Street, Marshfield Massachusetts 02050",
+    "venue": "Marshfield HS — MHS Gymnasium",
     "address": "167 Forest Street, Marshfield Massachusetts 02050",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -15264,7 +14854,7 @@
       "date": "2027-01-30",
       "time": "14:15"
     },
-    "venue": "65 North St, Canton MA 02021",
+    "venue": "Canton Ice House — Canton Ice House Blue",
     "address": "65 North St, Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -15396,7 +14986,7 @@
       "date": "2027-01-30",
       "time": "21:00"
     },
-    "venue": "900 Worcester St., Wellesley Massachusetts 02482",
+    "venue": "Boston Sports Institute — Pool",
     "address": "900 Worcester St., Wellesley Massachusetts 02482",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-swimming",
@@ -15431,7 +15021,7 @@
       "date": "2027-01-30",
       "time": "21:00"
     },
-    "venue": "900 Worcester St., Wellesley Massachusetts 02482",
+    "venue": "Boston Sports Institute — Pool",
     "address": "900 Worcester St., Wellesley Massachusetts 02482",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-swimming",
@@ -15503,7 +15093,7 @@
       "date": "2027-01-30",
       "time": "20:30"
     },
-    "venue": "65 North St, Canton MA 02021",
+    "venue": "Canton Ice House — Canton Ice House Red",
     "address": "65 North St, Canton MA 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -15730,7 +15320,7 @@
       "date": "2027-01-31",
       "time": "12:45"
     },
-    "venue": "415 Center Street, Bridgewater Massachusetts 02324",
+    "venue": "Bridgewater-Raynham Regional HS — Gymasium",
     "address": "415 Center Street, Bridgewater Massachusetts 02324",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -15826,7 +15416,7 @@
       "date": "2027-01-31",
       "time": "14:15"
     },
-    "venue": "415 Center Street, Bridgewater Massachusetts 02324",
+    "venue": "Bridgewater-Raynham Regional HS — Gymasium",
     "address": "415 Center Street, Bridgewater Massachusetts 02324",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -15927,7 +15517,7 @@
       "date": "2027-01-31",
       "time": "19:00"
     },
-    "venue": "1350 Tremont St., Boston Massachusetts 02120",
+    "venue": "Reggie Lewis Center",
     "address": "1350 Tremont St., Boston Massachusetts 02120",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-indoor-track",
@@ -15962,7 +15552,7 @@
       "date": "2027-01-31",
       "time": "19:00"
     },
-    "venue": "1350 Tremont St., Boston Massachusetts 02120",
+    "venue": "Reggie Lewis Center",
     "address": "1350 Tremont St., Boston Massachusetts 02120",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-indoor-track",
@@ -16207,7 +15797,7 @@
       "date": "2027-02-01",
       "time": "17:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -16280,7 +15870,7 @@
       "date": "2027-02-01",
       "time": "19:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -16352,7 +15942,7 @@
       "date": "2027-02-01",
       "time": "21:30"
     },
-    "venue": "90 Providence Highway Walpole Mall, Walpole Massachusetts 02032",
+    "venue": "Brodericks Gymnastics Academy Walpole",
     "address": "90 Providence Highway Walpole Mall, Walpole Massachusetts 02032",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-gymnastics",
@@ -16416,7 +16006,7 @@
       "date": "2027-02-02",
       "time": "16:45"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — MHS Gym",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -16451,7 +16041,7 @@
       "date": "2027-02-02",
       "time": "17:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -16486,7 +16076,7 @@
       "date": "2027-02-02",
       "time": "18:15"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — MHS Gym",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -16521,7 +16111,7 @@
       "date": "2027-02-02",
       "time": "19:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -16557,7 +16147,7 @@
       "date": "2027-02-02",
       "time": "19:45"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — MHS Gym",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -16685,7 +16275,7 @@
       "date": "2027-02-03",
       "time": "16:30"
     },
-    "venue": "910 Panther Way, Franklin Massachusetts 02038",
+    "venue": "Franklin Pirelli Arena",
     "address": "910 Panther Way, Franklin Massachusetts 02038",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -16908,7 +16498,7 @@
       "date": "2027-02-03",
       "time": "18:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -17130,7 +16720,7 @@
       "date": "2027-02-03",
       "time": "20:00"
     },
-    "venue": "88 Hayden Rowe Street, Hopkinton MA 01748",
+    "venue": "Hopkinton Middle School — Doyle Gym",
     "address": "88 Hayden Rowe Street, Hopkinton MA 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -17358,7 +16948,7 @@
       "date": "2027-02-04",
       "time": "18:00"
     },
-    "venue": "35 Tremont Street, Lynn Massachusetts 01902",
+    "venue": "St. Marys HS-Lynn — Tony C Gymnasium",
     "address": "35 Tremont Street, Lynn Massachusetts 01902",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -17383,6 +16973,39 @@
     ]
   },
   {
+    "id": "2027-02-04-karaoke-at-irish-brewing-boston-f0ba514",
+    "title": "Karaoke at Irish Brewing Boston",
+    "start": {
+      "date": "2027-02-04",
+      "time": "18:30"
+    },
+    "end": {
+      "date": "2027-02-04",
+      "time": "21:30"
+    },
+    "venue": "Irish Brewing Boston",
+    "address": "83 Morse St, Norwood, MA 02062",
+    "category": "music_community",
+    "source_id": "irish-brewing-karaoke-thursday",
+    "source_url": "https://www.irishbrewingboston.com/",
+    "verification_url": "https://www.irishbrewingboston.com/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Karaoke at Irish Brewing Boston",
+    "publish_candidate": true,
+    "verification_status": "live_revalidated_recurrence",
+    "notes": "Published Thursday karaoke schedule, 6:30–9:30 PM. Check the venue for changes.",
+    "virtual": null,
+    "discovered_by": "scheduled_verified_recurrence",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
+      "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
     "id": "2027-02-04-varsity-girls-high-school-st-mary-s-high-scho-f01ea71",
     "title": "Varsity Girls High School @ St. Mary's High School (Lynn) — Norwood High School",
     "start": {
@@ -17393,7 +17016,7 @@
       "date": "2027-02-04",
       "time": "20:00"
     },
-    "venue": "35 Tremont Street, Lynn Massachusetts 01902",
+    "venue": "St. Marys HS-Lynn — Tony C Gymnasium",
     "address": "35 Tremont Street, Lynn Massachusetts 01902",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -17495,7 +17118,7 @@
       "date": "2027-02-04",
       "time": "21:30"
     },
-    "venue": "90 Providence Highway Walpole Mall, Walpole Massachusetts 02032",
+    "venue": "Brodericks Gymnastics Academy Walpole",
     "address": "90 Providence Highway Walpole Mall, Walpole Massachusetts 02032",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-gymnastics",
@@ -17742,7 +17365,7 @@
       "date": "2027-02-05",
       "time": "16:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -17777,7 +17400,7 @@
       "date": "2027-02-05",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -17843,7 +17466,7 @@
       "date": "2027-02-05",
       "time": "20:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -18044,7 +17667,7 @@
       "date": "2027-02-06",
       "time": "13:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-wrestling",
@@ -18183,7 +17806,7 @@
       "date": "2027-02-06",
       "time": "18:00"
     },
-    "venue": "2130 Providence Hgwy, Walpole MA 02081",
+    "venue": "Cadillac Ice Arena - Walpole — Olympic Rink",
     "address": "2130 Providence Hgwy, Walpole MA 02081",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -18458,7 +18081,7 @@
       "date": "2027-02-08",
       "time": "18:15"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -18616,7 +18239,7 @@
       "date": "2027-02-09",
       "time": "17:00"
     },
-    "venue": "88 Hayden Rowe Street, Hopkinton MA 01748",
+    "venue": "Hopkinton Middle School — Brown Gym",
     "address": "88 Hayden Rowe Street, Hopkinton MA 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-basketball",
@@ -18651,7 +18274,7 @@
       "date": "2027-02-09",
       "time": "17:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -18686,7 +18309,7 @@
       "date": "2027-02-09",
       "time": "18:30"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Athletic Center",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -18757,7 +18380,7 @@
       "date": "2027-02-09",
       "time": "19:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -18793,7 +18416,7 @@
       "date": "2027-02-09",
       "time": "19:00"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Athletic Center",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -18828,7 +18451,7 @@
       "date": "2027-02-09",
       "time": "21:50"
     },
-    "venue": "165 Fountain Street, Framingham Massachusetts 01702",
+    "venue": "Loring Ice Arena (Framingham) — Loring Ice Arena",
     "address": "165 Fountain Street, Framingham Massachusetts 01702",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -18894,7 +18517,7 @@
       "date": "2027-02-10",
       "time": "00:01"
     },
-    "venue": "910 Panther Way, Franklin Massachusetts 02038",
+    "venue": "Franklin Pirelli Arena",
     "address": "910 Panther Way, Franklin Massachusetts 02038",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -19143,7 +18766,7 @@
       "date": "2027-02-10",
       "time": "18:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -19552,7 +19175,7 @@
       "date": "2027-02-11",
       "time": "17:00"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — AHS Gym",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -19587,7 +19210,7 @@
       "date": "2027-02-11",
       "time": "17:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -19658,7 +19281,7 @@
       "date": "2027-02-11",
       "time": "18:30"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — AHS Gym",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-basketball",
@@ -19693,7 +19316,7 @@
       "date": "2027-02-11",
       "time": "19:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Gym",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -19729,7 +19352,7 @@
       "date": "2027-02-11",
       "time": "20:30"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — AHS Gym",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -19997,7 +19620,7 @@
       "date": "2027-02-12",
       "time": "18:30"
     },
-    "venue": "80 Independence Avenue, Braintree Massachusetts 02184",
+    "venue": "Archbishop Williams — Gym",
     "address": "80 Independence Avenue, Braintree Massachusetts 02184",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-basketball",
@@ -20032,7 +19655,7 @@
       "date": "2027-02-12",
       "time": "20:15"
     },
-    "venue": "80 Independence Avenue, Braintree Massachusetts 02184",
+    "venue": "Archbishop Williams — Gym",
     "address": "80 Independence Avenue, Braintree Massachusetts 02184",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-basketball",
@@ -20276,7 +19899,7 @@
       "date": "2027-02-13",
       "time": "16:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -20312,7 +19935,7 @@
       "date": "2027-02-13",
       "time": "18:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-hockey",
@@ -20513,7 +20136,7 @@
       "date": "2027-02-15",
       "time": "19:30"
     },
-    "venue": "240 North Street, Randolph Massachusetts 02368",
+    "venue": "Zapustas Ice Arena (Randolph) — Zapustas Ice Arena",
     "address": "240 North Street, Randolph Massachusetts 02368",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -20548,7 +20171,7 @@
       "date": "2027-02-15",
       "time": "19:45"
     },
-    "venue": "325 County St, Somerset Massachusetts 02726",
+    "venue": "Somerset Berkley — Gym",
     "address": "325 County St, Somerset Massachusetts 02726",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -20654,7 +20277,7 @@
       "date": "2027-02-16",
       "time": "00:01"
     },
-    "venue": "325 County St, Somerset Massachusetts 02726",
+    "venue": "Somerset Berkley — Gym",
     "address": "325 County St, Somerset Massachusetts 02726",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-basketball",
@@ -20893,7 +20516,7 @@
       "date": "2027-02-17",
       "time": "18:45"
     },
-    "venue": "750 University Avenue, Norwood Massachusetts 02062",
+    "venue": "The Skating Club of Boston — East Rink",
     "address": "750 University Avenue, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-hockey",
@@ -25045,7 +24668,7 @@
       "date": "2027-03-19",
       "time": "18:30"
     },
-    "venue": "250 East St., Mansfield Massachusetts 02048",
+    "venue": "Mansfield High School — Alumni Field",
     "address": "250 East St., Mansfield Massachusetts 02048",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -25547,7 +25170,7 @@
       "date": "2027-03-25",
       "time": "06:00"
     },
-    "venue": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
+    "venue": "Bellingham High School — Turf field",
     "address": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -25582,7 +25205,7 @@
       "date": "2027-03-25",
       "time": "07:15"
     },
-    "venue": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
+    "venue": "Bellingham High School — Turf field",
     "address": "60 BLACKSTONE STREET, BELLINGHAM MA 02019",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -25617,7 +25240,7 @@
       "date": "2027-03-25",
       "time": "17:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -26004,7 +25627,7 @@
       "date": "2027-03-29",
       "time": "18:30"
     },
-    "venue": "100 Westover Parkway, Norwood Massachusetts 02062",
+    "venue": "Willet Field",
     "address": "100 Westover Parkway, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -26039,7 +25662,7 @@
       "date": "2027-03-29",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -26112,7 +25735,7 @@
       "date": "2027-03-30",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -26148,7 +25771,7 @@
       "date": "2027-03-30",
       "time": "17:45"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — WHS Tennis Courts",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -26183,7 +25806,7 @@
       "date": "2027-03-30",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -26219,7 +25842,7 @@
       "date": "2027-03-30",
       "time": "17:45"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — Multi-Purpose Field",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -26254,7 +25877,7 @@
       "date": "2027-03-30",
       "time": "19:15"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — Multi-Purpose Field",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -26320,7 +25943,7 @@
       "date": "2027-03-31",
       "time": "18:30"
     },
-    "venue": "100 Westover Parkway, Norwood Massachusetts 02062",
+    "venue": "Willet Field",
     "address": "100 Westover Parkway, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -26355,7 +25978,7 @@
       "date": "2027-03-31",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-outdoor-track",
@@ -26391,7 +26014,7 @@
       "date": "2027-03-31",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-outdoor-track",
@@ -26427,7 +26050,7 @@
       "date": "2027-03-31",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -26462,7 +26085,7 @@
       "date": "2027-03-31",
       "time": "17:45"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — High School Softball Field",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -26497,7 +26120,7 @@
       "date": "2027-03-31",
       "time": "18:30"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — High School Baseball Field",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -26630,7 +26253,7 @@
       "date": "2027-04-01",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -26666,7 +26289,7 @@
       "date": "2027-04-01",
       "time": "18:30"
     },
-    "venue": "232 Pearl St High School Turf, Stoughton MA 02072",
+    "venue": "Stoughton High School — Tennis Courts",
     "address": "232 Pearl St High School Turf, Stoughton MA 02072",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -26701,7 +26324,7 @@
       "date": "2027-04-01",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -26877,7 +26500,7 @@
       "date": "2027-04-02",
       "time": "18:45"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Softball Field",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -26912,7 +26535,7 @@
       "date": "2027-04-02",
       "time": "18:45"
     },
-    "venue": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
+    "venue": "Ashland Middle School — Baseball Field",
     "address": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -27222,7 +26845,7 @@
       "date": "2027-04-05",
       "time": "18:00"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -27257,7 +26880,7 @@
       "date": "2027-04-05",
       "time": "19:00"
     },
-    "venue": "66 W Main Street, Norton MA 02766",
+    "venue": "Norton High School — Softball Field #1 (HS)",
     "address": "66 W Main Street, Norton MA 02766",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -27292,7 +26915,7 @@
       "date": "2027-04-05",
       "time": "19:00"
     },
-    "venue": "66 W Main Street, Norton MA 02766",
+    "venue": "Norton High School — Veterans Field (MP)",
     "address": "66 W Main Street, Norton MA 02766",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -27400,7 +27023,7 @@
       "date": "2027-04-06",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -27436,7 +27059,7 @@
       "date": "2027-04-06",
       "time": "18:15"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Tennis Courts",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -27471,7 +27094,7 @@
       "date": "2027-04-06",
       "time": "17:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -27507,7 +27130,7 @@
       "date": "2027-04-06",
       "time": "18:15"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Hanlon Turf",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -27542,7 +27165,7 @@
       "date": "2027-04-06",
       "time": "18:45"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -27606,7 +27229,7 @@
       "date": "2027-04-07",
       "time": "17:30"
     },
-    "venue": "245 Plain St, Millis MA 02054",
+    "venue": "Millis High School — Softball Field #1 (Town Park, 38 Park Road)",
     "address": "245 Plain St, Millis MA 02054",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-softball",
@@ -27641,7 +27264,7 @@
       "date": "2027-04-07",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-outdoor-track",
@@ -27677,7 +27300,7 @@
       "date": "2027-04-07",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-outdoor-track",
@@ -27713,7 +27336,7 @@
       "date": "2027-04-07",
       "time": "18:30"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -27749,7 +27372,7 @@
       "date": "2027-04-07",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -27917,7 +27540,7 @@
       "date": "2027-04-08",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -27953,7 +27576,7 @@
       "date": "2027-04-08",
       "time": "18:30"
     },
-    "venue": "66 W Main Street, Norton MA 02766",
+    "venue": "Norton High School — Tennis Courts",
     "address": "66 W Main Street, Norton MA 02766",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -27988,7 +27611,7 @@
       "date": "2027-04-08",
       "time": "19:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -28162,7 +27785,7 @@
       "date": "2027-04-09",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -28198,7 +27821,7 @@
       "date": "2027-04-09",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -28234,7 +27857,7 @@
       "date": "2027-04-09",
       "time": "18:45"
     },
-    "venue": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
+    "venue": "Ashland Middle School — Tennis Courts",
     "address": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -28269,7 +27892,7 @@
       "date": "2027-04-09",
       "time": "18:15"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Turf Field",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -28304,7 +27927,7 @@
       "date": "2027-04-09",
       "time": "18:45"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Turf Field",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -28807,7 +28430,7 @@
       "date": "2027-04-12",
       "time": "18:00"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -28842,7 +28465,7 @@
       "date": "2027-04-12",
       "time": "18:30"
     },
-    "venue": "140 Whiting Ave, Dedham MA 02026",
+    "venue": "Dedham High School — Loewen Field",
     "address": "140 Whiting Ave, Dedham MA 02026",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -28877,7 +28500,7 @@
       "date": "2027-04-12",
       "time": "18:30"
     },
-    "venue": "Eastern Ave, Dedham MA 02026",
+    "venue": "Dedham Memorial Park — Heaphy Baseball Field (Front)",
     "address": "Eastern Ave, Dedham MA 02026",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -29013,7 +28636,7 @@
       "date": "2027-04-13",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -29049,7 +28672,7 @@
       "date": "2027-04-13",
       "time": "17:15"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -29085,7 +28708,7 @@
       "date": "2027-04-13",
       "time": "18:30"
     },
-    "venue": "66 W Main Street, Norton MA 02766",
+    "venue": "Norton High School — Tennis Courts",
     "address": "66 W Main Street, Norton MA 02766",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -29120,7 +28743,7 @@
       "date": "2027-04-13",
       "time": "18:00"
     },
-    "venue": "66 W Main Street, Norton MA 02766",
+    "venue": "Norton High School — Adams Field & Taylor Track",
     "address": "66 W Main Street, Norton MA 02766",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -29184,7 +28807,7 @@
       "date": "2027-04-14",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-outdoor-track",
@@ -29220,7 +28843,7 @@
       "date": "2027-04-14",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-outdoor-track",
@@ -29256,7 +28879,7 @@
       "date": "2027-04-14",
       "time": "18:30"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -29292,7 +28915,7 @@
       "date": "2027-04-14",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -29328,7 +28951,7 @@
       "date": "2027-04-14",
       "time": "18:45"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Field 2",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -29491,7 +29114,7 @@
       "date": "2027-04-15",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -29527,7 +29150,7 @@
       "date": "2027-04-15",
       "time": "18:30"
     },
-    "venue": "37 Green Street, Holliston MA 01746",
+    "venue": "Goodwill Park — Goodwill Park Tennis Courts",
     "address": "37 Green Street, Holliston MA 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -29562,7 +29185,7 @@
       "date": "2027-04-15",
       "time": "18:45"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Hanlon Turf",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -29597,7 +29220,7 @@
       "date": "2027-04-15",
       "time": "20:15"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Hanlon Turf",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -30754,7 +30377,7 @@
       "date": "2027-04-26",
       "time": "18:30"
     },
-    "venue": "100 Westover Parkway, Norwood Massachusetts 02062",
+    "venue": "Willet Field",
     "address": "100 Westover Parkway, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -30789,7 +30412,7 @@
       "date": "2027-04-26",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -30824,7 +30447,7 @@
       "date": "2027-04-26",
       "time": "19:30"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — Schilling Softball Field",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -30859,7 +30482,7 @@
       "date": "2027-04-26",
       "time": "19:00"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — Schilling Baseball Field",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -30960,7 +30583,7 @@
       "date": "2027-04-27",
       "time": "18:30"
     },
-    "venue": "37 Green Street, Holliston MA 01746",
+    "venue": "Goodwill Park — Goodwill Park Tennis Courts",
     "address": "37 Green Street, Holliston MA 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -30995,7 +30618,7 @@
       "date": "2027-04-27",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -31031,7 +30654,7 @@
       "date": "2027-04-27",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -31067,7 +30690,7 @@
       "date": "2027-04-27",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Kamitian Field (Turf)",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -31102,7 +30725,7 @@
       "date": "2027-04-27",
       "time": "19:45"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Kamitian Field (Turf)",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -31137,7 +30760,7 @@
       "date": "2027-04-28",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -31172,7 +30795,7 @@
       "date": "2027-04-28",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — HHS Softball Field",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -31207,7 +30830,7 @@
       "date": "2027-04-28",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — HHS Baseball Field",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -31242,7 +30865,7 @@
       "date": "2027-04-28",
       "time": "18:45"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Track",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-outdoor-track",
@@ -31277,7 +30900,7 @@
       "date": "2027-04-28",
       "time": "18:45"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Track",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-outdoor-track",
@@ -31341,7 +30964,7 @@
       "date": "2027-04-29",
       "time": "18:00"
     },
-    "venue": "9 Junction Street, Dover MA 02030",
+    "venue": "Dover-Sherborn HS — Baseball Diamond",
     "address": "9 Junction Street, Dover MA 02030",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -31376,7 +30999,7 @@
       "date": "2027-04-29",
       "time": "18:00"
     },
-    "venue": "9 Junction Street, Dover MA 02030",
+    "venue": "Dover-Sherborn HS — Softball Diamond",
     "address": "9 Junction Street, Dover MA 02030",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-softball",
@@ -31411,7 +31034,7 @@
       "date": "2027-04-29",
       "time": "18:30"
     },
-    "venue": "9 Junction Street, Dover MA 02030",
+    "venue": "Dover-Sherborn HS — Tennis Courts",
     "address": "9 Junction Street, Dover MA 02030",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -31446,7 +31069,7 @@
       "date": "2027-04-29",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -31482,7 +31105,7 @@
       "date": "2027-04-29",
       "time": "17:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -31517,7 +31140,7 @@
       "date": "2027-04-29",
       "time": "18:30"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -31553,7 +31176,7 @@
       "date": "2027-04-29",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -31589,7 +31212,7 @@
       "date": "2027-04-29",
       "time": "19:15"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -31730,7 +31353,7 @@
       "date": "2027-04-30",
       "time": "18:00"
     },
-    "venue": "9 Junction Street, Dover MA 02030",
+    "venue": "Dover-Sherborn HS — Nora Searle Field (Turf)",
     "address": "9 Junction Street, Dover MA 02030",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -32111,7 +31734,7 @@
       "date": "2027-05-03",
       "time": "18:15"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -32146,7 +31769,7 @@
       "date": "2027-05-03",
       "time": "19:00"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Lamson Turf",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -32181,7 +31804,7 @@
       "date": "2027-05-03",
       "time": "19:45"
     },
-    "venue": "88 Summer Street, Medway MA 02053",
+    "venue": "Medway High School (School Teams) — Baseball Field",
     "address": "88 Summer Street, Medway MA 02053",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -32216,7 +31839,7 @@
       "date": "2027-05-04",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Kamitian Field (Track)",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-outdoor-track",
@@ -32251,7 +31874,7 @@
       "date": "2027-05-04",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Kamitian Field (Track)",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-outdoor-track",
@@ -32286,7 +31909,7 @@
       "date": "2027-05-04",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -32322,7 +31945,7 @@
       "date": "2027-05-04",
       "time": "17:45"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -32358,7 +31981,7 @@
       "date": "2027-05-04",
       "time": "18:45"
     },
-    "venue": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
+    "venue": "Ashland Middle School — Tennis Courts",
     "address": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -32393,7 +32016,7 @@
       "date": "2027-05-04",
       "time": "19:00"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Turf Field",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -32428,7 +32051,7 @@
       "date": "2027-05-04",
       "time": "19:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -32492,7 +32115,7 @@
       "date": "2027-05-05",
       "time": "18:00"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -32528,7 +32151,7 @@
       "date": "2027-05-05",
       "time": "18:00"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -32564,7 +32187,7 @@
       "date": "2027-05-05",
       "time": "18:30"
     },
-    "venue": "130 Blackstone Street, Bellingham MA 02019",
+    "venue": "Bellingham Memorial School — MS Baseball Field",
     "address": "130 Blackstone Street, Bellingham MA 02019",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -32599,7 +32222,7 @@
       "date": "2027-05-05",
       "time": "18:30"
     },
-    "venue": "55 Harpin Street, Bellingham MA 02019",
+    "venue": "Bellingham Harpin Str. (baseball) — Richardson Field (baseball)",
     "address": "55 Harpin Street, Bellingham MA 02019",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -32726,7 +32349,7 @@
       "date": "2027-05-06",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -32762,7 +32385,7 @@
       "date": "2027-05-06",
       "time": "18:00"
     },
-    "venue": "245 Plain St, Millis MA 02054",
+    "venue": "Millis High School — Tennis Courts (HS)",
     "address": "245 Plain St, Millis MA 02054",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -32797,7 +32420,7 @@
       "date": "2027-05-06",
       "time": "18:30"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -32833,7 +32456,7 @@
       "date": "2027-05-06",
       "time": "18:45"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Baseball Field",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -32868,7 +32491,7 @@
       "date": "2027-05-06",
       "time": "18:15"
     },
-    "venue": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
+    "venue": "Ashland Middle School — Baseball Field",
     "address": "87 West Union Street Middle School Grass Field, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -32903,7 +32526,7 @@
       "date": "2027-05-06",
       "time": "17:15"
     },
-    "venue": "65 East Union St, Ashland MA 01721",
+    "venue": "Ashland HS — Softball Field",
     "address": "65 East Union St, Ashland MA 01721",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-softball",
@@ -32938,7 +32561,7 @@
       "date": "2027-05-06",
       "time": "19:30"
     },
-    "venue": "900 Washington St, Canton Massachusetts 02021",
+    "venue": "Canton High School — Turf WWII Vet Mem",
     "address": "900 Washington St, Canton Massachusetts 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -33010,7 +32633,7 @@
       "date": "2027-05-06",
       "time": "21:00"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -33046,7 +32669,7 @@
       "date": "2027-05-06",
       "time": "20:30"
     },
-    "venue": "900 Washington St, Canton Massachusetts 02021",
+    "venue": "Canton High School — Turf WWII Vet Mem",
     "address": "900 Washington St, Canton Massachusetts 02021",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -33187,7 +32810,7 @@
       "date": "2027-05-08",
       "time": "13:00"
     },
-    "venue": "260 Pembroke Street, Kingston MA 02364",
+    "venue": "Silver Lake Regional High School — Lower Fields",
     "address": "260 Pembroke Street, Kingston MA 02364",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -33502,7 +33125,7 @@
       "date": "2027-05-10",
       "time": "18:15"
     },
-    "venue": "850 High St., Westwood MA 02090",
+    "venue": "Westwood Thurston Middle School — Thurston Baseball Field",
     "address": "850 High St., Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -33537,7 +33160,7 @@
       "date": "2027-05-10",
       "time": "18:00"
     },
-    "venue": "93 Pleasant St, Medfield Massachusetts 02052",
+    "venue": "Medfield - Metacomet Park — Tennis Courts",
     "address": "93 Pleasant St, Medfield Massachusetts 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -33572,7 +33195,7 @@
       "date": "2027-05-10",
       "time": "18:30"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — High School Baseball Field",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -33607,7 +33230,7 @@
       "date": "2027-05-10",
       "time": "17:30"
     },
-    "venue": "200 Nahatan Street, Westwood MA 02090",
+    "venue": "Westwood High School — High School Softball Field",
     "address": "200 Nahatan Street, Westwood MA 02090",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-softball",
@@ -33642,7 +33265,7 @@
       "date": "2027-05-10",
       "time": "18:30"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -33706,7 +33329,7 @@
       "date": "2027-05-10",
       "time": "21:00"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -33742,7 +33365,7 @@
       "date": "2027-05-11",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -33778,7 +33401,7 @@
       "date": "2027-05-11",
       "time": "17:30"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — MHS Turf",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -33813,7 +33436,7 @@
       "date": "2027-05-11",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -33849,7 +33472,7 @@
       "date": "2027-05-11",
       "time": "19:30"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — MHS Turf",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -33884,7 +33507,7 @@
       "date": "2027-05-12",
       "time": "18:30"
     },
-    "venue": "100 Westover Parkway, Norwood Massachusetts 02062",
+    "venue": "Willet Field",
     "address": "100 Westover Parkway, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -33919,7 +33542,7 @@
       "date": "2027-05-12",
       "time": "18:30"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -33954,7 +33577,7 @@
       "date": "2027-05-12",
       "time": "19:00"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Turf Baseball Field",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -33989,7 +33612,7 @@
       "date": "2027-05-12",
       "time": "19:15"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Turf Baseball Field",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -34024,7 +33647,7 @@
       "date": "2027-05-13",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -34060,7 +33683,7 @@
       "date": "2027-05-13",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — Kamitian Field (Turf)",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -34095,7 +33718,7 @@
       "date": "2027-05-13",
       "time": "19:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -34480,7 +34103,7 @@
       "date": "2027-05-17",
       "time": "19:00"
     },
-    "venue": "59 Adams St, Medfield MA 02052",
+    "venue": "Memorial School (Medfield) — Memorial School Baseball Field",
     "address": "59 Adams St, Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-freshman-baseball",
@@ -34515,7 +34138,7 @@
       "date": "2027-05-17",
       "time": "19:30"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — Schilling Baseball Field",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -34550,7 +34173,7 @@
       "date": "2027-05-17",
       "time": "18:30"
     },
-    "venue": "88R South St., Medfield MA 02052",
+    "venue": "Medfield HS — Schilling Softball Field",
     "address": "88R South St., Medfield MA 02052",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-softball",
@@ -34585,7 +34208,7 @@
       "date": "2027-05-17",
       "time": "18:30"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -34621,7 +34244,7 @@
       "date": "2027-05-17",
       "time": "21:00"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -34657,7 +34280,7 @@
       "date": "2027-05-18",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -34693,7 +34316,7 @@
       "date": "2027-05-18",
       "time": "18:00"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -34729,7 +34352,7 @@
       "date": "2027-05-18",
       "time": "18:15"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Tennis Courts",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -34764,7 +34387,7 @@
       "date": "2027-05-18",
       "time": "17:30"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Turf Baseball Field",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -34836,7 +34459,7 @@
       "date": "2027-05-18",
       "time": "19:00"
     },
-    "venue": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
+    "venue": "Hopkinton High School — Turf Baseball Field",
     "address": "90 Hayden Rowe Street, Hopkinton Massachusetts 01748",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -34900,7 +34523,7 @@
       "date": "2027-05-19",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — HHS Baseball Field",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-jv-baseball",
@@ -34935,7 +34558,7 @@
       "date": "2027-05-19",
       "time": "18:30"
     },
-    "venue": "370 Hollis Street, Holliston Massachusetts 01746",
+    "venue": "Holliston High School — HHS Softball Field",
     "address": "370 Hollis Street, Holliston Massachusetts 01746",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-softball",
@@ -34970,7 +34593,7 @@
       "date": "2027-05-19",
       "time": "18:30"
     },
-    "venue": "33 George Willett Parkway, Norwood MA 02062",
+    "venue": "Cleveland School — Lower Softball Diamond",
     "address": "33 George Willett Parkway, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-softball",
@@ -35069,7 +34692,7 @@
       "date": "2027-05-19",
       "time": "21:00"
     },
-    "venue": "1168 Washington St, Norwood Massachusetts 02062",
+    "venue": "Balch School Field (Norwood) — Baseball Field",
     "address": "1168 Washington St, Norwood Massachusetts 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-baseball",
@@ -35415,7 +35038,7 @@
       "date": "2027-05-24",
       "time": "17:45"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Tennis Courts",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-tennis",
@@ -35451,7 +35074,7 @@
       "date": "2027-05-24",
       "time": "17:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -35487,7 +35110,7 @@
       "date": "2027-05-24",
       "time": "19:15"
     },
-    "venue": "140 Whiting Ave, Dedham MA 02026",
+    "venue": "Dedham High School — Dedham Tennis Courts",
     "address": "140 Whiting Ave, Dedham MA 02026",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-tennis",
@@ -35522,7 +35145,7 @@
       "date": "2027-05-24",
       "time": "17:45"
     },
-    "venue": "140 Whiting Ave, Dedham MA 02026",
+    "venue": "Dedham High School — Multipurpose Turf Field",
     "address": "140 Whiting Ave, Dedham MA 02026",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -35557,7 +35180,7 @@
       "date": "2027-05-24",
       "time": "19:00"
     },
-    "venue": "140 Whiting Ave, Dedham MA 02026",
+    "venue": "Dedham High School — Multipurpose Turf Field",
     "address": "140 Whiting Ave, Dedham MA 02026",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -35620,7 +35243,7 @@
       "date": "2027-05-26",
       "time": "17:15"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-varsity-lacrosse",
@@ -35656,7 +35279,7 @@
       "date": "2027-05-26",
       "time": "18:30"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-girls-jv-lacrosse",
@@ -35691,7 +35314,7 @@
       "date": "2027-05-26",
       "time": "18:45"
     },
-    "venue": "1 Blue Pride Way, Attleboro MA 02703",
+    "venue": "Attleboro High School — Tozier-Cassidy",
     "address": "1 Blue Pride Way, Attleboro MA 02703",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-boys-varsity-lacrosse",
@@ -37254,7 +36877,7 @@
       "date": "2027-09-17",
       "time": "00:01"
     },
-    "venue": "245 Nichols St, Norwood MA 02062",
+    "venue": "Norwood High School — Stadium",
     "address": "245 Nichols St, Norwood MA 02062",
     "category": "sports",
     "source_id": "nps-athletics-arbiter-varsity-football",
