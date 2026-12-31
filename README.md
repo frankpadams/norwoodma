@@ -1,10 +1,10 @@
-# Norwood.ma v2.7.1
+# Norwood.ma v2.8.0
 
 Norwood.ma is an independent community information site for Norwood, Massachusetts. It combines local events, news, civic information, directories, maps, transit, weather, recreation, calendars, search, and practical resident resources in one mobile-friendly site.
 
 **Production:** https://www.norwood.ma  
 **Status:** stable 2.x series
-**Current release:** v2.7.1 — monochrome Hey Norwood icons, expanded browser TV event coverage, fitted headlines and persistent weather alerts.
+**Current release:** v2.8.0 — comprehensive site content search, direct news results and expanded results browsing.
 **Canonical release policy:** `VERSIONING.md`
 
 > Norwood.ma is independent and is not the Town of Norwood government website. Where appropriate, the site links residents to authoritative Town, school, transit, library, organization, and publisher sources.
@@ -47,6 +47,8 @@ Norwood.ma is an independent community information site for Norwood, Massachuset
 - Search matches names, categories and streets across the directory. The directory shows categories beside results on desktop and behind a Categories button on mobile. Results start at 20, with 50 and 100 available and additional listings loaded on request. Category pages link to the existing contact form with an editable business suggestion that identifies the selected category. The dedicated Food & Drink directory and Dinner Spinner remain linked alongside the food listings.
 
 ### Search
+- Public-page content search supplements the curated index with an automatically generated index of public sitemap and navigation pages, real headings, text passages, additional terms from long pages and direct section links. The index is loaded only on search interaction and rebuilt on page changes plus a daily scheduled catch-up; see `SEARCH.md`.
+- Search includes individual current news-feed headlines and existing summaries, current recreation programs, and the dedicated jobs, fundraising, games and screensaver pages. The homepage dropdown remains limited to 12 regular results; the full search starts with 30 and can reveal more.
 - Site search loads government guide sections directly from the maintained HTML when search is used, including department and board descriptions, membership, contacts, documents and FAQs. Results link to and open the matching section.
 - Search is comprehensive but intentionally ranked: Norwood.ma standalone/topic pages first, authoritative Town/school/utility pages second, and individual records/items after the relevant landing page.
 - Search supports synonyms, related terms, spelling tolerance, and source indicators.
