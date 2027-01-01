@@ -271,6 +271,7 @@
 <label class="map-layer-choice"><input type="checkbox" id="massgisParcels"><span>Property parcel boundaries</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="townOwnedLandToggle"><span>Town-owned land</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="assessmentCardsToggle"><span>Assessments, Deeds & Property Documents</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="developmentActivityToggle"><span>Development &amp; Permit Activity</span></label>
 </details>
 <input type="checkbox" id="massgisAerial" hidden aria-hidden="true"><select id="massgisAerialYear" hidden aria-hidden="true"><option value="1990s">1990s</option><option value="2023">2023</option><option value="2025">2025</option></select>
 
@@ -357,6 +358,7 @@
 <div id="liveCamerasLegend" hidden style="margin:8px 0;font-size:.8rem"><strong>Live cameras:</strong> <span style="color:#1d4ed8;font-weight:bold">✈</span> Airport · <span style="color:#047857;font-weight:bold">☁</span> Weather · <span style="color:#7e22ce;font-weight:bold">◉</span> Scenic · <a href="https://mass511.com/" target="_blank" rel="noopener">Mass511 traffic cameras ↗</a></div>
 <div id="regionalTransportationLegend" hidden style="margin:8px 0;font-size:.8rem" aria-live="polite"><strong>Regional transportation:</strong></div>
 <div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
+<div id="developmentActivityLegend" hidden style="margin:8px 0;font-size:.8rem"><strong>Development &amp; Permit Activity:</strong> <span style="color:#2563eb">●</span> Upcoming hearing · <span style="color:#d97706">●</span> In review/submitted · <span style="color:#64748b">●</span> No posted decision · <span style="color:#15803d">●</span> Approved · <span style="color:#b91c1c">●</span> Denied/withdrawn · <span style="color:#0e7490">●</span> Other decision · <span style="color:#7e22ce">●</span> Under construction · <span style="color:#475569">●</span> Completed<p id="developmentActivityStatus" aria-live="polite" style="margin:5px 0"></p><div id="developmentActivityUnmapped"></div></div>
 <div id="townOwnedLandLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="display:inline-block;width:14px;height:14px;background:#35a65a;border:1px solid #176339;vertical-align:middle"></span> Town-owned land — <span>Assessor records</span></div>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
 <div class="map-filter-field map-filter-search map-inline-search"><label for="mapSearch">Search places</label><input id="mapSearch" type="search" placeholder="Restaurant, park, library, service…" autocomplete="off"></div>
@@ -590,6 +592,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
 <script src="map-accessibility-layers.js?v=20261124-town-inventory"></script>
 
 <script src="map-assessment-layer.js?v=20261211-google-fallback"></script>
+<script src="map-development-activity.js?v=20270101"></script>
 <script src="map-ebird-layer.js?v=20261207-ebird-feed"></script>
 <script src="map-nature-layers.js?v=20261207-inaturalist"></script>
 <script src="map-wifi-layer.js?v=20261209-sky-removed"></script>
@@ -621,6 +624,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  const schools = ['Norwood Public Schools', 'https://www.norwood.k12.ma.us/'];
  const localPlaces = ['Norwood.ma curated map locations', 'map-test.js'];
  const overlays = {
+  developmentActivityToggle: [["Planning Board applications and decisions","https://www.norwoodma.gov/government/committees_boards/planning_board/planning_board_applications___decisions/index.php"],["Zoning Board of Appeals applications and decisions","https://www.norwoodma.gov/government/committees_boards/zoning_board_of_appeals/zba_applications_decisions.php"],["Norwood public permit and plan records","https://energovweb.norwoodma.gov/EnerGov_Prod/SelfService#/search"],["Norwood assessor address reference","https://gis.vgsi.com/norwoodma/"]],
   bikeRoutesToggle: [["MassGIS / MassDOT bicycle trails","https://www.mass.gov/info-details/massgis-data-bicycle-trails"]],
   parkRideToggle: [["MassDOT park and ride lots","https://gis.massdot.state.ma.us/arcgis/rest/services/Multimodal/ParkandRideLots/FeatureServer/0"]],
   restAreasToggle: [["MassDOT rest areas","https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RestAreas/MapServer/0"]],
@@ -681,6 +685,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
+  developmentActivityToggle: "Official published applications, hearings and decisions. Pending records are retained regardless of age; approved records are displayed for two years, denied/withdrawn for one year, completed for six months. Where actual decision dates are unavailable, the board hearing date is a proxy. No posted decision is not proof of pending status. Portal entries may be outdated; each source has its own last-check date. Pins are matched to assessor locations; unresolved addresses are listed below the map. Not a comprehensive building permit inventory.",
   bikeRoutesToggle: "Mapped bicycle facilities and shared-use paths in the surrounding region. Not a complete network of bike lanes or a guarantee of suitable cycling conditions.",
   parkRideToggle: "Inventory locations and reported capacity; not live parking availability.",
   restAreasToggle: "Inventory, reported status and parking capacity, not live occupancy or a confirmation of current operating hours.",
