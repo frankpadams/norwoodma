@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/refresh-development-activity.py'
       - 'scripts/enrich-development-identities.py'
+      - 'scripts/refresh-development-portal.py'
       - '.github/workflows/refresh-development-activity.yml'
   workflow_dispatch:
 permissions:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - name: Retrieve public board records
@@ -27,6 +28,18 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils tesseract-ocr
+      - name: Install public portal browser
+        id: browser
+        continue-on-error: true
+        run: |
+          python3 -m pip install --user playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Retrieve public permitting portal records
+        id: portal
+        if: steps.browser.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/refresh-development-portal.py
+        timeout-minutes: 12
       - name: Update public applicant and assessor identities
         id: enrich
         continue-on-error: true
@@ -41,5 +54,5 @@ jobs:
           git pull --rebase
           git push
       - name: Flag partial source failures
-        if: ${{ steps.retrieve.outcome == 'failure' || steps.enrich.outcome == 'failure' }}
+        if: ${{ steps.retrieve.outcome == 'failure' || steps.enrich.outcome == 'failure' || steps.browser.outcome == 'failure' || steps.portal.outcome == 'failure' }}
         run: exit 1
