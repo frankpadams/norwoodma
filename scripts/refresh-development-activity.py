@@ -85,12 +85,15 @@ def merge(old,new,source):
         chosen=exact[0] if exact else (seed[0] if seed else None)
         if chosen:
             i,r=chosen; used.add(i)
-            # Preserve known decision on blank cells; record that source currently omits it.
+            # Keep a known previous decision, but do not imply the current listing confirms it.
             if r.get("decision") and not record.get("decision"):
                 record["previous_decision"]=r["decision"]
             record={**r,**record}
+        record["last_seen"]=datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+        record.pop("not_in_latest_listing",None)
+        if record.get("decision"): record.pop("previous_decision",None)
         rest.append(record)
-    rest.extend(r for i,r in enumerate(existing) if i not in used)
+    rest.extend({**r,"not_in_latest_listing":True} for i,r in enumerate(existing) if i not in used)
     return rest
 
 def main():
