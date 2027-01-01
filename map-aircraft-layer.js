@@ -6,7 +6,7 @@ const toggle=document.getElementById('aircraftToggle');
 const status=document.getElementById('aircraftStatus');
 if(!map||!L||!toggle||!status)return;
 
-const NEARBY_RADIUS_NM=15,DEFAULT_POLL_MS=300000,MIN_POLL_MS=300000;
+const NEARBY_RADIUS_NM=15,DEFAULT_POLL_MS=60000,MIN_POLL_MS=60000;
 const NORWOOD_CENTER=L.latLng(42.1945,-71.1990);
 const API='https://norwood-aircraft-feed.frankpadams.workers.dev/aircraft';
 const DETAILS_API='https://norwood-aircraft-feed.frankpadams.workers.dev/details';
@@ -160,7 +160,7 @@ async function refresh(token){
  if(document.visibilityState==='hidden')return;
  if(Date.now()<nextAllowed){
   pollDelayMs=Math.max(MIN_POLL_MS,nextAllowed-Date.now());
-  status.textContent='ADSB.lol has temporarily rate-limited this browser. The layer will retry at '+timeLabel(nextAllowed)+'.';
+  status.textContent='The shared aircraft feed is temporarily rate-limited. The layer will retry at '+timeLabel(nextAllowed)+'.';
   return;
  }
  refreshing=true;
@@ -174,15 +174,20 @@ async function refresh(token){
    status.textContent='The shared free ADSB.lol request limit was reached. The layer will retry at '+timeLabel(nextAllowed)+'.';
    return;
   }
-  if(!response.ok)throw new Error('HTTP '+response.status);
   const suggestedDelay=Number(response.headers.get('X-Aircraft-Refresh-After'));
   if(Number.isFinite(suggestedDelay)&&suggestedDelay>0)pollDelayMs=Math.max(MIN_POLL_MS,suggestedDelay*1000);
+  else pollDelayMs=DEFAULT_POLL_MS;
+  if(!response.ok)throw new Error('HTTP '+response.status);
   const data=await response.json();
   if(token!==generation||!toggle.checked)return;
+  const rawTime=Number(data.now||data.ctime||response.headers.get('X-Aircraft-Snapshot-Received'));
+  const sourceTime=Number.isFinite(rawTime)&&rawTime>0?(rawTime<1e12?rawTime*1000:rawTime):0;
+  const sourceAge=sourceTime?Math.max(0,(Date.now()-sourceTime)/1000):Infinity;
+  const feedState=response.headers.get('X-Aircraft-State')||'ok';
   const received=Array.isArray(data.ac)?data.ac:[];
   const visible=received.filter(a=>isNum(a.lat)&&isNum(a.lon)&&
     Number(a.lat)>=-90&&Number(a.lat)<=90&&Number(a.lon)>=-180&&Number(a.lon)<=180&&
-    (!isNum(a.seen_pos)||Number(a.seen_pos)<=180));
+    sourceAge+(isNum(a.seen_pos)?Number(a.seen_pos):0)<=180);
   const nearby=visible.some(a=>NORWOOD_CENTER.distanceTo([Number(a.lat),Number(a.lon)])<=NEARBY_RADIUS_NM*1852);
   if(nearby&&!regionalModeActive){
    regionalModeActive=true;
@@ -207,16 +212,23 @@ async function refresh(token){
     aircraftLayer.addLayer(marker);
    });
   }
-  lastUpdated=Date.now();
-  status.textContent=regionalModeActive
-   ?visible.length+' current/recent aircraft position(s) in the regional view · updated '+timeLabel(lastUpdated)+'.'
-   :'No aircraft reported within 15 nautical miles of Norwood · updated '+timeLabel(lastUpdated)+'.';
+  lastUpdated=sourceTime||null;
+  const ageLabel=Number.isFinite(sourceAge)?(sourceAge<60?Math.floor(sourceAge)+' sec':Math.floor(sourceAge/60)+' min')+' old':'unknown age';
+  const pace=' · shared feed · '+Math.round(pollDelayMs/60000)+' min refresh';
+  if(feedState==='quota-paused'||feedState==='backoff'){
+   status.textContent=(feedState==='quota-paused'?'Daily free aircraft-data allowance reached.':'Aircraft source temporarily paused.')+' '+(visible.length?'Showing '+visible.length+' recent positions.':'Older positions hidden.')+' Next refresh attempt '+timeLabel(Date.now()+pollDelayMs)+'.';
+  }else if(!Number.isFinite(sourceAge)||sourceAge>180){
+   status.textContent='Aircraft snapshot is '+ageLabel+'; older positions are hidden. Waiting for a fresh report.';
+  }else status.textContent=(regionalModeActive
+   ?visible.length+' current/recent aircraft position(s) in the regional view'
+   :'No aircraft reported within 15 nautical miles of Norwood')+' · snapshot '+ageLabel+pace+'.';
  }catch(error){
   if(token===generation&&toggle.checked){
    pollDelayMs=Math.max(pollDelayMs,MIN_POLL_MS);
-   status.textContent=lastUpdated
-    ?'Aircraft refresh is temporarily unavailable; showing the last reported positions from '+timeLabel(lastUpdated)+'.'
-    :'Aircraft positions are temporarily unavailable. The layer will retry in three minutes.';
+   if(lastUpdated&&Date.now()-lastUpdated>180000)aircraftLayer.clearLayers();
+   status.textContent=lastUpdated&&Date.now()-lastUpdated<=180000
+    ?'Aircraft refresh unavailable; showing recent positions from '+timeLabel(lastUpdated)+'.'
+    :'Aircraft positions are temporarily unavailable. The shared feed will retry.';
    console.warn('Live aircraft map layer failed',error);
   }
  }finally{
