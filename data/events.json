@@ -196,36 +196,6 @@
     ]
   },
   {
-    "id": "2027-01-01-mass-cultural-council-publishes-updates-daily-66beff7",
-    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
-    "start": {
-      "date": "2027-01-01",
-      "time": "16:06"
-    },
-    "end": {
-      "date": "2027-01-01",
-      "time": null
-    },
-    "venue": null,
-    "address": null,
-    "category": "community",
-    "source_id": "town-cultural-council",
-    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
-    "cost": null,
-    "public_access": "public",
-    "series": "Norwood Cultural Council",
-    "publish_candidate": true,
-    "verification_status": "official_visible_event_page",
-    "notes": "Mass Cultural Council publishes updates daily. Last update was made on January 1, 2027 at 04:06 PM UTC",
-    "discovered_by": "visible_dated_page",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "calendar_ids": [
-      "norwood-community"
-    ]
-  },
-  {
     "id": "2027-01-01-washington-no7-live-music-josh-kerwin",
     "title": "Live Music: Josh Kerwin",
     "start": {
@@ -251,6 +221,36 @@
     "notes": "Official venue listing; UTC-style card date converted to Eastern. Confirm changes with venue.",
     "calendar_ids": [
       "norwood-arts",
+      "norwood-community"
+    ]
+  },
+  {
+    "id": "2027-01-01-mass-cultural-council-publishes-updates-daily-66beff7",
+    "title": "Mass Cultural Council publishes updates daily. Last update was made on",
+    "start": {
+      "date": "2027-01-01",
+      "time": "20:06"
+    },
+    "end": {
+      "date": "2027-01-01",
+      "time": null
+    },
+    "venue": null,
+    "address": null,
+    "category": "community",
+    "source_id": "town-cultural-council",
+    "source_url": "https://massculturalcouncil.org/local-council/norwood/",
+    "cost": null,
+    "public_access": "public",
+    "series": "Norwood Cultural Council",
+    "publish_candidate": true,
+    "verification_status": "official_visible_event_page",
+    "notes": "Mass Cultural Council publishes updates daily. Last update was made on January 1, 2027 at 08:06 PM UTC",
+    "discovered_by": "visible_dated_page",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "calendar_ids": [
       "norwood-community"
     ]
   },
@@ -34044,6 +34044,41 @@
     ]
   },
   {
+    "id": "2027-05-05-junior-varsity-softball-bellingham-high-schoo-cf26d8f",
+    "title": "Junior Varsity Softball @ Bellingham High School — Norwood High School",
+    "start": {
+      "date": "2027-05-05",
+      "time": "16:00"
+    },
+    "end": {
+      "date": "2027-05-05",
+      "time": "18:00"
+    },
+    "venue": "Bellingham- High Street — Fraine Field - Field #1 - Softball",
+    "address": "33 High Street, Bellingham Massachusetts 02019",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-jv-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls JV Softball",
+    "public_access": "public",
+    "series": "Norwood Girls JV Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Bellingham- High Street Subsite: Fraine Field - Field #1 - Softball",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
     "id": "2027-05-05-varsity-softball-vs-bellingham-high-school-4a61f83",
     "title": "Varsity Softball vs Bellingham High School — Norwood High School",
     "start": {
@@ -34349,6 +34384,41 @@
     ]
   },
   {
+    "id": "2027-05-06-junior-varsity-softball-ashland-high-school-8c61821",
+    "title": "Junior Varsity Softball @ Ashland High School — Norwood High School",
+    "start": {
+      "date": "2027-05-06",
+      "time": "16:30"
+    },
+    "end": {
+      "date": "2027-05-06",
+      "time": "18:30"
+    },
+    "venue": "Ashland HS — Softball Field",
+    "address": "65 East Union St, Ashland MA 01721",
+    "category": "sports",
+    "source_id": "nps-athletics-arbiter-girls-jv-softball",
+    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
+    "cost": null,
+    "organizer": "Norwood Girls JV Softball",
+    "public_access": "public",
+    "series": "Norwood Girls JV Softball",
+    "publish_candidate": true,
+    "verification_status": "auto_primary_source",
+    "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Ashland HS Subsite: Softball Field",
+    "discovered_by": "scheduled_ical",
+    "public_access_status": "confirmed_public",
+    "access_type": "public",
+    "public_access_evidence": "explicit event access field",
+    "school_scope": "Norwood High School",
+    "calendar_ids": [
+      "norwood-family",
+      "norwood-high-athletics",
+      "norwood-sports",
+      "nps-athletics"
+    ]
+  },
+  {
     "id": "2027-05-06-varsity-softball-vs-ashland-high-school-aa89c69",
     "title": "Varsity Softball vs Ashland High School — Norwood High School",
     "start": {
@@ -34455,41 +34525,6 @@
     ]
   },
   {
-    "id": "2027-05-06-junior-varsity-softball-ashland-high-school-8c61821",
-    "title": "Junior Varsity Softball @ Ashland High School — Norwood High School",
-    "start": {
-      "date": "2027-05-06",
-      "time": "16:45"
-    },
-    "end": {
-      "date": "2027-05-06",
-      "time": "17:15"
-    },
-    "venue": "Ashland HS — Softball Field",
-    "address": "65 East Union St, Ashland MA 01721",
-    "category": "sports",
-    "source_id": "nps-athletics-arbiter-girls-jv-softball",
-    "source_url": "https://www.arbiterlive.com/Teams?entityId=16671",
-    "cost": null,
-    "organizer": "Norwood Girls JV Softball",
-    "public_access": "public",
-    "series": "Norwood Girls JV Softball",
-    "publish_candidate": true,
-    "verification_status": "auto_primary_source",
-    "notes": "Sport: Softball Level: Junior Varsity Team: Norwood High School Site: Ashland HS Subsite: Softball Field",
-    "discovered_by": "scheduled_ical",
-    "public_access_status": "confirmed_public",
-    "access_type": "public",
-    "public_access_evidence": "explicit event access field",
-    "school_scope": "Norwood High School",
-    "calendar_ids": [
-      "norwood-family",
-      "norwood-high-athletics",
-      "norwood-sports",
-      "nps-athletics"
-    ]
-  },
-  {
     "id": "2027-05-06-varsity-central-girls-lacrosse-canton-high-sc-3dd338a",
     "title": "Varsity Central Girls Lacrosse @ Canton High School — Norwood High School",
     "start": {
@@ -34539,7 +34574,7 @@
     "address": null,
     "category": "community",
     "source_id": "citizens-better-norwood-events",
-    "source_url": "https://cbnma.com/cdn-cgi/l/email-protection#6805070c0d1a091c071a2806071a1f07070c0509460f071e",
+    "source_url": "https://cbnma.com/cdn-cgi/l/email-protection#4a27252e2f382b3e25380a2425383d25252e272b642d253c",
     "cost": null,
     "public_access": "public",
     "series": "Citizens for a Better Norwood — Events",
