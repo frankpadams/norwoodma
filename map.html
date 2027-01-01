@@ -378,7 +378,7 @@
 <script src="map-integrated-trails.js?v=town-pdf-links"></script>
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
 <script src="map-aircraft-layer.js?v=20270101-position-expiry"></script>
-<script src="map-work-zones.js?v=20270101-cwz"></script>
+<script src="map-work-zones.js?v=20270101-cwz-public-fallback"></script>
 <script src="map-live-cameras.js?v=20270101"></script>
 <script src="map-road-safety.js?v=20261112-stations-v2"></script>
 <script src="map-regional-transportation.js?v=20270101"></script>
@@ -634,14 +634,14 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   massgisHistoric: [['Massachusetts Historical Commission MACRIS inventory', 'https://mhc-macris.net/']],
   mbtaToggle: [['MBTA V3 API', 'https://api-v3.mbta.com/']],
   aircraftToggle: [['ADSB.lol live aircraft data (ODbL 1.0)', 'https://adsb.lol/docs/open-data/api']],
-  liveRoadTrafficToggle: [['TomTom traffic data', 'https://www.tomtom.com/']],
+  liveRoadTrafficToggle: [['TomTom traffic data', 'https://www.tomtom.com/'], ['Mass511 current winter and roadway conditions', 'https://mass511.com/']],
   liveCamerasToggle: [['Boston Executive FBO ramp camera','https://www.bostonexecutive.com/'],['Blue Hill Observatory live webcams','https://bluehill.live/live'],['Wellesley College Wabancam','https://www.wellesley.edu/about-us/the-campus/wabancam'],['Millis Weather webcam','https://www.millisweather.com/wxwebcam.php'],['Mass511 traffic camera viewer','https://mass511.com/']],
   evChargerToggle: [['U.S. Department of Energy Alternative Fuels Data Center', 'https://afdc.energy.gov/stations/']],
   liquorLicensesToggle: [['Massachusetts ABCC active retail licenses', 'https://www.mass.gov/info-details/abcc-active-licenses']],
   alprToggle: [osm, ['DeFlock camera map', 'https://deflock.org/']],
-  workZoneToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['Public fallback snapshot','data/work-zones.json']],
-  upcomingWorkZoneToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['Public fallback snapshot','data/work-zones.json']],
-  roadClosureToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['Mass511 official travel information','https://mass511.com/']],
+  workZoneToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['MassDOT public WZDx feed','https://feed.massdot-swzm.com/'],['Public fallback snapshot','data/work-zones.json']],
+  upcomingWorkZoneToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['MassDOT public WZDx feed','https://feed.massdot-swzm.com/'],['Public fallback snapshot','data/work-zones.json']],
+  roadClosureToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['MassDOT public WZDx feed','https://feed.massdot-swzm.com/'],['Mass511 official travel information','https://mass511.com/']],
   policeActivityToggle: [['Norwood Police Department activity reports (compiled map data)', 'data/police-activity.json']],
   norwoodNativeOutagesToggle: [['Norwood Light outage information', 'https://norwoodlight.com/report-an-outage/'], ['Map outage data (GeoJSON)', 'data/norwood-utility-outages.geojson']],
   townAccessInventoryToggle: [['Town of Norwood recreation accessibility evaluation (2020 PDF)', 'https://www.norwoodma.gov/Planning/AppendixB_ADAEval_v2.pdf']],
