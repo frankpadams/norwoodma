@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T18:45:44.673190-05:00",
+  "generated_at": "2027-01-01T02:13:51.089126-05:00",
   "offline": false,
-  "events_published": 1078,
+  "events_published": 1426,
   "news_published": 120,
   "civic_notices": 87,
   "calendar_feeds": [
@@ -9,47 +9,47 @@
       "id": "norwood-community",
       "name": "All public community events",
       "path": "feeds/community-events.ics",
-      "events": 1078,
-      "generated_at": "2026-12-31T18:45:44.228578-05:00"
+      "events": 1426,
+      "generated_at": "2027-01-01T02:13:50.887333-05:00"
     },
     {
       "id": "norwood-arts",
       "name": "Arts, music & entertainment",
       "path": "feeds/arts-entertainment.ics",
-      "events": 111,
-      "generated_at": "2026-12-31T18:45:44.233373-05:00"
+      "events": 126,
+      "generated_at": "2027-01-01T02:13:50.893472-05:00"
     },
     {
       "id": "norwood-family",
       "name": "Family & kids",
       "path": "feeds/family-kids.ics",
-      "events": 516,
-      "generated_at": "2026-12-31T18:45:44.242894-05:00"
+      "events": 814,
+      "generated_at": "2027-01-01T02:13:50.907112-05:00"
     },
     {
       "id": "norwood-sports",
       "name": "Sports & active events",
       "path": "feeds/sports-active.ics",
-      "events": 447,
-      "generated_at": "2026-12-31T18:45:44.250608-05:00"
+      "events": 722,
+      "generated_at": "2027-01-01T02:13:50.917778-05:00"
     },
     {
       "id": "norwood-fundraisers",
       "name": "Fundraisers & benefits",
       "path": "feeds/fundraisers-benefits.ics",
-      "events": 5,
-      "generated_at": "2026-12-31T18:45:44.254947-05:00"
+      "events": 6,
+      "generated_at": "2027-01-01T02:13:50.922991-05:00"
     },
     {
       "id": "norwood-food-markets",
       "name": "Food, markets & fairs",
       "path": "feeds/food-markets-fairs.ics",
-      "events": 14,
-      "generated_at": "2026-12-31T18:45:44.259708-05:00"
+      "events": 18,
+      "generated_at": "2027-01-01T02:13:50.928985-05:00"
     }
   ],
-  "recreation_programs": 102,
-  "recreation_occurrences": 379,
+  "recreation_programs": 99,
+  "recreation_occurrences": 376,
   "event_sources": [
     {
       "source_id": "ache-massachusetts-events",
@@ -98,9 +98,9 @@
       "source_id": "citizens-better-norwood-events",
       "ok": true,
       "method": "html_calendar",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
+      "found": 8,
+      "note": null,
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -150,18 +150,18 @@
       "source_id": "faith-temple-beth-david-westwood",
       "ok": true,
       "method": "html_calendar",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
+      "found": 6,
+      "note": null,
+      "outcome": "events",
       "access_limited": false
     },
     {
       "source_id": "faith-temple-sinai-sharon",
       "ok": true,
       "method": "html_calendar",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
+      "found": 1,
+      "note": null,
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -253,8 +253,8 @@
       "source_id": "inside-norwood",
       "ok": true,
       "method": "html_list",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "found": 3,
+      "note": ""
     },
     {
       "source_id": "irish-brewing-events",
@@ -285,7 +285,7 @@
       "source_id": "library-assabet-calendar",
       "ok": true,
       "method": "assabet_calendar",
-      "found": 85,
+      "found": 84,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -294,7 +294,7 @@
       "source_id": "library-cfce",
       "ok": true,
       "method": "assabet_filtered_calendar",
-      "found": 85,
+      "found": 84,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -336,7 +336,7 @@
       "source_id": "masshire-norwood-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 25,
+      "found": 24,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -345,7 +345,7 @@
       "source_id": "mill-forge-events",
       "ok": true,
       "method": "tribe_events",
-      "found": 3,
+      "found": 2,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1099,8 +1099,8 @@
       "source_id": "nps-news",
       "ok": true,
       "method": "html_list",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted"
+      "found": 4,
+      "note": ""
     },
     {
       "source_id": "nps-nhs",
@@ -1187,13 +1187,12 @@
     },
     {
       "source_id": "nrrc-events",
-      "ok": false,
+      "ok": true,
       "method": "html_hub",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "parser_gap",
-      "access_limited": false,
-      "retained_events": 0
+      "found": 4,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "pcrinc-events",
@@ -1288,7 +1287,7 @@
       "source_id": "resource-norwood-youth-soccer",
       "ok": true,
       "method": "nys_multi_schedule",
-      "found": 151,
+      "found": 271,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1408,8 +1407,8 @@
       "source_id": "town-recreation-programs",
       "ok": true,
       "method": "myrec_programs",
-      "found": 102,
-      "note": "454 calendar occurrences generated"
+      "found": 99,
+      "note": "448 calendar occurrences generated"
     },
     {
       "source_id": "town-selectmen-car-washes",
@@ -1429,13 +1428,12 @@
     },
     {
       "source_id": "town-senior-newsletter",
-      "ok": false,
+      "ok": true,
       "method": "newsletter_calendar",
-      "found": 0,
-      "note": "Expected calendar returned no events",
-      "outcome": "parser_gap",
-      "access_limited": false,
-      "retained_events": 0
+      "found": 4,
+      "note": null,
+      "outcome": "events",
+      "access_limited": false
     },
     {
       "source_id": "town-veterans",
@@ -1468,7 +1466,7 @@
       "note": "403 Client Error: Forbidden for url: https://washingtonno7.com/; fallback: No recently verified local-time venue entries in secondary calendar",
       "outcome": "blocked",
       "access_limited": true,
-      "retained_events": 9
+      "retained_events": 8
     },
     {
       "source_id": "eventbrite-norwood-discovery",
@@ -1586,7 +1584,7 @@
       "source_id": "irish-brewing-live-friday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 4,
+      "found": 5,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1604,7 +1602,7 @@
       "source_id": "byblos-live-friday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 4,
+      "found": 5,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1640,9 +1638,9 @@
       "source_id": "lewis-restaurant-events",
       "ok": true,
       "method": "html_page",
-      "found": 0,
-      "note": "configured pages checked; no dated events extracted",
-      "outcome": "empty",
+      "found": 2,
+      "note": null,
+      "outcome": "events",
       "access_limited": false
     },
     {
@@ -1658,7 +1656,7 @@
       "source_id": "irish-brewing-karaoke-thursday",
       "ok": true,
       "method": "verified_recurring_schedule",
-      "found": 6,
+      "found": 5,
       "note": null,
       "outcome": "events",
       "access_limited": false
@@ -1730,7 +1728,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20ma%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 91,
+      "found": 90,
       "method": "google_news_rss",
       "query": "\"norwood, ma\""
     },
@@ -1754,7 +1752,7 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/search?q=%22norwood%2C%20massachusetts%22%20when%3A90d&hl=en-US&gl=US&ceid=US:en",
       "ok": true,
-      "found": 55,
+      "found": 54,
       "method": "google_news_rss",
       "query": "\"norwood, massachusetts\""
     },
@@ -1818,13 +1816,13 @@
     {
       "source": "source_diversity_health",
       "ok": true,
-      "found": 19,
+      "found": 18,
       "method": "source_diversity_check",
       "target_sources": 4,
       "source_counts": {
         "The Norwood Record": 39,
         "The Norwood Record — Latest": 8,
-        "NewsBreak: Local News & Alerts": 16,
+        "NewsBreak: Local News & Alerts": 18,
         "Town of Norwood": 5,
         "CBS News": 8,
         "Norwood Town News": 19,
@@ -1833,14 +1831,13 @@
         "Patch": 5,
         "Fiorentino Legal, P.C.": 1,
         "Newport Dispatch": 1,
-        "WCVB": 3,
+        "WCVB": 2,
         "Seeking Alpha": 1,
         "Business Wire": 1,
         "Hoodline": 1,
         "Connect CRE": 1,
         "cedarnews.net": 1,
-        "Wisevoter": 1,
-        "cwibc.co.id": 1
+        "Wisevoter": 1
       },
       "note": null
     }
