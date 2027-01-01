@@ -21,7 +21,7 @@
       "source_url": "https://www.gaswiser.com/city/norwood-ma"
     }
   },
-  "generated_at": "2027-01-01T02:18:09.290180Z",
+  "generated_at": "2027-01-01T17:31:04.439023Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -56,8 +56,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "service",
               "store",
+              "service",
               "point_of_interest",
               "establishment"
             ]
@@ -101,8 +101,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -165,7 +165,10 @@
         "outcome": "no_address_match"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium",
+          "regular"
+        ],
         "candidates": [
           {
             "address": "162 Old Post Rd, Sharon, MA 02067, USA",
@@ -197,9 +200,7 @@
         "outcome": "no_address_match"
       },
       "gasdip": {
-        "accepted_grades": [
-          "regular"
-        ],
+        "accepted_grades": [],
         "outcome": "prices_observed",
         "source_url": "https://gasdip.com/station/gulf-norwood-ma-97y96q8d"
       },
@@ -249,7 +250,12 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "diesel",
+          "premium",
+          "midgrade",
+          "regular"
+        ],
         "candidates": [
           {
             "address": "69 Providence Hwy, Norwood, MA 02062, USA",
@@ -285,14 +291,14 @@
             "station_verified": true,
             "types": [
               "convenience_store",
-              "gas_station",
               "car_wash",
+              "gas_station",
               "food_store",
-              "restaurant",
-              "store",
               "service",
-              "point_of_interest",
+              "store",
+              "restaurant",
               "food",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -340,6 +346,29 @@
           "regular"
         ],
         "candidates": [
+          {
+            "address": "499 Washington St, Norwood, MA 02062, USA",
+            "address_verified": true,
+            "name": "On the Run",
+            "outcome": "no_usable_fuel_prices",
+            "parsed_address": [
+              "499 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJWSd8Fdp_5IkRlpHpEH9HilQ",
+            "station_verified": true,
+            "types": [
+              "convenience_store",
+              "gas_station",
+              "food_store",
+              "food",
+              "store",
+              "service",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
           {
             "address": "499 Washington St, Norwood, MA 02062, USA",
             "address_verified": true,
@@ -442,6 +471,67 @@
               "store",
               "convenience_store",
               "food_store",
+              "food",
+              "point_of_interest",
+              "establishment"
+            ]
+          },
+          {
+            "address": "683 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Norwood Convenience and News",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "683 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
+            "station_verified": false,
+            "types": [
+              "convenience_store",
+              "food_store",
+              "store",
+              "point_of_interest",
+              "food",
+              "establishment"
+            ]
+          },
+          {
+            "address": "499 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Mobil",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "499 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJWSd8Fdp_5IkRo64mO9N2rhU",
+            "station_verified": true,
+            "types": [
+              "gas_station",
+              "point_of_interest",
+              "service",
+              "establishment"
+            ]
+          },
+          {
+            "address": "496 Washington St, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Quick Stop",
+            "outcome": "address_or_station_type_mismatch",
+            "parsed_address": [
+              "496 Washington St",
+              "Norwood",
+              "MA"
+            ],
+            "place_id": "ChIJsfhtF9p_5IkR3S9AAJHPmmg",
+            "station_verified": false,
+            "types": [
+              "convenience_store",
+              "food_store",
+              "store",
               "point_of_interest",
               "food",
               "establishment"
@@ -462,31 +552,8 @@
             "types": [
               "barbecue_restaurant",
               "restaurant",
-              "food",
               "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
-            "address": "515 Providence Hwy, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Sunoco",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "515 Providence Hwy",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJJ985jXCA5IkRDjHiZEhtYqE",
-            "station_verified": true,
-            "types": [
-              "gas_station",
-              "convenience_store",
-              "food_store",
               "food",
-              "store",
-              "point_of_interest",
-              "service",
               "establishment"
             ]
           }
@@ -512,7 +579,7 @@
       },
       "google": {
         "accepted_grades": [
-          "regular"
+          "diesel"
         ],
         "candidates": [
           {
@@ -589,10 +656,10 @@
               "gas_station",
               "convenience_store",
               "food_store",
-              "food",
               "store",
-              "point_of_interest",
               "service",
+              "food",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -609,11 +676,11 @@
             "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
             "station_verified": false,
             "types": [
+              "store",
+              "service",
               "supplier",
               "manufacturer",
-              "store",
               "point_of_interest",
-              "service",
               "establishment"
             ]
           },
@@ -631,8 +698,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -650,8 +717,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           }
@@ -676,7 +743,9 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "premium"
+        ],
         "candidates": [
           {
             "address": "238 Pleasant St, Norwood, MA 02062, USA",
@@ -755,9 +824,7 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [
-          "regular"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "515 Providence Hwy, Norwood, MA 02062, USA",
@@ -776,9 +843,9 @@
               "convenience_store",
               "food_store",
               "store",
-              "point_of_interest",
               "service",
               "food",
+              "point_of_interest",
               "establishment"
             ]
           }
