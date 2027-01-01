@@ -1,11 +1,12 @@
 import importlib.util
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from datetime import timedelta
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from gas_price_common import STATIONS,address_matches,merge,iso,now,needs_fallback
+from gas_price_common import STATIONS,address_matches,merge,iso,now,needs_fallback,report_age_hours
 
 def load(name,filename):
     spec=importlib.util.spec_from_file_location(name,Path(__file__).resolve().parents[1]/'scripts'/filename)
@@ -145,5 +146,27 @@ class GasPriceTests(unittest.TestCase):
         back,changed=merge(row,{'regular':{'price':4.32,'source':'GasDip public listing','reported_text':'last seen 1 hour ago'}})
         self.assertEqual(changed,[])
         self.assertEqual(back,row)
+
+    def test_relative_age_is_anchored_and_never_refreshed_by_identical_report(self):
+        at=now()
+        incoming={'regular':{'price':3.45,'source':'GasDip public listing','reported_text':'last seen 6 hours ago'}}
+        with patch('gas_price_common.now',return_value=at):
+            row,changed=merge({},incoming)
+            self.assertEqual(changed,['regular'])
+            self.assertEqual(row['fuel_reports']['regular']['estimated_reported_at'],iso(at-timedelta(hours=6)))
+        with patch('gas_price_common.now',return_value=at+timedelta(hours=43)):
+            self.assertEqual(merge(row,incoming),(row,[]))
+            self.assertEqual(merge(row,{}),(row,[]))
+            self.assertEqual(report_age_hours(row['fuel_reports']['regular']),49)
+            self.assertTrue(needs_fallback(row))
+            new,changed=merge(row,{'regular':{**incoming['regular'],'price':3.40}})
+            self.assertEqual(changed,['regular'])
+            self.assertEqual(report_age_hours(new['fuel_reports']['regular']),6)
+
+    def test_unanchored_legacy_relative_report_is_not_fresh(self):
+        incoming={'regular':{'price':3.45,'source':'GasDip public listing','reported_text':'last seen 6 hours ago'}}
+        old={'regular':3.45,'fuel_reports':{'regular':{k:v for k,v in incoming['regular'].items() if k!='price'}}}
+        self.assertTrue(needs_fallback(old))
+        self.assertEqual(merge(old,incoming),(old,[]))
 
 if __name__=='__main__':unittest.main()

@@ -901,15 +901,12 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
   const reportTime=p=>{
    const report=p.fuel_reports?.regular;
    const exact=report
-    ?(report.updated||report.reported_at||report.price_updated_at||report.observed_at)
+    ?(report.updated||report.reported_at||report.price_updated_at||report.observed_at||report.estimated_reported_at)
     :(p.updated||p.reported_at||p.price_updated_at||p.observed_at);
    const parsed=exact?Date.parse(exact):NaN;
    if(Number.isFinite(parsed))return parsed;
-   const relative=String(report?.reported_text||p.reported_text||'').match(/last seen\s+(\d+)\s+(minute|hour|day)s?\s+ago/i);
-   if(!relative)return NaN;
-   const units={minute:60000,hour:3600000,day:86400000};
-   const snapshot=Date.parse(data.generated_at||'');
-   return Number.isFinite(snapshot)?snapshot-Number(relative[1])*units[relative[2].toLowerCase()]:NaN;
+   // Legacy relative ages without a per-report anchor are not current data.
+   return NaN;
   };
   const candidates=names.map(name=>data.stations&&data.stations[name]).map(p=>({p,time:reportTime(p||{})})).filter(({p,time})=>
    p&&!p.stale&&typeof p.regular==='number'&&Number.isFinite(p.regular)&&p.regular>0&&Number.isFinite(time)&&time<=now+300000&&time>=now-48*60*60*1000

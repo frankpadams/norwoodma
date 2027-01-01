@@ -3,10 +3,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const root=document.querySelector('#gasStations');
 const money=v=>Number.isFinite(Number(v))?'$'+Number(v).toFixed(2):'—';
 const reportDate=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'Date unavailable':new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric',year:'2-digit',hour:'numeric',minute:'2-digit',hour12:true}).format(d);};
-const reportedAt=(p,f='regular')=>{const m=p.fuel_reports?.[f];return m?(m.observed_at||m.updated||''):(!p.fuel_reports||f==='regular'?(p.observed_at||p.updated||p.reported_at||p.price_updated_at||p.checked||''):'');};
-const reportLabel=(p,f='regular')=>{const m=p.fuel_reports?.[f],t=reportedAt(p,f);return m?.reported_text||(t?reportDate(t):'date unavailable');};
+const reportedAt=(p,f='regular')=>{const m=p.fuel_reports?.[f];return m?(m.observed_at||m.updated||m.estimated_reported_at||''):(!p.fuel_reports||f==='regular'?(p.observed_at||p.updated||p.reported_at||p.price_updated_at||p.checked||''):'');};
+const reportLabel=(p,f='regular')=>{const m=p.fuel_reports?.[f],t=reportedAt(p,f);return m?.estimated_reported_at?'around '+reportDate(m.estimated_reported_at):(m?.reported_text?'source said '+m.reported_text+' (date unavailable)':(t?reportDate(t):'date unavailable'));};
 const gradeTitle=(p,f)=>{const m=p.fuel_reports?.[f],source=m?.source||p.source||'Source unavailable';return source+' · '+(m?.observed_at?'Checked on source ':'Reported ')+reportLabel(p,f);};
-const gradeFresh=(p,f)=>{const t=Date.parse(reportedAt(p,f));if(Number.isFinite(t)){const age=Date.now()-t;return age>=0&&age<=48*3600000;}const ageText=p.fuel_reports?.[f]?.reported_text||'';const m=ageText.match(/seen\s+(\d+)\s+(minutes?|hours?|days?)\s+ago/i);if(!m)return false;const n=Number(m[1]),unit=m[2].toLowerCase(),age=n*(unit.startsWith('minute')?60000:unit.startsWith('hour')?3600000:86400000);return age<=48*3600000;};
+const gradeFresh=(p,f)=>{const t=Date.parse(reportedAt(p,f));if(!Number.isFinite(t))return false;const age=Date.now()-t;return age>=0&&age<=48*3600000;};
 const oldPrice=p=>!gradeFresh(p,'regular');
 const gradePrice=(p,f)=>p[f]!=null&&p[f]!==''?money(p[f]):'—';
 const gradeNote=(p,f)=>p[f]!=null&&!gradeFresh(p,f)?'<small class="gas-grade-note">Last report '+esc(reportLabel(p,f))+'</small>':'';

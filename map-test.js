@@ -355,9 +355,9 @@ function gasPriceSummary(row){
  const price=Number(row?.regular);
  if(!(price>0))return 'No regular price recorded';
  const grade=row.fuel_reports?.regular;
- const date=new Date(grade?.observed_at||grade?.updated||row.observed_at||row.updated||'');
+ const date=new Date(grade?(grade.observed_at||grade.updated||grade.estimated_reported_at||''):(row.observed_at||row.updated||''));
  const when=Number.isFinite(date.getTime())?date.toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'}):'date unavailable';
- return 'Regular $'+price.toFixed(2)+'/gal · '+(grade?.observed_at?'Checked ':'Reported ')+when;
+ return 'Regular $'+price.toFixed(2)+'/gal · '+(grade?.observed_at?'Checked ':grade?.estimated_reported_at?'Reported around ':'Reported ')+when;
 }
 async function render(){
  const token=++renderToken,q=norm(search.value);

@@ -164,10 +164,8 @@ def reported_age_days(text):
     return amount/1440 if unit.startswith('minute') else amount/24 if unit.startswith('hour') else float(amount)
 
 def report_age_hours(meta):
-    dt=stamp(meta.get('observed_at') or meta.get('updated'))
-    if dt:return (now()-dt).total_seconds()/3600
-    days=reported_age_days(meta.get('reported_text'))
-    return days*24 if days is not None else None
+    dt=stamp(meta.get('observed_at') or meta.get('updated') or meta.get('estimated_reported_at'))
+    return (now()-dt).total_seconds()/3600 if dt else None
 
 def now():
     return datetime.now(timezone.utc)
@@ -237,8 +235,14 @@ def merge(row,incoming):
     changed=[]
     for fuel,report in incoming.items():
         if fuel not in FUELS:continue
+        report=dict(report)
         date=report.get('observed_at') or report.get('updated')
         price=report.get('price')
+        old=reports.get(fuel,{})
+        # A repeated relative label is not proof of a newly reported price.
+        # Preserve even unanchored legacy reports until a distinct observation.
+        if not date and old.get('source')==report.get('source') and old.get('reported_text')==report.get('reported_text') and row.get(fuel)==price:
+            continue
         if date:
             if not usable_price(price,date):continue
             candidate_time=stamp(date)
@@ -246,10 +250,10 @@ def merge(row,incoming):
             age=reported_age_days(report.get('reported_text'))
             if not isinstance(price,(int,float)) or isinstance(price,bool) or not math.isfinite(price) or not 1<=price<=15 or age is None or age>30:continue
             candidate_time=now()-timedelta(days=age)
-        old=reports.get(fuel,{})
-        old_time=stamp(old.get('observed_at') or old.get('updated'))
-        if not old_time and reported_age_days(old.get('reported_text')) is not None:
-            old_time=now()-timedelta(days=reported_age_days(old.get('reported_text')))
+            # This estimate is anchored to retrieval, never the output file's
+            # generation time. It is not an exact provider timestamp.
+            report['estimated_reported_at']=iso(candidate_time)
+        old_time=stamp(old.get('observed_at') or old.get('updated') or old.get('estimated_reported_at'))
         # GasDip reports only a relative age, not a verifiable report timestamp.
         # Prefer an independently dated report from the last 72 hours rather
         # than treating an approximate GasDip age as a newer exact observation.

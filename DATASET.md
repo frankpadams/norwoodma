@@ -135,7 +135,7 @@ The Explore Norwood map has an optional ALPR camera overlay, off by default. It 
 
 ## Gas prices and coverage diagnostics
 
-`data/gas-prices.json` retains flat grade prices for browser compatibility and adds `fuel_reports` with per-grade source, actual report timestamp or explicitly labeled source-observation time, source URL/place ID and payment requirement when known. `data/gas-price-status.json` records the latest Google candidate matches/rejections, fallback outcomes, accepted grades and unresolved stations. Both updaters share the 14-station identity inventory and conservative merge rules in `scripts/gas_price_common.py`. A failed lookup preserves previous prices and dates. See `GAS-PRICES.md` for the source order, reliability limits and maintenance checks.
+`data/gas-prices.json` retains flat grade prices for browser compatibility and adds `fuel_reports` with per-grade source, actual report timestamp, explicitly labeled source-observation time or approximate per-report `estimated_reported_at` anchored when a distinct relative-age report is retrieved, source URL/place ID and payment requirement when known. `data/gas-price-status.json` records the latest Google candidate matches/rejections, fallback outcomes, accepted grades and unresolved stations. Both updaters share the 14-station identity inventory and conservative merge rules in `scripts/gas_price_common.py`. A failed lookup or repeated identical relative report preserves previous prices and dates. Unanchored legacy relative reports are not counted as fresh. See `GAS-PRICES.md` for the source order, reliability limits and maintenance checks.
 
 
 ## Norwood property owner lookup
