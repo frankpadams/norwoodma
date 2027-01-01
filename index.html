@@ -899,20 +899,23 @@ let originals=dedupeItems(Array.from(box.querySelectorAll(".good-to-know-item"))
   const names=['Norwood Gulf','Gulf — Broadway',"Mr. Frank's Food Mart",'Sunoco — Route 1','Mobil — Route 1','Irving Oil / Rojo',"BJ's Gas Station",'CITGO','Shell — Walpole Street','Mobil / On the Run — Norwood Center','Shell — Pleasant Street'];
   const now=Date.now();
   const reportTime=p=>{
-   const report=p.fuel_reports?.regular||{};
-   const exact=report.updated||report.reported_at||report.price_updated_at||report.observed_at||p.updated||p.reported_at||p.price_updated_at;
+   const report=p.fuel_reports?.regular;
+   const exact=report
+    ?(report.updated||report.reported_at||report.price_updated_at||report.observed_at)
+    :(p.updated||p.reported_at||p.price_updated_at||p.observed_at);
    const parsed=exact?Date.parse(exact):NaN;
    if(Number.isFinite(parsed))return parsed;
-   const relative=String(report.reported_text||'').match(/last seen\s+(\d+)\s+(minute|hour|day)s?\s+ago/i);
+   const relative=String(report?.reported_text||p.reported_text||'').match(/last seen\s+(\d+)\s+(minute|hour|day)s?\s+ago/i);
    if(!relative)return NaN;
    const units={minute:60000,hour:3600000,day:86400000};
-   return now-Number(relative[1])*units[relative[2].toLowerCase()];
+   const snapshot=Date.parse(data.generated_at||'');
+   return Number.isFinite(snapshot)?snapshot-Number(relative[1])*units[relative[2].toLowerCase()]:NaN;
   };
   const candidates=names.map(name=>data.stations&&data.stations[name]).map(p=>({p,time:reportTime(p||{})})).filter(({p,time})=>
-   p&&!p.stale&&typeof p.regular==='number'&&Number.isFinite(p.regular)&&p.regular>0&&Number.isFinite(time)&&time<=now+300000
+   p&&!p.stale&&typeof p.regular==='number'&&Number.isFinite(p.regular)&&p.regular>0&&Number.isFinite(time)&&time<=now+300000&&time>=now-48*60*60*1000
   );
   const freshest=Math.max(...candidates.map(({time})=>time));
-  // Always show the best available local picture, but do not mix reports more than one day older than the freshest one.
+  // Exclude all reports older than 48 hours; also keep included reports within one day of the freshest one.
   const recent=candidates.filter(({time})=>time>=freshest-24*60*60*1000);
   if(!recent.length){
    avg.textContent='Prices unavailable';
