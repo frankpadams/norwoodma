@@ -876,19 +876,31 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  const alerts=document.getElementById('mapTransitAlerts');
  const api='https://api-v3.mbta.com/';
  const route='CR-Franklin';
- const stationNames=['Norwood Depot','Norwood Central','Windsor Gardens'];
+ // Published MBTA parent station IDs; platform IDs are returned in arrivals.
+ const stations=[
+  {id:'place-FB-0143',name:'Norwood Depot'},
+  {id:'place-FB-0148',name:'Norwood Central'},
+  {id:'place-FB-0166',name:'Windsor Gardens'}
+ ];
+ const arrivalQuery=new URLSearchParams({'filter[route]':route,'filter[stop]':stations.map(s=>s.id).join(','),'page[limit]':'100'});
  const easternTime=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
- let timer,controller,stations;
+ let timer,controller,lastAlerts=null,lastAlertAttempt=0;
  const element=(tag,label)=>{
   const node=document.createElement(tag);
   node.textContent=label;
   return node;
  };
  async function get(path,signal){
-  const response=await fetch(api+path,{cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])});
-  if(!response.ok)throw Error('MBTA HTTP '+response.status);
-  const {data}=await response.json();
-  if(!Array.isArray(data))throw Error('Invalid MBTA response');
+  let next=new URL(path,api),data=[];
+  for(let page=0;next&&page<10;page++){
+   if(next.origin!==new URL(api).origin)throw Error('Unexpected MBTA pagination URL');
+   const response=await fetch(next.href,{cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])});
+   if(!response.ok)throw Error('MBTA HTTP '+response.status);
+   const result=await response.json();
+   if(!Array.isArray(result.data))throw Error('Invalid MBTA response');
+   data.push(...result.data);
+   next=result.links?.next?new URL(result.links.next,api):null;
+  }
   return data;
  }
  const easternDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -907,42 +919,39 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  }
  function upcoming(data,live=false){
   return data.filter(({attributes})=>!['CANCELLED','SKIPPED'].includes(attributes.schedule_relationship))
-   .map(({attributes})=>({direction:Number(attributes.direction_id),time:Date.parse(attributes.arrival_time||attributes.departure_time||'')}))
-   .filter(item=>item.time>=Date.now()-(live?60000:0)).sort((a,b)=>a.time-b.time);
+   .map(({attributes,relationships})=>{
+    const stop=relationships?.stop?.data?.id||'';
+    const station=stations.find(s=>stop===s.id||stop.startsWith(s.id.slice(6)+'-'));
+    return {station:station?.id,direction:Number(attributes.direction_id),time:Date.parse(attributes.arrival_time||attributes.departure_time||'')};
+   })
+   .filter(item=>item.station&&item.time>=Date.now()-(live?60000:0)).sort((a,b)=>a.time-b.time);
  }
- async function scheduledDay(station,query,date,signal){
-  const key=station.id+':'+date;
-  const cached=scheduleCache.get(key);
+ async function scheduledDay(date,signal){
+  const cached=scheduleCache.get(date);
   if(cached&&Date.now()-cached.at<600000)return cached.data;
-  const params=new URLSearchParams(query);
+  const params=new URLSearchParams(arrivalQuery);
   params.set('filter[date]',date);
-  const data=await get('schedules?'+params,signal);
-  scheduleCache.set(key,{at:Date.now(),data});
-  return data;
- }
- async function stationArrivals(station,signal){
-  const query=new URLSearchParams({'filter[route]':route,'filter[stop]':station.id,'page[limit]':'100'});
-  const predictions=await get('predictions?'+query,signal).catch(()=>[]);
-  const live=upcoming(predictions,true);
-  const missing=[1,0].filter(direction=>!live.some(item=>item.direction===direction));
-  let scheduled=[];
-  const dayOffsets=Number(easternHour.format(Date.now()))<5?[-1,0]:[0];
-  if(missing.length){
-   const base=await Promise.allSettled(dayOffsets.map(offset=>scheduledDay(station,query,serviceDate(offset),signal)));
-   scheduled=upcoming(base.flatMap(result=>result.status==='fulfilled'?result.value:[]));
-   // Explicit service dates are essential after the last evening train and on holidays.
-   for(let offset=1;offset<=7&&!signal.aborted&&missing.some(direction=>!scheduled.some(item=>item.direction===direction));offset++){
-    try{
-     const future=await scheduledDay(station,query,serviceDate(offset),signal);
-     scheduled=upcomingRows(scheduled,upcoming(future));
-    }catch{break;}
-   }
+  try{
+   const data=await get('schedules?'+params,signal);
+   scheduleCache.set(date,{at:Date.now(),data});
+   return data;
+  }catch(error){
+   // A recently retrieved published schedule is still useful during a brief API failure.
+   if(cached&&Date.now()-cached.at<3600000)return cached.data;
+   throw error;
   }
+ }
+ function upcomingRows(first,second){
+  const rows=new Map();
+  for(const item of [...first,...second])rows.set(item.station+':'+item.direction+':'+item.time,item);
+  return [...rows.values()].sort((a,b)=>a.time-b.time);
+ }
+ function arrivalsCard(station,live,scheduled){
   const card=element('div','');
-  card.append(element('strong',station.attributes.name));
+  card.append(element('strong',station.name));
   for(const [direction,label] of [[1,'Inbound'],[0,'Outbound']]){
-   const estimates=live.filter(item=>item.direction===direction);
-   const times=(estimates.length?estimates:scheduled.filter(item=>item.direction===direction)).slice(0,2);
+   const estimates=live.filter(item=>item.station===station.id&&item.direction===direction);
+   const times=(estimates.length?estimates:scheduled.filter(item=>item.station===station.id&&item.direction===direction)).slice(0,2);
    const row=element('div',label+': ');
    if(times.length)row.append(element('span',times.map(item=>(estimates.length?'Est. ':'Scheduled ')+formatArrival(item.time)).join(' · ')));
    else{
@@ -954,27 +963,48 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   }
   return card;
  }
- function upcomingRows(first,second){
-  const rows=new Map();
-  for(const item of [...first,...second])rows.set(item.direction+':'+item.time,item);
-  return [...rows.values()].sort((a,b)=>a.time-b.time);
- }
  async function showArrivals(signal){
   try{
-   stations??=(await get('stops?filter[route]='+route,signal))
-    .filter(stop=>stationNames.includes(stop.attributes.name))
-    .sort((a,b)=>stationNames.indexOf(a.attributes.name)-stationNames.indexOf(b.attributes.name));
-   if(!stations.length){stations=null;throw Error('Norwood stops unavailable');}
-   const cards=await Promise.all(stations.map(station=>stationArrivals(station,signal)));
+   const live=upcoming(await get('predictions?'+arrivalQuery,signal).catch(()=>[]),true);
+   if(signal.aborted)return;
+   const missing=stations.flatMap(s=>[1,0].map(direction=>({station:s.id,direction})))
+    .filter(pair=>!live.some(item=>item.station===pair.station&&item.direction===pair.direction));
+   let scheduled=[];
+   const needsMore=()=>missing.some(pair=>!scheduled.some(item=>item.station===pair.station&&item.direction===pair.direction));
+   if(missing.length){
+    // Current date first; MBTA service days can also include after-midnight trains from yesterday.
+    const dayOffsets=Number(easternHour.format(Date.now()))<5?[0,-1]:[0];
+    for(const offset of dayOffsets){
+     if(signal.aborted)return;
+     try{scheduled=upcomingRows(scheduled,upcoming(await scheduledDay(serviceDate(offset),signal)));}
+     catch{}
+    }
+    for(let offset=1;offset<=7&&!signal.aborted&&needsMore();offset++){
+     try{scheduled=upcomingRows(scheduled,upcoming(await scheduledDay(serviceDate(offset),signal)));}
+     catch{break;}
+    }
+   }
+   const cards=stations.map(station=>arrivalsCard(station,live,scheduled));
    if(!signal.aborted)arrivals.replaceChildren(...cards);
   }catch{
    if(!signal.aborted)arrivals.replaceChildren(element('p','Arrival times are temporarily unavailable.'));
   }
  }
  async function showAlerts(signal){
+  if(lastAlerts&&Date.now()-lastAlertAttempt<120000)return;
+  lastAlertAttempt=Date.now();
+  let data,stale=false;
   try{
-   const data=await get('alerts?filter[route]=34E,'+route,signal);
+   data=await get('alerts?filter[route]=34E,'+route,signal);
    if(signal.aborted)return;
+   lastAlerts={data,at:Date.now()};
+  }catch{
+   if(signal.aborted)return;
+   if(lastAlerts&&Date.now()-lastAlerts.at<900000){data=lastAlerts.data;stale=true;}
+  }
+  try{
+   if(!data)throw Error('MBTA alerts unavailable');
+   if(stale&&!data.length)throw Error('Current MBTA alerts unavailable');
    if(!data.length){
     alerts.replaceChildren(element('p','No current service alerts for the 34E or Franklin/Foxboro Line.'));
     return;
@@ -984,7 +1014,8 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
     const item=element('li',attributes.header||attributes.short_header||attributes.effect||'MBTA service alert');
     list.append(item);
    }
-   alerts.replaceChildren(list);
+   if(stale)alerts.replaceChildren(element('p','Last reported alerts — live updates temporarily unavailable.'),list);
+   else alerts.replaceChildren(list);
   }catch{
    if(!signal.aborted){
     const link=element('a','Check MBTA alerts →');
@@ -1003,7 +1034,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   panel.hidden=!toggle.checked;
   if(panel.hidden)return;
   arrivals.replaceChildren(element('p','Loading arrivals…'));
-  alerts.replaceChildren(element('p','Checking service alerts…'));
+  if(!lastAlerts)alerts.replaceChildren(element('p','Checking service alerts…'));
   controller=new AbortController();
   refresh(controller.signal);
  }
