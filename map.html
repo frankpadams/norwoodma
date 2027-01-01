@@ -260,6 +260,12 @@
 <details class="map-layer-more"><summary>Road Safety &amp; Transportation</summary>
 <div id="roadSafetyCrashChoices" aria-label="MassDOT reported traffic crash years"></div><p id="roadSafetyStatus" class="map-layer-status" aria-live="polite">Choose a year to load MassDOT-reported crash locations. Current year appears first.</p>
 <label class="map-layer-choice"><input type="checkbox" id="roadSafetyCounts"><span>Traffic count stations</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="bikeRoutesToggle"><span>Bicycle routes &amp; trails</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="parkRideToggle"><span>Park &amp; ride lots</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="restAreasToggle"><span>Highway rest areas</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="mileMarkersToggle"><span>Highway mile markers</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="bridgeRestrictionsToggle"><span>Posted bridge restrictions</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="highwayProjectsToggle"><span>Long-term highway projects</span></label>
 </details>
 <details class="map-layer-more"><summary>Property</summary>
 <label class="map-layer-choice"><input type="checkbox" id="massgisParcels"><span>Property parcel boundaries</span></label>
@@ -349,6 +355,7 @@
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
 <div id="workZoneLegend" hidden style="margin:8px 0;font-size:.8rem"><strong>Construction &amp; closures:</strong> <span style="color:#c2410c;font-weight:bold">━</span> Active work · <span style="color:#7456a3;font-weight:bold">┄</span> Scheduled work · <span style="color:#b91c1c;font-weight:bold">━</span> Closure (dashed if scheduled) · <span style="color:#2563eb;font-weight:bold">┄</span> Detour <p id="workZoneStatus" aria-live="polite" hidden style="margin:4px 0"></p></div>
 <div id="liveCamerasLegend" hidden style="margin:8px 0;font-size:.8rem"><strong>Live cameras:</strong> <span style="color:#1d4ed8;font-weight:bold">✈</span> Airport · <span style="color:#047857;font-weight:bold">☁</span> Weather · <span style="color:#7e22ce;font-weight:bold">◉</span> Scenic · <a href="https://mass511.com/" target="_blank" rel="noopener">Mass511 traffic cameras ↗</a></div>
+<div id="regionalTransportationLegend" hidden style="margin:8px 0;font-size:.8rem" aria-live="polite"><strong>Regional transportation:</strong></div>
 <div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
 <div id="townOwnedLandLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="display:inline-block;width:14px;height:14px;background:#35a65a;border:1px solid #176339;vertical-align:middle"></span> Town-owned land — <span>Assessor records</span></div>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
@@ -374,6 +381,7 @@
 <script src="map-work-zones.js?v=20270101-cwz"></script>
 <script src="map-live-cameras.js?v=20270101"></script>
 <script src="map-road-safety.js?v=20261112-stations-v2"></script>
+<script src="map-regional-transportation.js?v=20270101"></script>
 <script src="map-police-activity.js?v=20261120-police-source-credit"></script>
 <script src="map-liquor-licenses.js?v=20261205-abcc-monthly"></script>
 <script>
@@ -613,6 +621,12 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  const schools = ['Norwood Public Schools', 'https://www.norwood.k12.ma.us/'];
  const localPlaces = ['Norwood.ma curated map locations', 'map-test.js'];
  const overlays = {
+  bikeRoutesToggle: [["MassGIS / MassDOT bicycle trails","https://www.mass.gov/info-details/massgis-data-bicycle-trails"]],
+  parkRideToggle: [["MassDOT park and ride lots","https://gis.massdot.state.ma.us/arcgis/rest/services/Multimodal/ParkandRideLots/FeatureServer/0"]],
+  restAreasToggle: [["MassDOT rest areas","https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RestAreas/MapServer/0"]],
+  mileMarkersToggle: [["MassDOT mileposts","https://gis.massdot.state.ma.us/arcgis/rest/services/Assets/Mileposts/FeatureServer/0"]],
+  bridgeRestrictionsToggle: [["MassDOT bridge inventory","https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/Bridges/FeatureServer/0"],["Official MassDOT truck height check","https://truckcheck.mass.gov/height"]],
+  highwayProjectsToggle: [["MassDOT ProjectInfo GIS","https://www.mass.gov/info-details/massdot-highway-project-information-projectinfo"]],
   townBoundary: [['MassGIS Massachusetts Municipalities', 'https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Municipalities_Hosted/FeatureServer/0']],
   votingPrecincts: [['MassGIS 2022 voting precincts (Norwood GeoJSON)', 'data/norwood-voting-precincts.geojson']],
   elementaryZones: [['Norwood Public Schools assignment lookup', 'https://sites.google.com/norwood.k12.ma.us/scenario1/home'], ['Map boundaries (GeoJSON)', 'data/elementary-zones-2026.geojson']],
@@ -667,6 +681,12 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
+  bikeRoutesToggle: "Mapped bicycle facilities and shared-use paths in the surrounding region. Not a complete network of bike lanes or a guarantee of suitable cycling conditions.",
+  parkRideToggle: "Inventory locations and reported capacity; not live parking availability.",
+  restAreasToggle: "Inventory, reported status and parking capacity, not live occupancy or a confirmation of current operating hours.",
+  mileMarkersToggle: "Signed highway mileposts in MassDOT inventory. Use roadway signs to confirm location.",
+  bridgeRestrictionsToggle: "Bridge inventory posting status only, not a truck routing or legal clearance tool. Obey current signs. Use MassDOT Truck Check for route height and restrictions.",
+  highwayProjectsToggle: "Mapped highway projects reported by MassDOT ProjectInfo, excluding records explicitly marked complete or canceled. Project footprints are approximate and schedules can change. Not live construction closures.",
   workZoneToggle: 'Scheduled working window overlaps current time; starts are not always field-verified. MassDOT highway coverage is incomplete.',
   upcomingWorkZoneToggle: 'Reported future work windows, up to 30 days ahead. Dates can change; confirm with Mass511.',
   roadClosureToggle: 'Reported construction-related roadway, lane and shoulder closures and detours, active or scheduled in the next 30 days. Not a complete list of general traffic incidents.',
