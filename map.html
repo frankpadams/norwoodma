@@ -184,7 +184,9 @@
 <button type="button" class="map-overlay-help" id="alprHelp" aria-label="What are ALPR cameras?" aria-controls="alprHelpText" aria-expanded="false">i</button>
 <span id="alprHelpText" class="map-overlay-tooltip" role="tooltip">Automated license plate readers (AI-enabled surveillance devices)</span>
 </div>
-<label class="map-layer-choice"><input type="checkbox" id="workZoneToggle"><span>Work zones</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="workZoneToggle"><span>Active work zones</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="upcomingWorkZoneToggle"><span>Upcoming road construction</span></label>
+<label class="map-layer-choice"><input type="checkbox" id="roadClosureToggle"><span>Road and lane closures</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="policeActivityToggle" aria-controls="policeActivityPanel"><span>Crime and Police Activity</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="sexOffenderRegistryToggle" aria-controls="sexOffenderRegistryDialog"><span>Sex Offender Registry</span></label>
 <dialog id="sexOffenderRegistryDialog" class="map-registry-dialog" aria-labelledby="sexOffenderRegistryTitle">
@@ -338,13 +340,14 @@
 <p id="massgisStatus" class="map-layer-status" aria-live="polite">MassGIS reference layers are optional. Parcel boundaries appear at closer zoom levels. These maps are not surveys or legal determinations. <a href="https://www.mass.gov/info-details/massgis-data-layers" target="_blank" rel="noopener">MassGIS sources</a>.</p>
 <p id="alprStatus" class="map-layer-status" aria-live="polite">Community-mapped camera locations from DeFlock / OpenStreetMap. Coverage may be incomplete.</p>
 <p id="accessibilityStatus" class="map-layer-status" aria-live="polite">Accessibility layers use community-contributed OpenStreetMap data around Norwood. Missing information does not mean a place or route is inaccessible. Verify access details before travel.</p>
-<p id="workZoneStatus" class="map-layer-status" aria-live="polite">Active MassDOT work zones near Norwood. Refreshes every 60 seconds while enabled.</p>
+
 <p id="aircraftStatus" class="map-layer-status" aria-live="polite">Current/recent aircraft within 15 nautical miles. One shared flight-data feed refreshes up to once per minute while viewed, slowing automatically to stay within the free quota. This is not a flight schedule; receiver coverage is incomplete. Source: <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol (ODbL 1.0)</a>.</p>
 <p id="mbtaStatus" class="map-layer-status" aria-live="polite">Show 34E buses, Franklin/Foxboro Line trains, routes and Norwood stops. Live positions refresh every 30 seconds while enabled.</p>
 </div>
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
 <dialog id="mapResourceDirectoryDialog" aria-labelledby="mapResourceDirectoryTitle" style="max-width:min(480px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapResourceDirectoryTitle" style="margin-top:0"></h3><p id="mapResourceDirectoryMessage"></p><p><a id="mapResourceDirectoryLink" href="resources.html">View resources in the directory →</a></p><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit" autofocus>Close</button></form></dialog>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
+<div id="workZoneLegend" hidden style="margin:8px 0;font-size:.8rem"><strong>Construction &amp; closures:</strong> <span style="color:#c2410c;font-weight:bold">━</span> Active work · <span style="color:#7456a3;font-weight:bold">┄</span> Scheduled work · <span style="color:#b91c1c;font-weight:bold">━</span> Closure (dashed if scheduled) · <span style="color:#2563eb;font-weight:bold">┄</span> Detour <p id="workZoneStatus" aria-live="polite" hidden style="margin:4px 0"></p></div>
 <div id="liveCamerasLegend" hidden style="margin:8px 0;font-size:.8rem"><strong>Live cameras:</strong> <span style="color:#1d4ed8;font-weight:bold">✈</span> Airport · <span style="color:#047857;font-weight:bold">☁</span> Weather · <span style="color:#7e22ce;font-weight:bold">◉</span> Scenic · <a href="https://mass511.com/" target="_blank" rel="noopener">Mass511 traffic cameras ↗</a></div>
 <div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
 <div id="townOwnedLandLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="display:inline-block;width:14px;height:14px;background:#35a65a;border:1px solid #176339;vertical-align:middle"></span> Town-owned land — <span>Assessor records</span></div>
@@ -368,7 +371,7 @@
 <script src="map-integrated-trails.js?v=town-pdf-links"></script>
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
 <script src="map-aircraft-layer.js?v=20270101-position-expiry"></script>
-<script src="map-work-zones.js?v=scheduled-shifts"></script>
+<script src="map-work-zones.js?v=20270101-cwz"></script>
 <script src="map-live-cameras.js?v=20270101"></script>
 <script src="map-road-safety.js?v=20261112-stations-v2"></script>
 <script src="map-police-activity.js?v=20261120-police-source-credit"></script>
@@ -622,7 +625,9 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   evChargerToggle: [['U.S. Department of Energy Alternative Fuels Data Center', 'https://afdc.energy.gov/stations/']],
   liquorLicensesToggle: [['Massachusetts ABCC active retail licenses', 'https://www.mass.gov/info-details/abcc-active-licenses']],
   alprToggle: [osm, ['DeFlock camera map', 'https://deflock.org/']],
-  workZoneToggle: [['MassDOT work-zone feed (map data)', 'data/work-zones.json']],
+  workZoneToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['Public fallback snapshot','data/work-zones.json']],
+  upcomingWorkZoneToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['Public fallback snapshot','data/work-zones.json']],
+  roadClosureToggle: [['MassDOT Connected Work Zones','https://api-app.massdot-swzm.com/'],['Mass511 official travel information','https://mass511.com/']],
   policeActivityToggle: [['Norwood Police Department activity reports (compiled map data)', 'data/police-activity.json']],
   norwoodNativeOutagesToggle: [['Norwood Light outage information', 'https://norwoodlight.com/report-an-outage/'], ['Map outage data (GeoJSON)', 'data/norwood-utility-outages.geojson']],
   townAccessInventoryToggle: [['Town of Norwood recreation accessibility evaluation (2020 PDF)', 'https://www.norwoodma.gov/Planning/AppendixB_ADAEval_v2.pdf']],
@@ -662,6 +667,9 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
+  workZoneToggle: 'Scheduled working window overlaps current time; starts are not always field-verified. MassDOT highway coverage is incomplete.',
+  upcomingWorkZoneToggle: 'Reported future work windows, up to 30 days ahead. Dates can change; confirm with Mass511.',
+  roadClosureToggle: 'Reported construction-related roadway, lane and shoulder closures and detours, active or scheduled in the next 30 days. Not a complete list of general traffic incidents.',
   liveCamerasToggle: 'Intentionally public webcam viewing pages. Markers identify the general site, not necessarily the precise camera position. Millis is shown at town level for privacy. Live video availability is managed by each operator. External video opens only when selected; no private security cameras are included.',
   aircraftToggle: 'When aircraft are reported within 15 nautical miles of Norwood, the map shows current/recent aircraft positions across the wider New England area. Updates use one shared feed, refreshing up to once a minute while viewed and slowing when the free quota is approached. Receiver coverage may be incomplete or delayed; this is not a future flight schedule. Source: ADSB.lol (ODbL 1.0).',
   assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.',
