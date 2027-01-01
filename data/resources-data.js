@@ -965,9 +965,9 @@ window.NORWOOD_RESOURCES= [
   {
     "name": "DOVE — Norwood Civilian Domestic Violence Advocate",
     "category": "Domestic Violence Support",
-    "description": "Local DOVE civilian advocate assigned to Norwood, Dedham and Randolph. Provides confidential support, safety planning, information and help navigating police, court and community systems for people affected by domestic or partner violence. DOVE identifies a Spanish-speaking advocate for these communities.",
+    "description": "Confidential advocacy, safety planning, emotional support and help navigating police, court and community services for people affected by domestic or partner violence. The advocate is based at the Norwood Police Department; call 857-939-3058 first to arrange contact. The map location is the public police station, not a shelter.",
     "url": "https://www.dovema.org/cdva-program",
-    "phone": "617-831-8326",
+    "phone": "857-939-3058",
     "tags": "Norwood domestic violence partner violence abuse advocate Spanish bilingual safety planning court police DOVE",
     "topics": [
       "domestic-violence",
@@ -977,7 +977,9 @@ window.NORWOOD_RESOURCES= [
     ],
     "coverage": "Local — Norwood",
     "provider_type": "Nonprofit advocacy",
-    "verified": "2026-10"
+    "verified": "2027-01",
+    "address": "137 Nahatan St, Norwood, MA 02062",
+    "source_note": "Massachusetts Trial Court abuse prevention and harassment prevention resource guide: https://www.mass.gov/info-details/abuse-prevention-orders-209a-and-harassment-prevention-orders-258e-resource-guide"
   },
   {
     "name": "Empower Early Intervention",
@@ -6637,5 +6639,22 @@ window.NORWOOD_RESOURCES= [
     ],
     "coverage": "Local",
     "verified": "2026-11"
+  },
+  {
+    "name": "New Hope — Sexual & Domestic Violence Services",
+    "category": "Safety & Crisis Support",
+    "description": "Free, confidential support for survivors of sexual assault, sexual abuse and domestic violence, including crisis intervention, advocacy, safety planning and referrals. New Hope specifically serves Norwood. Call its 24-hour hotline at 800-323-4673. The public main office is in Attleboro, not Norwood; call for service arrangements.",
+    "url": "https://www.new-hope.org/sexual-assault-services/",
+    "phone": "800-323-4673",
+    "tags": "sexual assault sexual abuse rape crisis sexual violence domestic violence survivor advocacy New Hope Norwood",
+    "topics": [
+      "safety-crisis",
+      "domestic-violence",
+      "legal-advocacy"
+    ],
+    "coverage": "Regional — serves Norwood",
+    "provider_type": "Nonprofit advocacy",
+    "verified": "2027-01",
+    "source_note": "https://www.new-hope.org/communities-served-by-new-hope/ and https://www.new-hope.org/sexual-assault-services/"
   }
 ];

@@ -279,10 +279,23 @@ function applyResourceTopics(){
  for(const {key,names} of resourceTopics){for(const name of names){const id=norm(name);if(!topicsByName.has(id))topicsByName.set(id,new Set());topicsByName.get(id).add(key);}}
  for(const place of places){if(['little-library','mini-food-pantry'].includes(place.category))continue;const topics=topicsByName.get(norm(place.name));if(topics)place.also=[...new Set([...(place.also||[]),...topics])];}
 }
-window.addEventListener('norwood:resource-topics',event=>{resourceTopics=event.detail||[];applyResourceTopics();});
+// Use the same underlying place inventory as render(), not the number of
+// directory cards (many directory resources are phone/online services).
+window.norwoodAvailableResourceTopics=async function(topics){
+ await Promise.all(['business','resource'].map(loadDirectory));
+ resourceTopics=topics;
+ rebuildPlaces();
+ const available=new Set();
+ for(const place of places){
+  for(const key of [place.category,...(place.also||[])]){
+   if(key.startsWith('resource:'))available.add(key);
+  }
+ }
+ return topics.filter(topic=>available.has(topic.key));
+};
 const directorySources={
  business:['NORWOOD_BUSINESSES','data/businesses-data.js?v=20261120-directory-category-fix'],
- resource:['NORWOOD_RESOURCES','data/resources-data.js?v=worship-addresses'],
+ resource:['NORWOOD_RESOURCES','data/resources-data.js?v=20270101-advocacy'],
  food:['NORWOOD_RESTAURANTS','data/restaurants-data.js?v=20261111-expanded']
 };
 const directoryPending=new Map();

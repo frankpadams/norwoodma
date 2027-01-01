@@ -361,7 +361,7 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="https://unpkg.com/leaflet.vectorgrid@1.3.0/dist/Leaflet.VectorGrid.bundled.js"></script>
 <script src="data/current-town-meeting-members.js"></script>
-<script src="map-test.js?v=20270101-report-age"></script>
+<script src="map-test.js?v=20270101-resource-availability"></script>
 <script src="map-integrated-trails.js?v=town-pdf-links"></script>
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
 <script src="map-aircraft-layer.js?v=20270101-position-expiry"></script>
@@ -401,9 +401,12 @@ function addCommunityDropdown(){
     names:Array.from(section.querySelectorAll('.resource-name b'),name=>name.textContent.trim())
    }));
    if(!topics.length)throw Error('Missing resource categories');
-   window.dispatchEvent(new CustomEvent('norwood:resource-topics',{detail:topics}));
+   const available=await window.norwoodAvailableResourceTopics(topics);
    choices.replaceChildren();
-   for(const topic of topics)button(topic.key,topic.label,choices);
+   for(const topic of available)button(topic.key,topic.label,choices);
+   if(!available.length){
+    const link=document.createElement('a');link.href='resources.html';link.textContent='Browse the resource directory';choices.append(link);
+   }
    sync();
    state='ready';
   }catch{
