@@ -17,6 +17,8 @@ const aircraftLayer=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHove
 const sourceCredit='Aircraft data © <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol</a> (ODbL 1.0)';
 let timer=null,generation=0,refreshing=false,nextAllowed=0,lastUpdated=null,pollDelayMs=DEFAULT_POLL_MS;
 let savedMapView=null,regionalModeActive=false;
+let expiryTimer=null;
+const markerExpiries=new Map();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const timeLabel=d=>new Date(d).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
 const isNum=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n));
@@ -155,6 +157,29 @@ function retryDelay(response){
  const date=Date.parse(value);
  return Number.isFinite(date)?Math.max(60000,date-Date.now()):30*60*1000;
 }
+function clearPositions(){
+ if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null;}
+ markerExpiries.clear();
+ aircraftLayer.clearLayers();
+}
+function expirePositions(){
+ if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null;}
+ if(!toggle.checked)return;
+ const now=Date.now();
+ let removed=0,next=Infinity;
+ for(const [marker,deadline] of markerExpiries){
+  if(deadline<=now){
+   aircraftLayer.removeLayer(marker);
+   markerExpiries.delete(marker);
+   removed++;
+  }else next=Math.min(next,deadline);
+ }
+ if(removed){
+  // Expiry is entirely local, even if the next shared refresh is hours away.
+  status.textContent=(markerExpiries.size?markerExpiries.size+' recent aircraft position(s) remain.':'No recent aircraft positions remain.')+' Older positions hidden; waiting for the next shared feed refresh.';
+ }
+ if(Number.isFinite(next))expiryTimer=setTimeout(expirePositions,Math.max(1,next-now));
+}
 async function refresh(token){
  if(refreshing||!toggle.checked||token!==generation)return;
  if(document.visibilityState==='hidden')return;
@@ -168,6 +193,7 @@ async function refresh(token){
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
  try{
   const response=await fetch(API,{signal:controller.signal,cache:'no-store'});
+  if(token!==generation||!toggle.checked)return;
   if(response.status===429){
    pollDelayMs=retryDelay(response);
    nextAllowed=Date.now()+pollDelayMs;
@@ -185,9 +211,10 @@ async function refresh(token){
   const sourceAge=sourceTime?Math.max(0,(Date.now()-sourceTime)/1000):Infinity;
   const feedState=response.headers.get('X-Aircraft-State')||'ok';
   const received=Array.isArray(data.ac)?data.ac:[];
+  const positionDeadline=a=>sourceTime+180000-Math.max(0,isNum(a.seen_pos)?Number(a.seen_pos):0)*1000;
   const visible=received.filter(a=>isNum(a.lat)&&isNum(a.lon)&&
     Number(a.lat)>=-90&&Number(a.lat)<=90&&Number(a.lon)>=-180&&Number(a.lon)<=180&&
-    sourceAge+(isNum(a.seen_pos)?Number(a.seen_pos):0)<=180);
+    sourceTime>0&&positionDeadline(a)>Date.now());
   const nearby=visible.some(a=>NORWOOD_CENTER.distanceTo([Number(a.lat),Number(a.lon)])<=NEARBY_RADIUS_NM*1852);
   if(nearby&&!regionalModeActive){
    regionalModeActive=true;
@@ -203,13 +230,14 @@ async function refresh(token){
     map.fitBounds(bounds.pad(0.45),{padding:[48,48],maxZoom:10});
    }
   }
-  aircraftLayer.clearLayers();
+  clearPositions();
   if(regionalModeActive){
    visible.forEach(a=>{
     const marker=L.marker([Number(a.lat),Number(a.lon)],{pane:'norwoodAircraftMarkers',icon:aircraftIcon(a.track),title:String(a.flight||a.hex||'Aircraft position').trim()})
      .bindPopup(aircraftPopup(a));
     loadAircraftEnrichment(marker,a);
     aircraftLayer.addLayer(marker);
+    markerExpiries.set(marker,positionDeadline(a));
    });
   }
   lastUpdated=sourceTime||null;
@@ -222,11 +250,12 @@ async function refresh(token){
   }else status.textContent=(regionalModeActive
    ?visible.length+' current/recent aircraft position(s) in the regional view'
    :'No aircraft reported within 15 nautical miles of Norwood')+' · snapshot '+ageLabel+pace+'.';
+  expirePositions();
  }catch(error){
   if(token===generation&&toggle.checked){
    pollDelayMs=Math.max(pollDelayMs,MIN_POLL_MS);
-   if(lastUpdated&&Date.now()-lastUpdated>180000)aircraftLayer.clearLayers();
-   status.textContent=lastUpdated&&Date.now()-lastUpdated<=180000
+   expirePositions();
+   status.textContent=markerExpiries.size&&lastUpdated
     ?'Aircraft refresh unavailable; showing recent positions from '+timeLabel(lastUpdated)+'.'
     :'Aircraft positions are temporarily unavailable. The shared feed will retry.';
    console.warn('Live aircraft map layer failed',error);
@@ -260,7 +289,8 @@ toggle.addEventListener('change',async()=>{
  nextAllowed=0;
  stopTimer();
  if(!toggle.checked){
-  aircraftLayer.clearLayers();
+  clearPositions();
+  lastUpdated=null;
   map.removeLayer(aircraftLayer);
   map.attributionControl?.removeAttribution(sourceCredit);
   regionalModeActive=false;
@@ -276,7 +306,7 @@ toggle.addEventListener('change',async()=>{
  if(toggle.checked&&token===generation)schedulePoll(token,pollDelayMs);
 });
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible'&&toggle.checked)poll();
+ if(document.visibilityState==='visible'&&toggle.checked){expirePositions();poll();}
 });
 status.textContent='When a current aircraft is reported near Norwood, the map shows recent aircraft positions across the wider region. Receiver coverage may be incomplete; this is not a flight schedule.';
 })();
