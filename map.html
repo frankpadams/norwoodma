@@ -165,6 +165,7 @@
  <span style="color:#eff4f6;text-shadow:0 0 2px #ff0505,0 0 2px #ff0505">●</span> Closed
  <div id="liveRoadTrafficStatus" role="status"></div>
 </div>
+<label class="map-layer-choice"><input type="checkbox" id="liveCamerasToggle"><span>Live cameras</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="evChargerToggle"><span>Public EV chargers</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="wifiHotspotsToggle"><span>Wi-Fi access for visitors</span></label>
 <label class="map-layer-choice"><input type="checkbox" id="streetImageryToggle"><span>Street View (Mapillary)</span></label>
@@ -344,6 +345,7 @@
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
 <dialog id="mapResourceDirectoryDialog" aria-labelledby="mapResourceDirectoryTitle" style="max-width:min(480px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapResourceDirectoryTitle" style="margin-top:0"></h3><p id="mapResourceDirectoryMessage"></p><p><a id="mapResourceDirectoryLink" href="resources.html">View resources in the directory →</a></p><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit" autofocus>Close</button></form></dialog>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
+<div id="liveCamerasLegend" hidden style="margin:8px 0;font-size:.8rem"><strong>Live cameras:</strong> <span style="color:#1d4ed8;font-weight:bold">✈</span> Airport · <span style="color:#047857;font-weight:bold">☁</span> Weather · <span style="color:#7e22ce;font-weight:bold">◉</span> Scenic · <a href="https://mass511.com/" target="_blank" rel="noopener">Mass511 traffic cameras ↗</a></div>
 <div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
 <div id="townOwnedLandLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="display:inline-block;width:14px;height:14px;background:#35a65a;border:1px solid #176339;vertical-align:middle"></span> Town-owned land — <span>Assessor records</span></div>
 <section id="mapOverlayLegends" aria-label="Map overlay legends" hidden style="padding:12px 16px;border:1px solid #d7e1e8;border-radius:8px;margin:10px 0;background:var(--surface,#fff)"><strong>Map legend</strong><div id="mapOverlayLegendItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px"></div></section>
@@ -367,6 +369,7 @@
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
 <script src="map-aircraft-layer.js?v=20270101-position-expiry"></script>
 <script src="map-work-zones.js?v=scheduled-shifts"></script>
+<script src="map-live-cameras.js?v=20270101"></script>
 <script src="map-road-safety.js?v=20261112-stations-v2"></script>
 <script src="map-police-activity.js?v=20261120-police-source-credit"></script>
 <script src="map-liquor-licenses.js?v=20261205-abcc-monthly"></script>
@@ -615,6 +618,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
   mbtaToggle: [['MBTA V3 API', 'https://api-v3.mbta.com/']],
   aircraftToggle: [['ADSB.lol live aircraft data (ODbL 1.0)', 'https://adsb.lol/docs/open-data/api']],
   liveRoadTrafficToggle: [['TomTom traffic data', 'https://www.tomtom.com/']],
+  liveCamerasToggle: [['Boston Executive FBO ramp camera','https://www.bostonexecutive.com/'],['Blue Hill Observatory live webcams','https://bluehill.live/live'],['Wellesley College Wabancam','https://www.wellesley.edu/about-us/the-campus/wabancam'],['Millis Weather webcam','https://www.millisweather.com/wxwebcam.php'],['Mass511 traffic camera viewer','https://mass511.com/']],
   evChargerToggle: [['U.S. Department of Energy Alternative Fuels Data Center', 'https://afdc.energy.gov/stations/']],
   liquorLicensesToggle: [['Massachusetts ABCC active retail licenses', 'https://www.mass.gov/info-details/abcc-active-licenses']],
   alprToggle: [osm, ['DeFlock camera map', 'https://deflock.org/']],
@@ -658,6 +662,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
+  liveCamerasToggle: 'Intentionally public webcam viewing pages. Markers identify the general site, not necessarily the precise camera position. Millis is shown at town level for privacy. Live video availability is managed by each operator. External video opens only when selected; no private security cameras are included.',
   aircraftToggle: 'When aircraft are reported within 15 nautical miles of Norwood, the map shows current/recent aircraft positions across the wider New England area. Updates use one shared feed, refreshing up to once a minute while viewed and slowing when the free quota is approached. Receiver coverage may be incomplete or delayed; this is not a future flight schedule. Source: ADSB.lol (ODbL 1.0).',
   assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.',
   wifiHotspotsToggle: 'Green markers identify free public access; blue markers identify free customer access; gold markers identify paid access; gray markers identify public reports that should be confirmed with the venue. Each maintained marker links to its location source. OpenStreetMap supplements coverage and may be incomplete.',
