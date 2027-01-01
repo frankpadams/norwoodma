@@ -342,6 +342,7 @@
 <p id="mbtaStatus" class="map-layer-status" aria-live="polite">Show 34E buses, Franklin/Foxboro Line trains, routes and Norwood stops. Live positions refresh every 30 seconds while enabled.</p>
 </div>
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
+<dialog id="mapResourceDirectoryDialog" aria-labelledby="mapResourceDirectoryTitle" style="max-width:min(480px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapResourceDirectoryTitle" style="margin-top:0"></h3><p id="mapResourceDirectoryMessage"></p><p><a id="mapResourceDirectoryLink" href="resources.html">View resources in the directory →</a></p><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit" autofocus>Close</button></form></dialog>
 <dialog id="mapLayerInfoDialog" aria-labelledby="mapLayerInfoTitle" style="max-width:min(540px,90vw);border:1px solid #bdcbd4;border-radius:12px;padding:22px;color:#17384d"><h3 id="mapLayerInfoTitle" style="margin-top:0">Selected layer information</h3><div id="mapLayerInfoBody"></div><form method="dialog" style="text-align:right;margin-top:18px"><button type="submit">Close</button></form></dialog>
 <div id="streetImageryLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="color:#159447;font-weight:bold">━━</span> Green streets: Mapillary imagery available. Select a street to view photos.</div>
 <div id="townOwnedLandLegend" hidden style="margin:8px 0;font-size:.8rem"><span style="display:inline-block;width:14px;height:14px;background:#35a65a;border:1px solid #176339;vertical-align:middle"></span> Town-owned land — <span>Assessor records</span></div>
@@ -361,7 +362,7 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="https://unpkg.com/leaflet.vectorgrid@1.3.0/dist/Leaflet.VectorGrid.bundled.js"></script>
 <script src="data/current-town-meeting-members.js"></script>
-<script src="map-test.js?v=20270101-resource-availability"></script>
+<script src="map-test.js?v=20270101-resource-directory-links"></script>
 <script src="map-integrated-trails.js?v=town-pdf-links"></script>
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
 <script src="map-aircraft-layer.js?v=20270101-position-expiry"></script>
@@ -376,7 +377,7 @@ const businessCategories=['food','business','health'];
 const communityCategories=['resource','little-library','mini-food-pantry'];
 const active=new Set(select.value&&select.value!=='all'?[select.value]:[]);
 function sync(){document.querySelectorAll('.map-layer-choice[data-categories] input').forEach(input=>{const row=input.closest('.map-layer-choice'),values=(row.dataset.categories||row.dataset.category).split(',');input.checked=values.every(value=>active.has(value));input.indeterminate=values.some(value=>active.has(value))&&!input.checked})}
-function button(value,label,target,categories=[value]){const row=document.createElement('label');row.className='map-layer-choice';row.dataset.category=value;row.dataset.categories=categories.join(',');const input=document.createElement('input');input.type='checkbox';const text=document.createElement('span');text.textContent=label;row.append(input,text);input.addEventListener('change',()=>{const selected=categories.every(category=>active.has(category));categories.forEach(category=>selected?active.delete(category):active.add(category));select.value=active.size===1?[...active][0]:'all';window.dispatchEvent(new CustomEvent('norwood:map-categories',{detail:{categories:[...active]}}));sync()});target.appendChild(row);if(value==='event'){input.setAttribute('aria-controls','mapEventDateFilter');row.after(document.getElementById('mapEventDateFilter'))}}
+function button(value,label,target,categories=[value],onSelect){const row=document.createElement('label');row.className='map-layer-choice';row.dataset.category=value;row.dataset.categories=categories.join(',');const input=document.createElement('input');input.type='checkbox';const text=document.createElement('span');text.textContent=label;row.append(input,text);input.addEventListener('change',()=>{const selected=categories.every(category=>active.has(category));categories.forEach(category=>selected?active.delete(category):active.add(category));select.value=active.size===1?[...active][0]:'all';window.dispatchEvent(new CustomEvent('norwood:map-categories',{detail:{categories:[...active]}}));sync();if(!selected)onSelect?.()});target.appendChild(row);if(value==='event'){input.setAttribute('aria-controls','mapEventDateFilter');row.after(document.getElementById('mapEventDateFilter'))}}
 function addCommunityDropdown(){
  const group=document.createElement('details');
  group.className='map-layer-category-group';
@@ -398,12 +399,22 @@ function addCommunityDropdown(){
    const topics=Array.from(directory.querySelectorAll('section[data-resource-topic]'),section=>({
     key:'resource:'+section.dataset.resourceTopic,
     label:section.querySelector('h2').textContent.trim(),
-    names:Array.from(section.querySelectorAll('.resource-name b'),name=>name.textContent.trim())
+    names:Array.from(section.querySelectorAll('.resource-name b'),name=>name.textContent.trim()),
+    directoryNames:Array.from(section.querySelectorAll('.resource-item'),card=>card.closest('.resource-related-businesses')?null:card.querySelector('.resource-name b')?.textContent.trim()).filter(Boolean)
    }));
    if(!topics.length)throw Error('Missing resource categories');
    const available=await window.norwoodAvailableResourceTopics(topics);
    choices.replaceChildren();
-   for(const topic of available)button(topic.key,topic.label,choices);
+   for(const topic of available)button(topic.key,topic.label,choices,[topic.key],()=>{
+    if(!topic.directoryOnlyCount)return;
+    const dialog=document.getElementById('mapResourceDirectoryDialog');
+    document.getElementById('mapResourceDirectoryTitle').textContent=topic.label;
+    document.getElementById('mapResourceDirectoryMessage').textContent=(topic.mappedCount?'Additional services':'Services in this category')+' are available to Norwood residents but do not have a public physical address listed on this map. These may be regional, statewide, confidential, phone or online resources.';
+    const link=document.getElementById('mapResourceDirectoryLink');
+    link.href='resources.html#'+encodeURIComponent(topic.key.slice('resource:'.length));
+    link.textContent='View '+topic.label+' in the resource directory →';
+    if(!dialog.open)dialog.showModal();
+   });
    if(!available.length){
     const link=document.createElement('a');link.href='resources.html';link.textContent='Browse the resource directory';choices.append(link);
    }

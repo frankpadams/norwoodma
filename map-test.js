@@ -274,6 +274,7 @@ function searchMatch(p,q){
 }
 // Use the directory's published membership, including resources in several topics.
 let resourceTopics=[];
+const resourceTopicAvailability=new Map();
 function applyResourceTopics(){
  const topicsByName=new Map();
  for(const {key,names} of resourceTopics){for(const name of names){const id=norm(name);if(!topicsByName.has(id))topicsByName.set(id,new Set());topicsByName.get(id).add(key);}}
@@ -285,13 +286,21 @@ window.norwoodAvailableResourceTopics=async function(topics){
  await Promise.all(['business','resource'].map(loadDirectory));
  resourceTopics=topics;
  rebuildPlaces();
- const available=new Set();
+ const byTopic=new Map();
  for(const place of places){
   for(const key of [place.category,...(place.also||[])]){
-   if(key.startsWith('resource:'))available.add(key);
+   if(!key.startsWith('resource:'))continue;
+   if(!byTopic.has(key))byTopic.set(key,new Set());
+   byTopic.get(key).add(norm(place.name));
   }
  }
- return topics.filter(topic=>available.has(topic.key));
+ resourceTopicAvailability.clear();
+ for(const topic of topics){
+  const mapped=byTopic.get(topic.key)||new Set();
+  const directoryOnly=[...new Set((topic.directoryNames||[]).map(norm))].filter(name=>name&&!mapped.has(name));
+  if(mapped.size||directoryOnly.length)resourceTopicAvailability.set(topic.key,{...topic,mappedCount:mapped.size,directoryOnlyCount:directoryOnly.length});
+ }
+ return [...resourceTopicAvailability.values()];
 };
 const directorySources={
  business:['NORWOOD_BUSINESSES','data/businesses-data.js?v=20261120-directory-category-fix'],
@@ -394,11 +403,29 @@ async function render(){
  if(searchHelp){
    const lgbtq=/\blgbtq\b|\bgay\b|\blesbian\b|\btrans\b|\btransgender\b|\bqueer\b|\bnonbinary\b/.test(q);
    const employment=selectedCategories.has('resource:employment');
-   searchHelp.hidden=!lgbtq&&!employment;
+   const directoryOnlyTopics=[...selectedCategories].map(key=>resourceTopicAvailability.get(key)).filter(topic=>topic?.directoryOnlyCount);
+   searchHelp.hidden=!lgbtq&&!employment&&!directoryOnlyTopics.length;
    searchHelp.innerHTML=lgbtq?'<strong>Looking for LGBTQ+ support?</strong><br>Most LGBTQ+ services in the directory are regional, statewide, or online and do not have a Norwood street address, so they cannot be shown accurately as map pins. <a href="resources.html#lgbtq">See LGBTQ+ Support resources →</a>':'';
    if(employment)searchHelp.innerHTML += '<div><strong>Employment services</strong><ul><li><a href="https://www.mass.gov/info-details/massability-career-services">MassAbility vocational rehabilitation</a></li><li><a href="https://www.mass.gov/locations/masshire-norwood-career-center">MassHire Norwood career coaching and training</a></li><li><a href="https://www.jvs-boston.org/">JVS Boston job training</a></li><li><a href="https://www.mass.gov/how-to/apply-for-unemployment-insurance-benefits">Apply for Massachusetts unemployment benefits</a></li></ul><a href="resources.html#employment">All employment resources →</a></div>';
+   if(directoryOnlyTopics.length){
+    const section=document.createElement('div'),heading=document.createElement('strong');
+    heading.textContent='More community resources';section.append(heading);
+    const note=document.createElement('p');note.textContent='Some services are available without a public physical location listed on this map.';section.append(note);
+    const links=document.createElement('ul');
+    for(const topic of directoryOnlyTopics){
+     const li=document.createElement('li'),link=document.createElement('a');
+     link.href='resources.html#'+encodeURIComponent(topic.key.slice('resource:'.length));link.textContent=topic.label+' →';
+     li.append(link);links.append(li);
+    }
+    section.append(links);searchHelp.append(section);
+   }
  }
  if(shown.some(p=>p.category==='gas'))for(const p of shown.filter(p=>p.category==='gas'))p.details=gasReports?gasPriceSummary(gasReports[p.priceKey]):'Gas prices temporarily unavailable';
+ if(!shown.length&&[...selectedCategories].some(key=>resourceTopicAvailability.get(key)?.directoryOnlyCount)){
+  count.textContent='No mapped locations in this view';
+  status.textContent='See the resource directory links below for services without mapped locations.';
+  return;
+ }
  count.textContent=shown.length+' place'+(shown.length===1?'':'s')+' in this view';
  status.innerHTML='Plotting locations… <span class="map-progress" id="mapProgress">0 of '+shown.length+' mapped</span>';
  const cards=new Map(),markers=[],progress=document.querySelector('#mapProgress');
