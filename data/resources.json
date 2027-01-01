@@ -1430,16 +1430,18 @@
   {
     "name": "HESSCO Elder Services",
     "category": "Older Adults",
-    "description": "Aging-services access point for Norwood-area older adults and caregivers, including meals, care options, benefits and support.",
-    "url": "https://hessco.org/",
-    "tags": "elder senior caregiver aging meals transportation",
+    "description": "Designated Aging Services Access Point for Norwood. HESSCO provides home care, nutrition, benefits and caregiver support; free Options Counseling helps older adults, adults with disabilities and caregivers explore long-term care and community supports.",
+    "url": "https://hessco.org/options-counseling/",
+    "tags": "elder senior caregiver aging meals transportation options counseling disability long term care referral protective services",
     "topics": [
       "older",
       "transport",
       "financial-assistance"
     ],
-    "coverage": "Regional",
-    "verified": "2026-09"
+    "coverage": "Regional — serves Norwood",
+    "verified": "2027-01",
+    "phone": "781-784-4944",
+    "source_note": "https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap and https://hessco.org/options-counseling/"
   },
   {
     "name": "HESSCO Nutrition Services / Meals on Wheels",
@@ -5838,18 +5840,33 @@
     "verified": "2026-09"
   },
   {
-    "name": "South Shore Elder Services",
+    "name": "Medicare Care Compare — Nursing Homes & Rehab",
     "category": "Older Adults",
-    "description": "Aging-services organization providing information, protective services and supports in the region.",
-    "url": "https://norwoodlibrary.org/commres-eldersrvcs/",
-    "tags": "elder senior protective services caregiver",
+    "description": "Federal tool for finding and comparing Medicare-certified nursing homes and short-term skilled nursing rehabilitation. Review inspection results, staffing and quality measures before visiting or contacting a facility.",
+    "url": "https://www.medicare.gov/care-compare/?providerType=NursingHome",
+    "tags": "nursing home skilled nursing facility SNF rehab long term care Medicare compare staffing quality inspections caregiver",
     "topics": [
       "older",
       "health"
     ],
-    "coverage": "Regional",
-    "verified": "2026-09",
-    "source_note": "Current Morrill Memorial Library community-resource guide"
+    "coverage": "National",
+    "provider_type": "Public agency",
+    "verified": "2027-01",
+    "source_note": "https://www.medicare.gov/providers-services/original-medicare/nursing-homes/choosing"
+  },
+  {
+    "name": "Massachusetts DPH — Nursing Home Survey Results",
+    "category": "Older Adults",
+    "description": "State Department of Public Health tool for reviewing Massachusetts nursing home inspection and complaint survey information when comparing long-term care facilities.",
+    "url": "https://www.mass.gov/guides/nursing-home-survey-performance-tool",
+    "tags": "nursing home long term care skilled nursing rehab Massachusetts DPH survey inspection complaint caregiver",
+    "topics": [
+      "older",
+      "health"
+    ],
+    "coverage": "Statewide",
+    "provider_type": "Public agency",
+    "verified": "2027-01"
   },
   {
     "name": "South Shore Healthy Families",
