@@ -45,7 +45,7 @@ def date(s):
 def safe_url(cell, base):
     for link in cell["links"]:
         u=urljoin(base,link)
-        if urlparse(u).scheme=="https" and not u.endswith("#"): return u
+        if urlparse(u).scheme=="https" and not u.endswith("#") and not urlparse(u).path.endswith("/error.html"): return u
     return None
 
 def parse(html,key,url):
@@ -57,11 +57,12 @@ def parse(html,key,url):
         if len(row)<4: continue
         address=row[0]["text"]
         app=safe_url(row[0],url)
-        if not app or not address or "street name" in address.lower(): continue
-        if not (re.search(r"\d",address) or re.search(r"(?:off |street|road|avenue|lane|drive|place|route)",address,re.I)): continue
+        if not row[0]["links"] or not address or "street name" in address.lower(): continue
+        if not (re.search(r"\d",address) or re.search(r"(?:off |street|road|avenue|lane|drive|place|route|solar project)",address,re.I)): continue
         hearing=date(row[2]["text"])
         decision=row[3]["text"] or None
-        record={"source":key,"address":address,"hearing_date":hearing,"decision":decision,"url":url,"application_url":app}
+        record={"source":key,"address":address,"hearing_date":hearing,"decision":decision,"url":url}
+        if app: record["application_url"]=app
         for field,i in (("plans_url",1),("notice_url",2),("decision_url",3)):
             maybe=safe_url(row[i],url)
             if maybe: record[field]=maybe
@@ -70,7 +71,11 @@ def parse(html,key,url):
     return records
 
 def norm(s):
-    return re.sub(r"\s+"," ",(s or "").strip()).lower()
+    s=re.sub(r"\s+"," ",(s or "").strip()).lower()
+    s=re.sub(r"\s*[-–]\s*","-",s)
+    s=re.sub(r",\s*"," ",s)
+    s=re.sub(r"\b(st|rd|ave|ln|dr|tpke|hwy)\b",lambda m:{"st":"street","rd":"road","ave":"avenue","ln":"lane","dr":"drive","tpke":"turnpike","hwy":"highway"}[m.group(1)],s)
+    return s
 def key(r):
     return (r["source"],norm(r.get("address")),r.get("hearing_date") or "")
 def merge(old,new,source):
@@ -80,8 +85,8 @@ def merge(old,new,source):
     used=set()
     for record in new:
         candidates=[(i,r) for i,r in enumerate(existing) if i not in used and key(r)==key(record)]
-        exact=[(i,r) for i,r in candidates if r.get("application_url") and r.get("application_url")==record.get("application_url")]
-        seed=[(i,r) for i,r in candidates if not r.get("application_url")]
+        exact=[(i,r) for i,r in candidates if ((r.get("application_url") and r.get("application_url")==record.get("application_url")) or (r.get("decision_url") and r.get("decision_url")==record.get("decision_url"))) ]
+        seed=[(i,r) for i,r in candidates if not r.get("application_url") and (not r.get("decision_url") or r.get("decision_url")==record.get("decision_url"))]
         chosen=exact[0] if exact else (seed[0] if seed else None)
         if chosen:
             i,r=chosen; used.add(i)
