@@ -338,7 +338,7 @@
 <p id="alprStatus" class="map-layer-status" aria-live="polite">Community-mapped camera locations from DeFlock / OpenStreetMap. Coverage may be incomplete.</p>
 <p id="accessibilityStatus" class="map-layer-status" aria-live="polite">Accessibility layers use community-contributed OpenStreetMap data around Norwood. Missing information does not mean a place or route is inaccessible. Verify access details before travel.</p>
 <p id="workZoneStatus" class="map-layer-status" aria-live="polite">Active MassDOT work zones near Norwood. Refreshes every 60 seconds while enabled.</p>
-<p id="aircraftStatus" class="map-layer-status" aria-live="polite">Current/recent aircraft within 15 nautical miles. Refresh pace adapts to local time and reported traffic, only while enabled. This is not a flight schedule; receiver coverage is incomplete. Source: <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol (ODbL 1.0)</a>.</p>
+<p id="aircraftStatus" class="map-layer-status" aria-live="polite">Current/recent aircraft within 15 nautical miles. One shared flight-data feed refreshes up to once per minute while viewed, slowing automatically to stay within the free quota. This is not a flight schedule; receiver coverage is incomplete. Source: <a href="https://adsb.lol/docs/open-data/api" target="_blank" rel="noopener">ADSB.lol (ODbL 1.0)</a>.</p>
 <p id="mbtaStatus" class="map-layer-status" aria-live="polite">Show 34E buses, Franklin/Foxboro Line trains, routes and Norwood stops. Live positions refresh every 30 seconds while enabled.</p>
 </div>
 <div style="margin:10px 0"><button type="button" id="mapLayerInfoOpen" class="zoning-info-button" style="padding-left:8px">View Layer information and Source Data</button></div>
@@ -364,7 +364,7 @@
 <script src="map-test.js?v=20261202-shared-gas-data"></script>
 <script src="map-integrated-trails.js?v=town-pdf-links"></script>
 <script src="map-transit-layer.js?v=20261124-accessibility"></script>
-<script src="map-aircraft-layer.js?v=20261205-aircraft-enrichment-source"></script>
+<script src="map-aircraft-layer.js?v=20261231-shared-minute-feed"></script>
 <script src="map-work-zones.js?v=scheduled-shifts"></script>
 <script src="map-road-safety.js?v=20261112-stations-v2"></script>
 <script src="map-police-activity.js?v=20261120-police-source-credit"></script>
@@ -644,7 +644,7 @@ sync();window.addEventListener('norwood:map-categories',e=>{active.clear();(e.de
  ]
  };
  const overlayNotes = {
-  aircraftToggle: 'When aircraft are reported within 15 nautical miles of Norwood, the map shows current/recent aircraft positions across the wider New England area. Receiver coverage may be incomplete or delayed; this is not a future flight schedule. Source: ADSB.lol (ODbL 1.0).',
+  aircraftToggle: 'When aircraft are reported within 15 nautical miles of Norwood, the map shows current/recent aircraft positions across the wider New England area. Updates use one shared feed, refreshing up to once a minute while viewed and slowing when the free quota is approached. Receiver coverage may be incomplete or delayed; this is not a future flight schedule. Source: ADSB.lol (ODbL 1.0).',
   assessmentCardsToggle: 'Assessment markers and property-card links use Norwood FY2025 Vision records. Owner-name searches query MassGIS parcel records on demand, show the fiscal year returned by MassGIS, and are not stored in Norwood.ma map data. Search matches the OWNER1 field; returned addresses are matched to local records to open map markers.',
   wifiHotspotsToggle: 'Green markers identify free public access; blue markers identify free customer access; gold markers identify paid access; gray markers identify public reports that should be confirmed with the venue. Each maintained marker links to its location source. OpenStreetMap supplements coverage and may be incomplete.',
   ebirdToggle: 'Shows recent public eBird reports within 10 miles of Norwood, including nearby towns. Sensitive-species locations can be withheld; sightings do not guarantee a bird is still present. Data can be delayed or omitted under eBird review and privacy rules.',
