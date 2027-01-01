@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'scripts/refresh-development-activity.py'
+      - 'scripts/enrich-development-identities.py'
       - '.github/workflows/refresh-development-activity.yml'
   workflow_dispatch:
 permissions:
@@ -15,12 +16,21 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Retrieve public board records
         id: retrieve
         continue-on-error: true
         run: python3 scripts/refresh-development-activity.py
+      - name: Install free PDF extraction utilities
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr
+      - name: Update public applicant and assessor identities
+        id: enrich
+        continue-on-error: true
+        run: python3 scripts/enrich-development-identities.py
       - name: Commit updated snapshot
         run: |
           if git diff --quiet -- data/development-activity.json; then exit 0; fi
@@ -31,5 +41,5 @@ jobs:
           git pull --rebase
           git push
       - name: Flag partial source failures
-        if: steps.retrieve.outcome == 'failure'
+        if: ${{ steps.retrieve.outcome == 'failure' || steps.enrich.outcome == 'failure' }}
         run: exit 1
