@@ -4,7 +4,7 @@ import json, re, sys, urllib.request
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, unquote
 from zoneinfo import ZoneInfo
 
 FILE = Path("data/development-activity.json")
@@ -76,6 +76,8 @@ def norm(s):
     s=re.sub(r",\s*"," ",s)
     s=re.sub(r"\b(st|rd|ave|ln|dr|tpke|hwy)\b",lambda m:{"st":"street","rd":"road","ave":"avenue","ln":"lane","dr":"drive","tpke":"turnpike","hwy":"highway"}[m.group(1)],s)
     return s
+def doc_key(url):
+    return unquote(urlparse(url or '').path).lower()
 def key(r):
     return (r["source"],norm(r.get("address")),r.get("hearing_date") or "")
 def merge(old,new,source):
@@ -85,8 +87,8 @@ def merge(old,new,source):
     used=set()
     for record in new:
         candidates=[(i,r) for i,r in enumerate(existing) if i not in used and key(r)==key(record)]
-        exact=[(i,r) for i,r in candidates if ((r.get("application_url") and r.get("application_url")==record.get("application_url")) or (r.get("decision_url") and r.get("decision_url")==record.get("decision_url"))) ]
-        seed=[(i,r) for i,r in candidates if not r.get("application_url") and (not r.get("decision_url") or r.get("decision_url")==record.get("decision_url"))]
+        exact=[(i,r) for i,r in candidates if ((r.get("application_url") and doc_key(r.get("application_url"))==doc_key(record.get("application_url"))) or (r.get("decision_url") and doc_key(r.get("decision_url"))==doc_key(record.get("decision_url")))) ]
+        seed=[(i,r) for i,r in candidates if not r.get("application_url") and (not r.get("decision_url") or doc_key(r.get("decision_url"))==doc_key(record.get("decision_url")))]
         chosen=exact[0] if exact else (seed[0] if seed else None)
         if chosen:
             i,r=chosen; used.add(i)
