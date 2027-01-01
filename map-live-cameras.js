@@ -1,0 +1,16 @@
+(()=>{'use strict';
+const map=window.norwoodTrailMap,L=window.L,toggle=document.getElementById('liveCamerasToggle'),legend=document.getElementById('liveCamerasLegend');
+if(!map||!L||!toggle)return;
+const sites=[
+ {name:'Norwood Memorial Airport — ramp camera',type:'Airport',town:'Norwood',lat:42.19052,lng:-71.17293,operator:'Boston Executive FBO',location:'Norwood Memorial Airport (approximate view location)',views:[['Watch ramp live stream','https://www.youtube.com/@bostonexecutivefbo9175/live']],source:'https://www.bostonexecutive.com/'},
+ {name:'Blue Hill Observatory — summit cameras',type:'Weather',town:'Milton',lat:42.2118,lng:-71.114506,operator:'Blue Hill Observatory & Science Center',location:'Great Blue Hill summit',views:[['Open north, south, east and west live views','https://bluehill.live/live']],source:'https://bluehill.org/october-2026-live-summit-cameras/'},
+ {name:'Wabancam — Lake Waban',type:'Scenic',town:'Wellesley',lat:42.2925,lng:-71.3075,operator:'Wellesley College',location:'Wellesley College campus (approximate)',views:[['Watch Lake Waban live','https://www.wellesley.edu/about-us/the-campus/wabancam']],source:'https://www.wellesley.edu/about-us/the-campus/wabancam'},
+ {name:'Millis Weather webcam',type:'Weather',town:'Millis',lat:42.1718437,lng:-71.3856001,operator:'MillisWeather.com',location:'Millis town-level location; exact camera position not shown',views:[['Open public weather webcam','https://www.millisweather.com/wxwebcam.php']],source:'https://millisweather.com/wxabout.php'}
+];
+const types={Airport:{glyph:'✈',color:'#1d4ed8'},Weather:{glyph:'☁',color:'#047857'},Scenic:{glyph:'◉',color:'#7e22ce'},Traffic:{glyph:'🚦',color:'#b45309'},Street:{glyph:'●',color:'#475569'}};
+const layer=L.layerGroup();
+function makePopup(site){const root=document.createElement('div');root.className='map-popup';const h=document.createElement('h3');h.textContent=site.name;root.append(h);for(const t of [site.type+' camera · '+site.town,site.operator,site.location]){const p=document.createElement('p');p.textContent=t;root.append(p);}for(const [label,url] of site.views){const p=document.createElement('p'),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';p.append(a);root.append(p);}const p=document.createElement('p');p.textContent='Video availability and freshness are reported by the camera operator.';root.append(p);const a=document.createElement('a');a.href=site.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Camera source ↗';root.append(a);return root;}
+for(const site of sites){const style=types[site.type];const symbol=L.divIcon({className:'norwood-live-camera-icon',html:'<span style="display:grid;place-items:center;width:28px;height:28px;border:2px solid white;border-radius:50%;color:white;background:'+style.color+';box-shadow:0 1px 5px #0006;font-size:17px;line-height:1">'+style.glyph+'</span>',iconSize:[32,32],iconAnchor:[16,16]});L.marker([site.lat,site.lng],{icon:symbol,title:site.name,alt:site.name}).bindPopup(()=>makePopup(site)).bindTooltip(site.name).addTo(layer);}
+function sync(){if(toggle.checked){layer.addTo(map);}else if(map.hasLayer(layer)){map.removeLayer(layer);}if(legend)legend.hidden=!toggle.checked;}
+toggle.addEventListener('change',sync);sync();
+})();
