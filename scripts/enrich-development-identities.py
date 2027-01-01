@@ -14,9 +14,11 @@ ASSESS="https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massa
 AGENT="Norwood.ma public development record index (norwood.ma)"
 TODAY=datetime.now(ZoneInfo("America/New_York")).date().isoformat()
 SUFFIX={"ST":"STREET","RD":"ROAD","AVE":"AVENUE","AV":"AVENUE","LN":"LANE","DR":"DRIVE","CT":"COURT","CIR":"CIRCLE","PL":"PLACE","TER":"TERRACE","TPKE":"TURNPIKE","HWY":"HIGHWAY","E":"EAST","W":"WEST","N":"NORTH","S":"SOUTH","BPT":"BOSTON PROVIDENCE TURNPIKE"}
-def norm(s):
-    s=re.sub(r"\([^)]*\)","",str(s or "").upper())
-    s=re.sub(r"\s+-\s+[^0-9].*$","",s)
+def norm(s,document=False):
+    s=str(s or "").upper()
+    if not document:
+        s=re.sub(r"\([^)]*\)","",s)
+        s=re.sub(r"\s+-\s+[^0-9].*$","",s)
     s=re.sub(r"[.,]"," ",s)
     s=re.sub(r"\s*[-–]\s*","-",s)
     s=re.sub(r"\s*&\s*","&",s)
@@ -61,7 +63,7 @@ def address_present(text,address):
     # Compare exact house number and street name; allow suffix abbreviation in OCR.
     # A range is accepted only if the range appears in the document.
     a=re.sub(r"\s+#.*$","",a)
-    t=norm(re.sub(r"[\r\n]+"," ",text))
+    t=norm(re.sub(r"[\r\n]+"," ",text),document=True)
     return bool(re.search(r"(?<![A-Z0-9])"+re.escape(a)+r"(?![A-Z0-9])",t))
 def clean_name(raw):
     raw=re.split(r"\s{3,}|\s+represented by\b|\s+located at\b|\s+for (?:the|a) (?:property|premises)\b|\s+\(Case\s*#|\s+\b(?:MBL|Zoning District|Location|Address|Phone|Email)\s*:",raw,flags=re.I)[0]
@@ -139,6 +141,7 @@ def self_test():
     src="Applicant: Sample Business LLC, represented by Counsel\nProperty Owner: Example Realty LLC\nLocation: 238 Pleasant St\n"
     assert fields(src,"238 Pleasant Street")=={"applicant":"Sample Business LLC","owner":"Example Realty LLC"}
     assert fields(src,"239 Pleasant Street")=={}
+    assert fields("Certificate - Site Plan Approval\n"+src,"238 Pleasant Street")["applicant"]=="Sample Business LLC"
     assert fields("Notice on the request of Example Applicant (Case # 1) at 39 Chickering Rd","39 Chickering Road")["applicant"]=="Example Applicant"
     assert clean_name("Property address: 34 Street") is None
 def main():
