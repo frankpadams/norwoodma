@@ -1,13 +1,6 @@
 {
-  "generated_at": "2027-01-02T02:18:06Z",
+  "generated_at": "2027-01-02T06:46:45Z",
   "astronomy": [
-    {
-      "date": "2027-01-01",
-      "sunrise": "2027-01-01T12:13:29Z",
-      "sunset": "2027-01-01T21:23:18Z",
-      "moon_phase": "Last quarter",
-      "illumination": 31
-    },
     {
       "date": "2027-01-02",
       "sunrise": "2027-01-02T12:13:34Z",
@@ -28,10 +21,17 @@
       "sunset": "2027-01-04T21:26:01Z",
       "moon_phase": "Waning crescent",
       "illumination": 9
+    },
+    {
+      "date": "2027-01-05",
+      "sunrise": "2027-01-05T12:13:33Z",
+      "sunset": "2027-01-05T21:26:58Z",
+      "moon_phase": "Waning crescent",
+      "illumination": 4
     }
   ],
   "iss_passes": [],
-  "iss_status": "unavailable",
+  "iss_status": "ok",
   "notices": [
     {
       "id": "nps-winter-break-2026",
