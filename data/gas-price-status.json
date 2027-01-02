@@ -21,7 +21,7 @@
       "source_url": "https://www.gaswiser.com/city/norwood-ma"
     }
   },
-  "generated_at": "2027-01-01T17:31:04.439023Z",
+  "generated_at": "2027-01-02T02:00:11.029050Z",
   "stations": {
     "BJ's Gas Station": {
       "gasbuddy": {
@@ -166,7 +166,6 @@
       },
       "google": {
         "accepted_grades": [
-          "premium",
           "regular"
         ],
         "candidates": [
@@ -251,9 +250,6 @@
       },
       "google": {
         "accepted_grades": [
-          "diesel",
-          "premium",
-          "midgrade",
           "regular"
         ],
         "candidates": [
@@ -291,14 +287,14 @@
             "station_verified": true,
             "types": [
               "convenience_store",
-              "car_wash",
               "gas_station",
+              "car_wash",
               "food_store",
-              "service",
-              "store",
               "restaurant",
-              "food",
+              "store",
+              "service",
               "point_of_interest",
+              "food",
               "establishment"
             ]
           },
@@ -342,33 +338,8 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [
-          "regular"
-        ],
+        "accepted_grades": [],
         "candidates": [
-          {
-            "address": "499 Washington St, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "On the Run",
-            "outcome": "no_usable_fuel_prices",
-            "parsed_address": [
-              "499 Washington St",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJWSd8Fdp_5IkRlpHpEH9HilQ",
-            "station_verified": true,
-            "types": [
-              "convenience_store",
-              "gas_station",
-              "food_store",
-              "food",
-              "store",
-              "service",
-              "point_of_interest",
-              "establishment"
-            ]
-          },
           {
             "address": "499 Washington St, Norwood, MA 02062, USA",
             "address_verified": true,
@@ -410,7 +381,7 @@
       },
       "google": {
         "accepted_grades": [
-          "regular"
+          "midgrade"
         ],
         "candidates": [
           {
@@ -477,23 +448,22 @@
             ]
           },
           {
-            "address": "683 Washington St, Norwood, MA 02062, USA",
-            "address_verified": false,
-            "name": "Norwood Convenience and News",
+            "address": "917 Washington St, Norwood, MA 02062, USA",
+            "address_verified": true,
+            "name": "Smokehouse BBQ",
             "outcome": "address_or_station_type_mismatch",
             "parsed_address": [
-              "683 Washington St",
+              "917 Washington St",
               "Norwood",
               "MA"
             ],
-            "place_id": "ChIJd8TbpdF_5IkRYLnfIlLpASs",
+            "place_id": "ChIJRc3nUnF_5IkReh5h0CoNT4E",
             "station_verified": false,
             "types": [
-              "convenience_store",
-              "food_store",
-              "store",
-              "point_of_interest",
+              "barbecue_restaurant",
+              "restaurant",
               "food",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -511,8 +481,8 @@
             "station_verified": true,
             "types": [
               "gas_station",
-              "point_of_interest",
               "service",
+              "point_of_interest",
               "establishment"
             ]
           },
@@ -532,28 +502,27 @@
               "convenience_store",
               "food_store",
               "store",
-              "point_of_interest",
               "food",
+              "point_of_interest",
               "establishment"
             ]
           },
           {
-            "address": "917 Washington St, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Smokehouse BBQ",
+            "address": "971 Providence Hwy, Norwood, MA 02062, USA",
+            "address_verified": false,
+            "name": "Mobil",
             "outcome": "address_or_station_type_mismatch",
             "parsed_address": [
-              "917 Washington St",
+              "971 Providence Hwy",
               "Norwood",
               "MA"
             ],
-            "place_id": "ChIJRc3nUnF_5IkReh5h0CoNT4E",
-            "station_verified": false,
+            "place_id": "ChIJpd6WIoKA5IkRYMvsQ1aamRU",
+            "station_verified": true,
             "types": [
-              "barbecue_restaurant",
-              "restaurant",
+              "gas_station",
+              "service",
               "point_of_interest",
-              "food",
               "establishment"
             ]
           }
@@ -578,9 +547,7 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [
-          "diesel"
-        ],
+        "accepted_grades": [],
         "candidates": [
           {
             "address": "707 Neponset St, Norwood, MA 02062, USA",
@@ -658,29 +625,8 @@
               "food_store",
               "store",
               "service",
+              "point_of_interest",
               "food",
-              "point_of_interest",
-              "establishment"
-            ]
-          },
-          {
-            "address": "305 Boston-Providence Turnpike, Norwood, MA 02062, USA",
-            "address_verified": true,
-            "name": "Norwood Bottled Gas",
-            "outcome": "address_or_station_type_mismatch",
-            "parsed_address": [
-              "305 Boston-Providence Turnpike",
-              "Norwood",
-              "MA"
-            ],
-            "place_id": "ChIJ5U-FinSA5IkRD1lptl0ZuxE",
-            "station_verified": false,
-            "types": [
-              "store",
-              "service",
-              "supplier",
-              "manufacturer",
-              "point_of_interest",
               "establishment"
             ]
           },
@@ -744,7 +690,7 @@
       },
       "google": {
         "accepted_grades": [
-          "premium"
+          "diesel"
         ],
         "candidates": [
           {
@@ -767,7 +713,7 @@
             ]
           }
         ],
-        "outcome": "prices_returned"
+        "outcome": "partial_prices"
       }
     },
     "Shell — Walpole Street": {
@@ -824,7 +770,9 @@
         "source_url": "https://www.gaswiser.com/city/norwood-ma"
       },
       "google": {
-        "accepted_grades": [],
+        "accepted_grades": [
+          "regular"
+        ],
         "candidates": [
           {
             "address": "515 Providence Hwy, Norwood, MA 02062, USA",
@@ -858,6 +806,7 @@
     "Gulf — Broadway",
     "Mr. Frank's Food Mart",
     "Route 1 Auto Services",
+    "BJ's Gas Station",
     "Shell — Walpole Street",
     "Shell — Pleasant Street"
   ]
